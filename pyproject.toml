@@ -1,0 +1,123 @@
+[project]
+name = "vibegalaxy"
+version = "0.0.0"
+description = "Catalog of independent digital creations."
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["Triagem", "design", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "S", "DJ", "SIM", "RUF", "PT"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+"tests/**" = ["S101", "S603"]
+"**/migrations/**" = ["RUF012", "E501"]
+"scripts/**" = ["S603", "S607"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["mypy_django_plugin.main"]
+exclude = ["^Triagem/", "^design/", "^\\.venv/"]
+
+[[tool.mypy.overrides]]
+module = ["*.migrations.*"]
+ignore_errors = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["apps", "tests"]
+python_files = ["test_*.py"]
+addopts = "-q --strict-markers"
+
+# Module boundaries (docs/04a-esquema-logico.md §2). Generated from the dependency table;
+# forbidden contracts also catch indirect imports, so cycles fail here.
+[tool.importlinter]
+root_package = "apps"
+include_external_packages = false
+
+[[tool.importlinter.contracts]]
+name = "core only depends on: nothing"
+type = "forbidden"
+source_modules = ["apps.core"]
+forbidden_modules = ["apps.audit", "apps.catalog", "apps.claims", "apps.collections", "apps.creators", "apps.discovery", "apps.engagement", "apps.events", "apps.identity", "apps.integrations", "apps.moderation", "apps.notifications"]
+
+[[tool.importlinter.contracts]]
+name = "identity only depends on: audit, core, notifications"
+type = "forbidden"
+source_modules = ["apps.identity"]
+forbidden_modules = ["apps.catalog", "apps.claims", "apps.collections", "apps.creators", "apps.discovery", "apps.engagement", "apps.events", "apps.integrations", "apps.moderation"]
+
+[[tool.importlinter.contracts]]
+name = "creators only depends on: audit, core, identity, moderation, notifications"
+type = "forbidden"
+source_modules = ["apps.creators"]
+forbidden_modules = ["apps.catalog", "apps.claims", "apps.collections", "apps.discovery", "apps.engagement", "apps.events", "apps.integrations"]
+
+[[tool.importlinter.contracts]]
+name = "integrations only depends on: core"
+type = "forbidden"
+source_modules = ["apps.integrations"]
+forbidden_modules = ["apps.audit", "apps.catalog", "apps.claims", "apps.collections", "apps.creators", "apps.discovery", "apps.engagement", "apps.events", "apps.identity", "apps.moderation", "apps.notifications"]
+
+[[tool.importlinter.contracts]]
+name = "catalog only depends on: audit, core, creators, identity, integrations, moderation, notifications"
+type = "forbidden"
+source_modules = ["apps.catalog"]
+forbidden_modules = ["apps.claims", "apps.collections", "apps.discovery", "apps.engagement", "apps.events"]
+
+[[tool.importlinter.contracts]]
+name = "claims only depends on: audit, catalog, core, creators, identity, integrations, moderation, notifications"
+type = "forbidden"
+source_modules = ["apps.claims"]
+forbidden_modules = ["apps.collections", "apps.discovery", "apps.engagement", "apps.events"]
+
+[[tool.importlinter.contracts]]
+name = "collections only depends on: audit, catalog, core, creators, identity, integrations, moderation, notifications"
+type = "forbidden"
+source_modules = ["apps.collections"]
+forbidden_modules = ["apps.claims", "apps.discovery", "apps.engagement", "apps.events"]
+
+[[tool.importlinter.contracts]]
+name = "engagement only depends on: audit, catalog, core, creators, identity, integrations, moderation, notifications"
+type = "forbidden"
+source_modules = ["apps.engagement"]
+forbidden_modules = ["apps.claims", "apps.collections", "apps.discovery", "apps.events"]
+
+[[tool.importlinter.contracts]]
+name = "moderation only depends on: audit, core, notifications"
+type = "forbidden"
+source_modules = ["apps.moderation"]
+forbidden_modules = ["apps.catalog", "apps.claims", "apps.collections", "apps.creators", "apps.discovery", "apps.engagement", "apps.events", "apps.identity", "apps.integrations"]
+
+[[tool.importlinter.contracts]]
+name = "events only depends on: core"
+type = "forbidden"
+source_modules = ["apps.events"]
+forbidden_modules = ["apps.audit", "apps.catalog", "apps.claims", "apps.collections", "apps.creators", "apps.discovery", "apps.engagement", "apps.identity", "apps.integrations", "apps.moderation", "apps.notifications"]
+
+[[tool.importlinter.contracts]]
+name = "discovery only depends on: audit, catalog, collections, core, creators, engagement, events, identity, integrations, moderation, notifications"
+type = "forbidden"
+source_modules = ["apps.discovery"]
+forbidden_modules = ["apps.claims"]
+
+[[tool.importlinter.contracts]]
+name = "notifications only depends on: core"
+type = "forbidden"
+source_modules = ["apps.notifications"]
+forbidden_modules = ["apps.audit", "apps.catalog", "apps.claims", "apps.collections", "apps.creators", "apps.discovery", "apps.engagement", "apps.events", "apps.identity", "apps.integrations", "apps.moderation"]
+
+[[tool.importlinter.contracts]]
+name = "audit only depends on: core"
+type = "forbidden"
+source_modules = ["apps.audit"]
+forbidden_modules = ["apps.catalog", "apps.claims", "apps.collections", "apps.creators", "apps.discovery", "apps.engagement", "apps.events", "apps.identity", "apps.integrations", "apps.moderation", "apps.notifications"]

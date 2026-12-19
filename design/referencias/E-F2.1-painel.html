@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeGalaxy · E-F2.1 Painel de referências</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#111113;--s1:#18181b;--s2:#202024;--line:#2c2c31;--text:#ececef;--muted:#a0a0aa;--rec:#f2c14e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+  h1{font-size:28px;margin:0 0 4px} h2{font-size:20px;margin:56px 0 6px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:15px;margin:0 0 8px}
+  p.lead,.note{color:var(--muted)} .note{font-size:13px}
+  a{color:#9db4ff}
+  .grid{display:grid;gap:16px} .g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .box{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+  .rec{border-color:var(--rec);color:var(--rec)}
+  /* paletas */
+  .pal{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .pal .hero{padding:20px;position:relative}
+  .pal .hero .t{font-weight:650;font-size:26px;letter-spacing:-.02em;margin:0}
+  .pal .hero .m{margin:4px 0 12px}
+  .btn{display:inline-block;padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
+  .sw{display:grid;grid-template-columns:repeat(4,1fr)}
+  .sw div{padding:8px;font:11px/1.3 "Geist Mono",monospace;min-height:58px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:500}
+  .ok{color:#6fd39a}.bad{color:#ff8a8a}
+  /* tipografia */
+  .spec{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:hidden}
+  .spec .d1{font-size:56px;line-height:1.07;font-weight:650;letter-spacing:-.022em;margin:0}
+  .spec .d2{font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:12px 0 0}
+  .spec .b{font-size:16px;line-height:1.5;color:#c9c9d2;margin:12px 0 0;max-width:60ch}
+  .spec .s{font-size:13px;color:var(--muted)}
+  /* ambientação */
+  .amb{height:200px;border-radius:12px;position:relative;overflow:hidden;background:#07090F;border:1px solid var(--line)}
+  .amb .lbl{position:absolute;left:16px;bottom:12px;font-size:13px;color:#cfd3e0}
+  .glow{position:absolute;inset:-40% -20% auto -20%;height:140%;background:radial-gradient(60% 50% at 30% 20%,rgba(124,131,255,.10),transparent 70%),radial-gradient(40% 40% at 80% 10%,rgba(255,181,71,.05),transparent 70%)}
+  .noise{position:absolute;inset:0;opacity:.035;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .edge{position:absolute;inset:0;border-top:1px solid rgba(255,255,255,.08);border-radius:12px}
+  .horizon{position:absolute;left:-10%;right:-10%;bottom:-150px;height:220px;border-radius:50%;border-top:1px solid rgba(124,131,255,.28)}
+  .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 34% 60%,rgba(255,255,255,.25),transparent),radial-gradient(1px 1px at 58% 18%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 76% 44%,rgba(255,255,255,.22),transparent),radial-gradient(1px 1px at 88% 70%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 22% 80%,rgba(255,255,255,.2),transparent)}
+  .q{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .q b{display:block;margin-bottom:6px}
+  .q .opt{color:var(--muted)} .q .opt.r{color:var(--rec);font-weight:600}
+  ul{padding-left:18px}
+  /* capas por formato */
+  .cov{aspect-ratio:16/10;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .cov .win{position:absolute;inset:8px;border-radius:8px;background:#151A2B;border:1px solid #FFFFFF14;overflow:hidden}
+  .cov .win:before{content:"";display:block;height:14px;background:#1D2338;border-bottom:1px solid #FFFFFF10}
+  .cov .win i{display:block;height:8px;margin:8px 10px 0;border-radius:4px;background:#2A3150}
+  .cov .grid-sheet{position:absolute;inset:30px 18px 18px;background-image:linear-gradient(#2A3150 1px,transparent 1px),linear-gradient(90deg,#2A3150 1px,transparent 1px);background-size:100% 16px,40px 100%;border:1px solid #2A3150}
+  .cov .book{height:86%;aspect-ratio:2/3;border-radius:3px 6px 6px 3px;box-shadow:0 10px 24px rgba(0,0,0,.55),inset 3px 0 0 rgba(255,255,255,.12)}
+  .cov .cap{position:absolute;left:10px;bottom:8px;font-size:11px;color:#cfd3e0;background:#07090Fcc;padding:1px 6px;border-radius:99px}
+  .meta{font-size:13px;color:var(--muted);margin:8px 2px 0}
+  .lvl{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">E-F2.1 · Referências e exploração conceitual · 2026-12-15</span>
+  <h1>Painel de referências do VibeGalaxy</h1>
+  <p class="lead">Material para decisão conjunta. Não é wireframe nem protótipo: mostra só cor, tipografia, ambientação e as referências com links. Detalhes e valores extraídos: <code>design/referencias/E-F2.1-referencias.md</code>. Direção aprovada: <b>imersão da Netflix com o minimalismo da Apple</b> — <b>único norte estético</b> (D-032). As demais referências entram só como <b>componentes pontuais</b>, sem misturar linguagens na mesma tela.</p>
+
+  <h2>1. Paletas para avaliar (tema escuro)</h2>
+  <p class="note">Contrastes WCAG calculados localmente sobre o fundo. Em todas, o botão principal precisa de <b>texto escuro</b> (texto branco sobre a cor principal não passa AA).</p>
+  <div class="grid g3">
+    <div class="pal">
+      <div class="hero" style="background:#07090F;color:#EEF1F8">
+        <span class="tag rec">P1 · Índigo profundo · recomendada</span>
+        <p class="t" style="margin-top:12px">Descubra projetos independentes</p>
+        <p class="m" style="color:#A3ABC2">Texto secundário em #A3ABC2 · metadados em <span style="color:#737C96">#737C96</span></p>
+        <span class="btn" style="background:#7C83FF;color:#07090F">Explorar</span>
+        <span class="btn" style="color:#FFB547;border:1px solid #FFB54766;margin-left:6px">🔥 Em alta</span>
+      </div>
+      <div class="sw">
+        <div style="background:#0E1220;color:#A3ABC2">surface-1<br>#0E1220</div>
+        <div style="background:#151A2B;color:#A3ABC2">surface-2<br>#151A2B</div>
+        <div style="background:#1D2338;color:#A3ABC2">surface-3<br>#1D2338</div>
+        <div style="background:#FFFFFF;color:#0E1220">claro<br>#FFFFFF / #4A4FD8</div>
+      </div>
+      <table><tr><th>Cor</th><th>× fundo</th><th>× surface-3</th></tr>
+        <tr><td>texto #EEF1F8</td><td class="ok">17,6</td><td class="ok">13,8</td></tr>
+        <tr><td>muted #A3ABC2</td><td class="ok">8,7</td><td class="ok">6,8</td></tr>
+        <tr><td>subtle #737C96</td><td class="ok">4,8</td><td class="bad">3,7 — só sobre o fundo</td></tr>
+        <tr><td>primária #7C83FF</td><td class="ok">6,2</td><td class="ok">4,9</td></tr>
+        <tr><td>acento #FFB547</td><td class="ok">11,3</td><td class="ok">8,9</td></tr></table>
+    </div>
+    <div class="pal">
+      <div class="hero" style="background:#0A0A0C;color:#F5F5F7">
+        <span class="tag">P2 · Grafite Apple · neutra</span>
+        <p class="t" style="margin-top:12px">Descubra projetos independentes</p>
+        <p class="m" style="color:#A1A1AA">Texto secundário em #A1A1AA</p>
+        <span class="btn" style="background:#4DA3FF;color:#0A0A0C">Explorar</span>
+        <span class="btn" style="color:#FF7A45;border:1px solid #FF7A4566;margin-left:6px">🔥 Em alta</span>
+      </div>
+      <div class="sw">
+        <div style="background:#131316;color:#A1A1AA">surface-1<br>#131316</div>
+        <div style="background:#1B1B1F;color:#A1A1AA">surface-2<br>#1B1B1F</div>
+        <div style="background:#242429;color:#A1A1AA">surface-3<br>#242429</div>
+        <div style="background:#4DA3FF;color:#0A0A0C">primária<br>#4DA3FF</div>
+      </div>
+      <table><tr><th>Cor</th><th>× fundo</th><th>× surface-3</th></tr>
+        <tr><td>texto #F5F5F7</td><td class="ok">18,2</td><td class="ok">14,2</td></tr>
+        <tr><td>muted #A1A1AA</td><td class="ok">7,7</td><td class="ok">6,0</td></tr>
+        <tr><td>primária #4DA3FF</td><td class="ok">7,5</td><td class="ok">5,9</td></tr>
+        <tr><td>acento #FF7A45</td><td class="ok">7,7</td><td class="ok">6,0</td></tr></table>
+    </div>
+    <div class="pal">
+      <div class="hero" style="background:#0B0A14;color:#F3F1FA">
+        <span class="tag">P3 · Nebulosa contida · mais identidade</span>
+        <p class="t" style="margin-top:12px">Descubra projetos independentes</p>
+        <p class="m" style="color:#A9A5C0">Texto secundário em #A9A5C0</p>
+        <span class="btn" style="background:#9B87FF;color:#0B0A14">Explorar</span>
+        <span class="btn" style="color:#F2B84B;border:1px solid #F2B84B66;margin-left:6px">🔥 Em alta</span>
+      </div>
+      <div class="sw">
+        <div style="background:#13121F;color:#A9A5C0">surface-1<br>#13121F</div>
+        <div style="background:#1B1A2B;color:#A9A5C0">surface-2<br>#1B1A2B</div>
+        <div style="background:#252338;color:#A9A5C0">surface-3<br>#252338</div>
+        <div style="background:#9B87FF;color:#0B0A14">primária<br>#9B87FF</div>
+      </div>
+      <table><tr><th>Cor</th><th>× fundo</th><th>× surface-3</th></tr>
+        <tr><td>texto #F3F1FA</td><td class="ok">17,6</td><td class="ok">13,6</td></tr>
+        <tr><td>muted #A9A5C0</td><td class="ok">8,3</td><td class="ok">6,4</td></tr>
+        <tr><td>primária #9B87FF</td><td class="ok">6,8</td><td class="ok">5,3</td></tr>
+        <tr><td>acento #F2B84B</td><td class="ok">11,0</td><td class="ok">8,5</td></tr></table>
+    </div>
+  </div>
+  <p class="note">Para comparar: VibeCoder Market usa fundo #050505, cinza neutro sem matiz e verde "terminal" #22C55E (crítica no documento, §2.6). Linear usa níveis #08090A → #191A1B; Netflix, superfície #232323.</p>
+
+  <h2>2. Tipografias candidatas (todas OFL, gratuitas)</h2>
+  <p class="note">Títulos em semibold com tracking −0,022em (padrão Apple/Linear). Amostras nos três idiomas.</p>
+  <div class="grid g3">
+    <div class="spec" style="font-family:Inter,sans-serif">
+      <span class="tag rec">A · Inter Variable · recomendada</span>
+      <p class="d1">Find your next tool</p>
+      <p class="d2">Organize suas finanças</p>
+      <p class="b">Descubre proyectos independientes hechos por personas reales. Corpo 16/1,5 · peso 400. 0123456789</p>
+      <p class="s">Prós: legível, cobre pt/es, usada pela Linear. Risco: comum — precisa de pesos e tracking afinados.</p>
+    </div>
+    <div class="spec" style="font-family:Geist,sans-serif">
+      <span class="tag">B · Geist (+ Geist Mono)</span>
+      <p class="d1">Find your next tool</p>
+      <p class="d2">Organize suas finanças</p>
+      <p class="b">Descubre proyectos independientes hechos por personas reales. <span style="font-family:'Geist Mono',monospace">v2.4.1 · MIT</span></p>
+      <p class="s">Prós: mais técnica e geométrica, mono irmã. Risco: associada à Vercel; menos calor para o público geral.</p>
+    </div>
+    <div class="spec" style="font-family:Inter,sans-serif">
+      <span class="tag">C · Instrument Sans (títulos) + Inter</span>
+      <p class="d1" style="font-family:'Instrument Sans',sans-serif;font-stretch:85%">Find your next tool</p>
+      <p class="d2" style="font-family:'Instrument Sans',sans-serif;font-stretch:85%">Organize suas finanças</p>
+      <p class="b">Descubre proyectos independientes hechos por personas reales. Corpo em Inter.</p>
+      <p class="s">Prós: mais identidade nos títulos (largura condensada). Risco: família menor, menos testada em interface densa.</p>
+    </div>
+  </div>
+
+  <h2>3. Intensidade da ambientação espacial</h2>
+  <p class="note">Técnicas propostas para "identidade espacial moderada" — sem planetas nem neon. Use para responder a pergunta 11.</p>
+  <div class="grid g3">
+    <div class="amb"><div class="glow"></div><div class="noise"></div><span class="lbl">(a) Gradiente de luz + ruído</span></div>
+    <div class="amb"><div class="glow"></div><div class="noise"></div><div class="edge"></div><div class="horizon"></div><span class="lbl">(b) + aresta de luz + linha de horizonte · recomendada</span></div>
+    <div class="amb"><div class="glow"></div><div class="noise"></div><div class="edge"></div><div class="horizon"></div><div class="stars"></div><span class="lbl">(c) + estrelas estáticas (só no destaque)</span></div>
+  </div>
+
+  <h2>4. Quatro formatos no mesmo card (D-041)</h2>
+  <p class="note">Amostra só do <b>tratamento da imagem</b> dentro de uma moldura 16:10 única (não é card, wireframe nem protótipo). Use para responder a pergunta 4. O formato aparece apenas como texto na linha de metadados.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div><div class="cov" style="background:#0E1220"><div class="win"><i style="width:60%"></i><i style="width:85%"></i><i style="width:40%"></i></div><span class="cap">captura na moldura "janela"</span></div><p class="meta">App · Produtividade</p></div>
+    <div><div class="cov" style="background:#0E1220"><div class="win"><div class="grid-sheet"></div></div><span class="cap">planilha + chip do aplicativo</span></div><p class="meta">Planilha · Finanças <span class="lvl">Excel · Sheets</span></p></div>
+    <div><div class="cov" style="background:radial-gradient(80% 90% at 30% 30%,#3B2A6B,#120E24 70%)"><span class="cap">arte do jogo em cover</span></div><p class="meta">Jogo · Quebra-cabeça</p></div>
+    <div><div class="cov" style="background:radial-gradient(70% 80% at 50% 40%,#5A3A1E55,#0E1220 75%)"><div class="book" style="background:linear-gradient(160deg,#C9823A,#6B3A16)"></div><span class="cap">capa vertical inteira, fundo tingido</span></div><p class="meta">Livro · Escrita</p></div>
+  </div>
+
+  <h2>5. Referências — abrir e observar</h2>
+  <p class="note">Não há capturas de tela de terceiros: abra os links. Só <b>Netflix e Apple</b> definem a linguagem visual; nas demais linhas, o que se aproveita é <b>um componente isolado</b>, nunca cor, tipografia ou composição.</p>
+  <table>
+    <tr><th>Referência</th><th>Abrir</th><th>Aproveitar</th><th>Adaptar</th><th>Evitar</th></tr>
+    <tr><td colspan="5" style="color:var(--rec);font-weight:600">Norte estético</td></tr>
+    <tr><td><b>Netflix</b><br><span class="note">imersão</span></td><td><a href="https://www.netflix.com/br-en/">landing</a> · <a href="https://www.netflix.com/br-en/title/80057281">título</a> · <a href="https://www.netflix.com/tudum/top10">Top 10</a></td><td>Degradê do destaque para o fundo; vitrine seguinte "cortada" convidando a rolar; metadados em linha curta com "·"</td><td>Top 10 → "Em alta" com numeral pequeno; título-logo → tipografia forte</td><td>Autoplay; destaque que esconde as vitrines; informação só no hover</td></tr>
+    <tr><td><b>Apple</b><br><span class="note">minimalismo</span></td><td><a href="https://www.apple.com/">apple.com</a> · <a href="https://apps.apple.com/us/iphone/today">App Store</a> · <a href="https://developer.apple.com/design/human-interface-guidelines/dark-mode">HIG escuro</a></td><td>Títulos 600 com tracking negativo; uma ação principal por bloco; blocos "Privacidade" e "Acessibilidade" na página do produto</td><td>Mosaico de tiles → blocos de coleções editoriais</td><td>Depender de fotografia perfeita; páginas longas de marketing</td></tr>
+    <tr><td colspan="5" style="color:var(--rec);font-weight:600">Só componentes pontuais</td></tr>
+    <tr><td><b>9GAG</b><br><span class="note">só fluidez</span></td><td><a href="https://9gag.com/fresh">fresh</a> · <a href="https://9gag.com/trending">trending</a></td><td>Mídia com altura reservada (sem saltos); Novos × Em alta separados</td><td>Troca de aba sem recarregar (htmx)</td><td>Estética atual; rolagem infinita na home ou na busca</td></tr>
+    <tr><td><b>Pelando</b><br><span class="note">temperatura</span></td><td><a href="https://www.pelando.com.br/">pelando.com.br</a></td><td>Pílula de temperatura com número + ícone + nível; estado inativo em cinza</td><td>Caixa neutra com <code>contain</code> → moldura para capturas claras</td><td>Laranja saturado em tudo; temperatura confundida com qualidade</td></tr>
+    <tr><td><b>BoaDica</b><br><span class="note">pesquisa</span></td><td><a href="https://www.boadica.com.br/">boadica.com.br</a></td><td>Filtros na URL (compartilhável, "voltar" funciona)</td><td>Densidade só na página de resultados (modo lista)</td><td>Cara de planilha na descoberta</td></tr>
+    <tr><td><b>VibeCoder Market</b><br><span class="note">a superar</span></td><td><a href="https://vibecoder.market/">vibecoder.market</a></td><td>Filtros "estágio" e "feito com"</td><td>Fonte mono só para dados técnicos</td><td>Página vazia sem JavaScript; cinza sem matiz; verde-terminal; linguagem de console</td></tr>
+    <tr><td><b>Linear</b></td><td><a href="https://linear.app/">linear.app</a></td><td>4 níveis de superfície; bordas translúcidas; texto em 4 níveis</td><td>Cabeçalho translúcido só ao rolar</td><td>Cara de ferramenta de trabalho</td></tr>
+    <tr><td><b>Raycast Store</b></td><td><a href="https://www.raycast.com/store">raycast.com/store</a></td><td>Card de catálogo enxuto com contagem de uso; cores semânticas com fundo a 15%</td><td>Atalho de busca <code>/</code></td><td>Botão "Install" em cada card</td></tr>
+    <tr><td><b>Airbnb</b></td><td><a href="https://www.airbnb.com/">airbnb.com</a></td><td>Texto abaixo da imagem; botão de filtros com nº de resultados</td><td>Chips só com texto</td><td>Dependência de fotografia excelente</td></tr>
+    <tr><td><b>Steam</b></td><td><a href="https://store.steampowered.com/">loja</a> · <a href="https://partner.steamgames.com/doc/store/assets/standard">guia de artes</a></td><td>Fila de descoberta; proporções de arte documentadas para criadores</td><td>Vitrines por faixa de preço</td><td>Texto denso de 12 px; faixas demais</td></tr>
+    <tr><td><b>Spotify</b></td><td><a href="https://open.spotify.com/">open.spotify.com</a></td><td>Prateleiras de 1 linha + "Mostrar tudo"; card por container query</td><td>Contexto no topo da home</td><td>Cinza neutro sem matiz</td></tr>
+    <tr><td><b>Stripe</b></td><td><a href="https://stripe.com/">stripe.com</a></td><td>Durações 220–360 ms com curvas suaves</td><td>Título grande e leve como alternativa</td><td>Gradientes animados atrás de texto</td></tr>
+    <tr><td><b>itch.io</b><br><span class="note">formatos e perfil</span></td><td><a href="https://itch.io/directory">diretório</a> · <a href="https://itch.io/docs/creators/design">guia de página</a></td><td>Tipo de projeto explícito e filtrável; declaração de uso de IA; devlog como sinal de atividade</td><td>Tema da página → personalização limitada do perfil (banner, cor de destaque); capa 630×500 → moldura comum por formato</td><td>Página com CSS livre; política de conteúdo aplicada em massa</td></tr>
+    <tr><td><b>Gumroad</b><br><span class="note">criador solo</span></td><td><a href="https://gumroad.com/discover">discover</a></td><td>Perfil em seções (destaque, posts, inscrição); capa separada da miniatura</td><td>Miniatura quadrada → modo lista da busca</td><td>Descoberta que só aparece após vender</td></tr>
+    <tr><td><b>Cosmos · Pinterest · Behance · Epic</b></td><td><a href="https://www.cosmos.so/">cosmos</a> · <a href="https://www.pinterest.com/ideas/">pinterest</a> · <a href="https://www.behance.net/galleries">behance</a> · <a href="https://store.epicgames.com/en-US/">epic</a></td><td>Mosaico sem texto sobre imagem; criador sempre visível; destaque com seletor manual (Epic)</td><td>Mosaico só em "Explorar visual"</td><td>Masonry na busca; carrossel automático; contadores de vaidade</td></tr>
+  </table>
+
+  <h2>6. Perguntas de escolha visual (recomendação em amarelo)</h2>
+  <div class="grid g3">
+    <div class="q"><b>1. Altura do destaque na 1ª dobra (desktop)</b><span class="opt">(a) ~45%</span> · <span class="opt r">(b) ~55–62%</span> · <span class="opt">(c) ~75% (Netflix)</span><br><span class="note">Vendemos catálogo: a vitrine precisa aparecer.</span></div>
+    <div class="q"><b>2. Posição da busca na home</b><span class="opt">(a) só no cabeçalho</span> · <span class="opt r">(b) campo grande dentro do destaque</span> · <span class="opt">(c) faixa própria acima</span><br><span class="note">Une pesquisa direcionada e descoberta (D-033).</span></div>
+    <div class="q"><b>3. Troca do destaque</b><span class="opt">(a) item único do dia</span> · <span class="opt r">(b) 3–5 itens com seletor manual</span> · <span class="opt">(c) carrossel automático (vetado)</span></div>
+    <div class="q"><b>4. Capa com quatro formatos</b><span class="opt r">(a) moldura 16:10 única, tratamento por formato</span> · <span class="opt">(b) proporção nativa por formato</span> · <span class="opt">(c) 1:1 para todos</span> · <span class="opt">(d) 16:9 única</span><br><span class="note">Veja a seção 4. (a) mantém o ritmo das vitrines e não recorta livros.</span></div>
+    <div class="q"><b>5. Informação no card</b><span class="opt">(a) nome + slogan</span> · <span class="opt r">(b) nome, slogan, criador/categoria e 1 indicador</span> · <span class="opt">(c) completa</span></div>
+    <div class="q"><b>6. Paleta para os próximos blocos</b><span class="opt r">(a) P1 Índigo profundo</span> · <span class="opt">(b) P2 Grafite</span> · <span class="opt">(c) P3 Nebulosa contida</span><br><span class="note">P3 como variação de teste.</span></div>
+    <div class="q"><b>7. Tipografia</b><span class="opt r">(a) Inter Variable</span> · <span class="opt">(b) Geist</span> · <span class="opt">(c) Instrument Sans + Inter</span><br><span class="note">(c) se a identidade parecer genérica.</span></div>
+    <div class="q"><b>8. Peso dos títulos grandes</b><span class="opt">(a) leve 300 (Stripe)</span> · <span class="opt r">(b) semibold 600–680 com tracking negativo</span> · <span class="opt">(c) bold 800</span></div>
+    <div class="q"><b>9. Raio de borda</b><span class="opt">(a) 6–8 px</span> · <span class="opt r">(b) 12 px card / 8 px interno / pílula nos chips</span> · <span class="opt">(c) 16–24 px</span></div>
+    <div class="q"><b>10. Forma do indicador de temperatura ("Pulso")</b><span class="opt r">(a) pílula com número e nível textual</span> · <span class="opt">(b) só ícone colorido</span> · <span class="opt">(c) barra de calor</span><br><span class="note">Não depende só de cor (acessibilidade).</span></div>
+    <div class="q"><b>11. Ambientação espacial</b><span class="opt">(a) gradiente + ruído</span> · <span class="opt r">(b) + aresta de luz + horizonte</span> · <span class="opt">(c) + estrelas no destaque</span><br><span class="note">Veja a seção 3.</span></div>
+    <div class="q"><b>12. Resultados de busca</b><span class="opt">(a) só grade</span> · <span class="opt">(b) só lista</span> · <span class="opt r">(c) grade com alternância para lista</span></div>
+  </div>
+
+  <h2>7. Limitações</h2>
+  <ul class="note">
+    <li>Sem capturas de tela de terceiros (direitos autorais e falta de ferramenta de captura) — abra os links.</li>
+    <li>Netflix logada não acessível: padrões de navegação interna são interpretação. Behance e Epic bloquearam a coleta; 9GAG, BoaDica, Pinterest e partes do VibeCoder dependem de JavaScript.</li>
+    <li>As fontes de referência (SF Pro, Netflix Sans, Airbnb Cereal etc.) são proprietárias; as candidatas são livres (OFL) e carregadas do Google Fonts ao abrir este arquivo.</li>
+    <li>Valores válidos em 2026-12-15; sites mudam com frequência.</li>
+  </ul>
+</main>
+</body>
+</html>

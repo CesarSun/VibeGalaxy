@@ -1,0 +1,4 @@
+"""Public API of the `core` app.
+
+Other apps must call only functions defined here (docs/04a-esquema-logico.md §1).
+"""

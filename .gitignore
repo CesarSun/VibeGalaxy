@@ -1,0 +1,58 @@
+# --- Referências externas (repositórios de terceiros, só leitura) ---
+Triagem/
+referencias-externas/
+
+# --- Credenciais e configuração local ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+.claude/settings.local.json
+
+# --- Dependências e builds (para a fase de implementação) ---
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+build/
+coverage/
+.turbo/
+.vercel/
+*.tsbuildinfo
+
+# --- Testes e relatórios ---
+playwright-report/
+test-results/
+
+# --- Dados locais e temporários ---
+tmp/
+temp/
+*.tmp
+*.log
+*.sqlite
+*.db
+dumps/
+
+# --- Sistema e editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.import_linter_cache/
+*.sqlite3
+staticfiles/
+media/

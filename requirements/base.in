@@ -1,0 +1,2 @@
+# Runtime dependencies. Every new entry needs an approved justification (docs/08-operacao.md §2).
+django>=6.1,<6.2

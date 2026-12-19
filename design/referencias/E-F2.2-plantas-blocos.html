@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeGalaxy · E-F2.2 · Planta em blocos (esboço)</title>
+<style>
+:root{--bg:#EDEDEF;--page:#FAFAFA;--b1:#E2E2E6;--b2:#D2D2D8;--b3:#BEBEC6;--tx:#3F3F46;--mu:#71717A;--ink:#18181B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ctrl{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ddd;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ctrl h1{font-size:14px;margin:0 8px 0 0;color:var(--ink)}
+.ctrl .g{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctrl .g>span{font-size:12px;color:var(--mu)}
+.ctrl button{border:1px solid #ccc;background:#fff;border-radius:7px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--tx)}
+.ctrl button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ctrl label{font-size:13px;display:flex;gap:5px;align-items:center;cursor:pointer}
+.info{max-width:1280px;margin:14px auto 0;padding:0 16px;color:var(--mu);font-size:13px}
+.info b{color:var(--ink)}
+.stage{padding:16px;display:flex;justify-content:center}
+.frame{position:relative;background:var(--page);width:1280px;max-width:100%;border-radius:12px;box-shadow:0 1px 3px rgb(0 0 0/.08),0 12px 40px -18px rgb(0 0 0/.25);overflow:hidden}
+.frame.m{width:390px}
+/* cabeçalho do site */
+.top{display:flex;align-items:center;gap:14px;height:60px;padding:0 28px;border-bottom:1px solid #e6e6e9;background:#fff}
+.logo{width:110px;height:22px;border-radius:5px;background:var(--b3)}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs span{padding:8px 14px;border-radius:8px;color:var(--mu);font-weight:500;cursor:pointer}
+.tabs span.on{color:var(--ink);background:var(--b1)}
+.srch{flex:1;max-width:340px;margin-left:auto;height:36px;border-radius:10px;background:var(--b1);display:flex;align-items:center;padding:0 12px;color:var(--mu);font-size:13px}
+.pub{height:34px;padding:0 14px;border-radius:9px;border:1px dashed var(--b3);display:flex;align-items:center;font-size:13px;color:var(--mu)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--b3);flex:none}
+.m .top{padding:0 16px;height:54px}.m .tabs,.m .pub{display:none}.m .srch{max-width:none;margin-left:12px}
+.bar{display:none}
+.m .bar{display:flex;position:sticky;bottom:0;justify-content:space-around;border-top:1px solid #e6e6e9;background:#fff;padding:8px 4px 14px;z-index:5}
+.bar span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mu)}
+.bar span i{width:22px;height:22px;border-radius:6px;background:var(--b2)}
+.bar span.on{color:var(--ink);font-weight:600}.bar span.on i{background:var(--ink)}
+/* conteúdo */
+.pg{padding:24px 28px 40px;display:flex;flex-direction:column;gap:22px}
+.m .pg{padding:16px 16px 28px;gap:18px}
+.b{background:var(--b1);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.b>strong{color:var(--ink);font-size:13px;font-weight:600}
+.b>em{font-style:normal;color:var(--mu);font-size:12px;margin-top:2px}
+.b.d{background:var(--b2)}.b.c{align-items:center;text-align:center}.b.t{justify-content:flex-start}
+.nodesc .b>em{display:none}
+.st{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.st span{font-weight:650;color:var(--ink);font-size:15px}.st em{font-style:normal;color:var(--mu);font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{padding:6px 13px;border-radius:99px;background:var(--b1);font-size:12.5px;color:var(--tx)}
+.chips span.on{background:var(--ink);color:#fff}
+.row{display:flex;gap:14px;overflow:hidden}
+.row>*{flex:none}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.split{display:grid;gap:18px}
+.m .g3,.m .g4{grid-template-columns:repeat(2,1fr)}
+.m .g3.one,.m .g2.one{grid-template-columns:1fr}
+.m .split{grid-template-columns:1fr!important}
+.m .hide-m{display:none!important}.show-m{display:none!important}.m .show-m{display:flex!important}
+.card{display:flex;flex-direction:column;gap:6px}
+.card .cv{background:var(--b2);border-radius:9px;aspect-ratio:16/10}
+.card .l1{height:10px;width:70%;border-radius:4px;background:var(--b2)}
+.card .l2{height:8px;width:45%;border-radius:4px;background:var(--b1)}
+.mos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:16/10}
+.mos i{background:var(--b2);border-radius:6px}.mos i:first-child{grid-row:span 2}
+.prs{display:flex;gap:10px;align-items:center}
+.prs i{width:36px;height:36px;border-radius:50%;background:var(--b3);flex:none}
+.prs div{flex:1;min-width:0}.prs b{display:block;height:9px;width:55%;background:var(--b3);border-radius:4px;margin-bottom:6px}.prs s{display:block;height:7px;width:80%;background:var(--b2);border-radius:4px;text-decoration:none}
+.lbl{font-size:11.5px;color:var(--mu);margin-top:2px}
+/* dobra */
+.fold{position:absolute;left:0;right:0;border-top:2px dashed #E4572E;pointer-events:none;z-index:4}
+.fold span{position:absolute;right:10px;top:-22px;background:#E4572E;color:#fff;font-size:11px;padding:2px 8px;border-radius:6px}
+.nofold .fold{display:none}
+.meter{max-width:1280px;margin:0 auto;padding:0 16px;font-size:13px;color:var(--mu)}
+.meter b{color:var(--ink)}
+@media (max-width:700px){.ctrl{gap:8px}}
+</style>
+</head>
+<body>
+<div class="ctrl">
+  <h1>Telas em blocos · E-F2.2 esboço + E-F2.3 wireframes</h1>
+  <div class="g"><span>Aba</span><span id="cTab"></span></div>
+  <div class="g"><span>Disposição</span><span id="cLay"></span></div>
+  <div class="g"><span>Tela</span><button data-v="d" aria-pressed="true">Desktop</button><button data-v="m" aria-pressed="false">Celular</button></div>
+  <label><input type="checkbox" id="cDesc" checked> Descrições</label>
+  <label><input type="checkbox" id="cFold" checked> Linha da primeira tela</label>
+  <label><input type="checkbox" id="cCom" checked> Item: página comunitária</label>
+</div>
+<div class="info" id="info"></div>
+<div class="stage"><div class="frame" id="frame"></div></div>
+<div class="meter" id="meter"></div>
+
+<script>
+/* Esboço de estrutura (E-F2.2, D-044/D-045/D-046). Sem imagens, sem cor, sem conteúdo real.
+   Objetivo: comparar cômodos e disposições, não visual. */
+const $=id=>document.getElementById(id);
+const B=(t,n,h,cls='')=>`<div class="b ${cls}" style="${h?'min-height:'+h+'px':''}"><strong>${t}</strong>${n?`<em>${n}</em>`:''}</div>`;
+const ST=(t,r='ver tudo')=>`<div class="st"><span>${t}</span><em>${r}</em></div>`;
+const card=(w)=>`<div class="card" style="${w?'width:'+w+'px':''}"><div class="cv"></div><div class="l1"></div><div class="l2"></div></div>`;
+const cards=(n,w)=>Array.from({length:n},()=>card(w)).join('');
+const coll=(t)=>`<div class="card"><div class="mos"><i></i><i></i><i></i></div><div class="lbl"><b style="color:var(--ink)">${t}</b> · 8 itens · por ${(coll.n=(coll.n||0)+1)%2?'equipe':'@pessoa'}</div></div>`;
+const person=()=>`<div class="prs"><i></i><div><b></b><s></s></div></div>`;
+const chips=(a,on=0)=>`<div class="chips">${a.map((x,i)=>`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div>`;
+const FMT=['Tudo','Apps','Planilhas e arquivos','Jogos','Livros'];
+const NEEDS=['Organizar finanças','Estudar melhor','Trabalhar por conta','Cuidar da casa','Criar conteúdo','Vender online','Saúde e rotina','Diversão rápida'];
+const needs=(h)=>`<div class="grid g4">${NEEDS.map(n=>B(n,'',h,'c')).join('')}</div>`;
+
+const CNAMES=['Para quem é MEI','Estudar para concursos','Casa organizada','Jogos curtos','Primeiro negócio','Livros práticos'];
+const POSTS=n=>Array.from({length:n},()=>`<div class="b t" style="gap:10px">${person()}<div class="lbl">“Uso todo mês para fechar as contas da casa, simples demais.”</div><div class="cv" style="aspect-ratio:16/8;background:var(--b2);border-radius:9px"></div><div class="lbl">♥ 34 · salvar · ver item · na coleção “Casa organizada”</div></div>`).join('');
+const REVHEAD=()=>`<div class="split" style="grid-template-columns:2fr 1fr">
+    ${B('Coleção em destaque','da equipe · título, texto curto e 4–6 itens',260,'d')}
+    <div class="b t" style="gap:12px"><strong>Em alta na comunidade</strong><em>pessoa + frase curta + item</em>${person()}${person()}${person()}${person()}</div>
+   </div>`;
+const CVS=[['galeria','▦ Galeria'],['lista','☰ Lista'],['feed','◧ Feed'],['compacto','▭ Compacto']];
+const CVIEW={
+ galeria:()=>`<div class="grid g3">${CNAMES.map(coll).join('')}</div>`,
+ lista:()=>`<div style="display:flex;flex-direction:column;gap:8px">${CNAMES.map(t=>`<div class="b" style="flex-direction:row;align-items:center;gap:14px;padding:10px"><div class="mos" style="width:96px;flex:none"><i></i><i></i><i></i></div><div style="flex:1"><b style="color:var(--ink);font-size:13px">${t}</b><div class="lbl">por @pessoa · 8 itens · 120 seguem · atualizada há 2 dias</div></div><span class="lbl hide-m">Seguir</span></div>`).join('')}</div>`,
+ feed:()=>`<div style="max-width:680px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px">${POSTS(3)}</div>`,
+ compacto:()=>`<div class="row">${CNAMES.map(t=>`<div style="width:236px">${coll(t)}</div>`).join('')}</div>`
+};
+const LIBRARY=()=>`<div class="split" style="grid-template-columns:260px 1fr">
+    <div class="hide-m" style="display:flex;flex-direction:column;gap:6px">
+     <div class="lbl" style="font-weight:600">COMUNIDADE</div>${B('🔥 Em alta','',38,'d')}${B('Recomendados esta semana','',38)}
+     <div class="lbl" style="font-weight:600;margin-top:10px">DA EQUIPE</div>${['Para quem é MEI','Casa organizada','Estudar melhor'].map(t=>B(t,'',38)).join('')}
+     <div class="lbl" style="font-weight:600;margin-top:10px">DE PESSOAS</div>${['@ana · Planilhas boas','@leo · Jogos curtos'].map(t=>B(t,'',38)).join('')}
+    </div>
+    <div class="show-m">${chips(['Em alta','Da equipe','De pessoas'])}</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+     ${B('Em alta','cabeçalho da coleção aberta: título, quem fez, quantos seguem, botão Seguir',80,'d')}
+     ${Array.from({length:6},(x,i)=>`<div class="b" style="flex-direction:row;align-items:center;gap:12px;padding:10px"><span class="lbl" style="width:16px">${i+1}</span><div style="width:64px;aspect-ratio:16/10;background:var(--b2);border-radius:6px;flex:none"></div><div style="flex:1"><div style="height:9px;width:40%;background:var(--b3);border-radius:4px"></div><div class="lbl">“por que está aqui”: frase de quem recomendou</div></div><div class="lbl hide-m">recomendado por 12</div></div>`).join('')}
+    </div>
+   </div>`;
+
+const MODAL=()=>!$('cCom').checked?`<div class="chips"><span class="on">✓ Página oficial · criador verificado</span></div>`:`<div class="b" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px;border:1px dashed var(--b3)"><strong>Página da comunidade — não administrada pelo criador</strong><span class="lbl">Sou o criador · Corrigir · Remover</span></div>`;
+const TRUST=(h)=>B('Ficha de confiança','Quem publicou (criador verificado ou comunidade) · Leva para: GitHub / Amazon / site · Grátis ou pago · Licença · Contém macros/scripts? · Atualizado há 3 dias',h||150,'t');
+const ACT=()=>`<div style="display:flex;gap:10px;flex-wrap:wrap">${B('Acessar no GitHub ↗','ação principal, com o destino escrito',44,'d c')}${B('♡ Favoritar','',44,'c')}${B('+ Coleção','',44,'c')}</div>`;
+const RECBY=()=>`<section>${ST('Recomendado pela comunidade','ver todas')}<div class="grid g3 one">${Array.from({length:3},()=>`<div class="b t" style="gap:8px">${person()}<div class="lbl">“frase curta de quem recomenda”</div></div>`).join('')}</div></section>`;
+const SAME=(t)=>`<section>${ST(t)}<div class="row">${cards(5,220)}</div></section>`;
+const MOBACT=()=>`<div class="show-m" style="position:sticky;bottom:64px;z-index:3">${B('Acessar no GitHub ↗','barra fixa no celular',44,'d c')}</div>`;
+const STEPS=(on)=>`<div class="chips">${['1 · O que é','2 · Link','3 · Ficha','4 · Revisar e enviar'].map((x,i)=>`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div>`;
+const CRUMB=`<div class="lbl">Perfil › Minhas criações › <b style="color:var(--ink)">Publicar</b></div>`;
+
+const TABS={
+ explorar:{name:'Explorar',lays:[
+  ['Vitrine compacta','Um destaque, novidades em uma fileira e necessidades. Tudo cabe em pouco mais de uma tela.',()=>`
+   ${B('Destaque da semana','1 item escolhido pela equipe · capa grande, nome, uma frase, botão “Acessar” com destino',230,'d')}
+   ${chips(FMT)}
+   <section>${ST('Novidades')}<div class="row">${cards(6,236)}</div></section>
+   <section>${ST('Do que você precisa?','ver todas')}${needs(58)}</section>`],
+  ['Catálogo direto (escolhida)','Abre direto na grade de itens com filtros; o destaque vira um card largo. Bom para quem já sabe o que quer.',()=>`
+   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">${chips(FMT)}${chips(['Ordenar: Relevância'],-1)}</div>
+   <div class="split" style="grid-template-columns:220px 1fr">
+    <div class="hide-m" style="display:flex;flex-direction:column;gap:10px">${B('Filtros','Funciona no navegador · Grátis/pago · Plataforma · Recomendados pela comunidade',260,'t')}${B('Necessidades','lista curta clicável',150,'t')}</div>
+    <div class="show-m">${B('Filtros','abre em folha inferior',40)}</div>
+    <div style="display:flex;flex-direction:column;gap:14px">${B('Destaque (card largo)','1 item da equipe, horizontal',120,'d')}<div class="grid g4">${cards(8)}</div></div>
+   </div>`],
+  ['Necessidade primeiro','A primeira coisa é a pergunta “Do que você precisa?”. Pensado para o público que não sabe o nome do que procura.',()=>`
+   ${B('Do que você precisa?','Busca grande em linguagem comum + exemplos: “controlar gastos da casa”, “cardápio da semana”',170,'d c')}
+   ${needs(84)}
+   <section>${ST('Novidades')}<div class="row">${cards(6,236)}</div></section>`]
+ ]},
+ colecoes:{name:'Coleções',lays:[
+  ['Revista + modos de ver','Cabeçalho da Revista (coleção em destaque + em alta). Embaixo, a pessoa escolhe como ver as coleções: Galeria, Lista, Feed ou Compacto. Clique nos modos dentro da página.',()=>`
+   ${REVHEAD()}
+   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">${chips(['Todas','Da equipe','Da comunidade'])}
+    <div class="chips">${CVS.map(([k,n])=>`<span data-cv="${k}" class="${k===S.cv?'on':''}" style="cursor:pointer">${n}</span>`).join('')}</div></div>
+   ${CVIEW[S.cv]()}`],
+  ['Biblioteca com cabeçalho','A Biblioteca (lista lateral + coleção aberta) ganha o mesmo cabeçalho da Revista no topo.',()=>`
+   ${REVHEAD()}
+   ${LIBRARY()}`],
+  ['Feed da comunidade','Mantido para referência (o modelo de que você mais gostou na rodada anterior).',()=>`
+   <div class="split" style="grid-template-columns:1fr 2fr 1fr">
+    <div class="hide-m" style="display:flex;flex-direction:column;gap:10px">${B('Filtrar','Tudo · Apps · Planilhas · Jogos · Livros',120,'t')}${B('Quem seguir','3 pessoas que recomendam bem',150,'t')}</div>
+    <div style="display:flex;flex-direction:column;gap:14px">${chips(['Em alta','Recentes','De quem sigo'])}${POSTS(3)}</div>
+    <div class="hide-m" style="display:flex;flex-direction:column;gap:10px"><div class="lbl" style="font-weight:600">COLEÇÕES</div>${['Para quem é MEI','Casa organizada','Jogos curtos'].map(coll).join('')}</div>
+   </div>`]
+ ]},
+ criadores:{name:'Criadores',lays:[
+  ['Mosaico','Filtro pelo que a pessoa faz; cada cartão mostra a pessoa e 3 obras dela.',()=>`
+   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">${chips(['Todos','Apps','Planilhas','Jogos','Livros','Vários formatos'])}${chips(['Ordenar: Em destaque'],-1)}</div>
+   <div class="grid g3 one">${Array.from({length:6},()=>`<div class="b t" style="gap:10px">${person()}<div class="mos"><i></i><i></i><i></i></div><div class="lbl">faz: planilhas · livros · 12 obras</div></div>`).join('')}</div>`],
+  ['Lista com prévia','Lista de pessoas à esquerda; ao clicar, o portfólio aparece à direita sem sair da página.',()=>`
+   ${chips(['Todos','Apps','Planilhas','Jogos','Livros','Vários formatos'])}
+   <div class="split" style="grid-template-columns:340px 1fr">
+    <div style="display:flex;flex-direction:column;gap:8px">${Array.from({length:7},(x,i)=>`<div class="b ${i===1?'d':''}" style="padding:10px">${person()}</div>`).join('')}</div>
+    <div class="hide-m" style="display:flex;flex-direction:column;gap:14px">${B('Prévia do criador','faixa, nome, o que faz, bio curta, “ver perfil completo”',140,'d')}${ST('Planilhas','3')}<div class="grid g3">${cards(3)}</div>${ST('Livros','2')}<div class="grid g3">${cards(2)}</div></div>
+   </div>`],
+  ['Destaque + grade (escolhida)','Um criador em destaque no topo; abaixo, a grade compacta dos demais.',()=>`
+   <div class="split" style="grid-template-columns:1fr 1.4fr">${B('Criador em destaque','foto, nome, o que faz, frase da equipe, “ver portfólio”',240,'d')}<div class="grid g2">${cards(4)}</div></div>
+   ${chips(['Todos','Apps','Planilhas','Jogos','Livros','Vários formatos'])}
+   <div class="grid g4">${Array.from({length:8},()=>`<div class="b t" style="gap:8px">${person()}<div class="lbl">faz: jogos · 4 obras</div></div>`).join('')}</div>`]
+ ]},
+ perfil:{name:'Perfil',lays:[
+  ['Abas internas','Seu perfil: o público (criações e listas) e o pessoal (favoritos e atividade) em abas dentro do perfil.',()=>`
+   ${B('Cabeçalho do perfil','foto, nome, bio, o que faz · botões: Editar / Seguir',140,'d')}
+   ${chips(['Criações','Minhas listas','Favoritos','Atividade (só você vê)'])}
+   <div class="grid g4">${cards(8)}</div>`],
+  ['Painel (escolhida)','Tudo em blocos numa página só, com “ver tudo” em cada um.',()=>`
+   ${B('Cabeçalho do perfil','foto, nome, bio, o que faz',110,'d')}
+   <section>${ST('Favoritos')}<div class="row">${cards(5,236)}</div></section>
+   <div class="split" style="grid-template-columns:1fr 1fr">
+    <section>${ST('Minhas listas')}<div class="grid g2">${coll('Minha lista')}${coll('Para testar')}</div></section>
+    <section>${ST('Atividade recente','só você vê')}${B('Linha do tempo','abriu, salvou, acessou, recomendou',190,'t')}</section>
+   </div>
+   <section><div class="st"><span>Minhas criações</span><em><b data-tab="publicar" style="cursor:pointer;color:var(--ink);border:1px solid var(--b3);border-radius:8px;padding:4px 10px">+ Publicar</b> · rascunhos e status da revisão · ver tudo</em></div><div class="grid g4">${cards(4)}</div></section>`]
+ ]},
+ item:{name:'Página do item',lays:[
+  ['Loja de apps (escolhida)','Inspirada na App Store: topo horizontal com capa, nome e ação; galeria em fileira; o resto em uma coluna, seção após seção.',()=>`
+   ${MODAL()}
+   <div class="split" style="grid-template-columns:200px 1fr">${B('Capa','16:10 ou livro vertical',125,'d c')}<div style="display:flex;flex-direction:column;gap:10px;justify-content:center">${B('Nome do item','frase de uma linha · criador (classificação) · formato · estágio',70,'t')}${ACT()}</div></div>
+   ${B('Indicadores lado a lado','temperatura · avaliação · favoritos · versão — cada um separado, sem misturar',56,'')}
+   <section>${ST('Imagens','')}<div class="row">${cards(4,300)}</div></section>
+   ${B('O que é e para quem','3 linhas em linguagem comum + “ler mais”',100,'t')}
+   ${TRUST()}
+   ${RECBY()}
+   ${B('Detalhes e versões','atributos do formato (ex.: planilha → programa, macros; livro → páginas, idioma) · origem · versão · data',110,'t')}
+   ${SAME('Do mesmo criador')}${SAME('Semelhantes e alternativas')}${MOBACT()}`],
+  ['Painel fixo ao lado','Inspirada em Steam e Gumroad: conteúdo à esquerda; à direita, um painel que acompanha a rolagem com a ação, a ficha de confiança e o criador.',()=>`
+   ${MODAL()}
+   <div class="split" style="grid-template-columns:1fr 340px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:18px">
+     ${B('Galeria grande','imagem ou vídeo principal + miniaturas',330,'d c')}
+     ${B('O que é e para quem','descrição original do criador',120,'t')}
+     ${RECBY()}
+     ${B('Comentários e avaliações','(complementos) respostas com 1 nível; resposta oficial do criador identificada',140,'t')}
+     ${SAME('Semelhantes e alternativas')}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;position:sticky;top:12px">
+     ${B('Nome do item','frase · formato · estágio',80,'t')}
+     ${B('Acessar no GitHub ↗','ação principal',48,'d c')}
+     <div style="display:flex;gap:8px">${B('♡ Favoritar','',40,'c')}${B('+ Coleção','',40,'c')}</div>
+     ${TRUST(170)}
+     <div class="b t" style="gap:10px"><strong>Criador</strong>${person()}<div class="lbl">Ver portfólio · Seguir</div></div>
+     ${B('Detalhes','atributos do formato · versão · data',100,'t')}
+    </div>
+   </div>${MOBACT()}`],
+  ['Cinematográfico','Inspirada na Netflix: a capa ocupa o topo inteiro, com nome e ação por cima; uma faixa de atalhos leva às seções da página.',()=>`
+   ${B('Capa larga de fundo','nome, frase e “Acessar no GitHub ↗” sobre a imagem · ♡ e + Coleção ao lado',300,'d')}
+   ${MODAL()}
+   ${chips(['Visão geral','Confiança','Comunidade','Detalhes','Semelhantes'])}
+   <div class="split" style="grid-template-columns:2fr 1fr">${B('O que é e para quem','descrição + galeria em miniaturas',200,'t')}${TRUST(200)}</div>
+   ${RECBY()}
+   ${B('Detalhes e versões','atributos do formato · origem · versão · data',90,'t')}
+   ${SAME('Do mesmo criador')}${SAME('Semelhantes e alternativas')}${MOBACT()}`]
+ ]},
+ publicar:{name:'Publicar',lays:[
+  ['Assistente em etapas','Uma etapa por tela, com a prévia do card ao lado. Bom para quem nunca publicou: nunca mostra tudo de uma vez.',()=>`
+   ${CRUMB}${STEPS(0)}
+   <div class="split" style="grid-template-columns:1.6fr 1fr;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:12px">
+     ${B('O que você quer publicar?','App ou programa · Planilha ou arquivo · Jogo · Livro ou guia',90,'t')}
+     ${B('Quem é você em relação a ele?','Sou o criador (oficial, pede comprovação) · Quero indicar algo de outra pessoa (comunitária)',90,'t')}
+     <div style="display:flex;justify-content:space-between;gap:10px">${B('Voltar','',40,'c')}${B('Continuar','',40,'d c')}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px"><div class="lbl" style="font-weight:600">PRÉVIA DO CARD</div>${card()}<div class="lbl">o card vai se completando a cada etapa</div></div>
+   </div>`],
+  ['Formulário com prévia ao vivo','Tudo numa página, em seções; à direita, a prévia da página do item muda conforme a pessoa preenche.',()=>`
+   ${CRUMB}
+   <div class="split" style="grid-template-columns:1.3fr 1fr;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:12px">
+     ${B('Link','cole o endereço (GitHub, Amazon, itch.io, site) → o sistema preenche o que puder',70,'t')}
+     ${B('Básico','nome · frase de uma linha · formato · necessidade',110,'t')}
+     ${B('Descrição','com suas palavras (não copiar o README)',120,'t')}
+     ${B('Detalhes do formato','ex.: planilha → programa, macros; livro → páginas, idioma',100,'t')}
+     ${B('Imagens','capa e galeria (ou capa gerada)',90,'t')}
+     ${B('Enviar para revisão','aceitar regras · checagens automáticas',50,'d c')}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;position:sticky;top:12px"><div class="lbl" style="font-weight:600">PRÉVIA DA PÁGINA</div>${B('Como vai ficar','miniatura da página do item, atualizada ao vivo',360,'d c')}</div>
+   </div>`],
+  ['Rascunho primeiro (escolhida)','Começa só com o link. O sistema cria um rascunho e mostra uma lista do que falta, como tarefas; a pessoa completa direto no rascunho.',()=>`
+   ${CRUMB}
+   ${B('Cole o link do que você quer publicar','um campo grande só · GitHub, Amazon, itch.io, Google Drive, site',110,'d c')}
+   <div class="split" style="grid-template-columns:1.6fr 1fr;align-items:start">
+    ${B('Rascunho da página do item','preenchido com o que deu para buscar; clicar em qualquer parte para editar',360,'t')}
+    <div class="b t" style="gap:10px"><strong>Falta pouco: 3 de 7</strong><em>lista de tarefas</em>${['✓ Link verificado','✓ Nome','✓ Formato','○ Frase de uma linha','○ Descrição com suas palavras','○ Capa','○ Comprovar que é seu (opcional)'].map(t=>`<div class="lbl" style="font-size:13px">${t}</div>`).join('')}<div style="margin-top:8px">${B('Enviar para revisão','',40,'d c')}</div></div>
+   </div>`]
+ ]},
+ busca:{name:'Explorar · com busca',lays:[
+  ['Explorar com busca (escolhida)','D-051: é o próprio Explorar depois que a pessoa digita. Aparecem as abas Itens · Coleções · Pessoas, a ordem vira relevância e, para frases, a Resposta guiada no topo.',()=>`
+   ${B('🔍 quero controlar os gastos da casa sem complicação','o campo do cabeçalho, preenchido · “limpar” volta ao Explorar normal',48,'')}
+   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">${chips(['Itens (24)','Coleções (3)','Pessoas (5)'])}${chips(['Ordenar: Relevância'],-1)}</div>
+   <div class="split" style="grid-template-columns:220px 1fr">
+    <div class="hide-m">${B('Filtros','os mesmos do Explorar: Formato · Grátis/pago · Funciona no navegador · Plataforma · Independentes/Todos',300,'t')}</div>
+    <div class="show-m">${B('Filtros','abre em folha inferior',40)}</div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+     ${B('Para isso, 3 boas opções','Resposta guiada: só aparece quando a busca é uma frase',50,'d t')}
+     <div class="grid g3 one">${Array.from({length:3},(x,i)=>`<div class="b t" style="gap:8px"><div class="lbl" style="font-weight:600">${['MAIS SIMPLES','NO CELULAR','GRÁTIS'][i]}</div>${card()}<div class="lbl">por que: frase curta</div></div>`).join('')}</div>
+     ${ST('Todos os resultados','')}<div class="grid g4">${cards(8)}</div>
+     ${B('Se nada for encontrado','“Nada para …” + sugestões de palavras + “Sugira um item”',56,'c')}
+    </div>
+   </div>`]
+ ]},
+ criador:{name:'Perfil do criador (público)',lays:[
+  ['Portfólio por formato','Cabeçalho da pessoa e as obras agrupadas por formato, cada uma com o destino escrito (“No itch.io”, “Na Amazon”).',()=>`
+   ${B('Faixa (banner opcional)','',120,'d')}
+   <div class="b t" style="gap:10px">${person()}<div class="lbl">bio curta · faz: planilhas, livros, jogos · classificação (Solo) · links externos · <b>Seguir</b> · reputação</div></div>
+   ${['Planilhas (4)','Livros (2)','Jogos (1)'].map(t=>`<section>${ST(t)}<div class="row">${Array.from({length:4},()=>`<div style="width:236px">${card()}<div class="lbl">No GitHub ↗ / Na Amazon ↗</div></div>`).join('')}</div></section>`).join('')}`],
+  ['Vitrine + abas (escolhida)','A obra principal em destaque; abaixo, abas Criações · Coleções · Recomendações.',()=>`
+   <div class="split" style="grid-template-columns:1fr 2fr">
+    <div class="b t" style="gap:10px">${person()}<div class="lbl">bio · faz: planilhas, livros · Seguir · reputação</div></div>
+    ${B('Obra em destaque','escolhida pelo criador · capa grande + frase + destino',200,'d')}
+   </div>
+   ${chips(['Criações (7)','Coleções (2)','Recomendações (5)'])}
+   ${chips(['Tudo','Planilhas','Livros','Jogos'],-1)}
+   <div class="grid g4">${cards(8)}</div>`],
+  ['Cartão de visita','À esquerda, a pessoa fixa (como um cartão); à direita, todas as obras numa grade com filtro por formato.',()=>`
+   <div class="split" style="grid-template-columns:300px 1fr;align-items:start">
+    <div class="b t" style="gap:10px;position:sticky;top:12px">${B('Foto','',140,'d c')}<strong>Nome</strong><div class="lbl">faz: planilhas, livros · desde 2026 · Seguir</div><div class="lbl">links: site · GitHub · Amazon · itch.io</div><div class="lbl">reputação · 7 obras · 120 seguidores</div></div>
+    <div style="display:flex;flex-direction:column;gap:12px">${chips(['Tudo','Planilhas','Livros','Jogos'])}<div class="grid g3">${cards(9)}</div></div>
+   </div>`]
+ ]},
+ reivindicar:{name:'Reivindicar',lays:[
+  ['Escolha a prova','“Sou o criador” leva a uma tela que oferece as formas de comprovar, da mais rápida à manual.',()=>`
+   ${B('Esta página é sua?','nome do item · explicação curta do que muda ao reivindicar',90,'d t')}
+   <div class="grid g4">${[['Entrar com GitHub','mais rápido · conta dona do repositório'],['Domínio do site','registro TXT ou arquivo'],['Código na página oficial','colar um código no seu site/loja'],['Análise manual','enviar evidências; leva mais tempo']].map(x=>B(x[0],x[1],120,'t')).join('')}</div>
+   ${B('Instruções da prova escolhida','passo a passo em linguagem simples',140,'t')}`],
+  ['Etapas com status (escolhida)','Uma linha do tempo mostra em que ponto está o pedido; contestação e histórico ficam visíveis.',()=>`
+   ${chips(['1 · Prova','2 · Verificação','3 · Página transferida'],1)}
+   <div class="split" style="grid-template-columns:1.5fr 1fr;align-items:start">
+    ${B('Status do pedido','enviado em 10/12 · em verificação · prazo estimado · o que acontece depois',220,'t')}
+    ${B('Linha do tempo','enviado → verificação automática → (análise manual) → aprovado/recusado com motivo · contestar',220,'t')}
+   </div>`]
+ ]},
+ moderacao:{name:'Fila de moderação (interna)',lays:[
+  ['Caixa de entrada (escolhida)','Lista à esquerda por prioridade e idade; ao abrir, o caso aparece à direita com checagens automáticas e ações com motivo.',()=>`
+   ${chips(['Tudo (18)','Publicações','Reivindicações','Denúncias','Correções'])}
+   <div class="split" style="grid-template-columns:360px 1fr;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:6px">${Array.from({length:8},(x,i)=>`<div class="b ${i===0?'d':''}" style="padding:10px"><strong>${['Publicação','Denúncia','Reivindicação','Correção'][i%4]} · prioridade ${['alta','média','baixa'][i%3]}</strong><em>há ${i+1} h · item X · idioma</em></div>`).join('')}</div>
+    <div style="display:flex;flex-direction:column;gap:12px">${B('Caso aberto','prévia do item · quem enviou · histórico',160,'t')}${B('Checagens automáticas','URL ativa ✓ · HTTPS ✓ · duplicidade ⚠ · termos proibidos ✓',80,'t')}${B('Tradução interna de apoio','',50,'t')}<div style="display:flex;gap:8px">${B('Aprovar','',40,'d c')}${B('Pedir ajuste','motivo padrão',40,'c')}${B('Recusar','motivo padrão',40,'c')}</div></div>
+   </div>`],
+  ['Tabela','Visão densa para volume: tabela com filtros, ordenação e ações em lote.',()=>`
+   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">${chips(['Tipo ▾','Prioridade ▾','Idade ▾','Idioma ▾'],-1)}${chips(['Ações em lote ▾'],-1)}</div>
+   <div style="display:flex;flex-direction:column;gap:4px">${B('☐ · Tipo · Item · Enviado por · Prioridade · Idade · Checagens · Ação','cabeçalho da tabela',36,'d')}${Array.from({length:10},()=>B('☐ · Publicação · Item X · @pessoa · média · 3 h · 1 alerta · Abrir','',34)).join('')}</div>`]
+ ]},
+ colecao:{name:'Coleção aberta',lays:[
+  ['Playlist (escolhida)','Como uma playlist do iTunes/Spotify: capa em mosaico e dados da coleção no topo; abaixo, a lista numerada dos itens, cada um com o motivo de estar ali.',()=>`
+   <div class="split" style="grid-template-columns:240px 1fr;align-items:end">
+    <div class="mos" style="aspect-ratio:1/1"><i></i><i></i><i></i></div>
+    <div style="display:flex;flex-direction:column;gap:10px">${B('Casa organizada','coleção · por @ana (ou “da equipe”) · 12 itens · 340 seguem · atualizada há 2 dias',80,'t')}${B('Descrição curta','2 linhas sobre o tema e para quem é',56,'t')}<div style="display:flex;gap:8px;flex-wrap:wrap">${B('Seguir coleção','',40,'d c')}${B('Compartilhar','',40,'c')}${B('Sugerir um item','só em coleções da comunidade',40,'c')}</div></div>
+   </div>
+   ${chips(['Tudo','Apps','Planilhas','Jogos','Livros'],0)}
+   <div style="display:flex;flex-direction:column;gap:8px">${Array.from({length:7},(x,i)=>`<div class="b" style="flex-direction:row;align-items:center;gap:14px;padding:10px"><span class="lbl" style="width:18px">${i+1}</span><div style="width:96px;aspect-ratio:16/10;background:var(--b2);border-radius:7px;flex:none"></div><div style="flex:1;min-width:0"><div style="height:9px;width:35%;background:var(--b3);border-radius:4px;margin-bottom:6px"></div><div class="lbl">“por que está aqui”: nota de quem montou a coleção</div></div><span class="lbl hide-m">Planilha · No Drive ↗</span><span class="lbl">♡</span></div>`).join('')}</div>
+   <section>${ST('Outras coleções de @ana')}<div class="grid g3">${['Cozinha da semana','Ferramentas grátis','Primeiro negócio'].map(coll).join('')}</div></section>`],
+  ['Matéria editorial','Como as histórias da aba “Hoje” da App Store: uma capa grande e um texto que conduz a leitura, com os itens aparecendo no meio do texto.',()=>`
+   ${B('Capa da coleção','título grande sobre imagem · “por @ana” · 5 min de leitura',280,'d')}
+   <div style="max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+    ${B('Introdução','um parágrafo explicando o tema e o critério da seleção',90,'t')}
+    ${[1,2,3].map(i=>`<div class="b t" style="gap:10px"><div class="lbl" style="font-weight:600">${i} · NOME DO ITEM</div>${card()}<div class="lbl">parágrafo curto: para que serve e por que entrou · <b>Acessar ↗</b> · ♡</div></div>`).join('')}
+    ${B('Fechamento','dica final + “Seguir coleção” + “Compartilhar”',70,'t')}
+   </div>`],
+  ['Grade com notas','Cabeçalho compacto e os itens em grade, cada card com a nota de quem recomendou. Ao lado, as recomendações recentes da comunidade.',()=>`
+   <div class="b" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px"><div class="mos" style="width:120px;flex:none"><i></i><i></i><i></i></div><div style="flex:1;min-width:200px"><strong>Casa organizada</strong><div class="lbl">por @ana · 12 itens · 340 seguem · descrição de uma linha</div></div><span class="lbl">Seguir · Compartilhar · Sugerir item</span></div>
+   <div class="split" style="grid-template-columns:3fr 1fr;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:12px">${chips(['Tudo','Apps','Planilhas','Jogos','Livros'])}<div class="grid g3">${Array.from({length:6},()=>`<div class="card">${card()}<div class="lbl">“nota curta de quem recomendou”</div></div>`).join('')}</div></div>
+    <div class="b t hide-m" style="gap:10px"><strong>Sugestões da comunidade</strong><em>itens que outras pessoas sugeriram para esta coleção</em>${person()}${person()}${person()}</div>
+   </div>`]
+ ]}
+};
+const ORDER=['explorar','colecoes','criadores','perfil','item','publicar','busca','colecao','criador','reivindicar','moderacao'];
+const NAVOF={colecao:'colecoes',item:'explorar',publicar:'perfil',busca:'explorar',criador:'criadores',reivindicar:'explorar',moderacao:''};
+let S={tab:'explorar',lay:{explorar:1,colecoes:0,criadores:2,perfil:1,item:0,publicar:2,busca:0,criador:1,reivindicar:1,moderacao:0,colecao:0},cv:'galeria',view:'d'};
+
+function render(){
+  const T=TABS[S.tab],L=T.lays[S.lay[S.tab]];
+  $('cTab').innerHTML=ORDER.map(k=>`<button data-tab="${k}" aria-pressed="${k===S.tab}">${TABS[k].name}</button>`).join(' ');
+  $('cLay').innerHTML=T.lays.map((l,i)=>`<button data-lay="${i}" aria-pressed="${i===S.lay[S.tab]}">${i+1} · ${l[0]}</button>`).join(' ');
+  $('info').innerHTML=`<b>${T.name} — ${L[0]}.</b> ${L[1]}`;
+  const tabs=ORDER.slice(0,3).map(k=>`<span data-tab="${k}" class="${k===(S.tab in NAVOF?NAVOF[S.tab]:S.tab)?'on':''}">${TABS[k].name}</span>`).join('');
+  const bar=[['explorar','Explorar'],['colecoes','Coleções'],['criadores','Criadores'],['busca','Buscar'],['perfil','Perfil']].map(([k,n])=>`<span data-tab="${k}" class="${k===(S.tab in NAVOF?NAVOF[S.tab]:S.tab)?'on':''}"><i></i>${n}</span>`).join('');
+  const f=$('frame');
+  f.className='frame'+(S.view==='m'?' m':'')+($('cDesc').checked?'':' nodesc')+($('cFold').checked?'':' nofold');
+  f.innerHTML=`<div class="top"><div class="logo"></div><div class="tabs">${tabs}</div><div class="srch" data-tab="busca" style="cursor:pointer">Buscar apps, planilhas, jogos, livros…</div><div class="pub">Publicar</div><div class="av" data-tab="perfil" title="Perfil"></div></div>
+   <main class="pg">${L[2]()}</main><div class="bar">${bar}</div>`;
+  // linha da primeira tela: desktop 800 px de janela útil; celular 740 px
+  const H=S.view==='m'?740:800;
+  const fl=document.createElement('div');fl.className='fold';fl.style.top=H+'px';fl.innerHTML='<span>fim da 1ª tela</span>';
+  if(f.scrollHeight>H)f.appendChild(fl);
+  $('meter').innerHTML=`Altura desta aba: <b>${(f.scrollHeight/H).toFixed(1)} telas</b> (${S.view==='m'?'celular, 740 px':'desktop, 800 px'} por tela).`;
+  document.querySelectorAll('.ctrl [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');if(t&&TABS[t.dataset.tab]){S.tab=t.dataset.tab;render();return}
+  const cd=e.target.closest('.frame .card');if(cd&&S.tab!=='item'&&S.tab!=='publicar'){S.tab=cd.querySelector('.mos')?'colecao':'item';render();scrollTo(0,0);return}
+  const c=e.target.closest('[data-cv]');if(c){S.cv=c.dataset.cv;render();return}
+  const l=e.target.closest('[data-lay]');if(l){S.lay[S.tab]=+l.dataset.lay;render();return}
+  const v=e.target.closest('.ctrl [data-v]');if(v){S.view=v.dataset.v;render()}
+});
+$('cDesc').addEventListener('change',render);$('cFold').addEventListener('change',render);$('cCom').addEventListener('change',render);
+window.addEventListener('resize',render);
+render();
+</script>
+</body>
+</html>

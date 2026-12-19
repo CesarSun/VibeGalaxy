@@ -1,0 +1,24 @@
+# Runs only after a remote repository exists (needs the owner's approval, AGENTS.md rule 4).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies (wheels only, hashes verified)
+        env:
+          PIP_ONLY_BINARY: ":all:"
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --require-hashes -r requirements/dev.txt
+      - name: Quality gates
+        run: .venv/bin/python scripts/check.py

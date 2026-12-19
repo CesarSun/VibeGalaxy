@@ -1,0 +1,9 @@
+# Development and CI tooling (D-067).
+-c base.txt
+ruff
+mypy
+django-stubs
+pytest
+pytest-django
+import-linter
+pip-tools

@@ -1,0 +1,408 @@
+# Decisões do projeto
+
+Estados: aprovada · proposta · em-investigacao · adiada · rejeitada (descartada) · substituida (também ideia/sugestao, legado). Só o usuário aprova.
+Formato: `## D-NNN · título`, linhas `- Estado:`, `- Data:`, `- Origem:` e 1–3 linhas de texto. Mais recente embaixo.
+
+## D-001 · Pacotes de skills do projeto
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: usuario
+desenvolvimento-software, engenharia-ia e gestao-conhecimento (.ia/pacotes.json).
+
+## D-002 · Estrategia de reaproveitamento de codigo: C
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: ia
+Arquitetura propria; repositorios de terceiros utilizados inicialmente apenas como referencia (aprovado pelo usuario em 2026-12-14). Nota tecnica: codigo do Open Launch nao pode ser incorporado (licenca exige selo). Ver docs/pesquisa/repositorios.md.
+
+## D-003 · Escopo do MVP: nucleo, complementos e evolucao
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Nucleo (beta fechado): cadastro/autenticacao, perfis, publicacao oficial/comunitaria/editorial por links externos, importacao basica assistida do GitHub, paginas de projetos, moderacao, administracao, i18n en/pt-BR/es, fundacao de SEO, busca com filtros basicos, favoritos, denuncia/correcao/remocao, seguranca e observabilidade essenciais. Complementos (antes da abertura publica): reivindicacao (obrigatoria antes de abrir), votos, temperatura progressiva, avaliacoes, comentarios, alternativas, vitrines progressivas, comparador inicial, refinamento da busca, controles comunitarios. Evolucao: incubadora, feed, seguidores, colecoes, alertas, sincronizacao, monetizacao, hospedagem, personalizacao, desafios. Enxuto em funcionalidades, profissional em qualidade.
+
+## D-004 · Stack: Django monolito modular
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Python, Django, monolito modular, PostgreSQL, renderizacao no servidor, htmx, Alpine.js, Tailwind CSS; processamento assincrono e processo worker quando justificado; React em componentes isolados so com necessidade comprovada (Vite como opcao); separar dominio, regras, apresentacao, integracoes e infraestrutura; permitir APIs e apps moveis futuros.
+
+## D-005 · Hospedagem por estagio
+- Estado: em-investigacao
+- Data: 2026-12-15
+- Origem: ia
+Em investigacao ate antes da implementacao (salvo necessidade arquitetural comprovada); desenvolvimento e prototipagem locais; investigar infraestrutura inicial confiavel com objetivo de economia de R$ 50-100/mes (nao e teto; sem sacrificar seguranca, integridade, continuidade ou confiabilidade); nada contratado. Comparacao: docs/08-operacao.md secao 9.
+
+## D-006 · Modelo e provedor de pagamentos
+- Estado: adiada
+- Data: 2026-12-15
+- Origem: ia
+Intermediacao de vendas de terceiros adiada ate ser juridica e operacionalmente viavel (D-011 etapa 6). Nenhum fornecedor, taxa ou percentual aprovado. Pesquisa: docs/pesquisa/pagamentos-e-fiscal.md.
+
+## D-007 · Rankings por regras auditaveis
+- Estado: proposta
+- Data: 2026-12-15
+- Origem: ia
+Formulas de ranking pendentes de aprovacao; apresentar formulas, componentes, pesos, justificativas e exemplos numericos e discutir cada indicador individualmente com o dono antes de aprovar. Beta usa regras simples (D-036).
+
+## D-008 · Idioma: pt-BR primeiro, pronto para ingles
+- Estado: substituida
+- Data: 2026-12-14
+- Origem: ia
+Interface e conteudo em pt-BR no lancamento; i18n desde a fundacao; ingles completo na V3. [2026-12-14] Substituida por D-014 (ingles principal; pt-BR e es no lancamento).
+
+## D-009 · Referencias externas isoladas
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: usuario
+Repositorios de terceiros em Triagem/, somente leitura, fora do git (.gitignore); nao executar scripts deles.
+
+## D-010 · Nome VibeGalaxy provisorio
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+VibeGalaxy e o nome provisorio e o favorito atual (aprovado); investigacao de alternativas pode continuar (docs/pesquisa/nomes.md) sem substituir o nome ou renomear arquivos.
+
+## D-011 · Sequencia comercial
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+1 divulgacao gratuita e validacao do catalogo; 2 servicos aos criadores; 3 destaques pagos com audiencia suficiente; 4 publicidade identificada; 5 afiliados com validacao individual; 6 intermediacao e comissoes quando viaveis; 7 hospedagem e distribuicao proprias; 8 assinaturas por ultimo. Receita internacional inicial via servicos, publicidade e destaques. Sem fornecedores ou percentuais aprovados. Nao monetizar paginas comunitarias nao reivindicadas sem analise e autorizacao.
+
+## D-012 · Ciclo de lancamentos
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Publicacao continua (qualquer dia, respeitando a moderacao) com retrospectiva semanal.
+
+## D-013 · Direcoes aprovadas do produto
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: usuario
+Aplicacao web responsiva; arquitetura modular; desenvolvimento incremental; MVP com produtos por links externos e publicacao moderada; pagamentos intermediados e hospedagem de arquivos de terceiros somente depois.
+
+## D-014 · Mercado internacional e idiomas
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: usuario
+Internacional desde o lancamento; ingles principal; pt-BR e espanhol no lancamento; arquitetura preparada para novos idiomas; i18n desde a fundacao.
+
+## D-015 · Diretrizes de orcamento
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: usuario
+Priorizar desenvolvimento e validacao gratuitos; baixo custo quando justificado; sem teto mensal definido; nao sacrificar confiabilidade, seguranca ou integridade; evitar servicos que arrisquem produtos de terceiros por inatividade/suspensao/limites; nenhum custo sem aprovacao.
+
+## D-016 · Formalizacao empresarial
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: usuario
+Sem CNPJ hoje; iniciar como pessoa fisica onde permitido; abrir empresa quando necessario; planejamento, prototipo e desenvolvimento local nao dependem de CNPJ.
+
+## D-017 · Foco de produtos
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: usuario
+Foco em software e solucoes digitais; arquitetura expansivel a outros produtos digitais (arquivos, custos, seguranca, direitos autorais, suporte); e-books e imagens nao descartados, sem prioridade inicial.
+
+## D-018 · Modalidades de monetizacao
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: usuario
+Explorar comissoes, destaques pagos, publicidade, servicos adicionais e assinaturas; assinaturas por ultimo; sequencia das demais a ser avaliada; nem todas no lancamento.
+
+## D-019 · Gestao por blocos de entrega
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: usuario
+Sem prazos artificiais nem horas semanais; blocos com definicao de pronto, criterios de aceite, dependencias e verificacoes objetivas; avanco depende de conclusao e validacao.
+
+## D-020 · Design e funcionalidades em conjunto
+- Estado: aprovada
+- Data: 2026-12-14
+- Origem: usuario
+Identidade visual, telas, escopo funcional e vitrines sao decididos com o usuario; a IA prepara opcoes e recomendacoes. Validacao visual antes de aprovar implementacao.
+
+## D-021 · Posicionamento definitivo
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Plataforma internacional de descoberta, divulgacao e comercializacao de projetos digitais independentes, impulsionada pela comunidade; experiencia principal loja + comunidade de recomendacoes; publicos: consumidores, criadores, entusiastas; IA e caracteristica identificavel, nao requisito. Ver docs/01-produto.md secao 1-2.
+
+## D-022 · Principio construir, integrar ou contratar
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Principio permanente: antes de construir, avaliar ferramentas existentes, integracao, custos, licencas, seguranca, disponibilidade, privacidade, dependencia, portabilidade e continuidade; desenvolvimento proprio concentrado nos diferenciais; distribuicao preferencialmente por infraestrutura externa, transparente quanto a origem. Ver docs/04-arquitetura.md secao 1.1.
+
+## D-023 · Elegibilidade ampla
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Projetos independentes com finalidade justificavel, descricao adequada e valor identificavel, respeitando requisitos legais, tecnicos e de seguranca; elegibilidade nao implica armazenamento, distribuicao ou comercializacao; foco de comunicacao, home, marketing e SEO em software e ferramentas; dados com origem e condicoes identificaveis; proibidos datasets com dados pessoais. [2026-12-15] Clausula de foco em software substituida por D-041 (catalogo unificado de formatos); destaque relativo de cada formato na home a decidir em E-F2.2.
+
+## D-024 · Classificacao de criadores
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Classificacoes Solo Developer, Indie Team, Startup, Open Source Community, Established Company (autodeclarada em reivindicadas, com moderacao e contestacao; pendente em comunitarias). [2026-12-15] Exibir todos os produtos por padrao, priorizando independentes nas areas de descoberta; filtros para independentes, empresas estabelecidas e demais classificacoes; nas buscas direcionadas a relevancia prevalece sobre a classificacao do criador.
+
+## D-025 · Estagios de projetos
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Ideia, Em desenvolvimento, Experimental, Lancado, Em manutencao, Arquivado; limitacoes visiveis; arquivado permanece como referencia; nada marcado abandonado so por falta de atualizacao; loja prioriza utilizaveis; ideias sem produto irao para a Incubadora (futuro).
+
+## D-026 · Modalidades de publicacao e reivindicacao
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Oficial, comunitaria e editorial; registrar origem, autor da publicacao, criador, administrador, situacao de reivindicacao, fonte oficial e modalidade de distribuicao; reivindicacao com comprovacao, contestacao, correcao, remocao, duplicidades, unificacao, historico e convite; avaliacoes e discussoes legitimas preservadas; contato e remocao desde o inicio.
+
+## D-027 · Importacao assistida do GitHub e curadoria
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Importacao assistida no nucleo (URL, rascunho, revisao humana); descricao original ou autorizada; licenca nao autoriza todos os materiais; cache, limites de API e indisponibilidade tratados; nenhuma consulta externa por visualizacao; sincronizacao automatica depois; agente de curadoria futuro nao publica sozinho; sem importacao em massa.
+
+## D-028 · Distribuicao por fontes externas
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Paginas comunitarias/editoriais nao reivindicadas apontam para pagina oficial ou de releases, sem links diretos para executaveis; pagos so para loja oficial/autorizada; reivindicadas poderao ter download direto futuramente com origem, versao, tamanho, data, checksum e assinatura; reivindicacao nao garante seguranca; hospedagem e espelhamento fora do MVP.
+
+## D-029 · Armazenamento proprio na V2
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Opcional, planejado para V2; separar pagina, armazenamento, distribuicao e obrigacoes com compradores; precificacao cobre custos e margem; politica de inatividade com notificacao, exportacao, renovacao e migracao; arquivos com obrigacao comercial preservados; pagamento amplia limites sem dispensar regras. Valores e prazos nao aprovados.
+
+## D-030 · Comunidade e indicadores
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Comentarios no MVP publico inclusive em paginas nao reivindicadas; indicadores separados: temperatura, avaliacao, popularidade, discussao, reputacao; votos, avaliacoes, respostas com profundidade limitada, respostas oficiais, limites, restricoes para contas novas, moderacao multilingue, contestacao, protecao contra manipulacao e denuncias coordenadas; criador nao exclui avaliacoes legitimas; sem mensagens privadas, chat ou foruns.
+
+## D-031 · Vitrines com ativacao progressiva e busca
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Vitrines competitivas planejadas e ativadas por criterios minimos de dados, diversidade, qualidade e volume (planejamento, implementacao e ativacao distintos); filtros combinaveis com atributos universais iniciais (categoria, plataforma, modelo e faixa de preco, codigo aberto, offline, uso de IA, idiomas, cadastro, ultima atualizacao, licenca, estagio, classificacao do criador) com desconhecido/nao aplicavel; comparacao lado a lado; produtos de referencia para alternativas.
+
+## D-032 · Direcao visual prioritaria
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Imersao da Netflix com minimalismo da Apple: tema escuro padrao e claro disponivel, identidade espacial moderada, home hibrida com destaque cinematografico e vitrines parcialmente visiveis, poucos elementos, uma acao principal por area. Direcoes anteriores preservadas como alternativas. Validacao por prototipo antes de implementar. [2026-12-15] Netflix + Apple e o unico norte estetico; demais referencias so para componentes pontuais (ex.: pilula de temperatura do Pelando, filtros na URL do BoaDica), sem misturar linguagens visuais na mesma tela.
+
+## D-033 · Publico amplo e home equilibrada
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Plataforma aberta a qualquer pessoa (problemas cotidianos, entusiastas, devs amadores e profissionais, criadores, estudantes, empreendedores, profissionais, empresas, aprendizes); loja + comunidade; home equilibra pesquisa direcionada e descoberta espontanea; experiencia cinematografica, curadoria e comunidade preservadas; linguagem acessivel ao publico geral com informacoes tecnicas disponiveis aos avancados. [2026-12-15] No beta fechado a interface prioriza os publicos-ancora de D-042.
+
+## D-034 · Taxonomia por necessidade e atributos de uso
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Taxonomia complementar por problema resolvido (ex.: organizar financas, escrever um livro, editar fotos, automatizar tarefas, aprender programacao, criar um negocio) coexistindo com categorias tecnicas; atributos: funciona no navegador, necessita instalacao, loja oficial, offline, exige cadastro, exige conhecimento tecnico, disponivel em moveis; indicador de dificuldade so com criterios confiaveis (em avaliacao).
+
+## D-035 · IA como canal de distribuicao (planejamento futuro)
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Planejar sem ampliar o nucleo: catalogo estruturado interpretavel por assistentes de IA, dados estruturados verificaveis, comparacoes atualizadas, assistente interno de descoberta, pesquisa em linguagem natural, API publica com controle de uso, integracao futura via MCP; considerar custos, seguranca, privacidade, licenciamento, recursos e abuso; sem presumir indexacao ou recomendacao.
+
+## D-036 · Vitrines do beta fechado
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Lancamentos, Escolhas da equipe, Descobertas da semana, Mais na categoria, Produtos semelhantes; regras simples; evitar vitrines vazias, artificiais ou repetitivas.
+
+## D-037 · Login no nucleo
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Google, GitHub e e-mail com link magico no nucleo; passkeys depois; Apple avaliada na evolucao.
+
+## D-038 · Indicadores de sucesso por intencao
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Consumidores: sucesso na descoberta, tempo ate produto relevante, pesquisas sem resultado, acessos a fontes oficiais, retorno em nova necessidade. Entusiastas: retencao semanal, descobertas, favoritos, compartilhamentos, participacao. Criadores: produtos publicados, visibilidade, acessos qualificados, reivindicacoes, engajamento, conversoes verificaveis. Frequencia diaria nao e indicador unico.
+
+## D-039 · Laboratorio visual (futuro)
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Laboratorio visual interativo para experimentar e aprovar individualmente paletas, tipografias, fundos, ambientacoes, espacamentos, cards, botoes, controles, navegacao, vitrines, carrosseis, indicadores comunitarios, animacoes, microinteracoes, estados, temas e responsividade, construindo biblioteca visual reutilizavel. Nao implementar nesta rodada.
+
+## D-040 · Fase 2 uma entrega por vez
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Fase 2 iniciada apenas pelo E-F2.1; uma entrega por vez com participacao e aprovacao explicita do dono entre os blocos; nao avancar para E-F2.2 sem aprovacao.
+
+## D-041 · Catalogo unificado de formatos e perfil-portfolio
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Projetos digitais independentes nao se limitam a software: o catalogo comporta, em estrutura unica, softwares/apps, planilhas e arquivos uteis, jogos independentes e livros/guias digitais. O perfil do criador funciona como portfolio multidisciplinar ("estudio de uma pessoa so"), reunindo todas as criacoes mesmo quando hospedadas ou vendidas em links externos (GitHub, Amazon, itch.io etc.).
+
+## D-042 · Publicos-ancora do beta fechado
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Plataforma aberta a todos no longo prazo (D-033), mas o beta fechado e as decisoes de interface priorizam: (a) criadores independentes que precisam divulgar fora de ambientes estritamente tecnicos; (b) pessoas comuns e profissionais praticos buscando solucoes prontas para dores cotidianas. Home e fluxos do beta nao sao otimizados para empresas e equipes.
+
+## D-043 · Ponte para micro-projetos sob encomenda (evolucao)
+- Estado: aprovada
+- Data: 2026-12-15
+- Origem: usuario
+Registrada para evolucao futura, fora do nucleo: a partir de itens prontos no perfil, permitir pedidos de micro-projetos ou adaptacoes sob encomenda ao criador. Sem desenho, escopo ou monetizacao definidos.
+
+## D-044 · E-F2.2 iniciado como esboco, estrutura antes do visual
+- Estado: aprovada
+- Data: 2026-12-16
+- Origem: usuario
+E-F2.2 (arquitetura da informacao) aprovado como template inicial/esboco. Ordem de trabalho: primeiro a "planta" (quais abas/assuntos, blocos, areas e disposicao), avaliada em versoes de blocos sem imagens; so depois o visual. A configuracao A do dono (`design/referencias/E-F2.1-config-A-dono.json`) e o "Minimalismo Apple" (sem copiar) ficam como direcao visual provisoria. Desejo do dono: home compacta, com pouca rolagem, assuntos separados em abas com layouts razoavelmente diferentes.
+
+## D-045 · Estrutura inicial: Explorar como entrada, area pessoal no perfil, recomendacoes so de itens no beta
+- Estado: aprovada
+- Data: 2026-12-16
+- Origem: usuario
+No esboco do E-F2.2: (a) a primeira aba ao abrir o site e Explorar (catalogo de itens; tipo/formato como filtro, inclusive "funciona no navegador" no lugar de "SaaS"); (b) "Para voce" nao e aba: atividade, favoritos e sugestoes pessoais ficam na area do perfil do usuario; (c) no beta, recomendacoes da comunidade sao apenas de itens ("usem isso"); recomendar pessoas para contratar fica para a evolucao junto com D-043. Em aberto: Comunidade como aba ou filtro; Criadores como secao de perfis ou acesso via itens (dono quer mais referencias antes).
+
+## D-046 · Planta C para o esboco do E-F2.2
+- Estado: aprovada
+- Data: 2026-12-16
+- Origem: usuario
+Navegacao principal do esboco: **Explorar · Colecoes · Criadores**, com busca sempre visivel e area pessoal no perfil (D-045). Colecoes reune listas tematicas da equipe e da comunidade, com bloco de recomendacoes da comunidade "em alta" (pode evoluir para feed quando houver volume). Criadores como secao propria (diretorio por "o que a pessoa faz" com portfolio em mosaico; possivel diferencial [H]), sujeita a confirmacao do dono ao ver os blocos. Base: levantamento em `docs/pesquisa/benchmarking.md` ("Navegacao e secoes").
+
+## D-047 · Disposicoes escolhidas no esboco em blocos (E-F2.2)
+- Estado: aprovada
+- Data: 2026-12-16
+- Origem: usuario
+Esboco `design/referencias/E-F2.2-plantas-blocos.html`: Explorar = "Catalogo direto" (filtros + grade, destaque como card largo); Colecoes = "Revista" (colecao em destaque + "em alta na comunidade" ao lado + grade), com variacoes em avaliacao; Criadores = "Destaque + grade", aba propria confirmada; Perfil = "Painel" (blocos numa pagina). Proxima rodada: pagina do item e Publicar como extensao ("puxadinho") do Perfil.
+
+## D-048 · Colecoes: "Revista + modos de ver"
+- Estado: aprovada
+- Data: 2026-12-17
+- Origem: usuario
+Aba Colecoes: cabecalho da Revista (colecao em destaque da equipe + "em alta na comunidade" ao lado) e, abaixo, seletor de visualizacao escolhido pelo usuario: Galeria, Lista, Feed e Compacto. Fecha as quatro abas do esboco do E-F2.2 (D-047). Biblioteca lista+detalhe fica como possivel modo adicional, sem decisao.
+
+## D-049 · Pagina do item "Loja de apps" e Publicar "Rascunho primeiro"
+- Estado: aprovada
+- Data: 2026-12-17
+- Origem: usuario
+Esboco do E-F2.2: pagina do item = "Loja de apps" (topo horizontal com capa, nome e acao com destino explicito; galeria em fileira; secoes em uma coluna: o que e, ficha de confianca, recomendado pela comunidade, detalhes do formato, do mesmo criador, semelhantes; acao fixa embaixo no celular). Publicar = "Rascunho primeiro", acessado pelo Perfil (colar o link → rascunho criado → lista do que falta → enviar para revisao).
+
+## D-050 · Wireframes E-F2.3: perfil publico do criador, reivindicar e moderacao
+- Estado: aprovada
+- Data: 2026-12-17
+- Origem: usuario
+Perfil publico do criador = "Vitrine + abas" (obra em destaque escolhida pelo criador; abas Criacoes · Colecoes · Recomendacoes; filtro por formato). Reivindicar = "Etapas com status" (prova → verificacao → pagina transferida, com linha do tempo e contestacao). Fila de moderacao = "Caixa de entrada" (lista por prioridade/idade + caso aberto com checagens automaticas e acoes com motivo). Busca: em aberto (dono perguntou a diferenca para Explorar).
+
+## D-051 · Busca e Explorar numa tela so
+- Estado: aprovada
+- Data: 2026-12-17
+- Origem: usuario
+Nao ha tela de Busca separada. Sem termo digitado, a tela e o Explorar (catalogo direto). Ao digitar, a mesma tela vira resultados: abas Itens · Colecoes · Pessoas, ordenacao por relevancia, filtros mantidos e, para frases em linguagem comum, bloco "Resposta guiada" no topo com 3 escolhas explicadas. A busca do cabecalho (e "Buscar" na barra do celular) leva a esse estado.
+
+## D-052 · Colecao aberta "Playlist"
+- Estado: aprovada
+- Data: 2026-12-17
+- Origem: usuario
+Pagina de uma colecao: capa em mosaico + dados (autor ou equipe, numero de itens, seguidores, atualizacao) + Seguir / Compartilhar / Sugerir um item (este so em colecoes da comunidade); lista numerada dos itens com a nota "por que esta aqui", formato e destino; filtro por formato; "Outras colecoes de @pessoa" ao final. Fecha as telas do E-F2.3 previstas para o beta (Alternativas fica para os complementos).
+
+## D-053 · Direcao visual: neutros + uma cor primaria por aba, acabamento Renderizado sutil
+- Estado: aprovada
+- Data: 2026-12-18
+- Origem: usuario
+Base da configuracao A (cinzas/neutros, Inter, raio 16, cards com contorno) com: (a) **uma cor por aba**, usando as cores primarias vibrantes: Explorar azul (#0A5CFF), Colecoes vermelho (#FF1E3C), Criadores verde (#00D26A), Perfil amarelo (#FFD000); abas alem dessas recebem uma variacao artistica escolhida pela IA (a validar visualmente com o dono); (b) acabamento **Renderizado** (volume, reflexo no topo, halo na cor) com **intensidade 20%**; (c) presenca da cor nas superficies: **Media no tema claro, Sutil no tema escuro**. Contraste AA preservado por ajuste automatico (texto escuro em botoes verde/amarelo; amarelo escurecido quando usado como texto no claro). Referencia: `design/referencias/E-F2.4-visual-v3.html`, `design/referencias/E-F2.4-config-dono.json`.
+
+## D-054 · Amarelo vivo no Perfil (tema claro)
+- Estado: aprovada
+- Data: 2026-12-18
+- Origem: usuario
+O preenchimento dos botoes e selecoes usa sempre a cor exata da aba no tema claro (amarelo #FFD000 vivo no Perfil, com texto escuro), com contorno fino em `primary-strong` (#A88900) para garantir o limite visivel. Ajuste do preenchimento so no tema escuro, para cores quase invisiveis. Tokens 0.1.1.
+
+## D-055 · Design system aprovado (E-F2.5)
+- Estado: aprovada
+- Data: 2026-12-18
+- Origem: usuario
+Dono revisou o guia e aprovou o design system: `design/tokens/tokens.json` 0.1.1, `design/componentes/catalogo.md` (COMP-01...32) e `design/referencias/E-F2.5-design-system.html`. Revisao visual feita pelo dono.
+
+## D-056 · Caminho curto até a implementação (portao enxuto)
+- Estado: aprovada
+- Data: 2026-12-18
+- Origem: usuario
+Altera o caminho do E-F2.8. (a) A V3 (`design/referencias/E-F2.4-visual-v3.html`) e o guia do E-F2.5 valem como protótipo do E-F2.6 para as telas do beta; as versões en/es do protótipo ficam dispensadas (o i18n é verificado na F3.2, com pseudolocalização). (b) O teste com 5 pessoas (E-F2.7) passa para o beta fechado, com pessoas reais usando o produto. (c) O E-F2.8 vira **portão enxuto**: depois do E-F1.4 aprovado, uma checagem documental de que telas, dados, segurança e custos não se contradizem, seguida da autorização do dono. (d) A ordem é E-F1.4 (esquema de dados) → portão enxuto → F3.1. (e) Instalar dependências na F3.1 continua exigindo um ok explícito no momento. O dono quer usar a própria conta e um projeto já lançado como caso real de teste.
+
+## D-057 · Um perfil publico por conta
+- Estado: aprovada
+- Data: 2026-12-18
+- Origem: usuario
+Toda conta tem um perfil publico do mesmo tipo do perfil de criador; nao se diferencia quem tem ou nao criacoes. A diferenca de acessos e acoes e entre anonimo e logado (e os niveis de conta). Sem conteudo publico, o perfil fica fora dos buscadores. Ajusta RF-ID-02.
+
+## D-058 · Beta so com recomendacoes
+- Estado: aprovada
+- Data: 2026-12-18
+- Origem: usuario
+No beta, o sinal de comunidade e a recomendacao ("eu recomendo" + motivo curto). Avaliacao com nota 1-5 continua nos complementos (RF-COM-03).
+
+## D-059 · Quem cria colecoes
+- Estado: aprovada
+- Data: 2026-12-18
+- Origem: usuario
+Colecoes sao criadas por administradores e por contas pagas. Como plano pago so existe a partir da V1, no beta apenas administradores/curadores criam colecoes; qualquer conta logada pode segui-las. Implementado como permissao, sem tabela de plano agora.
+
+## D-060 · "Em alta na comunidade" com recomendacoes no beta
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Consequencia da D-059: sem colecoes da comunidade no beta, o bloco "em alta na comunidade" da Revista (D-046/D-048) mostra as recomendacoes em alta (vitrine `trending_recommendations`).
+
+## D-061 · Reivindicacao decidida por administradores
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Quando alguem reivindica um item cujo perfil "nao reivindicado" ja existe, os administradores sao notificados e decidem caso a caso entre so transferir a administracao ou unir os perfis. Nada e unido automaticamente.
+
+## D-062 · Exclusao de conta preserva as criacoes como paginas comunitarias
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Ao excluir a conta, as criacoes da pessoa viram paginas comunitarias sem dono e sem o nome dela; o perfil e anonimizado. Detalhe em `docs/04a-esquema-logico.md` §6.
+
+## D-063 · Sem dados ficticios no beta
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Criadores e itens de exemplo existem so no ambiente de desenvolvimento e nos testes. O beta comeca com itens reais (como o OmniMarket do dono).
+
+## D-064 · Pagina comunitaria so se liga a pessoa real com aceite dela
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Item publicado pela comunidade fica ligado a um perfil "nao reivindicado"; liga-se ao perfil de uma pessoa real so com o aceite dela.
+
+Complemento da D-057 (mesma data): nas listas de Criadores e Pessoas, perfis com conteudo publico aparecem primeiro; so quando houver menos de 20 resultados com conteudo, a lista e completada com perfis sem conteudo.
+
+## D-065 · Esquema logico aprovado (E-F1.4)
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Dono aprovou `docs/04a-esquema-logico.md` rev. 2 (revisao independente incorporada, D-057 a D-064). Autorizado o portao enxuto (D-056).
+
+## D-066 · Beta fechado: site visivel, cadastro por convite
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+No beta fechado, qualquer pessoa pode navegar e ver o catalogo (sem indexacao: `noindex`); criar conta exige convite. Consequencia: as paginas comunitarias ficam visiveis a quem tiver o link, entao termos e privacidade minimos e o canal de correcao/remocao precisam estar no ar antes do beta (E-F4.7).
+
+## D-067 · Portao de implementacao autorizado; F3.1 com ambiente virtual
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Dono autorizou a implementacao (E-F2.8, portao enxuto). F3.1: repositorio Git **local**, ambiente virtual `.venv` na pasta do projeto, Django 6.1 (subir para 6.2 LTS quando sair), Ruff, mypy + django-stubs, pytest + pytest-django, import-linter, pip-tools. Docker (F3.2), allauth (F3.3) e fila (F3.5) pedem aprovacao propria. Nada vai para repositorio remoto sem pedido.
