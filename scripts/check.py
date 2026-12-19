@@ -15,6 +15,7 @@ STEPS: list[tuple[str, list[str]]] = [
     ("types", [str(BIN / "mypy"), "apps", "config", "scripts", "tests", "manage.py"]),
     ("boundaries", [str(BIN / "lint-imports")]),
     ("secrets", [sys.executable, "scripts/check_secrets.py"]),
+    ("translations", [sys.executable, "scripts/i18n.py", "check"]),
     ("django check", [sys.executable, "manage.py", "check", "--fail-level", "WARNING"]),
     ("migrations", [sys.executable, "manage.py", "makemigrations", "--check", "--dry-run"]),
     ("tests", [str(BIN / "pytest")]),

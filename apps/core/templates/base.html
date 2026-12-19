@@ -1,0 +1,15 @@
+{% load i18n seo %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE|bcp47 }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}VibeGalaxy{% endblock %}</title>
+{% robots_meta %}
+{% alternate_links %}
+</head>
+<body>
+{% comment %}Public pages: never use csrf_token, session, user or messages here (cache rule, docs/04-arquitetura.md §6).{% endcomment %}
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

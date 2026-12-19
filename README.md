@@ -55,4 +55,15 @@ $env:PIP_ONLY_BINARY=":all:"              # só pacotes prontos, sem scripts de 
 .venv\Scripts\python scripts\check.py     # formatação, lint, tipos, fronteiras, segredos, migrações, testes
 ```
 
-Dependências: edite `requirements/*.in` (cada nova exige aprovação, `docs/08-operacao.md` §2) e regenere com `pip-compile --generate-hashes`. O banco local é SQLite só até a E-F3.2 (PostgreSQL via Docker).
+Dependências: edite `requirements/*.in` (cada nova exige aprovação, `docs/08-operacao.md` §2) e regenere com `pip-compile --generate-hashes`.
+
+Banco: PostgreSQL só do projeto, na porta 5433 (`.venv\Scripts\python scripts\db\localpg.py init|start|stop|status`); senhas geradas no `.env`.
+
+Traduções (Babel, sem GNU gettext): marque textos com `{% translate %}`/`gettext`, depois
+
+```powershell
+.venv\Scripts\python scripts\i18n.py extract   # atualiza locale/pt_BR e locale/es (.po)
+.venv\Scripts\python scripts\i18n.py compile   # gera os .mo (fora do Git) e o pseudo-idioma /en-xa/
+```
+
+`check.py` falha se faltar tradução. Páginas: http://127.0.0.1:8000/ (redireciona para o idioma), `/en-xa/` para testar textos longos.

@@ -59,3 +59,7 @@ media/
 
 # --- PostgreSQL local do projeto ---
 .pgdata/
+
+# --- Traducoes compiladas (geradas por scripts/i18n.py compile) ---
+*.mo
+locale/en_XA/

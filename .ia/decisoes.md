@@ -412,3 +412,9 @@ Dono autorizou a implementacao (E-F2.8, portao enxuto). F3.1: repositorio Git **
 - Data: 2026-12-19
 - Origem: usuario
 A regra "nunca acessar banco de dados" vale para bancos de producao: consultar (leitura) pode; comandos que alteram ou comprometem o banco (DROP, UPDATE, DELETE, ALTER etc.) nao. Bancos locais exclusivos do VibeGalaxy podem ser criados, migrados e apagados pela IA. Texto completo na regra 1 do AGENTS.md. Bancos de outros projetos no PostgreSQL local do dono seguem como producao (so leitura), por cautela.
+
+## D-069 · Babel para compilar traduções
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Catálogos de tradução (.po → .mo) compilados com Babel 2.19 dentro do `.venv` (`scripts/i18n.py extract|check|compile`), sem instalar GNU gettext no Windows. Alternativa descartada: gettext via winget.

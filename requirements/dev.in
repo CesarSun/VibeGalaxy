@@ -1,4 +1,4 @@
-# Development and CI tooling (D-067).
+# Development and CI tooling (D-067). babel: compiles translation catalogs without GNU gettext.
 -r base.in
 -c base.txt
 ruff
@@ -8,3 +8,4 @@ pytest
 pytest-django
 import-linter
 pip-tools
+babel

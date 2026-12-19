@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n seo %}
+{% block title %}{% translate "Hello from VibeGalaxy" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Hello from VibeGalaxy" %}</h1>
+<p>{% translate "A catalog of independent digital creations: apps, spreadsheets, games and books." %}</p>
+<p>{% blocktranslate count counter=creations trimmed %}This test page lists {{ counter }} creation.{% plural %}This test page lists {{ counter }} creations.{% endblocktranslate %}</p>
+{% language_links as languages %}
+<nav aria-label="{% translate "Language" %}">
+  <ul>
+  {% for language in languages %}
+    <li><a href="{{ language.url }}" hreflang="{{ language.tag }}" lang="{{ language.tag }}"{% if language.current %} aria-current="page"{% endif %}>{{ language.name }}</a></li>
+  {% endfor %}
+  </ul>
+</nav>
+{% endblock %}

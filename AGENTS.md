@@ -3,7 +3,7 @@
 Regras para qualquer agente de IA que trabalhe neste repositório. Regras gerais de método ficam nos pacotes selecionados (`.ia/pacotes.json`), não aqui.
 
 ## Estado
-- Etapa atual: **F3 — E-F3.1 repositório e salvaguardas** (portão autorizado, D-067). Esquema de dados aprovado (D-065, `docs/04a-esquema-logico.md`); design system aprovado (D-055). Cada dependência nova continua exigindo aprovação explícita.
+- Etapa atual: **F3 — E-F3.2 pronto localmente**; próximo bloco E-F3.3 (identidade e acesso, exige aprovação do django-allauth) (portão autorizado, D-067). Esquema de dados aprovado (D-065, `docs/04a-esquema-logico.md`); design system aprovado (D-055). Cada dependência nova continua exigindo aprovação explícita.
 - Decisões: `.ia/decisoes.md`. Só o usuário aprova; proposta não é decisão.
 - Continuidade: `.ia/continuidade.md`. Leia primeiro ao retomar.
 

@@ -1,0 +1,40 @@
+# Portuguese (Brazil) translations for VibeGalaxy.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the VibeGalaxy project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: VibeGalaxy VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-19 09:15-0300\n"
+"PO-Revision-Date: 2026-12-19 09:15-0300\n"
+"Last-Translator: VibeGalaxy\n"
+"Language: pt_BR\n"
+"Language-Team: pt_BR <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: apps/core/templates/core/hello.html
+msgid "A catalog of independent digital creations: apps, spreadsheets, games and books."
+msgstr "Um catálogo de criações digitais independentes: apps, planilhas, jogos e livros."
+
+#: apps/core/templates/core/hello.html
+msgid "Hello from VibeGalaxy"
+msgstr "Olá do VibeGalaxy"
+
+#: apps/core/templates/core/hello.html
+msgid "Language"
+msgstr "Idioma"
+
+#: apps/core/templates/core/hello.html
+#, python-format
+msgid "This test page lists %(counter)s creation."
+msgid_plural "This test page lists %(counter)s creations."
+msgstr[0] "Esta página de teste lista %(counter)s criação."
+msgstr[1] "Esta página de teste lista %(counter)s criações."
+msgstr[2] "Esta página de teste lista %(counter)s criações."
+

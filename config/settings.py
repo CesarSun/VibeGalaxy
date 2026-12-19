@@ -85,6 +85,9 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "apps.core.request_id.RequestIdMiddleware",
+    # Listed before session/CSRF/messages so it sees the cookies they set (cache rule).
+    "apps.core.http.PublicCacheGuardMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
@@ -144,10 +147,16 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# Internationalization (docs/04-arquitetura.md §7). URL prefixes arrive in E-F3.2.
+# Internationalization (docs/04-arquitetura.md §7). Public URLs carry /en/, /pt-br/ or /es/.
+# Catalogs: scripts/i18n.py (extract | check | compile), built with Babel, no GNU gettext needed.
 LANGUAGE_CODE = "en"
-LANGUAGES = [("en", "English"), ("pt-br", "Português (Brasil)"), ("es", "Español")]
+PUBLIC_LANGUAGES = [("en", "English"), ("pt-br", "Português (Brasil)"), ("es", "Español")]
+# Pseudo-locale (/en-xa/): accented, ~35% longer text to catch layout breaks. Never in prod.
+PSEUDO_LANGUAGE = "en-xa"
+LANGUAGES = [*PUBLIC_LANGUAGES, *([(PSEUDO_LANGUAGE, "Pseudo")] if ENV != "prod" else [])]
 LOCALE_PATHS = [BASE_DIR / "locale"]
+# Beta: site visible but not indexed (D-066).
+SITE_INDEXABLE = os.environ.get("VG_SITE_INDEXABLE", "0") == "1"
 USE_I18N = True
 USE_TZ = True
 TIME_ZONE = "UTC"
@@ -170,9 +179,21 @@ if ENV == "prod":
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+# Structured logs with request id and no personal data (docs/04-arquitetura.md, observability).
+LOG_FORMAT = os.environ.get("VG_LOG_FORMAT", "json" if ENV == "prod" else "text")
+if LOG_FORMAT not in {"json", "text"}:
+    raise ImproperlyConfigured(f"VG_LOG_FORMAT must be json or text (got {LOG_FORMAT!r})")
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "filters": {"request_id": {"()": "apps.core.request_id.RequestIdFilter"}},
+    "formatters": {
+        "json": {"()": "apps.core.log_format.JsonFormatter"},
+        "text": {"format": "%(asctime)s %(levelname)s %(name)s [%(request_id)s] %(message)s"},
+    },
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "filters": ["request_id"], "formatter": LOG_FORMAT}
+    },
     "root": {"handlers": ["console"], "level": "INFO" if ENV == "prod" else "WARNING"},
 }

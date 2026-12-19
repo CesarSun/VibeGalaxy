@@ -1,0 +1,15 @@
+"""Test session setup: compiled translation catalogs (.mo, git-ignored) must exist before tests run."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "i18n.py"), "compile"], cwd=ROOT, check=True)  # noqa: S603
