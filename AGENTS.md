@@ -8,7 +8,10 @@ Regras para qualquer agente de IA que trabalhe neste repositório. Regras gerais
 - Continuidade: `.ia/continuidade.md`. Leia primeiro ao retomar.
 
 ## Regras invioláveis
-1. **Nunca acessar banco de dados**, em nenhuma hipótese. Consultas necessárias: preparar script para o usuário executar manualmente.
+1. **Bancos de dados** (regra do usuário, revista em 2026-12-19, D-068):
+   - **Produção e bancos de outros projetos:** só **leitura** (`SELECT`). Proibido qualquer comando que altere dados, estrutura ou permissões (`INSERT`, `UPDATE`, `DELETE`, `MERGE`, `DROP`, `TRUNCATE`, `ALTER`, `CREATE`, `GRANT`/`REVOKE`, `VACUUM FULL`, restaurações). Alteração necessária: preparar script para o usuário executar.
+   - **Bancos locais exclusivos do VibeGalaxy** (`vibegalaxy_dev` e os temporários `test_vibegalaxy*`, do usuário `vibegalaxy`): a IA pode criar, migrar, popular e apagar.
+   - Credenciais só no `.env` (fora do Git); nunca pedir nem registrar senhas de outros bancos.
 2. `Triagem/` contém repositórios de terceiros, **somente leitura**: não alterar, não executar scripts, não instalar dependências deles, não copiar código sem licença validada (ver `docs/pesquisa/repositorios.md`). Fica fora do git.
 3. Código do Open Launch **não pode ser incorporado** (licença exige selo "Powered by" em todas as páginas).
 4. Sem instalar dependências, criar recursos pagos, publicar, fazer deploy ou push sem aprovação explícita.

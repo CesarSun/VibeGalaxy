@@ -406,3 +406,9 @@ No beta fechado, qualquer pessoa pode navegar e ver o catalogo (sem indexacao: `
 - Data: 2026-12-19
 - Origem: usuario
 Dono autorizou a implementacao (E-F2.8, portao enxuto). F3.1: repositorio Git **local**, ambiente virtual `.venv` na pasta do projeto, Django 6.1 (subir para 6.2 LTS quando sair), Ruff, mypy + django-stubs, pytest + pytest-django, import-linter, pip-tools. Docker (F3.2), allauth (F3.3) e fila (F3.5) pedem aprovacao propria. Nada vai para repositorio remoto sem pedido.
+
+## D-068 · Regra de bancos de dados esclarecida
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+A regra "nunca acessar banco de dados" vale para bancos de producao: consultar (leitura) pode; comandos que alteram ou comprometem o banco (DROP, UPDATE, DELETE, ALTER etc.) nao. Bancos locais exclusivos do VibeGalaxy podem ser criados, migrados e apagados pela IA. Texto completo na regra 1 do AGENTS.md. Bancos de outros projetos no PostgreSQL local do dono seguem como producao (so leitura), por cautela.
