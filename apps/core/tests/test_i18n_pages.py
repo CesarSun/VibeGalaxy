@@ -36,7 +36,7 @@ def test_hello_in_each_language(
     response = client.get(prefix)
     html = response.content.decode()
     assert response.status_code == 200
-    assert f'<html lang="{html_lang}">' in html
+    assert f'<html lang="{html_lang}"' in html
     assert f"<h1>{heading}</h1>" in html
     assert plural in html
     assert f'<link rel="canonical" href="http://testserver{prefix}">' in html

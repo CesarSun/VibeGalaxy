@@ -20,5 +20,11 @@ jobs:
         run: |
           python -m venv .venv
           .venv/bin/pip install --require-hashes -r requirements/dev.txt
+      - name: Front-end tools (pinned, hashes verified) and test browser (D-076)
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: .tools/browsers
+        run: |
+          .venv/bin/python scripts/tools.py fetch
+          .venv/bin/python -m playwright install --with-deps chromium-headless-shell
       - name: Quality gates
         run: .venv/bin/python scripts/check.py

@@ -96,7 +96,7 @@ msgstr "Contas ativas"
 msgid "Activity log"
 msgstr "Registro de ações"
 
-#: apps/core/templates/backoffice/base.html apps/identity/templates/allauth/layouts/base.html
+#: apps/core/templates/backoffice/base.html apps/core/templates/ui/app_base.html
 msgid "Administration"
 msgstr "Administração"
 
@@ -119,6 +119,10 @@ msgstr "Chega junto com a funcionalidade"
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Arrives with the catalog."
 msgstr "Chega com o catálogo."
+
+#: apps/core/templates/core/design.html
+msgid "Breadcrumb"
+msgstr "Trilha de navegação"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "By"
@@ -144,7 +148,7 @@ msgstr "Escolha uma conta à esquerda para ver os detalhes."
 msgid "Claims"
 msgstr "Reivindicações"
 
-#: apps/collections/apps.py
+#: apps/collections/apps.py apps/core/templates/ui/base.html
 msgid "Collections"
 msgstr "Coleções"
 
@@ -159,6 +163,10 @@ msgstr "Criar convite"
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Creations and activity"
 msgstr "Criações e atividade"
+
+#: apps/core/templates/ui/base.html
+msgid "Creators"
+msgstr "Criadores"
 
 #: apps/identity/backoffice_views.py
 msgid "Curator"
@@ -234,7 +242,7 @@ msgstr "Tudo, exceto alterar o registro de ações."
 msgid "Expired or cancelled"
 msgstr "Vencidos ou cancelados"
 
-#: apps/core/templates/backoffice/base.html
+#: apps/core/templates/ui/base.html
 msgid "Explore"
 msgstr "Explorar"
 
@@ -351,7 +359,7 @@ msgstr "Nível"
 msgid "Level changed."
 msgstr "Nível alterado."
 
-#: apps/core/templates/backoffice/base.html
+#: apps/core/templates/ui/base.html
 msgid "Main"
 msgstr "Principal"
 
@@ -371,7 +379,7 @@ msgstr "Fila de moderação, ocultar ou remover conteúdo, suspender contas, mud
 msgid "Moderator"
 msgstr "Moderador"
 
-#: apps/core/templates/backoffice/base.html apps/identity/templates/allauth/layouts/base.html
+#: apps/core/templates/ui/app_base.html apps/identity/templates/allauth/layouts/base.html
 #: apps/identity/templates/identity/account.html
 msgid "My account"
 msgstr "Minha conta"
@@ -450,6 +458,10 @@ msgstr "Pessoas com papel"
 msgid "Period"
 msgstr "Período"
 
+#: apps/core/templates/ui/base.html
+msgid "Profile"
+msgstr "Perfil"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Reactivate account"
 msgstr "Reativar conta"
@@ -494,13 +506,17 @@ msgstr "Papéis e acesso"
 msgid "Scam, malware or dangerous link"
 msgstr "Golpe, vírus ou link perigoso"
 
-#: apps/identity/templates/backoffice/accounts.html
+#: apps/core/templates/ui/base.html apps/identity/templates/backoffice/accounts.html
 msgid "Search"
 msgstr "Buscar"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Search accounts"
 msgstr "Buscar contas"
+
+#: apps/core/templates/ui/base.html
+msgid "Search apps, spreadsheets, games, books…"
+msgstr "Buscar apps, planilhas, jogos, livros…"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Select"
@@ -526,17 +542,13 @@ msgstr "Configurar agora"
 msgid "Shortcuts"
 msgstr "Atalhos"
 
-#: apps/identity/templates/allauth/layouts/base.html
+#: apps/core/templates/ui/app_base.html apps/core/templates/ui/base.html
 msgid "Sign in"
 msgstr "Entrar"
 
 #: apps/identity/templates/allauth/layouts/base.html
 msgid "Sign out"
 msgstr "Sair"
-
-#: apps/identity/templates/allauth/layouts/base.html
-msgid "Sign up"
-msgstr "Criar conta"
 
 #: apps/identity/templates/identity/account.html
 #, python-format
@@ -550,6 +562,10 @@ msgstr "Link de cadastro"
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Situation"
 msgstr "Situação"
+
+#: apps/core/templates/ui/base.html
+msgid "Skip to content"
+msgstr "Pular para o conteúdo"
 
 #: apps/identity/backoffice_views.py
 msgid "Spam or misleading promotion"
@@ -570,6 +586,10 @@ msgstr "Suspensas"
 #: apps/identity/backoffice_views.py
 msgid "Suspicious activity"
 msgstr "Atividade suspeita"
+
+#: apps/core/templates/ui/app_base.html apps/core/templates/ui/base.html
+msgid "Switch light or dark theme"
+msgstr "Alternar tema claro ou escuro"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Target"

@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from django.conf import settings
+from django.core.exceptions import PermissionDenied
 from django.http import HttpRequest, HttpResponse, HttpResponseBase, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import translation
 from django.views.decorators.cache import never_cache
 
+from apps.core import backoffice
 from apps.core.http import public_page
 
 _PUBLIC_CODES = {code for code, _name in settings.PUBLIC_LANGUAGES}
@@ -25,4 +27,39 @@ def root_redirect(request: HttpRequest) -> HttpResponseBase:
 @public_page
 def hello(request: HttpRequest) -> HttpResponse:
     """Technical proof page for E-F3.2 (i18n, hreflang, cache rule). Not the product UI."""
-    return render(request, "core/hello.html", {"creations": 3})
+    return render(request, "core/hello.html", {"creations": 3, "nav": "explorar"})
+
+
+DESIGN_TABS = [
+    ("explorar", "Explorar"),
+    ("colecoes", "Coleções"),
+    ("criadores", "Criadores"),
+    ("perfil", "Perfil"),
+]
+
+
+@never_cache
+def design_system(request: HttpRequest) -> HttpResponse:
+    """Living reference of the design system (E-F3.4). Outside prod, or for the team."""
+    if settings.ENV == "prod" and not backoffice.can(request.user, "backoffice"):
+        raise PermissionDenied
+    import json
+
+    version = json.loads(
+        (settings.BASE_DIR / "design" / "tokens" / "tokens.json").read_text(encoding="utf-8")
+    )
+    tab = request.GET.get("tab", "explorar")
+    if tab not in dict(DESIGN_TABS):
+        tab = "explorar"
+    return render(
+        request,
+        "core/design.html",
+        {
+            "tab": tab,
+            "tabs": DESIGN_TABS,
+            "version": version["meta"]["version"],
+            "formats": ["Tudo", "Apps", "Planilhas e arquivos", "Jogos", "Livros"],
+            "people": ["Ana Lima", "Bruno Reis", "Carla Souza", "Diego Alves", "Eva Nunes"],
+            "nav": "explorar",
+        },
+    )

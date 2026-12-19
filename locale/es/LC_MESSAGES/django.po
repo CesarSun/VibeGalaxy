@@ -96,7 +96,7 @@ msgstr "Cuentas activas"
 msgid "Activity log"
 msgstr "Registro de acciones"
 
-#: apps/core/templates/backoffice/base.html apps/identity/templates/allauth/layouts/base.html
+#: apps/core/templates/backoffice/base.html apps/core/templates/ui/app_base.html
 msgid "Administration"
 msgstr "Administración"
 
@@ -119,6 +119,10 @@ msgstr "Llega junto con la funcionalidad"
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Arrives with the catalog."
 msgstr "Llega con el catálogo."
+
+#: apps/core/templates/core/design.html
+msgid "Breadcrumb"
+msgstr "Ruta de navegación"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "By"
@@ -144,7 +148,7 @@ msgstr "Elige una cuenta a la izquierda para ver los detalles."
 msgid "Claims"
 msgstr "Reclamaciones"
 
-#: apps/collections/apps.py
+#: apps/collections/apps.py apps/core/templates/ui/base.html
 msgid "Collections"
 msgstr "Colecciones"
 
@@ -159,6 +163,10 @@ msgstr "Crear invitación"
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Creations and activity"
 msgstr "Creaciones y actividad"
+
+#: apps/core/templates/ui/base.html
+msgid "Creators"
+msgstr "Creadores"
 
 #: apps/identity/backoffice_views.py
 msgid "Curator"
@@ -234,7 +242,7 @@ msgstr "Todo, excepto cambiar el registro de acciones."
 msgid "Expired or cancelled"
 msgstr "Vencidas o canceladas"
 
-#: apps/core/templates/backoffice/base.html
+#: apps/core/templates/ui/base.html
 msgid "Explore"
 msgstr "Explorar"
 
@@ -353,7 +361,7 @@ msgstr "Nivel"
 msgid "Level changed."
 msgstr "Nivel cambiado."
 
-#: apps/core/templates/backoffice/base.html
+#: apps/core/templates/ui/base.html
 msgid "Main"
 msgstr "Principal"
 
@@ -373,7 +381,7 @@ msgstr "Cola de moderación, ocultar o quitar contenido, suspender cuentas, camb
 msgid "Moderator"
 msgstr "Moderador"
 
-#: apps/core/templates/backoffice/base.html apps/identity/templates/allauth/layouts/base.html
+#: apps/core/templates/ui/app_base.html apps/identity/templates/allauth/layouts/base.html
 #: apps/identity/templates/identity/account.html
 msgid "My account"
 msgstr "Mi cuenta"
@@ -452,6 +460,10 @@ msgstr "Personas con función"
 msgid "Period"
 msgstr "Período"
 
+#: apps/core/templates/ui/base.html
+msgid "Profile"
+msgstr "Perfil"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Reactivate account"
 msgstr "Reactivar cuenta"
@@ -496,13 +508,17 @@ msgstr "Funciones y acceso"
 msgid "Scam, malware or dangerous link"
 msgstr "Estafa, virus o enlace peligroso"
 
-#: apps/identity/templates/backoffice/accounts.html
+#: apps/core/templates/ui/base.html apps/identity/templates/backoffice/accounts.html
 msgid "Search"
 msgstr "Buscar"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Search accounts"
 msgstr "Buscar cuentas"
+
+#: apps/core/templates/ui/base.html
+msgid "Search apps, spreadsheets, games, books…"
+msgstr "Buscar apps, hojas de cálculo, juegos, libros…"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Select"
@@ -528,17 +544,13 @@ msgstr "Configurar ahora"
 msgid "Shortcuts"
 msgstr "Atajos"
 
-#: apps/identity/templates/allauth/layouts/base.html
+#: apps/core/templates/ui/app_base.html apps/core/templates/ui/base.html
 msgid "Sign in"
 msgstr "Iniciar sesión"
 
 #: apps/identity/templates/allauth/layouts/base.html
 msgid "Sign out"
 msgstr "Cerrar sesión"
-
-#: apps/identity/templates/allauth/layouts/base.html
-msgid "Sign up"
-msgstr "Crear cuenta"
 
 #: apps/identity/templates/identity/account.html
 #, python-format
@@ -552,6 +564,10 @@ msgstr "Enlace de registro"
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Situation"
 msgstr "Situación"
+
+#: apps/core/templates/ui/base.html
+msgid "Skip to content"
+msgstr "Saltar al contenido"
 
 #: apps/identity/backoffice_views.py
 msgid "Spam or misleading promotion"
@@ -572,6 +588,10 @@ msgstr "Suspendidas"
 #: apps/identity/backoffice_views.py
 msgid "Suspicious activity"
 msgstr "Actividad sospechosa"
+
+#: apps/core/templates/ui/app_base.html apps/core/templates/ui/base.html
+msgid "Switch light or dark theme"
+msgstr "Cambiar entre tema claro y oscuro"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Target"

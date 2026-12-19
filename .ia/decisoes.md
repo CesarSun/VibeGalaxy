@@ -454,3 +454,9 @@ Aba "Administração" visível só para contas com papel, construída aos poucos
 - Data: 2026-12-19
 - Origem: usuario
 Dono aprovou todas as recomendações de `design/referencias/E-F3.6-administracao-blocos.html`: aba "Administração" no cabeçalho com contador (só para papéis); visão geral com menu lateral (seções futuras tracejadas); convites em lista + formulário ao lado; contas em caixa de entrada (como a moderação, D-050); tela própria de equipe e papéis; ações rápidas por botão "⋯ Administrar" na página do conteúdo e "⋯" nos cards; conteúdo removido mostra página de aviso com link para as regras de conduta (quem publicou vê como contestar); motivos de remoção: spam, golpe/link perigoso, ofensivo/ilegal, direitos autorais, outro motivo das regras.
+
+## D-076 · Ferramentas do front-end (E-F3.4)
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Dono aceitou as recomendações: **Tailwind CSS v4 pelo programa avulso** (MIT, sem Node.js; 4.3.5 com hash por sistema), **fonte Inter guardada no próprio site** (OFL; sem Google Fonts), **ícones Lucide copiados para um sprite SVG** (ISC; 1.87.0), **verificação de acessibilidade com axe-core + Playwright** (navegador de teste ~150 MB em `.tools/browsers`, fora do Git; Playwright 1.65.3 e axe 4.14.1). Versões com pelo menos 2 semanas de publicação. Hospedagem (D-005) não interfere nessas escolhas. Ferramentas baixadas por `scripts/tools.py fetch` com conferência de hash; CSS e ícones gerados ficam versionados, e o `check.py` falha se estiverem desatualizados.

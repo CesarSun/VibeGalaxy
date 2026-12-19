@@ -1,7 +1,7 @@
 {% extends "backoffice/base.html" %}
 {% load i18n backoffice %}
-{% block title %}{% translate "Overview" %}{% endblock %}
-{% block content %}
+{% block bo_title %}{% translate "Overview" %}{% endblock %}
+{% block bo_content %}
 <h1>{% translate "Overview" %}</h1>
 {% can "manage_invites" as invites_ok %}{% can "view_accounts" as accounts_ok %}
 <div class="cards">

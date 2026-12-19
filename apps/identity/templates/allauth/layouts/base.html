@@ -1,39 +1,21 @@
-{% load i18n seo backoffice %}<!doctype html>
-{% get_current_language as LANGUAGE_CODE %}
-<html lang="{{ LANGUAGE_CODE|bcp47 }}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>{% block head_title %}{% endblock head_title %} · VibeGalaxy</title>
-{% block extra_head %}{% endblock extra_head %}
-</head>
-<body>
-{% comment %}Account pages: functional, not yet styled (design system arrives with the UI, AGENTS.md rule 6).{% endcomment %}
-{% block body %}
-{% if messages %}
-<div role="status">
-  <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
-</div>
-{% endif %}
-<nav aria-label="{% translate "Account" %}">
-  <ul>
+{% extends "ui/app_base.html" %}
+{% load i18n %}
+{% comment %}allauth pages (sign in, sign up, codes, password, e-mail, sessions) in the design system.{% endcomment %}
+{% block tab %}perfil{% endblock %}
+{% block title %}{% block head_title %}{% endblock head_title %} · VibeGalaxy{% endblock %}
+{% block page %}
+<div class="vg-auto mx-auto w-full max-w-xl">
   {% if user.is_authenticated %}
-    {% can "backoffice" as backoffice_ok %}{% if backoffice_ok %}<li><a href="{% url 'backoffice:overview' %}">{% translate "Administration" %}</a></li>{% endif %}
-    <li><a href="{% url 'identity:account' %}">{% translate "My account" %}</a></li>
-    <li><a href="{% url 'account_email' %}">{% translate "E-mail addresses" %}</a></li>
-    <li><a href="{% url 'account_change_password' %}">{% translate "Password" %}</a></li>
-    {% url 'mfa_index' as mfa_url %}{% if mfa_url %}<li><a href="{{ mfa_url }}">{% translate "Two-factor authentication" %}</a></li>{% endif %}
-    <li><a href="{% url 'usersessions_list' %}">{% translate "Sessions" %}</a></li>
-    <li><a href="{% url 'account_logout' %}">{% translate "Sign out" %}</a></li>
-  {% else %}
-    <li><a href="{% url 'account_login' %}">{% translate "Sign in" %}</a></li>
-    <li><a href="{% url 'account_signup' %}">{% translate "Sign up" %}</a></li>
+  <nav class="vg-tabs" aria-label="{% translate "Account" %}">
+    <a href="{% url 'identity:account' %}">{% translate "My account" %}</a>
+    <a href="{% url 'account_email' %}">{% translate "E-mail addresses" %}</a>
+    <a href="{% url 'account_change_password' %}">{% translate "Password" %}</a>
+    {% url 'mfa_index' as mfa_url %}{% if mfa_url %}<a href="{{ mfa_url }}">{% translate "Two-factor authentication" %}</a>{% endif %}
+    <a href="{% url 'usersessions_list' %}">{% translate "Sessions" %}</a>
+    <a href="{% url 'account_logout' %}">{% translate "Sign out" %}</a>
+  </nav>
   {% endif %}
-  </ul>
-</nav>
-<main>{% block content %}{% endblock content %}</main>
-{% endblock body %}
+  {% block body %}{% block content %}{% endblock content %}{% endblock body %}
+</div>
 {% block extra_body %}{% endblock extra_body %}
-</body>
-</html>
+{% endblock %}

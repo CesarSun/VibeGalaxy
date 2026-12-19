@@ -68,4 +68,17 @@ Traduções (Babel, sem GNU gettext): marque textos com `{% translate %}`/`gette
 
 `check.py` falha se faltar tradução.
 
+Front-end (D-076, sem Node.js): ferramentas fixadas e conferidas por hash em `.tools/` (fora do Git).
+
+```powershell
+.venv\Scripts\python scripts\tools.py fetch          # Tailwind, ícones Lucide e axe
+$env:PLAYWRIGHT_BROWSERS_PATH=".tools\browsers"
+.venv\Scripts\python -m playwright install chromium-headless-shell   # navegador do teste de acessibilidade
+.venv\Scripts\python scripts\build_tokens.py         # tokens.json -> assets/css/tokens.css
+.venv\Scripts\python scripts\tools.py css            # gera apps/core/static/core/app.css
+.venv\Scripts\python scripts\tools.py icons          # gera o sprite de ícones
+```
+
+Depois de mudar templates ou CSS, rode `tools.py css`. Sem o navegador, o teste de acessibilidade é pulado. Vitrine dos componentes: http://127.0.0.1:8000/pt-br/design/.
+
 Contas (allauth): no computador local os e-mails (códigos de login e de verificação) aparecem no terminal do servidor. Durante o beta o cadastro exige convite: crie um em **Admin → Beta invites** e envie o link mostrado (`/en/accounts/signup/?invite=...`) à pessoa; ela precisa usar o mesmo e-mail do convite. Páginas: http://127.0.0.1:8000/ (redireciona para o idioma), `/en-xa/` para testar textos longos.

@@ -9,3 +9,4 @@ pytest-django
 import-linter
 pip-tools
 babel
+playwright==1.65.3  # a11y checks with axe (D-076); pinned >= 2 weeks old

@@ -82,6 +82,12 @@ Primeiro a Direção D em 2–3 variações (home e card, **tema escuro**, deskt
 
 ## 3. Plano do design system (independente da direção)
 
+### Em código (E-F3.4, D-076)
+- Fluxo: `design/tokens/tokens.json` → `scripts/build_tokens.py` → `assets/css/tokens.css` (variáveis `--vg-*`; cor por `data-tab` e tema por `data-theme` ou pelo aparelho) → `assets/css/app.css` (Tailwind v4 + componentes `vg-*`) → `apps/core/static/core/app.css` (`scripts/tools.py css`).
+- Componentes: classes `vg-btn`, `vg-chip`, `vg-seg`, `vg-tabs`, `vg-field`/`vg-input`, `vg-check`, `vg-switch`, `vg-badge`, `vg-avatar`, `vg-crumbs`, `vg-toast`, `vg-modal`, `vg-progress`, `vg-alert`, `vg-state`, `vg-skeleton`, `vg-header`, `vg-tabbar`; acabamento `vg-fx`. Telas antigas (allauth, administração) usam `.vg-auto`, que estiliza HTML simples.
+- Modelos: `ui/base.html` (páginas públicas, sem sessão, regra de cache) e `ui/app_base.html` (páginas com login). Ícones: `{% icon "nome" %}` (lista em `scripts/tools.py`, depois `tools.py icons`).
+- Vitrine: `/<idioma>/design/` (`?tab=colecoes|criadores|perfil`). Acessibilidade: `tests/test_a11y.py` (axe, WCAG 2.2 AA, claro/escuro/celular).
+
 ### Tokens (fonte única: `tokens/tokens.json` → CSS variables → Tailwind)
 | Grupo | Conteúdo |
 |---|---|

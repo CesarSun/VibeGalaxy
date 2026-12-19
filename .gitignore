@@ -63,3 +63,6 @@ media/
 # --- Traducoes compiladas (geradas por scripts/i18n.py compile) ---
 *.mo
 locale/en_XA/
+
+# --- Ferramentas baixadas (scripts/tools.py, versao e hash fixos) ---
+.tools/

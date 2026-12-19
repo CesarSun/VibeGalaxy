@@ -1,0 +1,49 @@
+{% load i18n static seo ui %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE|bcp47 }}" data-tab="{% block tab %}explorar{% endblock %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}VibeGalaxy{% endblock %}</title>
+{% block head_meta %}{% robots_meta %}{% alternate_links %}{% endblock %}
+<link rel="preload" href="{% static 'core/fonts/InterVariable.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'core/app.css' %}">
+<script src="{% static 'core/ui.js' %}" defer></script>
+</head>
+<body class="has-tabbar">
+<a class="vg-btn vg-btn--primary vg-skip" href="#main">{% translate "Skip to content" %}</a>
+{% comment %}Public pages: no session, user, csrf_token or messages here (cache rule, docs/04-arquitetura.md §6).{% endcomment %}
+<header class="vg-header">
+  <div class="vg-header__in">
+    <a class="vg-logo" href="{% url 'core:hello' %}"><i aria-hidden="true"></i>VibeGalaxy</a>
+    <nav class="vg-nav" aria-label="{% translate "Main" %}">
+      {% block nav %}
+      <a href="{% url 'core:hello' %}"{% if nav == "explorar" %} aria-current="page"{% endif %}><span class="vg-dot vg-dot--explorar"></span>{% translate "Explore" %}</a>
+      <a href="#"><span class="vg-dot vg-dot--colecoes"></span>{% translate "Collections" %}</a>
+      <a href="#"><span class="vg-dot vg-dot--criadores"></span>{% translate "Creators" %}</a>
+      {% endblock %}
+    </nav>
+    <form class="vg-search vg-hide-m" role="search" action="#">
+      {% icon "search" %}
+      <label class="vg-sr" for="site-search">{% translate "Search" %}</label>
+      <input class="vg-input" id="site-search" name="q" type="search" placeholder="{% translate "Search apps, spreadsheets, games, books…" %}">
+    </form>
+    {% block header_end %}
+    <button class="vg-btn vg-btn--secondary vg-btn--icon" type="button" data-theme-toggle aria-label="{% translate "Switch light or dark theme" %}">{% icon "moon" %}</button>
+    <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'account_login' %}">{% translate "Sign in" %}</a>
+    {% endblock %}
+  </div>
+</header>
+<main id="main" class="vg-page">{% block main %}{% endblock %}</main>
+{% block tabbar %}
+<nav class="vg-tabbar" aria-label="{% translate "Main" %}">
+  <a href="{% url 'core:hello' %}"{% if nav == "explorar" %} aria-current="page"{% endif %}>{% icon "compass" "lg" %}{% translate "Explore" %}</a>
+  <a href="#">{% icon "layers" "lg" %}{% translate "Collections" %}</a>
+  <a href="#">{% icon "users" "lg" %}{% translate "Creators" %}</a>
+  <a href="#">{% icon "search" "lg" %}{% translate "Search" %}</a>
+  <a href="{% url 'account_login' %}">{% icon "user" "lg" %}{% translate "Profile" %}</a>
+</nav>
+{% endblock %}
+{% block toasts %}{% endblock %}
+</body>
+</html>

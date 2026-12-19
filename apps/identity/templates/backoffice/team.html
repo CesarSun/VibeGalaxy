@@ -1,7 +1,7 @@
 {% extends "backoffice/base.html" %}
 {% load i18n backoffice %}
-{% block title %}{% translate "Team and roles" %}{% endblock %}
-{% block content %}
+{% block bo_title %}{% translate "Team and roles" %}{% endblock %}
+{% block bo_content %}
 <h1>{% translate "Team and roles" %}</h1>
 {% can "manage_roles" as roles_ok %}{% can "manage_super_admins" as super_ok %}
 <section class="panel">

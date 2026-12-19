@@ -1,16 +1,18 @@
-{% extends "base.html" %}
+{% extends "ui/base.html" %}
 {% load i18n seo %}
 {% block title %}{% translate "Hello from VibeGalaxy" %}{% endblock %}
-{% block content %}
+{% block main %}
+<div class="flex flex-col gap-4 max-w-2xl">
 <h1>{% translate "Hello from VibeGalaxy" %}</h1>
-<p>{% translate "A catalog of independent digital creations: apps, spreadsheets, games and books." %}</p>
-<p>{% blocktranslate count counter=creations trimmed %}This test page lists {{ counter }} creation.{% plural %}This test page lists {{ counter }} creations.{% endblocktranslate %}</p>
+<p class="m-0 text-muted">{% translate "A catalog of independent digital creations: apps, spreadsheets, games and books." %}</p>
+<p class="m-0">{% blocktranslate count counter=creations trimmed %}This test page lists {{ counter }} creation.{% plural %}This test page lists {{ counter }} creations.{% endblocktranslate %}</p>
 {% language_links as languages %}
 <nav aria-label="{% translate "Language" %}">
-  <ul>
+  <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
   {% for language in languages %}
-    <li><a href="{{ language.url }}" hreflang="{{ language.tag }}" lang="{{ language.tag }}"{% if language.current %} aria-current="page"{% endif %}>{{ language.name }}</a></li>
+    <li><a class="vg-chip{% if language.current %} is-on{% endif %}" href="{{ language.url }}" hreflang="{{ language.tag }}" lang="{{ language.tag }}"{% if language.current %} aria-current="page"{% endif %}>{{ language.name }}</a></li>
   {% endfor %}
   </ul>
 </nav>
+</div>
 {% endblock %}

@@ -1,5 +1,5 @@
 {% extends "allauth/layouts/manage.html" %}
-{% load i18n %}
+{% load i18n ui %}
 {% block head_title %}{% translate "My account" %}{% endblock head_title %}
 {% block content %}
 <h1>{% translate "My account" %}</h1>
@@ -9,8 +9,8 @@
 <p role="alert">{% translate "Your role requires two-factor authentication." %} <a href="{{ mfa_setup_url }}">{% translate "Set it up now" %}</a></p>
 {% endif %}
 <h2>{% translate "Your data" %}</h2>
-<ul>
-  <li><a href="{% url 'identity:export' %}">{% translate "Download my data" %}</a></li>
-  <li><a href="{% url 'identity:delete' %}">{% translate "Delete my account" %}</a></li>
-</ul>
+<div class="flex flex-wrap gap-3">
+  <a class="vg-btn vg-btn--secondary" href="{% url 'identity:export' %}">{% icon "arrow-up-right" %}{% translate "Download my data" %}</a>
+  <a class="vg-btn vg-btn--text" href="{% url 'identity:delete' %}">{% translate "Delete my account" %}</a>
+</div>
 {% endblock content %}
