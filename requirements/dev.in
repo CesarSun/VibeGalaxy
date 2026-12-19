@@ -1,4 +1,5 @@
 # Development and CI tooling (D-067).
+-r base.in
 -c base.txt
 ruff
 mypy

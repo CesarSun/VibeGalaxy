@@ -56,3 +56,6 @@ __pycache__/
 *.sqlite3
 staticfiles/
 media/
+
+# --- PostgreSQL local do projeto ---
+.pgdata/

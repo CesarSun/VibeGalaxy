@@ -13,6 +13,22 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+def _load_dotenv(path: Path) -> None:
+    """Minimal .env reader (KEY=VALUE lines). Real environment variables always win."""
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip())
+
+
+if os.environ.get("DJANGO_ENV", "dev") != "prod":
+    _load_dotenv(BASE_DIR / ".env")
+
 ENV = os.environ.get("DJANGO_ENV", "dev")
 if ENV not in {"dev", "test", "prod"}:
     raise ImproperlyConfigured(f"DJANGO_ENV must be dev, test or prod (got {ENV!r})")
@@ -98,13 +114,25 @@ TEMPLATES = [
     },
 ]
 
-# F3.1 uses SQLite only to boot the empty project. PostgreSQL arrives in E-F3.2 (Docker Compose).
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "local.sqlite3",
+# PostgreSQL from VG_DB_* (local: project-only server, scripts/db/localpg.py). SQLite only as a
+# last-resort fallback outside prod when no database is configured.
+if os.environ.get("VG_DB_NAME"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": env_str("VG_DB_NAME"),
+            "USER": env_str("VG_DB_USER"),
+            "PASSWORD": env_str("VG_DB_PASSWORD"),
+            "HOST": env_str("VG_DB_HOST", "localhost"),
+            "PORT": env_str("VG_DB_PORT", "5432"),
+            "CONN_MAX_AGE": 60,
+            "TEST": {"NAME": "test_vibegalaxy"},
+        }
     }
-}
+elif ENV == "prod":
+    raise ImproperlyConfigured("VG_DB_NAME is required in prod")
+else:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "local.sqlite3"}}
 
 AUTH_USER_MODEL = "identity.User"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
