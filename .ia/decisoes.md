@@ -448,3 +448,9 @@ Dono pediu o padrão dos grandes sites, sem cara de golpe: mantido o **código d
 - Data: 2026-12-19
 - Origem: usuario
 Aba "Administração" visível só para contas com papel, construída aos poucos: começa com convites, contas e papéis; fila de moderação, coleções e reivindicações entram com cada funcionalidade. Além da aba, **ações rápidas no próprio site** para quem tem papel (ex.: remover um conteúdo com o aviso "isso viola as nossas regras de conduta"), para reduzir o trabalho na aba. O admin do Django fica como ferramenta de reserva. Antes de programar: telas em blocos para aprovação (AGENTS.md regra 6).
+
+## D-075 · Telas da área de administração (E-F3.6)
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Dono aprovou todas as recomendações de `design/referencias/E-F3.6-administracao-blocos.html`: aba "Administração" no cabeçalho com contador (só para papéis); visão geral com menu lateral (seções futuras tracejadas); convites em lista + formulário ao lado; contas em caixa de entrada (como a moderação, D-050); tela própria de equipe e papéis; ações rápidas por botão "⋯ Administrar" na página do conteúdo e "⋯" nos cards; conteúdo removido mostra página de aviso com link para as regras de conduta (quem publicou vê como contestar); motivos de remoção: spam, golpe/link perigoso, ofensivo/ilegal, direitos autorais, outro motivo das regras.

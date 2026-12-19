@@ -77,7 +77,8 @@ flowchart TD
 
 ### 2.3 Administração (D-074)
 - Aba **Administração** só para contas com papel; começa com convites, contas e papéis e cresce com cada funcionalidade (fila de moderação, coleções, reivindicações). Telas a desenhar em blocos e aprovar.
-- **Ações rápidas no conteúdo** para quem tem papel, nas próprias páginas do site (ex.: remover com o aviso "isso viola as nossas regras de conduta"), sempre com confirmação e registro na auditoria.
+- **Disposições aprovadas (D-075):** aba no cabeçalho com contador; menu lateral; convites em lista + formulário; contas em caixa de entrada; tela de equipe por papel; registro de ações em linha do tempo (esboço: `design/referencias/E-F3.6-administracao-blocos.html`).
+- **Ações rápidas no conteúdo** (botão "⋯ Administrar" na página e "⋯" nos cards; remoção com janela de motivo; página de aviso no lugar do conteúdo removido) para quem tem papel, nas próprias páginas do site (ex.: remover com o aviso "isso viola as nossas regras de conduta"), sempre com confirmação e registro na auditoria.
 
 ## 3. Conteúdo das telas principais
 | Tela | Essencial | Não aparece |
