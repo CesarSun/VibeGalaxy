@@ -1,0 +1,14 @@
+{% load i18n ui %}
+{% if official %}
+<p class="vg-verified">{% icon "shield-check" "sm" %}{% translate "Official page · published by the creator, link proven" %}</p>
+{% else %}
+<div class="vg-claim">
+  {% icon "users" %}
+  <span><b>{% translate "Community page." %}</b> {% translate "Published by a user; not managed by the creator." %}</span>
+  <span class="vg-claim__acts">
+    {% if claim_url %}<a href="{{ claim_url }}">{% translate "I am the creator" %}</a>{% endif %}
+    {% if fix_url %}<a href="{{ fix_url }}">{% translate "Suggest a fix" %}</a>{% endif %}
+    {% if remove_url %}<a href="{{ remove_url }}">{% translate "Ask for removal" %}</a>{% endif %}
+  </span>
+</div>
+{% endif %}

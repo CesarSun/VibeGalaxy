@@ -1,0 +1,11 @@
+{% load i18n ui %}
+<a class="vg-card" href="{{ item.url }}">
+  <div class="vg-cover{% if item.format == 'book' %} vg-cover--book{% endif %}">{% cover item %}</div>
+  <div class="vg-card__body">
+    {% if item.sponsored %}<span class="vg-badge">{% translate "Sponsored" %}</span>{% endif %}
+    <h3 class="vg-card__title">{{ item.name }}</h3>
+    {% if item.tagline %}<p class="vg-card__line">{{ item.tagline }}</p>{% endif %}
+    <div class="vg-card__meta"><span>{{ item.format|format_label }}{% if item.author %} · {{ item.author }}{% endif %}</span>{% if item.price %}<span class="vg-card__price">{{ item.price }}</span>{% endif %}</div>
+    {% heat item.heat %}
+  </div>
+</a>

@@ -1,0 +1,9 @@
+{% load i18n ui %}
+<li class="vg-plist__row">
+  <a href="{{ item.url }}">
+    <span class="vg-plist__n">{{ position }}</span>
+    <div class="vg-cover">{% cover item plain=True %}</div>
+    <div class="min-w-0"><h3>{{ item.name }}</h3>{% if note %}<p><q>{{ note }}</q></p>{% endif %}</div>
+    <span class="vg-plist__meta">{{ item.format|format_label }}{% if item.price %} · {{ item.price }}{% endif %}</span>
+  </a>
+</li>

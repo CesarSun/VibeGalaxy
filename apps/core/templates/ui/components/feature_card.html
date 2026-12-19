@@ -1,0 +1,11 @@
+{% load i18n ui %}
+<a class="vg-feature" href="{{ item.url }}">
+  <div class="vg-feature__art vg-cover{% if item.format == 'book' %} vg-cover--book{% endif %}">{% cover item %}</div>
+  <div class="vg-feature__text">
+    {% if eyebrow %}<span class="vg-eyebrow">{{ eyebrow }}</span>{% endif %}
+    <h2>{{ item.name }}</h2>
+    {% if item.tagline %}<p>{{ item.tagline }}</p>{% endif %}
+    <span class="vg-card__meta">{{ item.format|format_label }}{% if item.author %} · {% blocktranslate with author=item.author %}by {{ author }}{% endblocktranslate %}{% endif %}</span>
+    <span class="vg-btn vg-btn--primary">{% translate "See details" %}</span>
+  </div>
+</a>

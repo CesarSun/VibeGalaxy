@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections.abc import Mapping
+from typing import Any
 
 from django import template
 from django.templatetags.static import static
 from django.utils.html import format_html
 from django.utils.safestring import SafeString
+from django.utils.translation import gettext_lazy as _
+
+from apps.core.covers import cover_svg
 
 register = template.Library()
 _NAME = re.compile(r"[a-z0-9-]+")
@@ -43,3 +48,145 @@ def initials(text: str) -> str:
 def hue(text: str) -> int:
     """Stable color class (0-11) per person for avatar initials (COMP-09): vg-avatar--h{{ x|hue }}."""
     return int(hashlib.sha256(str(text).encode()).hexdigest()[:4], 16) % 12
+
+
+# ---- Domain components (E-F3.4 part 2, design/componentes/catalogo.md COMP-22..32) -----------
+# They take plain data (a dict or any object with the same attribute names), so core never
+# imports catalog/creators/collections models. Field names are documented per tag.
+
+
+def _get(obj: Any, key: str, default: Any = None) -> Any:
+    if isinstance(obj, Mapping):
+        return obj.get(key, default)
+    return getattr(obj, key, default)
+
+
+FORMAT_LABELS = {
+    "software": _("App"),
+    "file": _("Spreadsheet"),
+    "game": _("Game"),
+    "book": _("Book"),
+}
+HEAT_LABELS = {"warm": _("Warm"), "hot": _("Hot"), "boiling": _("Boiling")}
+CREATOR_CLASSES = {
+    "solo": _("Solo creator"),
+    "indie_team": _("Indie team"),
+    "startup": _("Startup"),
+    "oss_community": _("Open source community"),
+    "established": _("Established company"),
+    "pending": _("Not classified yet"),
+}
+
+
+@register.filter
+def format_label(fmt: str) -> str:
+    return str(FORMAT_LABELS.get(fmt, fmt))
+
+
+@register.filter
+def creator_class(kind: str) -> str:
+    return str(CREATOR_CLASSES.get(kind, kind))
+
+
+@register.simple_tag
+def cover(item: Any, plain: bool = False) -> SafeString:
+    """COMP-32. `item`: name, format, cover_url (optional). The image is decorative: the name
+    is always in the text next to it."""
+    url = _get(item, "cover_url")
+    if url:
+        return format_html('<img src="{}" alt="" loading="lazy" decoding="async">', url)
+    return cover_svg(str(_get(item, "name", "")), str(_get(item, "format", "software")), with_name=not plain)
+
+
+@register.inclusion_tag("ui/components/heat.html")
+def heat(data: Any) -> dict[str, Any]:
+    """COMP-23. `data`: value (0-100), level (warm | hot | boiling). Nothing when there is no data."""
+    level = _get(data, "level") if data else None
+    return {"value": _get(data, "value") if data else None, "label": HEAT_LABELS.get(level or "")}
+
+
+@register.inclusion_tag("ui/components/product_card.html")
+def product_card(item: Any) -> dict[str, Any]:
+    """COMP-22. `item`: url, name, tagline, format, author, price, heat, sponsored, cover_url."""
+    return {"item": item}
+
+
+@register.inclusion_tag("ui/components/feature_card.html")
+def feature_card(item: Any, eyebrow: str = "") -> dict[str, Any]:
+    """COMP-22, wide highlight. Same fields as product_card."""
+    return {"item": item, "eyebrow": eyebrow}
+
+
+@register.inclusion_tag("ui/components/collection_card.html")
+def collection_card(collection: Any) -> dict[str, Any]:
+    """COMP-24. `collection`: url, name, by, team (bool), count, followers, items (covers, 1-3)."""
+    return {"c": collection, "works": list(_get(collection, "items", []))[:3]}
+
+
+@register.inclusion_tag("ui/components/playlist_row.html")
+def playlist_row(position: int, item: Any, note: str = "") -> dict[str, Any]:
+    """COMP-24, numbered row of an open collection. `note` is "why it is here"."""
+    return {"position": position, "item": item, "note": note}
+
+
+@register.inclusion_tag("ui/components/recommendation.html")
+def recommendation(post: Any) -> dict[str, Any]:
+    """COMP-25. `post`: who, collection, quote, item, likes, item_url."""
+    return {"post": post}
+
+
+@register.inclusion_tag("ui/components/creator_card.html")
+def creator_card(creator: Any) -> dict[str, Any]:
+    """COMP-26. `creator`: url, name, classification, summary, works (1-3 items). Works first."""
+    return {"cr": creator, "works": list(_get(creator, "works", []))[:3]}
+
+
+@register.inclusion_tag("ui/components/modality.html")
+def modality(official: bool, claim_url: str = "", fix_url: str = "", remove_url: str = "") -> dict[str, Any]:
+    """COMP-27. Right under the breadcrumb on the item page."""
+    return {"official": official, "claim_url": claim_url, "fix_url": fix_url, "remove_url": remove_url}
+
+
+TRUST_FIELDS = [
+    ("published_by", "user", _("Who published")),
+    ("leads_to", "link", _("Leads to")),
+    ("price", "tag", _("Price")),
+    ("works_on", "monitor-smartphone", _("Works on")),
+    ("macros", "file-code", _("Contains macros or scripts")),
+    ("updated", "refresh-cw", _("Last update")),
+]
+
+
+@register.inclusion_tag("ui/components/trust_sheet.html")
+def trust_sheet(trust: Any) -> dict[str, Any]:
+    """COMP-28. Always the same 6 fields in the same order; a missing one says "Not provided".
+    `trust`: published_by, leads_to, price, works_on, macros, updated; each a dict
+    {value, note} or a plain string."""
+    rows = []
+    for key, icon_name, label in TRUST_FIELDS:
+        entry = _get(trust, key)
+        value, note = (
+            (_get(entry, "value"), _get(entry, "note")) if isinstance(entry, Mapping) else (entry, None)
+        )
+        rows.append({"icon": icon_name, "label": label, "value": value, "note": note})
+    return {"rows": rows}
+
+
+@register.inclusion_tag("ui/components/item_stats.html")
+def item_stats(stats: Any) -> dict[str, Any]:
+    """COMP-29. Up to 5 separate indicators (3 on phones), never summed into one score.
+    `stats`: list of {label, value, note, heat (bool)}."""
+    return {"stats": list(stats)[:5]}
+
+
+@register.inclusion_tag("ui/components/timeline.html")
+def timeline(events: Any) -> dict[str, Any]:
+    """COMP-30. `events`: list of {icon, title, detail, when, private (only you see it)}."""
+    return {"events": events}
+
+
+@register.inclusion_tag("ui/components/queue_item.html")
+def queue_item(entry: Any) -> dict[str, Any]:
+    """COMP-31. `entry`: url, kind, title, sender, age, checks (list of {label, ok}), priority
+    (low | medium | high)."""
+    return {"q": entry}

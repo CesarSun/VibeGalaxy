@@ -1,0 +1,9 @@
+{% load i18n ui %}
+<ul class="vg-trust">
+  {% for row in rows %}
+  <li class="vg-trust__row">
+    <span class="vg-trust__icon">{% icon row.icon %}</span>
+    <div><small>{{ row.label }}</small>{% if row.value %}<b>{{ row.value }}</b>{% if row.note %}<span>{{ row.note }}</span>{% endif %}{% else %}<b class="vg-muted">{% translate "Not provided" %}</b>{% endif %}</div>
+  </li>
+  {% endfor %}
+</ul>

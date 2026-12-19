@@ -460,3 +460,9 @@ Dono aprovou todas as recomendações de `design/referencias/E-F3.6-administraca
 - Data: 2026-12-19
 - Origem: usuario
 Dono aceitou as recomendações: **Tailwind CSS v4 pelo programa avulso** (MIT, sem Node.js; 4.3.5 com hash por sistema), **fonte Inter guardada no próprio site** (OFL; sem Google Fonts), **ícones Lucide copiados para um sprite SVG** (ISC; 1.87.0), **verificação de acessibilidade com axe-core + Playwright** (navegador de teste ~150 MB em `.tools/browsers`, fora do Git; Playwright 1.65.3 e axe 4.14.1). Versões com pelo menos 2 semanas de publicação. Hospedagem (D-005) não interfere nessas escolhas. Ferramentas baixadas por `scripts/tools.py fetch` com conferência de hash; CSS e ícones gerados ficam versionados, e o `check.py` falha se estiverem desatualizados.
+
+## D-077 · Tema padrão, cor da Administração e parte 2 do design system
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Dono aceitou as recomendações: (1) **tema segue o aparelho** da pessoa (claro como reserva), com o botão de alternar; resolve a diferença entre D-032 (escuro) e a configuração A (clara); (2) a área de **Administração usa o azul do Explorar** (sem cor própria); (3) seguir para a **parte 2 do E-F3.4** (componentes de domínio COMP-22 a COMP-32).

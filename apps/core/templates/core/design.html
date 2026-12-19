@@ -9,7 +9,7 @@
     <div class="flex flex-col gap-2">
       <nav class="vg-crumbs" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'core:hello' %}">VibeGalaxy</a></li><li><span aria-current="page">Design system</span></li></ol></nav>
       <h1>Design system <span class="vg-badge">v{{ version }}</span></h1>
-      <p class="text-muted m-0">COMP-01 a COMP-12, COMP-20 e COMP-21 · tokens de <code>design/tokens/tokens.json</code></p>
+      <p class="text-muted m-0">COMP-01 a COMP-12 e COMP-20 a COMP-32 · tokens de <code>design/tokens/tokens.json</code></p>
     </div>
     <div class="flex flex-wrap gap-2" aria-label="Cor da aba">
       {% for key, name in tabs %}<a class="vg-chip{% if key == tab %} is-on{% endif %}" href="?tab={{ key }}"{% if key == tab %} aria-current="true"{% endif %}><span class="vg-dot vg-dot--{{ key }}"></span>{{ name }}</a>{% endfor %}
@@ -116,6 +116,60 @@
       <li class="is-done">{% icon "circle-check" %} Formato e categoria</li>
       <li>{% icon "circle-alert" %} Capa (ou capa gerada)</li>
     </ul>
+  </section>
+
+  <section class="vg-panel flex flex-col gap-5" aria-labelledby="c22">
+    <h2 id="c22">COMP-22 · Cards de criação</h2>
+    <p class="text-muted m-0">Padrão com temperatura, sem dados de temperatura, livro, patrocinado. Área clicável única.</p>
+    <div class="vg-grid">{% for item in demo.cards %}{% product_card item %}{% endfor %}</div>
+    <h3 class="m-0">Linha de vitrine (rolagem lateral, sem movimento automático)</h3>
+    <div class="vg-shelf">{% for item in demo.shelf %}{% product_card item %}{% endfor %}</div>
+    <h3 class="m-0">Destaque largo</h3>
+    {% feature_card demo.feature "Escolha da equipe" %}
+  </section>
+
+  <section class="vg-panel flex flex-col gap-4" aria-labelledby="c23">
+    <h2 id="c23">COMP-23 · Temperatura</h2>
+    <div class="flex flex-wrap items-center gap-3">{% heat demo.cards.0.heat %}{% heat demo.cards.2.heat %}{% heat demo.feature.heat %}<span class="text-muted">Sem dados: não aparece.</span></div>
+  </section>
+
+  <section class="vg-panel flex flex-col gap-4" aria-labelledby="c24">
+    <h2 id="c24">COMP-24 · Coleções e linha de playlist</h2>
+    <div class="vg-grid--3 vg-grid">{% for c in demo.collections %}{% collection_card c %}{% endfor %}</div>
+    <ol class="vg-plist">{% for pos, item, note in demo.playlist %}{% playlist_row pos item note %}{% endfor %}</ol>
+  </section>
+
+  <section class="vg-panel flex flex-col gap-4" aria-labelledby="c25">
+    <h2 id="c25">COMP-25 · Recomendação</h2>
+    <div class="max-w-xl">{% recommendation demo.post %}</div>
+  </section>
+
+  <section class="vg-panel flex flex-col gap-4" aria-labelledby="c26">
+    <h2 id="c26">COMP-26 · Cards de criador</h2>
+    <p class="text-muted m-0">Obras primeiro, pessoa depois. O mosaico se adapta a 3, 2 ou 1 obra.</p>
+    <div class="vg-grid--3 vg-grid">{% for cr in demo.creators %}{% creator_card cr %}{% endfor %}</div>
+  </section>
+
+  <section class="vg-panel flex flex-col gap-4" aria-labelledby="c27">
+    <h2 id="c27">COMP-27 a 29 · Página do item</h2>
+    {% modality False "#claim" "#fix" "#remove" %}
+    {% modality True %}
+    <h3 class="m-0">Ficha de confiança (sempre 6 campos)</h3>
+    {% trust_sheet demo.trust %}
+    <h3 class="m-0">Indicadores (separados, nunca somados)</h3>
+    {% item_stats demo.stats %}
+  </section>
+
+  <section class="vg-panel grid gap-5 md:grid-cols-2" aria-labelledby="c30">
+    <h2 id="c30" class="md:col-span-2">COMP-30 e 31 · Linha do tempo e fila de moderação</h2>
+    {% timeline demo.events %}
+    <div>{% queue_item demo.queue %}</div>
+  </section>
+
+  <section class="vg-panel flex flex-col gap-4" aria-labelledby="c32">
+    <h2 id="c32">COMP-32 · Capas geradas</h2>
+    <p class="text-muted m-0">Quando não há imagem autorizada: degradê escolhido pelo nome (sempre o mesmo), desenho do formato e o nome. Nunca usa logo de terceiros.</p>
+    <div class="vg-grid">{% for c in demo.covers %}<figure class="m-0 flex flex-col gap-2"><div class="vg-cover">{% cover c %}</div><figcaption class="text-muted text-sm">{{ c.format|format_label }} · {{ c.name }}</figcaption></figure>{% endfor %}</div>
   </section>
 
   <section class="vg-panel flex flex-col gap-4" aria-labelledby="cst">

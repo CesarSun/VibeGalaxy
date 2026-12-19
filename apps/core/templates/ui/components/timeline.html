@@ -1,0 +1,7 @@
+{% load i18n ui %}
+<ol class="vg-timeline">
+  {% for e in events %}
+  <li><span class="vg-timeline__icon">{% icon e.icon|default:"check" "sm" %}</span>
+    <div>{{ e.title }}{% if e.detail %} <b>{{ e.detail }}</b>{% endif %}<span>{{ e.when }}{% if e.private %} · {% icon "eye-off" "sm" %}{% translate "only you see this" %}{% endif %}</span></div></li>
+  {% endfor %}
+</ol>

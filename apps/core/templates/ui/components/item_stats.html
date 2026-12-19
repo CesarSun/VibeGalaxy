@@ -1,0 +1,5 @@
+<dl class="vg-stats">
+  {% for s in stats %}
+  <div class="vg-stat"><dt>{{ s.label }}</dt><dd><b{% if s.heat %} class="vg-stat--heat"{% endif %}>{{ s.value }}</b>{% if s.note %}<span>{{ s.note }}</span>{% endif %}</dd></div>
+  {% endfor %}
+</dl>

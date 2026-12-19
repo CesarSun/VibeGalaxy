@@ -1,0 +1,13 @@
+{% load i18n ui %}
+<article class="vg-post">
+  <div class="vg-post__who">
+    <span class="vg-avatar vg-avatar--sz32 vg-avatar--h{{ post.who|hue }}" aria-hidden="true">{{ post.who|initials }}</span>
+    <div><b>{{ post.who }}</b><span>{% blocktranslate with collection=post.collection %}recommended in the collection “{{ collection }}”{% endblocktranslate %}</span></div>
+  </div>
+  <q>{{ post.quote }}</q>
+  {% product_card post.item %}
+  <div class="vg-post__actions">
+    <button class="vg-btn vg-btn--text vg-btn--sm" type="button" aria-pressed="false" data-toggle-pressed>{% icon "heart" "sm" %}<span>{{ post.likes }}</span><span class="vg-sr">{% translate "Like" %}</span></button>
+    <button class="vg-btn vg-btn--text vg-btn--sm" type="button">{% icon "plus" "sm" %}{% translate "Save" %}</button>
+  </div>
+</article>

@@ -1,6 +1,6 @@
 # Catálogo de componentes (E-F2.5, especificado)
 
-> Estado: **especificado, aguardando aprovação do dono** (2026-12-18). Base: D-053 (direção visual) e telas D-045 a D-052.
+> Estado: **aprovado** (D-055) e **implementado** (E-F3.4, D-076/D-077): base em `assets/css/app.css`, domínio em `apps/core/templates/ui/components/`; vitrine em `/<idioma>/design/`. Base: D-053 (direção visual) e telas D-045 a D-052.
 > Valores (cores, tipografia, espaço, raio, movimento): `design/tokens/tokens.json` (fonte única; gerado e com contraste verificado).
 > Referência visual navegável: `design/referencias/E-F2.5-design-system.html` (cada componente aparece com o ID abaixo).
 > Regras gerais de componentes, acessibilidade e iconografia: `design/README.md` §3.

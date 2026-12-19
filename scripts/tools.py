@@ -48,6 +48,15 @@ INTER_ZIP = (
 
 # Lucide icons used by the templates (ISC license). Add a name here, then run `icons`.
 ICONS = [
+    # domain components (E-F3.4 part 2)
+    "clock",
+    "flame",
+    "monitor-smartphone",
+    "file-code",
+    "refresh-cw",
+    "tag",
+    "link",
+    "shield-check",
     "arrow-up-right",
     "bell",
     "check",

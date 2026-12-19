@@ -1,0 +1,7 @@
+{% load i18n ui %}
+<a class="vg-queue" href="{{ q.url }}">
+  <span class="vg-badge vg-badge--primary">{{ q.kind }}</span>
+  <div class="min-w-0"><b>{{ q.title }}</b><span>{% blocktranslate with sender=q.sender age=q.age %}sent by {{ sender }} · {{ age }}{% endblocktranslate %}</span></div>
+  <span class="vg-queue__checks">{% for c in q.checks %}<span>{{ c.label }} {% if c.ok %}{% icon "check" "sm" _("passed") %}{% else %}{% icon "triangle-alert" "sm" _("needs a look") %}{% endif %}</span>{% endfor %}</span>
+  <span class="vg-badge{% if q.priority == 'high' %} vg-badge--danger{% elif q.priority == 'medium' %} vg-badge--warning{% endif %}">{% if q.priority == 'high' %}{% translate "High priority" %}{% elif q.priority == 'medium' %}{% translate "Medium priority" %}{% else %}{% translate "Low priority" %}{% endif %}</span>
+</a>

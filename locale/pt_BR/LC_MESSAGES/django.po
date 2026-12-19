@@ -28,6 +28,22 @@ msgstr "%(count)s registros apagados. Um novo registro anota isso."
 msgid "%(count)s session(s) ended."
 msgstr "%(count)s sessão(ões) encerrada(s)."
 
+#: apps/core/templates/ui/components/collection_card.html
+#, python-format
+msgid "%(counter)s follower"
+msgid_plural "%(counter)s followers"
+msgstr[0] "%(counter)s seguidor"
+msgstr[1] "%(counter)s de seguidores"
+msgstr[2] "%(counter)s seguidores"
+
+#: apps/core/templates/ui/components/collection_card.html
+#, python-format
+msgid "%(counter)s item"
+msgid_plural "%(counter)s items"
+msgstr[0] "%(counter)s item"
+msgstr[1] "%(counter)s de itens"
+msgstr[2] "%(counter)s itens"
+
 #: apps/identity/templates/backoffice/invites.html
 #, python-format
 msgid "%(days)s day"
@@ -112,6 +128,10 @@ msgstr "Todas"
 msgid "Any time"
 msgstr "Qualquer data"
 
+#: apps/core/templatetags/ui.py
+msgid "App"
+msgstr "App"
+
 #: apps/core/templates/backoffice/base.html
 msgid "Arrives with its feature"
 msgstr "Chega junto com a funcionalidade"
@@ -120,6 +140,18 @@ msgstr "Chega junto com a funcionalidade"
 msgid "Arrives with the catalog."
 msgstr "Chega com o catálogo."
 
+#: apps/core/templates/ui/components/modality.html
+msgid "Ask for removal"
+msgstr "Pedir remoção"
+
+#: apps/core/templatetags/ui.py
+msgid "Boiling"
+msgstr "Fervendo"
+
+#: apps/core/templatetags/ui.py
+msgid "Book"
+msgstr "Livro"
+
 #: apps/core/templates/core/design.html
 msgid "Breadcrumb"
 msgstr "Trilha de navegação"
@@ -127,6 +159,10 @@ msgstr "Trilha de navegação"
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "By"
 msgstr "Por"
+
+#: apps/core/templates/ui/components/collection_card.html
+msgid "By the team"
+msgstr "Da equipe"
 
 #: apps/identity/templates/backoffice/invites.html
 msgid "Cancel invite"
@@ -155,6 +191,14 @@ msgstr "Coleções"
 #: apps/identity/backoffice_views.py
 msgid "Collections and highlights."
 msgstr "Coleções e destaques."
+
+#: apps/core/templates/ui/components/modality.html
+msgid "Community page."
+msgstr "Página da comunidade."
+
+#: apps/core/templatetags/ui.py
+msgid "Contains macros or scripts"
+msgstr "Contém macros ou scripts"
 
 #: apps/identity/templates/backoffice/invites.html
 msgid "Create invite"
@@ -230,6 +274,10 @@ msgstr "Encerrar todas as sessões"
 msgid "Enter a valid e-mail address."
 msgstr "Digite um e-mail válido."
 
+#: apps/core/templatetags/ui.py
+msgid "Established company"
+msgstr "Empresa estabelecida"
+
 #: apps/identity/templates/backoffice/audit.html
 msgid "Everything"
 msgstr "Tudo"
@@ -253,6 +301,10 @@ msgstr "Filtrar"
 #: apps/identity/templates/backoffice/overview.html
 msgid "Find an account"
 msgstr "Buscar uma conta"
+
+#: apps/core/templatetags/ui.py
+msgid "Game"
+msgstr "Jogo"
 
 #: apps/identity/templates/backoffice/team.html
 msgid "Give a role"
@@ -278,9 +330,21 @@ msgstr "Olá!"
 msgid "Here is your code to sign in to VibeGalaxy. Type it on the sign-in page you have open:"
 msgstr "Aqui está seu código para entrar no VibeGalaxy. Digite-o na página de login que está aberta:"
 
+#: apps/core/templates/ui/components/queue_item.html
+msgid "High priority"
+msgstr "Prioridade alta"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "History of this account"
 msgstr "Histórico desta conta"
+
+#: apps/core/templatetags/ui.py
+msgid "Hot"
+msgstr "Quente"
+
+#: apps/core/templates/ui/components/modality.html
+msgid "I am the creator"
+msgstr "Sou o criador"
 
 #: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/audit.html
 msgid "I confirm"
@@ -297,6 +361,10 @@ msgstr "Confirmo. Não dá para desfazer."
 #: apps/identity/templates/identity/delete.html
 msgid "I understand, delete my account"
 msgstr "Entendi, excluir minha conta"
+
+#: apps/core/templatetags/ui.py
+msgid "Indie team"
+msgstr "Equipe indie"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Interface language"
@@ -347,9 +415,17 @@ msgstr "Últimos 7 dias"
 msgid "Last sign-in"
 msgstr "Último acesso"
 
+#: apps/core/templatetags/ui.py
+msgid "Last update"
+msgstr "Última atualização"
+
 #: apps/identity/templates/backoffice/overview.html
 msgid "Latest actions"
 msgstr "Últimas ações"
+
+#: apps/core/templatetags/ui.py
+msgid "Leads to"
+msgstr "Leva para"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Level"
@@ -359,6 +435,14 @@ msgstr "Nível"
 msgid "Level changed."
 msgstr "Nível alterado."
 
+#: apps/core/templates/ui/components/recommendation.html
+msgid "Like"
+msgstr "Curtir"
+
+#: apps/core/templates/ui/components/queue_item.html
+msgid "Low priority"
+msgstr "Prioridade baixa"
+
 #: apps/core/templates/ui/base.html
 msgid "Main"
 msgstr "Principal"
@@ -366,6 +450,10 @@ msgstr "Principal"
 #: apps/identity/backoffice_views.py
 msgid "Manual review"
 msgstr "Revisão manual"
+
+#: apps/core/templates/ui/components/queue_item.html
+msgid "Medium priority"
+msgstr "Prioridade média"
 
 #: apps/moderation/apps.py
 msgid "Moderation queue"
@@ -412,6 +500,14 @@ msgstr "Nenhum convite aqui."
 msgid "Nobody yet."
 msgstr "Ninguém ainda."
 
+#: apps/core/templatetags/ui.py
+msgid "Not classified yet"
+msgstr "Ainda sem classificação"
+
+#: apps/core/templates/ui/components/trust_sheet.html
+msgid "Not provided"
+msgstr "Não informado"
+
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Nothing recorded yet."
 msgstr "Nada registrado ainda."
@@ -419,6 +515,10 @@ msgstr "Nada registrado ainda."
 #: apps/identity/backoffice_views.py
 msgid "Offensive or abusive behavior"
 msgstr "Comportamento ofensivo ou abusivo"
+
+#: apps/core/templates/ui/components/modality.html
+msgid "Official page · published by the creator, link proven"
+msgstr "Página oficial · publicada pelo criador, vínculo comprovado"
 
 #: apps/identity/backoffice_views.py
 msgid "Only a super admin can do this to a super admin."
@@ -437,6 +537,10 @@ msgstr "Abertos"
 #: apps/identity/templates/backoffice/overview.html
 msgid "Open invites"
 msgstr "Convites abertos"
+
+#: apps/core/templatetags/ui.py
+msgid "Open source community"
+msgstr "Comunidade de código aberto"
 
 #: apps/identity/backoffice_views.py
 msgid "Other reason under the code of conduct"
@@ -458,9 +562,17 @@ msgstr "Pessoas com papel"
 msgid "Period"
 msgstr "Período"
 
+#: apps/core/templatetags/ui.py
+msgid "Price"
+msgstr "Preço"
+
 #: apps/core/templates/ui/base.html
 msgid "Profile"
 msgstr "Perfil"
+
+#: apps/core/templates/ui/components/modality.html
+msgid "Published by a user; not managed by the creator."
+msgstr "Publicada por um usuário; não é administrada pelo criador."
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Reactivate account"
@@ -502,6 +614,10 @@ msgstr "Papéis"
 msgid "Roles and access"
 msgstr "Papéis e acesso"
 
+#: apps/core/templates/ui/components/recommendation.html
+msgid "Save"
+msgstr "Salvar"
+
 #: apps/identity/backoffice_views.py
 msgid "Scam, malware or dangerous link"
 msgstr "Golpe, vírus ou link perigoso"
@@ -517,6 +633,10 @@ msgstr "Buscar contas"
 #: apps/core/templates/ui/base.html
 msgid "Search apps, spreadsheets, games, books…"
 msgstr "Buscar apps, planilhas, jogos, livros…"
+
+#: apps/core/templates/ui/components/feature_card.html
+msgid "See details"
+msgstr "Ver detalhes"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Select"
@@ -567,9 +687,29 @@ msgstr "Situação"
 msgid "Skip to content"
 msgstr "Pular para o conteúdo"
 
+#: apps/core/templatetags/ui.py
+msgid "Solo creator"
+msgstr "Criador solo"
+
 #: apps/identity/backoffice_views.py
 msgid "Spam or misleading promotion"
 msgstr "Spam ou propaganda enganosa"
+
+#: apps/core/templates/ui/components/product_card.html
+msgid "Sponsored"
+msgstr "Patrocinado"
+
+#: apps/core/templatetags/ui.py
+msgid "Spreadsheet"
+msgstr "Planilha"
+
+#: apps/core/templatetags/ui.py
+msgid "Startup"
+msgstr "Startup"
+
+#: apps/core/templates/ui/components/modality.html
+msgid "Suggest a fix"
+msgstr "Corrigir"
 
 #: apps/identity/templates/backoffice/team.html
 msgid "Super admin"
@@ -696,6 +836,10 @@ msgstr ""
 "O VibeGalaxy nunca pede este código por telefone, chat ou outro e-mail. Se não foi você que "
 "tentou entrar, ignore esta mensagem: sua conta continua segura."
 
+#: apps/core/templatetags/ui.py
+msgid "Warm"
+msgstr "Morno"
+
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "When"
 msgstr "Quando"
@@ -704,9 +848,17 @@ msgstr "Quando"
 msgid "Who did what and when. Entries hold only numbers and codes, never personal data."
 msgstr "Quem fez o quê e quando. Os registros guardam só números e códigos, nunca dados pessoais."
 
+#: apps/core/templatetags/ui.py
+msgid "Who published"
+msgstr "Quem publicou"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "With a role"
 msgstr "Com papel"
+
+#: apps/core/templatetags/ui.py
+msgid "Works on"
+msgstr "Funciona em"
 
 #: apps/identity/templates/identity/delete.html
 msgid "You are the only super admin. Make another account super admin before deleting yours."
@@ -768,6 +920,16 @@ msgstr "no máximo 2"
 msgid "backup tool"
 msgstr "ferramenta de reserva"
 
+#: apps/core/templates/ui/components/feature_card.html
+#, python-format
+msgid "by %(author)s"
+msgstr "por %(author)s"
+
+#: apps/core/templates/ui/components/collection_card.html
+#, python-format
+msgid "by %(by)s"
+msgstr "por %(by)s"
+
 #: apps/identity/templates/backoffice/invites.html
 #, python-format
 msgid "created %(created)s · expires %(expires)s"
@@ -781,6 +943,10 @@ msgstr "entrou em"
 msgid "later"
 msgstr "depois"
 
+#: apps/core/templates/ui/components/queue_item.html
+msgid "needs a look"
+msgstr "precisa de atenção"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "none"
 msgstr "nenhum"
@@ -789,9 +955,27 @@ msgstr "nenhum"
 msgid "not verified"
 msgstr "não verificado"
 
+#: apps/core/templates/ui/components/timeline.html
+msgid "only you see this"
+msgstr "só você vê"
+
+#: apps/core/templates/ui/components/queue_item.html
+msgid "passed"
+msgstr "aprovado"
+
+#: apps/core/templates/ui/components/recommendation.html
+#, python-format
+msgid "recommended in the collection “%(collection)s”"
+msgstr "recomendou na coleção “%(collection)s”"
+
 #: apps/identity/templates/backoffice/overview.html
 msgid "see all"
 msgstr "ver tudo"
+
+#: apps/core/templates/ui/components/queue_item.html
+#, python-format
+msgid "sent by %(sender)s · %(age)s"
+msgstr "enviado por %(sender)s · %(age)s"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "super admin"

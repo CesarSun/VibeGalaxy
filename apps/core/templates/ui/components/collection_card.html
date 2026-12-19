@@ -1,0 +1,8 @@
+{% load i18n ui %}
+<a class="vg-card" href="{{ c.url }}">
+  {% include "ui/components/_mosaic.html" %}
+  <div class="vg-card__body">
+    <h3 class="vg-card__title">{{ c.name }}</h3>
+    <span class="vg-card__meta">{% if c.team %}<b class="vg-team">{% translate "By the team" %}</b>{% else %}{% blocktranslate with by=c.by %}by {{ by }}{% endblocktranslate %}{% endif %} · {% blocktranslate count counter=c.count trimmed %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %} · {% blocktranslate count counter=c.followers trimmed %}{{ counter }} follower{% plural %}{{ counter }} followers{% endblocktranslate %}</span>
+  </div>
+</a>

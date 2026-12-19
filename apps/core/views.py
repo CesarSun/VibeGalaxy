@@ -8,7 +8,7 @@ from django.urls import reverse
 from django.utils import translation
 from django.views.decorators.cache import never_cache
 
-from apps.core import backoffice
+from apps.core import backoffice, design_demo
 from apps.core.http import public_page
 
 _PUBLIC_CODES = {code for code, _name in settings.PUBLIC_LANGUAGES}
@@ -61,5 +61,6 @@ def design_system(request: HttpRequest) -> HttpResponse:
             "formats": ["Tudo", "Apps", "Planilhas e arquivos", "Jogos", "Livros"],
             "people": ["Ana Lima", "Bruno Reis", "Carla Souza", "Diego Alves", "Eva Nunes"],
             "nav": "explorar",
+            "demo": design_demo.demo(),
         },
     )

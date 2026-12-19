@@ -1,0 +1,9 @@
+{% load i18n ui %}
+<a class="vg-card" href="{{ cr.url }}">
+  {% include "ui/components/_mosaic.html" %}
+  <div class="vg-card__who">
+    <span class="vg-avatar vg-avatar--sz32 vg-avatar--h{{ cr.name|hue }}" aria-hidden="true">{{ cr.name|initials }}</span>
+    <div class="min-w-0"><h3 class="vg-card__title">{{ cr.name }}</h3><span class="vg-card__meta">{{ cr.classification|creator_class }}</span></div>
+  </div>
+  {% if cr.summary %}<p class="vg-card__line vg-card__line--2">{{ cr.summary }}</p>{% endif %}
+</a>
