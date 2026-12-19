@@ -1,4 +1,4 @@
-{% load i18n seo %}<!doctype html>
+{% load i18n seo backoffice %}<!doctype html>
 {% get_current_language as LANGUAGE_CODE %}
 <html lang="{{ LANGUAGE_CODE|bcp47 }}">
 <head>
@@ -19,6 +19,7 @@
 <nav aria-label="{% translate "Account" %}">
   <ul>
   {% if user.is_authenticated %}
+    {% can "backoffice" as backoffice_ok %}{% if backoffice_ok %}<li><a href="{% url 'backoffice:overview' %}">{% translate "Administration" %}</a></li>{% endif %}
     <li><a href="{% url 'identity:account' %}">{% translate "My account" %}</a></li>
     <li><a href="{% url 'account_email' %}">{% translate "E-mail addresses" %}</a></li>
     <li><a href="{% url 'account_change_password' %}">{% translate "Password" %}</a></li>

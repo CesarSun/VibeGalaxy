@@ -6,6 +6,7 @@ Other apps must call only functions defined here (docs/04a-esquema-logico.md §1
 from __future__ import annotations
 
 import uuid
+from datetime import timedelta
 from typing import Any
 
 from allauth.account.internal.flows.login import get_authentication_records
@@ -124,12 +125,17 @@ def deletion_refusal(user: User) -> str | None:
 
 
 def delete_account(user: User) -> None:
+    """The person deletes their own account (RF-ID-06)."""
+    _anonymize(user, actor_id=user.pk, reason="self")
+
+
+def _anonymize(user: User, *, actor_id: int, reason: str) -> None:
     """Anonymize the account in one transaction (docs/04a-esquema-logico.md §6, D-062).
 
     The row stays (ids referenced elsewhere remain valid) but nothing identifies the person
     and signing in becomes impossible. See `deletion_refusal` for who may not.
     """
-    refusal = deletion_refusal(user)
+    refusal = deletion_refusal(user) if reason == "self" else None
     if refusal:
         raise AccountDeletionRefused(refusal)
     with transaction.atomic():
@@ -149,5 +155,190 @@ def delete_account(user: User) -> None:
         user.is_staff = False
         user.is_superuser = False
         user.anonymized_at = timezone.now()
+        user._vg_audited = True  # type: ignore[attr-defined]
         user.save()
-        audit.record("account.deleted", target_type="user", target_id=user.pk, actor_id=user.pk)
+        audit.record(
+            "account.deleted",
+            target_type="user",
+            target_id=user.pk,
+            actor_id=actor_id,
+            data={"reason": reason},
+        )
+
+
+# --- Administration area (E-F3.6, D-075) ---------------------------------------------------------
+# Views check capabilities (apps/core/backoffice.py); these functions enforce the invariants
+# that hold whoever calls them, and record each action with a reason code.
+
+SUSPENSION_REASONS = ("spam", "scam", "abuse", "owner_request", "other")
+LEVEL_REASONS = ("good_history", "suspicious_activity", "manual_review", "other")
+DELETION_REASONS = ("owner_request", "spam", "scam", "abuse", "other")
+
+
+class AdminActionRefused(Exception):
+    """`code` explains why: self, super_admin, has_role, last_super_admin, limit, exists, ..."""
+
+    def __init__(self, code: str) -> None:
+        super().__init__(code)
+        self.code = code
+
+
+def _check_target(actor: User, target: User) -> None:
+    from apps.identity.roles import has_capability, role_names
+
+    if actor.pk == target.pk:
+        raise AdminActionRefused("self")
+    if target.is_superuser and not actor.is_superuser:
+        raise AdminActionRefused("super_admin")
+    if role_names(target) and not has_capability(actor, "manage_roles"):
+        raise AdminActionRefused("has_role")
+
+
+def _reason(value: str, allowed: tuple[str, ...]) -> str:
+    if value not in allowed:
+        raise AdminActionRefused("reason")
+    return value
+
+
+def create_invite(email: str, *, language: str, days: int, actor: User) -> BetaInvite:
+    email = email.strip().lower()
+    if User.objects.filter(email__iexact=email).exists():
+        raise AdminActionRefused("account_exists")
+    if any(invite.is_usable for invite in BetaInvite.objects.filter(email=email)):
+        raise AdminActionRefused("invite_exists")
+    invite = BetaInvite.objects.create(
+        email=email,
+        language=language,
+        invited_by=actor,
+        expires_at=timezone.now() + timedelta(days=days),
+    )
+    audit.record("invite.created", target_type="beta_invite", target_id=invite.pk, actor_id=actor.pk)
+    return invite
+
+
+def cancel_invite(invite: BetaInvite, *, actor: User) -> None:
+    if not invite.is_usable:
+        raise AdminActionRefused("not_open")
+    invite.expires_at = timezone.now()
+    invite.save(update_fields=["expires_at"])
+    audit.record("invite.cancelled", target_type="beta_invite", target_id=invite.pk, actor_id=actor.pk)
+
+
+def set_level(target: User, level: str, reason: str, *, actor: User) -> None:
+    from apps.identity.models import Level
+
+    if level not in Level.values:
+        raise AdminActionRefused("level")
+    _check_target(actor, target)
+    _reason(reason, LEVEL_REASONS)
+    target.level = level
+    target.level_changed_at = timezone.now()
+    target._vg_audited = True  # type: ignore[attr-defined]
+    target.save(update_fields=["level", "level_changed_at"])
+    audit.record(
+        "user.level_set",
+        target_type="user",
+        target_id=target.pk,
+        actor_id=actor.pk,
+        data={"level": level, "reason": reason},
+    )
+
+
+def _end_all_sessions(target: User) -> int:
+    sessions = list(UserSession.objects.filter(user=target))
+    for session in sessions:
+        session.end()
+    return len(sessions)
+
+
+def end_sessions(target: User, *, actor: User) -> int:
+    _check_target(actor, target)
+    count = _end_all_sessions(target)
+    audit.record("user.sessions_ended", target_type="user", target_id=target.pk, actor_id=actor.pk)
+    return count
+
+
+def suspend_account(target: User, reason: str, *, actor: User) -> None:
+    _check_target(actor, target)
+    _reason(reason, SUSPENSION_REASONS)
+    with transaction.atomic():
+        target.is_active = False
+        target._vg_audited = True  # type: ignore[attr-defined]
+        target.save(update_fields=["is_active"])
+        _end_all_sessions(target)
+        audit.record(
+            "user.suspended",
+            target_type="user",
+            target_id=target.pk,
+            actor_id=actor.pk,
+            data={"reason": reason},
+        )
+
+
+def reactivate_account(target: User, *, actor: User) -> None:
+    _check_target(actor, target)
+    if target.anonymized_at is not None:
+        raise AdminActionRefused("deleted")
+    target.is_active = True
+    target._vg_audited = True  # type: ignore[attr-defined]
+    target.save(update_fields=["is_active"])
+    audit.record("user.reactivated", target_type="user", target_id=target.pk, actor_id=actor.pk)
+
+
+def admin_delete_account(target: User, reason: str, *, actor: User) -> None:
+    """An administrator deletes (anonymizes) someone else's account. Roles must be removed first."""
+    _check_target(actor, target)
+    if is_privileged(target):
+        raise AdminActionRefused("has_role")
+    _anonymize(target, actor_id=actor.pk, reason=_reason(reason, DELETION_REASONS))
+
+
+def grant_role(target: User, role: str, *, actor: User) -> None:
+    from django.contrib.auth.models import Group
+
+    if role not in ROLE_GROUPS:
+        raise AdminActionRefused("role")
+    if target.anonymized_at is not None or not target.is_active:
+        raise AdminActionRefused("inactive")
+    target.groups.add(Group.objects.get(name=role))  # audited by the m2m signal
+
+
+def revoke_role(target: User, role: str, *, actor: User) -> None:
+    from django.contrib.auth.models import Group
+
+    if role not in ROLE_GROUPS:
+        raise AdminActionRefused("role")
+    if target.is_superuser and not actor.is_superuser:
+        raise AdminActionRefused("super_admin")
+    target.groups.remove(Group.objects.get(name=role))  # audited by the m2m signal
+
+
+def set_super_admin(target: User, enabled: bool, *, actor: User) -> None:
+    """Only a super admin; at most MAX_SUPER_ADMINS; never removes the last one (D-071)."""
+    from apps.identity.roles import MAX_SUPER_ADMINS
+
+    if not actor.is_superuser:
+        raise AdminActionRefused("super_admin")
+    current = User.objects.filter(is_superuser=True, is_active=True)
+    if enabled:
+        if target.is_superuser:
+            return
+        if target.anonymized_at is not None or not target.is_active:
+            raise AdminActionRefused("inactive")
+        if current.count() >= MAX_SUPER_ADMINS:
+            raise AdminActionRefused("limit")
+    else:
+        if not target.is_superuser:
+            return
+        if not current.exclude(pk=target.pk).exists():
+            raise AdminActionRefused("last_super_admin")
+    target.is_superuser = enabled
+    target.is_staff = enabled
+    target._vg_audited = True  # type: ignore[attr-defined]
+    target.save(update_fields=["is_superuser", "is_staff"])
+    audit.record(
+        "user.super_admin_granted" if enabled else "user.super_admin_revoked",
+        target_type="user",
+        target_id=target.pk,
+        actor_id=actor.pk,
+    )

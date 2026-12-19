@@ -95,6 +95,7 @@ class BetaInvite(models.Model):
     """Closed beta: anyone can browse, signing up needs an invite for this e-mail (D-066)."""
 
     email = models.EmailField(max_length=254)
+    language = models.CharField(max_length=10, default="en")  # language of the signup link
     code = models.CharField(max_length=64, unique=True, default=_new_invite_code, editable=False)
     invited_by = models.ForeignKey(
         User, null=True, blank=True, on_delete=models.SET_NULL, related_name="+", editable=False

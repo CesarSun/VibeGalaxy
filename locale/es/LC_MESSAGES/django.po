@@ -18,17 +18,63 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
+#: apps/identity/backoffice_views.py
+#, python-format
+msgid "%(count)s entries deleted. A new entry records this."
+msgstr "%(count)s registros eliminados. Un nuevo registro lo anota."
+
+#: apps/identity/backoffice_views.py
+#, python-format
+msgid "%(count)s session(s) ended."
+msgstr "%(count)s sesión(es) cerrada(s)."
+
+#: apps/identity/templates/backoffice/invites.html
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s día"
+msgstr[1] "%(days)s días"
+msgstr[2] "%(days)s días"
+
 #: apps/core/templates/core/hello.html
 msgid "A catalog of independent digital creations: apps, spreadsheets, games and books."
 msgstr "Un catálogo de creaciones digitales independientes: apps, hojas de cálculo, juegos y libros."
 
-#: apps/identity/templates/allauth/layouts/base.html
+#: apps/identity/templates/backoffice/team.html
+msgid "Above every rule, including the activity log. Only a super admin can add or remove another."
+msgstr ""
+"Por encima de todas las reglas, incluido el registro de acciones. Solo un superadministrador "
+"puede añadir o quitar a otro."
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Access"
+msgstr "Acceso"
+
+#: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/backoffice/accounts.html
+#: apps/identity/templates/backoffice/team.html
 msgid "Account"
 msgstr "Cuenta"
 
 #: apps/identity/templates/identity/deleted.html
 msgid "Account deleted"
 msgstr "Cuenta eliminada"
+
+#: apps/identity/backoffice_views.py
+msgid "Account deleted (anonymized)."
+msgstr "Cuenta eliminada (anonimizada)."
+
+#: apps/identity/backoffice_views.py
+msgid "Account reactivated."
+msgstr "Cuenta reactivada."
+
+#: apps/identity/backoffice_views.py
+msgid "Account suspended and signed out everywhere."
+msgstr "Cuenta suspendida y desconectada de todos los dispositivos."
+
+#: apps/identity/roles.py apps/identity/templates/backoffice/accounts.html
+#: apps/identity/templates/backoffice/audit.html
+msgid "Accounts"
+msgstr "Cuentas"
 
 #: apps/identity/templates/identity/delete.html
 msgid ""
@@ -38,9 +84,107 @@ msgstr ""
 "Las cuentas con funciones de administración no se pueden eliminar aquí. Pide a un "
 "superadministrador que quite tus funciones primero."
 
+#: apps/identity/templates/backoffice/_audit_rows.html
+msgid "Action"
+msgstr "Acción"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "Active accounts"
+msgstr "Cuentas activas"
+
+#: apps/identity/roles.py apps/identity/templates/backoffice/audit.html
+msgid "Activity log"
+msgstr "Registro de acciones"
+
+#: apps/core/templates/backoffice/base.html apps/identity/templates/allauth/layouts/base.html
+msgid "Administration"
+msgstr "Administración"
+
+#: apps/identity/backoffice_views.py
+msgid "Administrator"
+msgstr "Administrador"
+
+#: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/invites.html
+msgid "All"
+msgstr "Todas"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Any time"
+msgstr "Cualquier fecha"
+
+#: apps/core/templates/backoffice/base.html
+msgid "Arrives with its feature"
+msgstr "Llega junto con la funcionalidad"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Arrives with the catalog."
+msgstr "Llega con el catálogo."
+
+#: apps/identity/templates/backoffice/_audit_rows.html
+msgid "By"
+msgstr "Por"
+
+#: apps/identity/templates/backoffice/invites.html
+msgid "Cancel invite"
+msgstr "Cancelar invitación"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Change level"
+msgstr "Cambiar nivel"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Changes to this log"
+msgstr "Cambios en este registro"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Choose an account on the left to see its details."
+msgstr "Elige una cuenta a la izquierda para ver los detalles."
+
+#: apps/claims/apps.py
+msgid "Claims"
+msgstr "Reclamaciones"
+
+#: apps/collections/apps.py
+msgid "Collections"
+msgstr "Colecciones"
+
+#: apps/identity/backoffice_views.py
+msgid "Collections and highlights."
+msgstr "Colecciones y destacados."
+
+#: apps/identity/templates/backoffice/invites.html
+msgid "Create invite"
+msgstr "Crear invitación"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Creations and activity"
+msgstr "Creaciones y actividad"
+
+#: apps/identity/backoffice_views.py
+msgid "Curator"
+msgstr "Curador"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Delete account"
+msgstr "Eliminar cuenta"
+
 #: apps/identity/templates/identity/account.html apps/identity/templates/identity/delete.html
 msgid "Delete my account"
 msgstr "Eliminar mi cuenta"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Delete selected entries"
+msgstr "Eliminar registros seleccionados"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Deleting erases e-mail, sign-in methods and sessions; published creations stay as community pages."
+msgstr ""
+"Eliminar borra el correo, los métodos de acceso y las sesiones; las creaciones publicadas siguen "
+"como páginas comunitarias."
+
+#: apps/identity/templates/backoffice/_audit_rows.html
+msgid "Details"
+msgstr "Detalles"
 
 #: apps/identity/templates/identity/export.html
 msgid "Download"
@@ -50,9 +194,69 @@ msgstr "Descargar"
 msgid "Download my data"
 msgstr "Descargar mis datos"
 
+#: apps/identity/templates/backoffice/accounts.html
+msgid "E-mail"
+msgstr "Correo"
+
 #: apps/identity/templates/allauth/layouts/base.html
 msgid "E-mail addresses"
 msgstr "Direcciones de correo"
+
+#: apps/identity/templates/backoffice/invites.html
+msgid "E-mail of the person"
+msgstr "Correo de la persona"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "E-mail or #number"
+msgstr "Correo o nº"
+
+#: apps/identity/templates/backoffice/team.html
+msgid "E-mail or #number of an existing account"
+msgstr "Correo o nº de una cuenta existente"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "End all sessions"
+msgstr "Cerrar todas las sesiones"
+
+#: apps/identity/backoffice_views.py
+msgid "Enter a valid e-mail address."
+msgstr "Escribe un correo válido."
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Everything"
+msgstr "Todo"
+
+#: apps/identity/backoffice_views.py
+msgid "Everything, except changing the activity log."
+msgstr "Todo, excepto cambiar el registro de acciones."
+
+#: apps/identity/templates/backoffice/invites.html
+msgid "Expired or cancelled"
+msgstr "Vencidas o canceladas"
+
+#: apps/core/templates/backoffice/base.html
+msgid "Explore"
+msgstr "Explorar"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Filter"
+msgstr "Filtrar"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "Find an account"
+msgstr "Buscar una cuenta"
+
+#: apps/identity/templates/backoffice/team.html
+msgid "Give a role"
+msgstr "Dar una función"
+
+#: apps/identity/templates/backoffice/team.html
+msgid "Give role"
+msgstr "Dar función"
+
+#: apps/identity/backoffice_views.py
+msgid "Good track record"
+msgstr "Buen historial"
 
 #: apps/core/templates/core/hello.html
 msgid "Hello from VibeGalaxy"
@@ -68,21 +272,249 @@ msgstr ""
 "Aquí está tu código para entrar en VibeGalaxy. Escríbelo en la página de inicio de sesión que "
 "tienes abierta:"
 
+#: apps/identity/templates/backoffice/accounts.html
+msgid "History of this account"
+msgstr "Historial de esta cuenta"
+
+#: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/audit.html
+msgid "I confirm"
+msgstr "Confirmo"
+
+#: apps/identity/templates/backoffice/team.html
+msgid "I confirm (needed for super admin)"
+msgstr "Confirmo (necesario para superadministrador)"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "I confirm. This cannot be undone."
+msgstr "Confirmo. No se puede deshacer."
+
 #: apps/identity/templates/identity/delete.html
 msgid "I understand, delete my account"
 msgstr "Entiendo, eliminar mi cuenta"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Interface language"
+msgstr "Idioma de la interfaz"
+
+#: apps/identity/backoffice_views.py
+msgid "Invite cancelled."
+msgstr "Invitación cancelada."
+
+#: apps/identity/backoffice_views.py
+msgid "Invite created. Copy the link and send it to the person."
+msgstr "Invitación creada. Copia el enlace y envíalo a la persona."
+
+#: apps/identity/roles.py apps/identity/templates/backoffice/audit.html
+#: apps/identity/templates/backoffice/invites.html
+msgid "Invites"
+msgstr "Invitaciones"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "Invites used"
+msgstr "Invitaciones usadas"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Joined"
+msgstr "Se unió el"
 
 #: apps/core/templates/core/hello.html
 msgid "Language"
 msgstr "Idioma"
 
-#: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/identity/account.html
+#: apps/identity/templates/backoffice/invites.html
+msgid "Language of the signup page"
+msgstr "Idioma de la página de registro"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Last 24 hours"
+msgstr "Últimas 24 horas"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Last 30 days"
+msgstr "Últimos 30 días"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Last 7 days"
+msgstr "Últimos 7 días"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Last sign-in"
+msgstr "Último acceso"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "Latest actions"
+msgstr "Últimas acciones"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Level"
+msgstr "Nivel"
+
+#: apps/identity/backoffice_views.py
+msgid "Level changed."
+msgstr "Nivel cambiado."
+
+#: apps/core/templates/backoffice/base.html
+msgid "Main"
+msgstr "Principal"
+
+#: apps/identity/backoffice_views.py
+msgid "Manual review"
+msgstr "Revisión manual"
+
+#: apps/moderation/apps.py
+msgid "Moderation queue"
+msgstr "Cola de moderación"
+
+#: apps/identity/backoffice_views.py
+msgid "Moderation queue, hide or remove content, suspend accounts, set levels."
+msgstr "Cola de moderación, ocultar o quitar contenido, suspender cuentas, cambiar niveles."
+
+#: apps/identity/backoffice_views.py
+msgid "Moderator"
+msgstr "Moderador"
+
+#: apps/core/templates/backoffice/base.html apps/identity/templates/allauth/layouts/base.html
+#: apps/identity/templates/identity/account.html
 msgid "My account"
 msgstr "Mi cuenta"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "New"
+msgstr "Nuevas"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "New accounts (7 days)"
+msgstr "Cuentas nuevas (7 días)"
+
+#: apps/identity/templates/backoffice/invites.html apps/identity/templates/backoffice/overview.html
+msgid "New invite"
+msgstr "Nueva invitación"
+
+#: apps/identity/backoffice_views.py
+msgid "No account found with this e-mail or number."
+msgstr "Ninguna cuenta con ese correo o número."
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "No accounts found."
+msgstr "No se encontraron cuentas."
+
+#: apps/identity/templates/backoffice/invites.html
+msgid "No invites here."
+msgstr "No hay invitaciones aquí."
+
+#: apps/identity/templates/backoffice/team.html
+msgid "Nobody yet."
+msgstr "Nadie todavía."
+
+#: apps/identity/templates/backoffice/_audit_rows.html
+msgid "Nothing recorded yet."
+msgstr "Nada registrado todavía."
+
+#: apps/identity/backoffice_views.py
+msgid "Offensive or abusive behavior"
+msgstr "Comportamiento ofensivo o abusivo"
+
+#: apps/identity/backoffice_views.py
+msgid "Only a super admin can do this to a super admin."
+msgstr "Solo un superadministrador puede hacer esto a otro superadministrador."
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Only super admins see this. Deleting entries leaves a new entry saying which ones were deleted."
+msgstr ""
+"Solo los superadministradores ven esto. Eliminar registros deja un registro nuevo indicando "
+"cuáles se eliminaron."
+
+#: apps/identity/templates/backoffice/invites.html
+msgid "Open"
+msgstr "Abiertas"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "Open invites"
+msgstr "Invitaciones abiertas"
+
+#: apps/identity/backoffice_views.py
+msgid "Other reason under the code of conduct"
+msgstr "Otro motivo de las normas de conducta"
+
+#: apps/identity/roles.py apps/identity/templates/backoffice/overview.html
+msgid "Overview"
+msgstr "Resumen"
 
 #: apps/identity/templates/allauth/layouts/base.html
 msgid "Password"
 msgstr "Contraseña"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "People with a role"
+msgstr "Personas con función"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Period"
+msgstr "Período"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Reactivate account"
+msgstr "Reactivar cuenta"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Reason"
+msgstr "Motivo"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Reason…"
+msgstr "Motivo…"
+
+#: apps/identity/templates/backoffice/team.html
+msgid "Remove"
+msgstr "Quitar"
+
+#: apps/identity/templates/backoffice/team.html
+msgid "Remove role"
+msgstr "Quitar función"
+
+#: apps/identity/templates/backoffice/team.html
+msgid "Role"
+msgstr "Función"
+
+#: apps/identity/backoffice_views.py
+msgid "Role given."
+msgstr "Función asignada."
+
+#: apps/identity/backoffice_views.py
+msgid "Role removed."
+msgstr "Función quitada."
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Roles"
+msgstr "Funciones"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Roles and access"
+msgstr "Funciones y acceso"
+
+#: apps/identity/backoffice_views.py
+msgid "Scam, malware or dangerous link"
+msgstr "Estafa, virus o enlace peligroso"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Search"
+msgstr "Buscar"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Search accounts"
+msgstr "Buscar cuentas"
+
+#: apps/identity/templates/backoffice/_audit_rows.html
+msgid "Select"
+msgstr "Seleccionar"
+
+#: apps/identity/templates/backoffice/invites.html
+msgid ""
+"Sending by e-mail arrives with the e-mail service (E-F3.5). For now, copy the link and send it "
+"yourself."
+msgstr ""
+"El envío por correo llega con el servicio de correo (E-F3.5). Por ahora, copia el enlace y "
+"envíalo tú."
 
 #: apps/identity/templates/allauth/layouts/base.html
 msgid "Sessions"
@@ -91,6 +523,10 @@ msgstr "Sesiones"
 #: apps/identity/templates/identity/account.html
 msgid "Set it up now"
 msgstr "Configurar ahora"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "Shortcuts"
+msgstr "Atajos"
 
 #: apps/identity/templates/allauth/layouts/base.html
 msgid "Sign in"
@@ -109,6 +545,51 @@ msgstr "Crear cuenta"
 msgid "Signed in as %(email)s."
 msgstr "Sesión iniciada como %(email)s."
 
+#: apps/identity/templates/backoffice/invites.html
+msgid "Signup link"
+msgstr "Enlace de registro"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Situation"
+msgstr "Situación"
+
+#: apps/identity/backoffice_views.py
+msgid "Spam or misleading promotion"
+msgstr "Spam o publicidad engañosa"
+
+#: apps/identity/templates/backoffice/team.html
+msgid "Super admin"
+msgstr "Superadministrador"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Suspend account"
+msgstr "Suspender cuenta"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Suspended"
+msgstr "Suspendidas"
+
+#: apps/identity/backoffice_views.py
+msgid "Suspicious activity"
+msgstr "Actividad sospechosa"
+
+#: apps/identity/templates/backoffice/_audit_rows.html
+msgid "Target"
+msgstr "Objetivo"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Target number"
+msgstr "Nº del objetivo"
+
+#: apps/identity/roles.py apps/identity/templates/backoffice/accounts.html
+#: apps/identity/templates/backoffice/overview.html apps/identity/templates/backoffice/team.html
+msgid "Team and roles"
+msgstr "Equipo y funciones"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "Technical admin (Django)"
+msgstr "Admin técnico (Django)"
+
 #: apps/identity/templates/account/email/base_message.txt
 msgid "The VibeGalaxy team"
 msgstr "El equipo de VibeGalaxy"
@@ -117,9 +598,49 @@ msgstr "El equipo de VibeGalaxy"
 msgid "The code works once and expires in 10 minutes."
 msgstr "El código sirve una sola vez y caduca en 10 minutos."
 
+#: apps/identity/backoffice_views.py
+msgid "The person asked for it"
+msgstr "La persona lo pidió"
+
+#: apps/identity/backoffice_views.py
+msgid "There can be at most two super admins."
+msgstr "Puede haber como máximo dos superadministradores."
+
+#: apps/identity/backoffice_views.py
+msgid "There must always be at least one super admin."
+msgstr "Siempre debe haber al menos un superadministrador."
+
+#: apps/identity/backoffice_views.py
+msgid "This account has a role. Remove its roles first (Team and roles)."
+msgstr "Esta cuenta tiene una función. Quita sus funciones primero (Equipo y funciones)."
+
+#: apps/identity/backoffice_views.py
+msgid "This account is suspended or deleted."
+msgstr "Esta cuenta está suspendida o eliminada."
+
+#: apps/identity/backoffice_views.py
+msgid "This account was deleted and cannot be reactivated."
+msgstr "Esta cuenta fue eliminada y no se puede reactivar."
+
+#: apps/identity/backoffice_views.py
+msgid "This action is not allowed."
+msgstr "Esta acción no está permitida."
+
 #: apps/identity/templates/identity/delete.html
 msgid "This cannot be undone. Download your data first if you want a copy."
 msgstr "No se puede deshacer. Descarga tus datos antes si quieres una copia."
+
+#: apps/identity/backoffice_views.py
+msgid "This e-mail already has an account."
+msgstr "Este correo ya tiene cuenta."
+
+#: apps/identity/backoffice_views.py
+msgid "This e-mail already has an open invite."
+msgstr "Este correo ya tiene una invitación abierta."
+
+#: apps/identity/backoffice_views.py
+msgid "This invite is no longer open."
+msgstr "Esta invitación ya no está abierta."
 
 #: apps/core/templates/core/hello.html
 #, python-format
@@ -129,7 +650,7 @@ msgstr[0] "Esta página de prueba muestra %(counter)s creación."
 msgstr[1] "Esta página de prueba muestra %(counter)s creaciones."
 msgstr[2] "Esta página de prueba muestra %(counter)s creaciones."
 
-#: apps/identity/views.py
+#: apps/identity/backoffice_views.py apps/identity/views.py
 msgid "Tick the box to confirm."
 msgstr "Marca la casilla para confirmar."
 
@@ -141,6 +662,14 @@ msgstr "Verificación en dos pasos"
 msgid "Use the e-mail address that received the invite."
 msgstr "Usa la dirección de correo que recibió la invitación."
 
+#: apps/identity/templates/backoffice/invites.html
+msgid "Used"
+msgstr "Usadas"
+
+#: apps/identity/templates/backoffice/invites.html
+msgid "Valid for"
+msgstr "Validez"
+
 #: apps/identity/templates/account/email/login_code_message.txt
 msgid ""
 "VibeGalaxy never asks for this code by phone, chat or another e-mail. If you did not try to sign "
@@ -149,11 +678,27 @@ msgstr ""
 "VibeGalaxy nunca pide este código por teléfono, chat u otro correo. Si no intentaste iniciar "
 "sesión, ignora este mensaje: tu cuenta sigue segura."
 
+#: apps/identity/templates/backoffice/_audit_rows.html
+msgid "When"
+msgstr "Cuándo"
+
+#: apps/identity/templates/backoffice/audit.html
+msgid "Who did what and when. Entries hold only numbers and codes, never personal data."
+msgstr "Quién hizo qué y cuándo. Los registros guardan solo números y códigos, nunca datos personales."
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "With a role"
+msgstr "Con función"
+
 #: apps/identity/templates/identity/delete.html
 msgid "You are the only super admin. Make another account super admin before deleting yours."
 msgstr ""
 "Eres el único superadministrador. Convierte otra cuenta en superadministradora antes de eliminar "
 "la tuya."
+
+#: apps/identity/backoffice_views.py
+msgid "You cannot do this to your own account."
+msgstr "No puedes hacer esto con tu propia cuenta."
 
 #: apps/identity/templates/identity/export.html
 msgid ""
@@ -190,4 +735,65 @@ msgstr "Tu función requiere verificación en dos pasos."
 #: apps/identity/middleware.py
 msgid "Your role requires two-factor authentication. Set it up to continue."
 msgstr "Tu función requiere verificación en dos pasos. Configúrala para continuar."
+
+#: apps/identity/templates/backoffice/_audit_rows.html
+msgid "account"
+msgstr "cuenta"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "active"
+msgstr "activa"
+
+#: apps/identity/templates/backoffice/team.html
+msgid "at most 2"
+msgstr "máximo 2"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "backup tool"
+msgstr "herramienta de respaldo"
+
+#: apps/identity/templates/backoffice/invites.html
+#, python-format
+msgid "created %(created)s · expires %(expires)s"
+msgstr "creada el %(created)s · vence el %(expires)s"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "joined"
+msgstr "se unió el"
+
+#: apps/core/templates/backoffice/base.html
+msgid "later"
+msgstr "después"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "none"
+msgstr "ninguna"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "not verified"
+msgstr "no verificado"
+
+#: apps/identity/templates/backoffice/overview.html
+msgid "see all"
+msgstr "ver todo"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "super admin"
+msgstr "superadministrador"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "suspended"
+msgstr "suspendida"
+
+#: apps/identity/templates/backoffice/_audit_rows.html
+msgid "system"
+msgstr "sistema"
+
+#: apps/identity/templates/backoffice/invites.html
+msgid "used on"
+msgstr "usada el"
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "verified"
+msgstr "verificado"
 

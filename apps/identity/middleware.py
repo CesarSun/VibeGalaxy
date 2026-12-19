@@ -8,6 +8,7 @@ Only privileged paths are inspected, so public pages never touch the session (ca
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from urllib.parse import urlencode
 
@@ -21,6 +22,8 @@ from django.utils.translation import gettext as _
 from apps.identity import services
 
 PRIVILEGED_PREFIXES = ("/admin/",)
+# Administration area under the language prefix: /<lang>/manage/...
+PRIVILEGED_AREA = re.compile(r"^/[a-z]{2}(?:-[a-z]{2})?/manage/")
 _ALLOWED_ADMIN_PATHS = ("/admin/login/", "/admin/logout/")
 
 
@@ -32,7 +35,8 @@ class PrivilegedMfaMiddleware:
         path = request.path
         if not settings.MFA_ENABLED:  # local development only; prod requires MFA (settings)
             return self.get_response(request)
-        if path.startswith(PRIVILEGED_PREFIXES) and not path.startswith(_ALLOWED_ADMIN_PATHS):
+        privileged = path.startswith(PRIVILEGED_PREFIXES) or PRIVILEGED_AREA.match(path)
+        if privileged and not path.startswith(_ALLOWED_ADMIN_PATHS):
             redirect = self._check(request)
             if redirect is not None:
                 return redirect

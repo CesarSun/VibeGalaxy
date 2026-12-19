@@ -1,0 +1,37 @@
+{% extends "backoffice/base.html" %}
+{% load i18n backoffice %}
+{% block title %}{% translate "Activity log" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Activity log" %}</h1>
+<p class="muted">{% translate "Who did what and when. Entries hold only numbers and codes, never personal data." %}</p>
+<nav class="chips">
+  <a href="?group=all&period={{ period }}"{% if group == "all" %} class="on"{% endif %}>{% translate "Everything" %}</a>
+  <a href="?group=accounts&period={{ period }}"{% if group == "accounts" %} class="on"{% endif %}>{% translate "Accounts" %}</a>
+  <a href="?group=roles&period={{ period }}"{% if group == "roles" %} class="on"{% endif %}>{% translate "Roles and access" %}</a>
+  <a href="?group=invites&period={{ period }}"{% if group == "invites" %} class="on"{% endif %}>{% translate "Invites" %}</a>
+  <a href="?group=log&period={{ period }}"{% if group == "log" %} class="on"{% endif %}>{% translate "Changes to this log" %}</a>
+</nav>
+<form method="get" class="inline" style="margin-bottom:12px">
+  <input type="hidden" name="group" value="{{ group }}">
+  <select name="period" aria-label="{% translate "Period" %}">
+    <option value="all"{% if period == "all" %} selected{% endif %}>{% translate "Any time" %}</option>
+    <option value="day"{% if period == "day" %} selected{% endif %}>{% translate "Last 24 hours" %}</option>
+    <option value="week"{% if period == "week" %} selected{% endif %}>{% translate "Last 7 days" %}</option>
+    <option value="month"{% if period == "month" %} selected{% endif %}>{% translate "Last 30 days" %}</option>
+  </select>
+  <input name="target" value="{{ target }}" placeholder="{% translate "Target number" %}" aria-label="{% translate "Target number" %}">
+  <button class="ghost" type="submit">{% translate "Filter" %}</button>
+</form>
+{% can "edit_audit" as edit_ok %}
+{% if edit_ok %}<form method="post">{% csrf_token %}<input type="hidden" name="querystring" value="{{ querystring }}">{% endif %}
+{% include "backoffice/_audit_rows.html" with selectable=edit_ok %}
+{% if page.has_other_pages %}<p class="muted">{% if page.has_previous %}<a href="?{{ querystring }}&page={{ page.previous_page_number }}">‹</a>{% endif %} {{ page.number }} / {{ page.paginator.num_pages }} {% if page.has_next %}<a href="?{{ querystring }}&page={{ page.next_page_number }}">›</a>{% endif %}</p>{% endif %}
+{% if edit_ok %}
+<div class="panel danger-zone">
+  <p>{% translate "Only super admins see this. Deleting entries leaves a new entry saying which ones were deleted." %}</p>
+  <label><input type="checkbox" name="confirm" value="yes" required> {% translate "I confirm" %}</label>
+  <button class="danger" type="submit">{% translate "Delete selected entries" %}</button>
+</div>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% load i18n %}
+{% if rows %}
+<table>
+  <thead><tr>{% if selectable %}<th></th>{% endif %}<th>{% translate "When" %}</th><th>{% translate "Action" %}</th><th>{% translate "Target" %}</th><th>{% translate "Details" %}</th><th>{% translate "By" %}</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      {% if selectable %}<td><input type="checkbox" name="entry" value="{{ row.entry.pk }}" aria-label="{% translate "Select" %}"></td>{% endif %}
+      <td class="muted">{{ row.entry.created_at|date:"d/m/Y H:i" }}</td>
+      <td><code>{{ row.entry.action }}</code></td>
+      <td>{% if row.entry.target_type == "user" %}<a href="{% url 'backoffice:account' row.entry.target_id %}">{% translate "account" %} #{{ row.entry.target_id }}</a>{% else %}{{ row.entry.target_type }} #{{ row.entry.target_id }}{% endif %}</td>
+      <td class="muted">{% for key, value in row.entry.data.items %}{{ key }}: {{ value }}{% if not forloop.last %} · {% endif %}{% endfor %}</td>
+      <td>{% if row.actor %}{{ row.actor }}{% elif row.entry.actor_id %}#{{ row.entry.actor_id }}{% else %}<span class="muted">{% translate "system" %}</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">{% translate "Nothing recorded yet." %}</p>
+{% endif %}

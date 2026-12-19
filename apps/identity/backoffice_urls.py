@@ -1,0 +1,22 @@
+from django.urls import path
+
+from apps.identity import backoffice_views as views
+
+app_name = "backoffice"
+
+urlpatterns = [
+    path("", views.overview, name="overview"),
+    path("invites/", views.invites, name="invites"),
+    path("invites/<int:pk>/cancel/", views.invite_cancel, name="invite_cancel"),
+    path("accounts/", views.accounts, name="accounts"),
+    path("accounts/<int:pk>/", views.accounts, name="account"),
+    path("accounts/<int:pk>/level/", views.account_level, name="account_level"),
+    path("accounts/<int:pk>/suspend/", views.account_suspend, name="account_suspend"),
+    path("accounts/<int:pk>/reactivate/", views.account_reactivate, name="account_reactivate"),
+    path("accounts/<int:pk>/sessions/", views.account_sessions, name="account_sessions"),
+    path("accounts/<int:pk>/delete/", views.account_delete, name="account_delete"),
+    path("team/", views.team, name="team"),
+    path("team/add/", views.team_add, name="team_add"),
+    path("team/<int:pk>/remove/<str:role>/", views.team_remove, name="team_remove"),
+    path("activity/", views.audit_log, name="audit"),
+]

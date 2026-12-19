@@ -1,0 +1,99 @@
+{% extends "backoffice/base.html" %}
+{% load i18n backoffice %}
+{% block title %}{% translate "Accounts" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Accounts" %}</h1>
+<div class="split inbox">
+  <section>
+    <form method="get" class="inline" style="margin-bottom:10px">
+      <input type="search" name="q" value="{{ query }}" placeholder="{% translate "E-mail or #number" %}" aria-label="{% translate "Search accounts" %}" style="flex:1">
+      <input type="hidden" name="show" value="{{ show }}"><button class="ghost" type="submit">{% translate "Search" %}</button>
+    </form>
+    <nav class="chips">
+      <a href="?show=all&q={{ query|urlencode }}"{% if show == "all" %} class="on"{% endif %}>{% translate "All" %}</a>
+      <a href="?show=new&q={{ query|urlencode }}"{% if show == "new" %} class="on"{% endif %}>{% translate "New" %}</a>
+      <a href="?show=team&q={{ query|urlencode }}"{% if show == "team" %} class="on"{% endif %}>{% translate "With a role" %}</a>
+      <a href="?show=suspended&q={{ query|urlencode }}"{% if show == "suspended" %} class="on"{% endif %}>{% translate "Suspended" %}</a>
+    </nav>
+    <div class="list">
+    {% for account in page %}
+      <a class="item{% if selected and selected.pk == account.pk %} on{% endif %}" href="{% url 'backoffice:account' account.pk %}?{{ querystring }}">
+        <strong>#{{ account.pk }} · {{ account.email }}</strong><br>
+        <small>{{ account.get_level_display }} · {% translate "joined" %} {{ account.date_joined|date:"d/m/Y" }}{% if not account.is_active %} · <b>{% translate "suspended" %}</b>{% endif %}{% if account.is_superuser %} · <span class="tag super">{% translate "super admin" %}</span>{% endif %}</small>
+      </a>
+    {% empty %}
+      <p class="muted">{% translate "No accounts found." %}</p>
+    {% endfor %}
+    </div>
+    {% if page.has_other_pages %}<p class="muted">{% if page.has_previous %}<a href="?{{ querystring }}&page={{ page.previous_page_number }}">‹</a>{% endif %} {{ page.number }} / {{ page.paginator.num_pages }} {% if page.has_next %}<a href="?{{ querystring }}&page={{ page.next_page_number }}">›</a>{% endif %}</p>{% endif %}
+  </section>
+  <section>
+  {% if selected %}
+    <div class="panel">
+      <h2 style="margin-top:0">{% translate "Account" %} #{{ selected.pk }}{% if selected.is_superuser %} <span class="tag super">{% translate "super admin" %}</span>{% endif %}</h2>
+      <dl class="facts">
+        <dt>{% translate "E-mail" %}</dt><dd>{{ selected.email }}{% for address in emails %}{% if address.email != selected.email %}<br>{{ address.email }}{% endif %}{% if forloop.first %} {% if address.verified %}<span class="tag">{% translate "verified" %}</span>{% else %}<span class="tag">{% translate "not verified" %}</span>{% endif %}{% endif %}{% endfor %}</dd>
+        <dt>{% translate "Situation" %}</dt><dd>{% if selected.is_active %}{% translate "active" %}{% else %}<b>{% translate "suspended" %}</b>{% endif %}</dd>
+        <dt>{% translate "Level" %}</dt><dd>{{ selected.get_level_display }}{% if selected.level_changed_at %} <small class="muted">({{ selected.level_changed_at|date:"d/m/Y" }})</small>{% endif %}</dd>
+        <dt>{% translate "Roles" %}</dt><dd>{% for role in roles %}<span class="tag">{{ role }}</span> {% empty %}<span class="muted">{% translate "none" %}</span>{% endfor %} · <a href="{% url 'backoffice:team' %}">{% translate "Team and roles" %}</a></dd>
+        <dt>{% translate "Interface language" %}</dt><dd>{{ selected.ui_language }}</dd>
+        <dt>{% translate "Joined" %}</dt><dd>{{ selected.date_joined|date:"d/m/Y H:i" }}</dd>
+        <dt>{% translate "Last sign-in" %}</dt><dd>{{ selected.last_login|date:"d/m/Y H:i"|default:"—" }}</dd>
+        <dt>{% translate "Creations and activity" %}</dt><dd class="muted">{% translate "Arrives with the catalog." %}</dd>
+      </dl>
+    </div>
+
+    {% can "set_level" as level_ok %}{% if level_ok %}
+    <div class="panel">
+      <h2 style="margin-top:0">{% translate "Level" %}</h2>
+      <form method="post" action="{% url 'backoffice:account_level' selected.pk %}" class="inline">{% csrf_token %}
+        <input type="hidden" name="querystring" value="{{ querystring }}">
+        <select name="level" aria-label="{% translate "Level" %}">{% for value, label in levels %}<option value="{{ value }}"{% if value == selected.level %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+        <select name="reason" aria-label="{% translate "Reason" %}" required><option value="">{% translate "Reason…" %}</option>{% for value, label in level_reasons %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select>
+        <button type="submit">{% translate "Change level" %}</button>
+      </form>
+    </div>
+    {% endif %}
+
+    {% can "suspend_accounts" as suspend_ok %}{% if suspend_ok %}
+    <div class="panel danger-zone">
+      <h2 style="margin-top:0">{% translate "Access" %}</h2>
+      <form method="post" action="{% url 'backoffice:account_sessions' selected.pk %}" class="inline">{% csrf_token %}
+        <input type="hidden" name="querystring" value="{{ querystring }}"><button class="ghost" type="submit">{% translate "End all sessions" %}</button>
+      </form>
+      {% if selected.is_active %}
+      <form method="post" action="{% url 'backoffice:account_suspend' selected.pk %}" class="inline" style="margin-top:10px">{% csrf_token %}
+        <input type="hidden" name="querystring" value="{{ querystring }}">
+        <select name="reason" required aria-label="{% translate "Reason" %}"><option value="">{% translate "Reason…" %}</option>{% for value, label in suspension_reasons %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select>
+        <label><input type="checkbox" name="confirm" value="yes" required> {% translate "I confirm" %}</label>
+        <button class="danger" type="submit">{% translate "Suspend account" %}</button>
+      </form>
+      {% else %}
+      <form method="post" action="{% url 'backoffice:account_reactivate' selected.pk %}" class="inline" style="margin-top:10px">{% csrf_token %}
+        <input type="hidden" name="querystring" value="{{ querystring }}"><button type="submit">{% translate "Reactivate account" %}</button>
+      </form>
+      {% endif %}
+      {% can "delete_accounts" as delete_ok %}{% if delete_ok %}
+      <form method="post" action="{% url 'backoffice:account_delete' selected.pk %}" class="inline" style="margin-top:10px">{% csrf_token %}
+        <input type="hidden" name="querystring" value="{{ querystring }}">
+        <select name="reason" required aria-label="{% translate "Reason" %}"><option value="">{% translate "Reason…" %}</option>{% for value, label in deletion_reasons %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select>
+        <label><input type="checkbox" name="confirm" value="yes" required> {% translate "I confirm. This cannot be undone." %}</label>
+        <button class="danger" type="submit">{% translate "Delete account" %}</button>
+      </form>
+      <p class="muted">{% translate "Deleting erases e-mail, sign-in methods and sessions; published creations stay as community pages." %}</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if history is not None %}
+    <div class="panel">
+      <h2 style="margin-top:0">{% translate "History of this account" %}</h2>
+      {% include "backoffice/_audit_rows.html" with rows=history %}
+    </div>
+    {% endif %}
+  {% else %}
+    <p class="muted panel">{% translate "Choose an account on the left to see its details." %}</p>
+  {% endif %}
+  </section>
+</div>
+{% endblock %}

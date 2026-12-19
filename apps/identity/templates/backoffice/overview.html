@@ -1,0 +1,36 @@
+{% extends "backoffice/base.html" %}
+{% load i18n backoffice %}
+{% block title %}{% translate "Overview" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Overview" %}</h1>
+{% can "manage_invites" as invites_ok %}{% can "view_accounts" as accounts_ok %}
+<div class="cards">
+  {% if invites_ok %}
+  <div class="card"><b>{{ stats.open_invites }}</b><span>{% translate "Open invites" %}</span></div>
+  <div class="card"><b>{{ stats.used_invites }}</b><span>{% translate "Invites used" %}</span></div>
+  {% endif %}
+  {% if accounts_ok %}
+  <div class="card"><b>{{ stats.new_accounts }}</b><span>{% translate "New accounts (7 days)" %}</span></div>
+  <div class="card"><b>{{ stats.active_accounts }}</b><span>{% translate "Active accounts" %}</span></div>
+  {% endif %}
+  <div class="card"><b>{{ stats.team }}</b><span>{% translate "People with a role" %}</span></div>
+</div>
+<div class="split">
+  <section>
+    {% can "view_audit" as see_log %}
+    {% if see_log %}
+    <h2>{% translate "Latest actions" %} · <a href="{% url 'backoffice:audit' %}">{% translate "see all" %}</a></h2>
+    {% include "backoffice/_audit_rows.html" with rows=recent %}
+    {% endif %}
+  </section>
+  <section>
+    <h2>{% translate "Shortcuts" %}</h2>
+    <div class="list">
+      {% if invites_ok %}<a class="item" href="{% url 'backoffice:invites' %}">+ {% translate "New invite" %}</a>{% endif %}
+      {% if accounts_ok %}<a class="item" href="{% url 'backoffice:accounts' %}">{% translate "Find an account" %}</a>{% endif %}
+      <a class="item" href="{% url 'backoffice:team' %}">{% translate "Team and roles" %}</a>
+      {% if user.is_superuser %}<a class="item" href="{% url 'admin:index' %}">{% translate "Technical admin (Django)" %} <small>{% translate "backup tool" %}</small></a>{% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

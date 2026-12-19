@@ -73,6 +73,8 @@ Riscos (F2): escolha por gosto sem conteúdo real; protótipo mais bonito que o 
 
 | E-F3.3 | Identidade e acesso | allauth (link mágico, OAuth, passkey/senha), MFA staff, papéis, níveis, exportação/exclusão, auditoria | RF-ID-01…06, RF-MOD-06 | Unidade, integração, E2E; revisão de segurança | Feature flag |
 | E-F3.5 | Serviços de base | Worker com fila em Postgres (Procrastinate), envio de e-mail, armazenamento S3-compatível, feature flags, motor genérico de moderação (casos com alvo tipo+id) | Job de teste executa; e-mail de teste nos 3 idiomas; flag liga/desliga rota; caso de moderação genérico criado e decidido | Integração | Flags |
+> **E-F3.6 pronto localmente (2026-12-19, D-075), parte sem catálogo:** área em `/<idioma>/manage/` com visual simples: visão geral, convites (link por idioma, cancelar), contas (busca, ficha, nível com motivo, suspender/reativar, encerrar sessões, excluir), equipe e papéis (super administrador máx. 2, nunca zero), registro de ações (filtros; apagar só super administrador, com rastro). Capacidades por papel em `apps/identity/roles.py`; menu em `apps/core/backoffice.py` (seções futuras tracejadas). Ações rápidas no conteúdo, janela de remoção e página de aviso entram com o catálogo (F4). 107 testes.
+
 | E-F3.6 | Área de administração (D-074) | Aba só para contas com papel: convites, contas e papéis; depois cresce com cada funcionalidade; ações rápidas no conteúdo | Telas em blocos aprovadas antes do código; testes de permissão; toda ação registrada na auditoria | Unidade, integração, permissões | Flag |
 | E-F3.4 | Design system em código | Tokens, componentes base, temas, estados, capas geradas | Conferência contra COMP-nn; axe sem violações | Visual + a11y | Versão anterior dos componentes |
 

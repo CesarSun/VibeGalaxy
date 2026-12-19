@@ -1,0 +1,40 @@
+{% load i18n static seo backoffice %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE|bcp47 }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block title %}{% endblock %} · {% translate "Administration" %} · VibeGalaxy</title>
+<link rel="stylesheet" href="{% static 'core/backoffice.css' %}">
+</head>
+<body>
+{% comment %}Internal area (D-074/D-075). Simple neutral look until the design system is in code (E-F3.4).{% endcomment %}
+{% backoffice_pending as pending %}
+<header class="bo-top">
+  <a class="bo-logo" href="{% url 'core:hello' %}">VibeGalaxy</a>
+  <nav class="bo-tabs" aria-label="{% translate "Main" %}">
+    <a href="{% url 'core:hello' %}">{% translate "Explore" %}</a>
+    <a class="on" href="{% url 'backoffice:overview' %}" aria-current="page">{% translate "Administration" %}{% if pending %}<span class="bo-badge">{{ pending }}</span>{% endif %}</a>
+  </nav>
+  <a class="bo-me" href="{% url 'identity:account' %}">{% translate "My account" %}</a>
+</header>
+<div class="bo-wrap">
+  <nav class="bo-side" aria-label="{% translate "Administration" %}">
+    {% backoffice_sections as sections %}
+    {% for section in sections %}
+      {% if section.url_name %}
+        {% url section.url_name as section_url %}
+        <a href="{{ section_url }}"{% if active == section.key %} class="on" aria-current="page"{% endif %}>{{ section.label }}</a>
+      {% else %}
+        <span class="soon" title="{% translate "Arrives with its feature" %}">{{ section.label }} <small>{% translate "later" %}</small></span>
+      {% endif %}
+    {% endfor %}
+  </nav>
+  <main class="bo-main">
+    {% if messages %}<ul class="bo-msgs" role="status">{% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

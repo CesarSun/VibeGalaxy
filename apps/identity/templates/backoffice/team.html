@@ -1,0 +1,47 @@
+{% extends "backoffice/base.html" %}
+{% load i18n backoffice %}
+{% block title %}{% translate "Team and roles" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Team and roles" %}</h1>
+{% can "manage_roles" as roles_ok %}{% can "manage_super_admins" as super_ok %}
+<section class="panel">
+  <h2 style="margin-top:0">{% translate "Super admin" %} <span class="tag super">{% translate "at most 2" %}</span></h2>
+  <p class="muted">{% translate "Above every rule, including the activity log. Only a super admin can add or remove another." %}</p>
+  <div class="list">
+  {% for member in super_admins %}
+    <div class="item"><strong>#{{ member.pk }} · {{ member.email }}</strong>
+      {% if super_ok %}<form method="post" action="{% url 'backoffice:team_remove' member.pk 'super_admin' %}" class="inline" style="float:right">{% csrf_token %}<button class="ghost" type="submit">{% translate "Remove" %}</button></form>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% for group in groups %}
+<section class="panel">
+  <h2 style="margin-top:0">{{ group.label }}</h2>
+  <p class="muted">{{ group.help }}</p>
+  <div class="list">
+  {% for member in group.members %}
+    <div class="item"><strong>#{{ member.pk }} · {{ member.email }}</strong>
+      {% if roles_ok %}<form method="post" action="{% url 'backoffice:team_remove' member.pk group.key %}" class="inline" style="float:right">{% csrf_token %}<button class="ghost" type="submit">{% translate "Remove role" %}</button></form>{% endif %}
+    </div>
+  {% empty %}
+    <p class="muted">{% translate "Nobody yet." %}</p>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% if roles_ok %}
+<section class="panel">
+  <h2 style="margin-top:0">{% translate "Give a role" %}</h2>
+  <form method="post" action="{% url 'backoffice:team_add' %}" class="inline">{% csrf_token %}
+    <input name="account" required placeholder="{% translate "E-mail or #number of an existing account" %}" aria-label="{% translate "Account" %}" style="flex:1;min-width:240px">
+    <select name="role" aria-label="{% translate "Role" %}">
+      {% for group in groups %}<option value="{{ group.key }}">{{ group.label }}</option>{% endfor %}
+      {% if super_ok %}<option value="super_admin">{% translate "Super admin" %}</option>{% endif %}
+    </select>
+    {% if super_ok %}<label><input type="checkbox" name="confirm" value="yes"> {% translate "I confirm (needed for super admin)" %}</label>{% endif %}
+    <button type="submit">{% translate "Give role" %}</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

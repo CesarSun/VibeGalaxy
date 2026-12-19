@@ -18,5 +18,6 @@ urlpatterns += i18n_patterns(
     path("", include("apps.core.urls")),
     path("accounts/", include("apps.identity.urls")),
     path("accounts/", include("allauth.urls")),
+    path("manage/", include("apps.identity.backoffice_urls")),
     prefix_default_language=True,
 )

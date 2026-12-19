@@ -32,7 +32,7 @@ def _remember_access_fields(
 @receiver(post_save, sender=User)
 def _audit_access_fields(sender: type[User], instance: User, created: bool, **kwargs: Any) -> None:
     previous = getattr(instance, "_vg_previous_access", None)
-    if created or not previous:
+    if created or not previous or getattr(instance, "_vg_audited", False):
         return
     changed = sorted(field for field in WATCHED_FIELDS if previous[field] != getattr(instance, field))
     if changed:
