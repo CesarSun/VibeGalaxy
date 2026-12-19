@@ -1,0 +1,9 @@
+{% extends "account/email/base_message.txt" %}
+{% load i18n %}
+{% block content %}{% autoescape off %}{% translate "Here is your code to sign in to VibeGalaxy. Type it on the sign-in page you have open:" %}
+
+{{ code }}
+
+{% translate "The code works once and expires in 10 minutes." %}
+
+{% translate "VibeGalaxy never asks for this code by phone, chat or another e-mail. If you did not try to sign in, ignore this message: your account stays safe." %}{% endautoescape %}{% endblock content %}

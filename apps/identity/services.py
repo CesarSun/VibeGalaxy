@@ -109,14 +109,29 @@ def export_account(user: User) -> dict[str, Any]:
     }
 
 
+def deletion_refusal(user: User) -> str | None:
+    """Why this account cannot delete itself, or None (D-071).
+
+    Role holders must lose their roles first; a super admin may delete itself unless it is
+    the last active one (someone must always be able to administer the site).
+    """
+    if user.is_superuser:
+        others = User.objects.filter(is_superuser=True, is_active=True).exclude(pk=user.pk)
+        return None if others.exists() else "last_super_admin"
+    if is_privileged(user):
+        return "has_role"
+    return None
+
+
 def delete_account(user: User) -> None:
     """Anonymize the account in one transaction (docs/04a-esquema-logico.md §6, D-062).
 
     The row stays (ids referenced elsewhere remain valid) but nothing identifies the person
-    and signing in becomes impossible. Privileged accounts must lose their roles first.
+    and signing in becomes impossible. See `deletion_refusal` for who may not.
     """
-    if is_privileged(user):
-        raise AccountDeletionRefused("remove staff and role access before deleting this account")
+    refusal = deletion_refusal(user)
+    if refusal:
+        raise AccountDeletionRefused(refusal)
     with transaction.atomic():
         account_deleting.send(sender=User, user_id=user.pk)
         for session in UserSession.objects.filter(user=user):
@@ -131,6 +146,8 @@ def delete_account(user: User) -> None:
         user.email = f"deleted-{uuid.uuid4().hex}@deleted.invalid"
         user.set_unusable_password()
         user.is_active = False
+        user.is_staff = False
+        user.is_superuser = False
         user.anonymized_at = timezone.now()
         user.save()
         audit.record("account.deleted", target_type="user", target_id=user.pk, actor_id=user.pk)

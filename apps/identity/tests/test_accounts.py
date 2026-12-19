@@ -228,3 +228,55 @@ def test_staff_reaches_admin_after_signing_in(client: Client, settings: Any) -> 
     make_user("boss@example.test", is_staff=True, is_superuser=True)
     sign_in(client, "boss@example.test")
     assert client.get("/admin/").status_code == 200
+
+
+def test_super_admin_can_self_delete_when_another_exists(client: Client) -> None:
+    make_user("other-boss@example.test", is_staff=True, is_superuser=True)
+    boss = make_user("boss@example.test", is_staff=True, is_superuser=True)
+    sign_in(client, "boss@example.test")
+    reauthenticate(client)
+    client.post(url("identity:delete"), {"confirm": "yes"})
+    boss.refresh_from_db()
+    assert boss.anonymized_at is not None
+    assert not boss.is_superuser
+    assert not boss.is_staff
+
+
+def test_last_super_admin_cannot_self_delete(client: Client) -> None:
+    boss = make_user("boss@example.test", is_staff=True, is_superuser=True)
+    sign_in(client, "boss@example.test")
+    reauthenticate(client)
+    response = client.post(url("identity:delete"), {"confirm": "yes"})
+    boss.refresh_from_db()
+    assert boss.anonymized_at is None
+    assert b"only super admin" in response.content
+
+
+# --- Password recovery and e-mail wording -------------------------------------------------------
+
+
+def test_password_recovery_by_email(client: Client) -> None:
+    make_user()
+    response = client.post(url("account_reset_password"), {"email": "ana@example.test"})
+    assert response.status_code == 302
+    link = re.search(r"https?://\S+/password/reset/key/\S+", str(mail.outbox[-1].body))
+    assert link, mail.outbox[-1].body
+    form_url = client.get(link.group(0)).get("Location") or link.group(0)
+    new_password = "not-a-secret-new-password-77"
+    response = client.post(form_url, {"password1": new_password, "password2": new_password})
+    assert response.status_code == 302
+    client.logout()
+    assert (
+        client.post(url("account_login"), {"login": "ana@example.test", "password": new_password}).status_code
+        == 302
+    )
+
+
+def test_sign_in_code_email_is_clear_and_warns_against_scams(client: Client) -> None:
+    make_user()
+    with translation.override("pt-br"):
+        client.post(url("account_request_login_code", "pt-br"), {"email": "ana@example.test"})
+    message = mail.outbox[-1]
+    assert "VibeGalaxy" in message.subject
+    assert "10 minutos" in str(message.body)
+    assert "nunca pede" in str(message.body)

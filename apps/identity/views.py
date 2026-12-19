@@ -57,7 +57,7 @@ def account_export(request: HttpRequest) -> HttpResponseBase:
 def account_delete(request: HttpRequest) -> HttpResponseBase:
     """RF-ID-06 / D-062: anonymize the account after explicit confirmation."""
     user = _user(request)
-    refused = services.is_privileged(user)
+    refused = services.deletion_refusal(user)
     if request.method == "POST" and not refused:
         if request.POST.get("confirm") != "yes":
             messages.error(request, _("Tick the box to confirm."))

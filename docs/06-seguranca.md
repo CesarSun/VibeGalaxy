@@ -38,7 +38,7 @@ Criticidade: **C** crítica (bloqueia produção) · **A** alta (antes do lança
 | **Identidade** | Autenticação por biblioteca mantida (não caseira); link mágico de uso único com expiração ≤ 15 min; OAuth com `state`/PKCE | C |
 | | Sessão em cookie `HttpOnly; Secure; SameSite=Lax`, rotação no login e em elevação de privilégio, expiração por inatividade, revogação de sessões | C |
 | | Login com alternativa ao link mágico (passkey ou senha + OAuth) e segundo provedor de e-mail configurável — falha do e-mail não pode trancar usuários | A |
-| | **MFA obrigatório** (TOTP/passkey) para admin, moderador e — a partir da V2 — para alterar dados de recebimento; MFA opcional para todos | C |
+| | **MFA obrigatório** (TOTP/passkey; fora do beta fechado, obrigatório antes da abertura pública, D-072) para admin, moderador e — a partir da V2 — para alterar dados de recebimento; MFA opcional para todos | C |
 | | RBAC (usuário, criador, **curador**, moderador, admin) + política central `can(ator, ação, recurso)` testada; verificação **no servidor** em toda ação | C |
 | | Proteção contra enumeração de contas e força bruta (respostas uniformes, limite por IP e por conta) | A |
 | **Catálogo e publicação** | **Isolamento entre criadores**: toda consulta de escrita/leitura privada filtrada por dono; testes de autorização horizontal (criador A não acessa B) | C |

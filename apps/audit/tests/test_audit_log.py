@@ -44,3 +44,47 @@ def test_database_blocks_changes(sql: str) -> None:
     with pytest.raises(Exception, match="append-only"), transaction.atomic(), connection.cursor() as cursor:
         cursor.execute(sql)
     assert AuditLog.objects.count() == 1
+
+
+# --- Super admin exception (D-071) -------------------------------------------------------------
+
+
+def test_super_admin_can_delete_entries_but_it_leaves_a_trace() -> None:
+    services.record("x", target_type="user", target_id=1)
+    entry = AuditLog.objects.get()
+    assert services.super_admin_delete([entry.pk], actor_id=99) == 1
+    trace = AuditLog.objects.get()
+    assert trace.action == "audit.entries_deleted"
+    assert trace.actor_id == 99
+    assert trace.data == {"ids": [entry.pk]}
+
+
+def test_super_admin_can_edit_an_entry_but_it_leaves_a_trace() -> None:
+    services.record("x", target_type="user", target_id=1)
+    entry = AuditLog.objects.get()
+    entry.action = "y"
+    services.super_admin_update(entry, ["action"], actor_id=99)
+    assert AuditLog.objects.get(pk=entry.pk).action == "y"
+    assert AuditLog.objects.filter(action="audit.entry_changed", target_id=str(entry.pk)).exists()
+
+
+def test_override_does_not_leak_outside_the_super_admin_call() -> None:
+    services.record("x", target_type="user", target_id=1)
+    services.super_admin_delete([], actor_id=99)
+    with pytest.raises(AppendOnlyError):
+        AuditLog.objects.first().delete()  # type: ignore[union-attr]
+
+
+def test_only_super_admins_get_edit_and_delete_in_admin() -> None:
+    from types import SimpleNamespace
+
+    from django.contrib import admin
+
+    model_admin = admin.site._registry[AuditLog]
+    staff = SimpleNamespace(user=SimpleNamespace(is_superuser=False))
+    boss = SimpleNamespace(user=SimpleNamespace(is_superuser=True))
+    assert not model_admin.has_change_permission(staff)  # type: ignore[arg-type]
+    assert not model_admin.has_delete_permission(staff)  # type: ignore[arg-type]
+    assert model_admin.has_change_permission(boss)  # type: ignore[arg-type]
+    assert model_admin.has_delete_permission(boss)  # type: ignore[arg-type]
+    assert not model_admin.has_add_permission(boss)  # type: ignore[arg-type]

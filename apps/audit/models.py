@@ -3,10 +3,14 @@
 No foreign keys (rows survive account deletion) and no personal data: only ids, field names
 and reason codes. On PostgreSQL a trigger blocks UPDATE, DELETE and TRUNCATE; the model
 refuses the same operations so the rule also holds in code paths and on SQLite.
+
+Exception (D-071): a super admin may edit or delete entries through `audit.services`, which
+opens an override for that transaction only and always appends an entry saying what changed.
 """
 
 from __future__ import annotations
 
+from contextvars import ContextVar
 from typing import Any, ClassVar
 
 from django.db import models
@@ -14,6 +18,10 @@ from django.db import models
 
 class AppendOnlyError(RuntimeError):
     pass
+
+
+# Set only inside audit.services._override(); never touch it elsewhere.
+OVERRIDE: ContextVar[bool] = ContextVar("audit_override", default=False)
 
 
 class AuditLog(models.Model):
@@ -34,9 +42,11 @@ class AuditLog(models.Model):
         return f"{self.action} {self.target_type}:{self.target_id}"
 
     def save(self, *args: Any, **kwargs: Any) -> None:
-        if not self._state.adding:
+        if not self._state.adding and not OVERRIDE.get():
             raise AppendOnlyError("audit log rows cannot be changed")
         super().save(*args, **kwargs)
 
     def delete(self, *args: Any, **kwargs: Any) -> tuple[int, dict[str, int]]:
-        raise AppendOnlyError("audit log rows cannot be deleted")
+        if not OVERRIDE.get():
+            raise AppendOnlyError("audit log rows cannot be deleted")
+        return super().delete(*args, **kwargs)

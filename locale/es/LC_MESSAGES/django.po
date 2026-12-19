@@ -32,11 +32,11 @@ msgstr "Cuenta eliminada"
 
 #: apps/identity/templates/identity/delete.html
 msgid ""
-"Accounts with staff or team roles cannot be deleted here. Ask another administrator to remove "
-"your roles first."
+"Accounts with administration roles cannot be deleted here. Ask a super admin to remove your roles"
+" first."
 msgstr ""
-"Las cuentas con funciones de equipo no se pueden eliminar aquí. Pide a otro administrador que "
-"quite tus funciones primero."
+"Las cuentas con funciones de administración no se pueden eliminar aquí. Pide a un "
+"superadministrador que quite tus funciones primero."
 
 #: apps/identity/templates/identity/account.html apps/identity/templates/identity/delete.html
 msgid "Delete my account"
@@ -57,6 +57,16 @@ msgstr "Direcciones de correo"
 #: apps/core/templates/core/hello.html
 msgid "Hello from VibeGalaxy"
 msgstr "Hola desde VibeGalaxy"
+
+#: apps/identity/templates/account/email/base_message.txt
+msgid "Hello!"
+msgstr "¡Hola!"
+
+#: apps/identity/templates/account/email/login_code_message.txt
+msgid "Here is your code to sign in to VibeGalaxy. Type it on the sign-in page you have open:"
+msgstr ""
+"Aquí está tu código para entrar en VibeGalaxy. Escríbelo en la página de inicio de sesión que "
+"tienes abierta:"
 
 #: apps/identity/templates/identity/delete.html
 msgid "I understand, delete my account"
@@ -99,6 +109,14 @@ msgstr "Crear cuenta"
 msgid "Signed in as %(email)s."
 msgstr "Sesión iniciada como %(email)s."
 
+#: apps/identity/templates/account/email/base_message.txt
+msgid "The VibeGalaxy team"
+msgstr "El equipo de VibeGalaxy"
+
+#: apps/identity/templates/account/email/login_code_message.txt
+msgid "The code works once and expires in 10 minutes."
+msgstr "El código sirve una sola vez y caduca en 10 minutos."
+
 #: apps/identity/templates/identity/delete.html
 msgid "This cannot be undone. Download your data first if you want a copy."
 msgstr "No se puede deshacer. Descarga tus datos antes si quieres una copia."
@@ -123,6 +141,20 @@ msgstr "Verificación en dos pasos"
 msgid "Use the e-mail address that received the invite."
 msgstr "Usa la dirección de correo que recibió la invitación."
 
+#: apps/identity/templates/account/email/login_code_message.txt
+msgid ""
+"VibeGalaxy never asks for this code by phone, chat or another e-mail. If you did not try to sign "
+"in, ignore this message: your account stays safe."
+msgstr ""
+"VibeGalaxy nunca pide este código por teléfono, chat u otro correo. Si no intentaste iniciar "
+"sesión, ignora este mensaje: tu cuenta sigue segura."
+
+#: apps/identity/templates/identity/delete.html
+msgid "You are the only super admin. Make another account super admin before deleting yours."
+msgstr ""
+"Eres el único superadministrador. Convierte otra cuenta en superadministradora antes de eliminar "
+"la tuya."
+
 #: apps/identity/templates/identity/export.html
 msgid ""
 "You will get a JSON file with everything stored about your account. Passwords and two-factor "
@@ -130,6 +162,10 @@ msgid ""
 msgstr ""
 "Recibirás un archivo JSON con todo lo que guardamos sobre tu cuenta. Nunca se incluyen "
 "contraseñas ni claves de verificación en dos pasos."
+
+#: apps/identity/templates/account/email/login_code_subject.txt
+msgid "Your VibeGalaxy sign-in code"
+msgstr "Tu código para entrar en VibeGalaxy"
 
 #: apps/identity/templates/identity/deleted.html
 msgid "Your account was deleted and you are signed out."

@@ -88,13 +88,12 @@ INSTALLED_APPS = [
     "allauth.usersessions",
 ]
 
-# MFA (TOTP + recovery codes) needs allauth.mfa, which imports `fido2`. It switches on as soon as
-# that package is installed (pending approval); prod refuses to start without it (RF-ID-05).
+# MFA (authenticator app) for role holders is out of the beta and returns before the public
+# launch (D-072). The code is ready: it switches on when allauth.mfa's dependency (`fido2`) is
+# installed after approval.
 MFA_ENABLED = importlib.util.find_spec("fido2") is not None
 if MFA_ENABLED:
     INSTALLED_APPS.append("allauth.mfa")
-elif ENV == "prod":
-    raise ImproperlyConfigured("MFA is mandatory in prod: install the approved allauth[mfa] dependencies")
 
 MIDDLEWARE = [
     "apps.core.request_id.RequestIdMiddleware",

@@ -75,6 +75,10 @@ flowchart TD
 ```
 "C" = complementos; demais telas no núcleo (vitrines e recursos comunitários dentro delas seguem a etapa de cada requisito).
 
+### 2.3 Administração (D-074)
+- Aba **Administração** só para contas com papel; começa com convites, contas e papéis e cresce com cada funcionalidade (fila de moderação, coleções, reivindicações). Telas a desenhar em blocos e aprovar.
+- **Ações rápidas no conteúdo** para quem tem papel, nas próprias páginas do site (ex.: remover com o aviso "isso viola as nossas regras de conduta"), sempre com confirmação e registro na auditoria.
+
 ## 3. Conteúdo das telas principais
 | Tela | Essencial | Não aparece |
 |---|---|---|

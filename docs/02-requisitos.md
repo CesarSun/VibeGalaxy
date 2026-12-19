@@ -11,7 +11,7 @@
 | RF-ID-02 | Perfil de usuário | Nome, avatar, idioma, país (opcional); **toda conta tem perfil público** (o mesmo do criador, D-057), que mostra só o que a pessoa publicou; sem conteúdo público, fica fora dos buscadores. Acessos e ações diferem entre anônimo e logado (e por nível) | N | B | B |
 | RF-ID-03 | Perfil de criador | Pode existir **sem conta** (criador de página comunitária, status não reivindicado) e ter vários membros (Indie Team). Página pública = **portfólio multidisciplinar (D-041)**: bio, links, classificação (§2), todas as criações de todos os formatos (inclusive as hospedadas/vendidas fora: GitHub, Amazon, itch.io, Gumroad, lojas), agrupáveis por formato, reputação; selos **Domínio verificado** e **Conta vinculada** | N | M | M |
 | RF-ID-04 | Níveis de conta | Anônimo, Nova, Padrão, Confiável, Suspeita (`03-descoberta.md` §1) governam o que cada conta pode fazer | N | M | A |
-| RF-ID-05 | Papéis | Usuário, criador, curador, moderador, admin; MFA obrigatório para curador/moderador/admin | N | M | A |
+| RF-ID-05 | Papéis | Usuário, criador, curador, moderador, admin; super administrador (dono + no máx. 1) acima das exceções (D-071); MFA obrigatório para curador/moderador/admin **antes da abertura pública** (fora do beta, D-072); área de administração no site + ações rápidas no conteúdo (D-074) | N | M | A |
 | RF-ID-06 | Direitos do titular | Exportar e excluir a própria conta; anonimização de contribuições públicas | N | M | M |
 
 ## 2. Publicação, reivindicação e classificação (PUB, CLM, CLS)

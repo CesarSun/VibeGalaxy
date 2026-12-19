@@ -424,3 +424,27 @@ Catálogos de tradução (.po → .mo) compilados com Babel 2.19 dentro do `.ven
 - Data: 2026-12-19
 - Origem: usuario
 django-allauth 65.23 aprovado e instalado (sem dependências extras). Formas de entrar no beta: senha e "link mágico" — no allauth é um **código de uso único enviado por e-mail** (10 min), com verificação de e-mail obrigatória, também por código. Google/GitHub ficam para depois. A verificação em duas etapas (obrigatória para equipe) usa `allauth.mfa`, que exige o pacote `fido2`: **pendente de aprovação**; até lá, desligada só no ambiente local e produção não inicia sem ela.
+
+## D-071 · Super administrador acima das exceções
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Administradores podem editar e apagar tudo, com duas exceções: a auditoria é só de inserção e contas com papel não se autoexcluem. O **super administrador** (`is_superuser`; o dono e no máximo mais 1 conta) pode editar e apagar entradas da auditoria e excluir a própria conta. Toda alteração na auditoria gera uma entrada nova dizendo o que mudou (`audit.entries_deleted`, `audit.entry_changed`); o último super administrador ativo não pode se autoexcluir.
+
+## D-072 · Verificação em duas etapas fora do beta
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+MFA (aplicativo autenticador) para contas com papel sai do beta e volta **antes da abertura pública**. Código pronto; liga quando o pacote `fido2` for aprovado. Risco aceito: no beta, conta de administrador protegida só por senha ou código por e-mail.
+
+## D-073 · Entrar sem senha por código (confirmação da D-070)
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Dono pediu o padrão dos grandes sites, sem cara de golpe: mantido o **código de uso único por e-mail** (como Google, Microsoft, Amazon), com e-mail claro: assunto "Seu código para entrar no VibeGalaxy", validade de 10 minutos e aviso de que o VibeGalaxy nunca pede o código por telefone, chat ou outro e-mail. Recuperação de senha por e-mail ("Esqueceu sua senha?") já incluída.
+
+## D-074 · Área de administração no site + ações rápidas no conteúdo
+- Estado: aprovada (direção); telas a desenhar em conjunto
+- Data: 2026-12-19
+- Origem: usuario
+Aba "Administração" visível só para contas com papel, construída aos poucos: começa com convites, contas e papéis; fila de moderação, coleções e reivindicações entram com cada funcionalidade. Além da aba, **ações rápidas no próprio site** para quem tem papel (ex.: remover um conteúdo com o aviso "isso viola as nossas regras de conduta"), para reduzir o trabalho na aba. O admin do Django fica como ferramenta de reserva. Antes de programar: telas em blocos para aprovação (AGENTS.md regra 6).
