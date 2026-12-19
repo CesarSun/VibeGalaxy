@@ -41,3 +41,15 @@ def test_unknown_env_is_rejected() -> None:
 
 def test_dev_boots_without_variables() -> None:
     assert _import_settings().returncode == 0
+
+
+def test_prod_requires_mfa_dependency() -> None:
+    import importlib.util
+
+    if importlib.util.find_spec("fido2") is not None:
+        return  # MFA installed: nothing to refuse
+    result = _import_settings(
+        DJANGO_ENV="prod", DJANGO_SECRET_KEY="x" * 50, DJANGO_ALLOWED_HOSTS="example.org", VG_DB_NAME="x"
+    )
+    assert result.returncode != 0
+    assert "MFA is mandatory" in result.stderr

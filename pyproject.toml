@@ -14,7 +14,7 @@ select = ["E", "W", "F", "I", "B", "UP", "S", "DJ", "SIM", "RUF", "PT"]
 ignore = []
 
 [tool.ruff.lint.per-file-ignores]
-"**/tests/**" = ["S101"]
+"**/tests/**" = ["S101", "S105", "S106"]
 "tests/**" = ["S101", "S603"]
 "**/migrations/**" = ["RUF012", "E501"]
 "scripts/**" = ["S603", "S607"]
@@ -28,6 +28,17 @@ exclude = ["^Triagem/", "^design/", "^\\.venv/"]
 [[tool.mypy.overrides]]
 module = ["*.migrations.*"]
 ignore_errors = true
+
+# allauth ships without type information.
+[[tool.mypy.overrides]]
+module = ["allauth.*"]
+ignore_missing_imports = true
+
+# Modules that extend allauth classes or use its decorators.
+[[tool.mypy.overrides]]
+module = ["apps.identity.adapters", "apps.identity.forms", "apps.identity.views"]
+disallow_subclassing_any = false
+disallow_untyped_decorators = false
 
 [tool.django-stubs]
 django_settings_module = "config.settings"

@@ -22,13 +22,86 @@ msgstr ""
 msgid "A catalog of independent digital creations: apps, spreadsheets, games and books."
 msgstr "Um catálogo de criações digitais independentes: apps, planilhas, jogos e livros."
 
+#: apps/identity/templates/allauth/layouts/base.html
+msgid "Account"
+msgstr "Conta"
+
+#: apps/identity/templates/identity/deleted.html
+msgid "Account deleted"
+msgstr "Conta excluída"
+
+#: apps/identity/templates/identity/delete.html
+msgid ""
+"Accounts with staff or team roles cannot be deleted here. Ask another administrator to remove "
+"your roles first."
+msgstr ""
+"Contas com papéis de equipe não podem ser excluídas aqui. Peça a outro administrador para remover"
+" seus papéis antes."
+
+#: apps/identity/templates/identity/account.html apps/identity/templates/identity/delete.html
+msgid "Delete my account"
+msgstr "Excluir minha conta"
+
+#: apps/identity/templates/identity/export.html
+msgid "Download"
+msgstr "Baixar"
+
+#: apps/identity/templates/identity/account.html apps/identity/templates/identity/export.html
+msgid "Download my data"
+msgstr "Baixar meus dados"
+
+#: apps/identity/templates/allauth/layouts/base.html
+msgid "E-mail addresses"
+msgstr "Endereços de e-mail"
+
 #: apps/core/templates/core/hello.html
 msgid "Hello from VibeGalaxy"
 msgstr "Olá do VibeGalaxy"
 
+#: apps/identity/templates/identity/delete.html
+msgid "I understand, delete my account"
+msgstr "Entendi, excluir minha conta"
+
 #: apps/core/templates/core/hello.html
 msgid "Language"
 msgstr "Idioma"
+
+#: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/identity/account.html
+msgid "My account"
+msgstr "Minha conta"
+
+#: apps/identity/templates/allauth/layouts/base.html
+msgid "Password"
+msgstr "Senha"
+
+#: apps/identity/templates/allauth/layouts/base.html
+msgid "Sessions"
+msgstr "Sessões"
+
+#: apps/identity/templates/identity/account.html
+msgid "Set it up now"
+msgstr "Configurar agora"
+
+#: apps/identity/templates/allauth/layouts/base.html
+msgid "Sign in"
+msgstr "Entrar"
+
+#: apps/identity/templates/allauth/layouts/base.html
+msgid "Sign out"
+msgstr "Sair"
+
+#: apps/identity/templates/allauth/layouts/base.html
+msgid "Sign up"
+msgstr "Criar conta"
+
+#: apps/identity/templates/identity/account.html
+#, python-format
+msgid "Signed in as %(email)s."
+msgstr "Conectado como %(email)s."
+
+#: apps/identity/templates/identity/delete.html
+msgid "This cannot be undone. Download your data first if you want a copy."
+msgstr "Não dá para desfazer. Baixe seus dados antes se quiser uma cópia."
 
 #: apps/core/templates/core/hello.html
 #, python-format
@@ -37,4 +110,48 @@ msgid_plural "This test page lists %(counter)s creations."
 msgstr[0] "Esta página de teste lista %(counter)s criação."
 msgstr[1] "Esta página de teste lista %(counter)s criações."
 msgstr[2] "Esta página de teste lista %(counter)s criações."
+
+#: apps/identity/views.py
+msgid "Tick the box to confirm."
+msgstr "Marque a caixa para confirmar."
+
+#: apps/identity/templates/allauth/layouts/base.html
+msgid "Two-factor authentication"
+msgstr "Verificação em duas etapas"
+
+#: apps/identity/forms.py
+msgid "Use the e-mail address that received the invite."
+msgstr "Use o endereço de e-mail que recebeu o convite."
+
+#: apps/identity/templates/identity/export.html
+msgid ""
+"You will get a JSON file with everything stored about your account. Passwords and two-factor "
+"secrets are never included."
+msgstr ""
+"Você vai receber um arquivo JSON com tudo o que guardamos sobre sua conta. Senhas e chaves da "
+"verificação em duas etapas nunca entram."
+
+#: apps/identity/templates/identity/deleted.html
+msgid "Your account was deleted and you are signed out."
+msgstr "Sua conta foi excluída e você saiu do site."
+
+#: apps/identity/templates/identity/account.html
+msgid "Your data"
+msgstr "Seus dados"
+
+#: apps/identity/templates/identity/delete.html
+msgid ""
+"Your e-mail, sign-in methods and sessions will be erased and you will be signed out. Creations "
+"you published stay on the site as community pages without an owner."
+msgstr ""
+"Seu e-mail, suas formas de entrar e suas sessões serão apagados, e você sairá do site. As "
+"criações que você publicou continuam no site como páginas comunitárias sem dono."
+
+#: apps/identity/templates/identity/account.html
+msgid "Your role requires two-factor authentication."
+msgstr "Seu papel exige verificação em duas etapas."
+
+#: apps/identity/middleware.py
+msgid "Your role requires two-factor authentication. Set it up to continue."
+msgstr "Seu papel exige verificação em duas etapas. Configure para continuar."
 

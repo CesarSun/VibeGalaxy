@@ -66,4 +66,6 @@ Traduções (Babel, sem GNU gettext): marque textos com `{% translate %}`/`gette
 .venv\Scripts\python scripts\i18n.py compile   # gera os .mo (fora do Git) e o pseudo-idioma /en-xa/
 ```
 
-`check.py` falha se faltar tradução. Páginas: http://127.0.0.1:8000/ (redireciona para o idioma), `/en-xa/` para testar textos longos.
+`check.py` falha se faltar tradução.
+
+Contas (allauth): no computador local os e-mails (códigos de login e de verificação) aparecem no terminal do servidor. Durante o beta o cadastro exige convite: crie um em **Admin → Beta invites** e envie o link mostrado (`/en/accounts/signup/?invite=...`) à pessoa; ela precisa usar o mesmo e-mail do convite. Páginas: http://127.0.0.1:8000/ (redireciona para o idioma), `/en-xa/` para testar textos longos.

@@ -23,7 +23,8 @@ PATTERNS: dict[str, re.Pattern[str]] = {
         r"""(?i)\b(?:secret|password|passwd|token|api_key)\w*\s*[:=]\s*["'][^"'\s]{16,}["']"""
     ),
 }
-ALLOWED_VALUES = {"insecure-local-only-key-do-not-use-in-production"}
+# Known fake values. Test fixtures mark obviously fake secrets with "not-a-secret".
+ALLOWED_VALUES = {"insecure-local-only-key-do-not-use-in-production", "not-a-secret"}
 SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff", ".woff2", ".pdf", ".sqlite3"}
 FORBIDDEN_FILES = re.compile(r"(^|/)(\.env(\..+)?|.*\.(pem|key|p12))$")
 

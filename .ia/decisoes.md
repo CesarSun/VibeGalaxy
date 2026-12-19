@@ -418,3 +418,9 @@ A regra "nunca acessar banco de dados" vale para bancos de producao: consultar (
 - Data: 2026-12-19
 - Origem: usuario
 Catálogos de tradução (.po → .mo) compilados com Babel 2.19 dentro do `.venv` (`scripts/i18n.py extract|check|compile`), sem instalar GNU gettext no Windows. Alternativa descartada: gettext via winget.
+
+## D-070 · Login do beta com allauth: e-mail + senha ou código por e-mail
+- Estado: aprovada (código no lugar do link: a confirmar com o dono)
+- Data: 2026-12-19
+- Origem: usuario
+django-allauth 65.23 aprovado e instalado (sem dependências extras). Formas de entrar no beta: senha e "link mágico" — no allauth é um **código de uso único enviado por e-mail** (10 min), com verificação de e-mail obrigatória, também por código. Google/GitHub ficam para depois. A verificação em duas etapas (obrigatória para equipe) usa `allauth.mfa`, que exige o pacote `fido2`: **pendente de aprovação**; até lá, desligada só no ambiente local e produção não inicia sem ela.

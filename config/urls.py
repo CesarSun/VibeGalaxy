@@ -1,8 +1,12 @@
+from allauth.account.decorators import secure_admin_login
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
 
 from apps.core.views import root_redirect
+
+# Admin sign-in goes through allauth, so the second factor (MFA) applies there too.
+admin.site.login = secure_admin_login(admin.site.login)  # type: ignore[method-assign]
 
 urlpatterns = [
     path("", root_redirect, name="root"),
@@ -12,5 +16,7 @@ urlpatterns = [
 # Public pages always carry the language prefix: /en/, /pt-br/, /es/ (docs/04-arquitetura.md §7).
 urlpatterns += i18n_patterns(
     path("", include("apps.core.urls")),
+    path("accounts/", include("apps.identity.urls")),
+    path("accounts/", include("allauth.urls")),
     prefix_default_language=True,
 )

@@ -1,0 +1,16 @@
+{% extends "allauth/layouts/manage.html" %}
+{% load i18n %}
+{% block head_title %}{% translate "Delete my account" %}{% endblock head_title %}
+{% block content %}
+<h1>{% translate "Delete my account" %}</h1>
+{% if refused %}
+<p role="alert">{% translate "Accounts with staff or team roles cannot be deleted here. Ask another administrator to remove your roles first." %}</p>
+{% else %}
+<p>{% translate "Your e-mail, sign-in methods and sessions will be erased and you will be signed out. Creations you published stay on the site as community pages without an owner." %}</p>
+<p>{% translate "This cannot be undone. Download your data first if you want a copy." %}</p>
+<form method="post">{% csrf_token %}
+  <label><input type="checkbox" name="confirm" value="yes" required> {% translate "I understand, delete my account" %}</label>
+  <button type="submit">{% translate "Delete my account" %}</button>
+</form>
+{% endif %}
+{% endblock content %}

@@ -6,6 +6,7 @@ Configuration comes from environment variables and is validated at startup
 
 from __future__ import annotations
 
+import importlib.util
 import os
 from pathlib import Path
 
@@ -81,8 +82,19 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    *PROJECT_APPS,
+    *PROJECT_APPS,  # before allauth so project templates override its defaults
+    "allauth",
+    "allauth.account",
+    "allauth.usersessions",
 ]
+
+# MFA (TOTP + recovery codes) needs allauth.mfa, which imports `fido2`. It switches on as soon as
+# that package is installed (pending approval); prod refuses to start without it (RF-ID-05).
+MFA_ENABLED = importlib.util.find_spec("fido2") is not None
+if MFA_ENABLED:
+    INSTALLED_APPS.append("allauth.mfa")
+elif ENV == "prod":
+    raise ImproperlyConfigured("MFA is mandatory in prod: install the approved allauth[mfa] dependencies")
 
 MIDDLEWARE = [
     "apps.core.request_id.RequestIdMiddleware",
@@ -94,6 +106,8 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "allauth.account.middleware.AccountMiddleware",
+    "apps.identity.middleware.PrivilegedMfaMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -138,6 +152,10 @@ else:
     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "local.sqlite3"}}
 
 AUTH_USER_MODEL = "identity.User"
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+    "allauth.account.auth_backends.AuthenticationBackend",
+]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -164,8 +182,46 @@ TIME_ZONE = "UTC"
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Accounts (E-F3.3, docs/06-seguranca.md §3): allauth with e-mail + password or a one-time
+# code sent by e-mail ("magic link" as a code). Google/GitHub sign-in comes later (needs keys).
+LOGIN_URL = "account_login"
+LOGIN_REDIRECT_URL = "identity:account"
+ACCOUNT_ADAPTER = "apps.identity.adapters.AccountAdapter"
+ACCOUNT_FORMS = {"signup": "apps.identity.forms.SignupForm"}
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None
+ACCOUNT_LOGIN_METHODS = {"email"}
+ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
+ACCOUNT_UNIQUE_EMAIL = True
+ACCOUNT_PREVENT_ENUMERATION = True
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+ACCOUNT_LOGIN_BY_CODE_ENABLED = True
+ACCOUNT_LOGIN_BY_CODE_TIMEOUT = 10 * 60  # single use, <= 15 min
+ACCOUNT_LOGOUT_ON_PASSWORD_CHANGE = False
+ACCOUNT_EMAIL_SUBJECT_PREFIX = "VibeGalaxy · "
+MFA_ADAPTER = "apps.identity.adapters.MFAAdapter"
+MFA_SUPPORTED_TYPES = ["totp", "recovery_codes"]
+MFA_TOTP_ISSUER = "VibeGalaxy"
+USERSESSIONS_TRACK_ACTIVITY = False  # tracking would touch the session on public pages
+# Beta: signing up needs an invite (D-066). Becomes a feature flag in E-F3.5.
+SIGNUP_INVITE_ONLY = os.environ.get("VG_SIGNUP_INVITE_ONLY", "1") == "1"
+
+# E-mail: printed to the terminal outside prod; real provider configured in E-F3.5.
+MAILERS = {
+    "default": {
+        "BACKEND": os.environ.get(
+            "DJANGO_EMAIL_BACKEND",
+            "django.core.mail.backends.smtp.EmailBackend"
+            if ENV == "prod"
+            else "django.core.mail.backends.console.EmailBackend",
+        )
+    }
+}
+DEFAULT_FROM_EMAIL = os.environ.get("DJANGO_DEFAULT_FROM_EMAIL", "VibeGalaxy <no-reply@localhost>")
+
 # Security baseline (docs/06-seguranca.md §3). CSP with nonce arrives with the first templates.
 SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_AGE = 14 * 24 * 3600
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
 SECURE_CONTENT_TYPE_NOSNIFF = True

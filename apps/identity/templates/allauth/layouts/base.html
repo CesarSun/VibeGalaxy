@@ -1,0 +1,38 @@
+{% load i18n seo %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE|bcp47 }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block head_title %}{% endblock head_title %} · VibeGalaxy</title>
+{% block extra_head %}{% endblock extra_head %}
+</head>
+<body>
+{% comment %}Account pages: functional, not yet styled (design system arrives with the UI, AGENTS.md rule 6).{% endcomment %}
+{% block body %}
+{% if messages %}
+<div role="status">
+  <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+<nav aria-label="{% translate "Account" %}">
+  <ul>
+  {% if user.is_authenticated %}
+    <li><a href="{% url 'identity:account' %}">{% translate "My account" %}</a></li>
+    <li><a href="{% url 'account_email' %}">{% translate "E-mail addresses" %}</a></li>
+    <li><a href="{% url 'account_change_password' %}">{% translate "Password" %}</a></li>
+    {% url 'mfa_index' as mfa_url %}{% if mfa_url %}<li><a href="{{ mfa_url }}">{% translate "Two-factor authentication" %}</a></li>{% endif %}
+    <li><a href="{% url 'usersessions_list' %}">{% translate "Sessions" %}</a></li>
+    <li><a href="{% url 'account_logout' %}">{% translate "Sign out" %}</a></li>
+  {% else %}
+    <li><a href="{% url 'account_login' %}">{% translate "Sign in" %}</a></li>
+    <li><a href="{% url 'account_signup' %}">{% translate "Sign up" %}</a></li>
+  {% endif %}
+  </ul>
+</nav>
+<main>{% block content %}{% endblock content %}</main>
+{% endblock body %}
+{% block extra_body %}{% endblock extra_body %}
+</body>
+</html>

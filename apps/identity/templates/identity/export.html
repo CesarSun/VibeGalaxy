@@ -1,0 +1,8 @@
+{% extends "allauth/layouts/manage.html" %}
+{% load i18n %}
+{% block head_title %}{% translate "Download my data" %}{% endblock head_title %}
+{% block content %}
+<h1>{% translate "Download my data" %}</h1>
+<p>{% translate "You will get a JSON file with everything stored about your account. Passwords and two-factor secrets are never included." %}</p>
+<form method="post">{% csrf_token %}<button type="submit">{% translate "Download" %}</button></form>
+{% endblock content %}
