@@ -13,3 +13,11 @@ ROOT = Path(__file__).resolve().parent
 
 def pytest_configure(config: pytest.Config) -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "i18n.py"), "compile"], cwd=ROOT, check=True)  # noqa: S603
+
+
+@pytest.fixture(autouse=True)
+def _clear_cache() -> None:
+    """Cached values (feature flags, rate limits) must not leak from one test to the next."""
+    from django.core.cache import cache
+
+    cache.clear()

@@ -7,6 +7,7 @@ class IdentityConfig(AppConfig):
     label = "identity"
 
     def ready(self) -> None:
-        from apps.identity import roles, signals  # noqa: F401
+        from apps.identity import emails, flags, roles, signals  # noqa: F401
 
         roles.install()
+        emails.install()

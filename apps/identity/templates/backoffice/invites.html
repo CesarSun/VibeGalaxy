@@ -20,9 +20,9 @@
         <div class="form inline" style="margin-top:8px">
           <label class="muted" for="link-{{ invite.pk }}">{% translate "Signup link" %}</label>
           <input id="link-{{ invite.pk }}" value="{{ link }}" readonly onclick="this.select()" style="flex:1;min-width:220px">
+          <form method="post" action="{% url 'backoffice:invite_email' invite.pk %}" class="inline">{% csrf_token %}<button class="ghost" type="submit">{% translate "Send by e-mail" %}</button></form>
           <form method="post" action="{% url 'backoffice:invite_cancel' invite.pk %}" class="inline">{% csrf_token %}<button class="ghost" type="submit">{% translate "Cancel invite" %}</button></form>
         </div>
-        <small class="muted">{% translate "Sending by e-mail arrives with the e-mail service (E-F3.5). For now, copy the link and send it yourself." %}</small>
         {% endif %}
       </div>
     {% empty %}
@@ -38,6 +38,7 @@
         <select name="language">{% for code, name in languages %}<option value="{{ code }}"{% if code == LANGUAGE_CODE %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
       <label>{% translate "Valid for" %}<br>
         <select name="days">{% for d in days %}<option value="{{ d }}"{% if d == 14 %} selected{% endif %}>{% blocktranslate count days=d %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}</option>{% endfor %}</select></label>
+      <label><input type="checkbox" name="send_email" value="1" checked> {% translate "Send the link by e-mail now" %}</label>
       <button type="submit">{% translate "Create invite" %}</button>
     </form>
   </section>

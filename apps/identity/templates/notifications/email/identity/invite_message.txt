@@ -1,0 +1,10 @@
+{% load i18n %}{% translate "Hello!" %}
+
+{% translate "You were invited to the closed beta of VibeGalaxy, a catalog of independent digital creations: apps, spreadsheets, games and books." %}
+
+{% translate "Create your account with this link (use this same e-mail address):" %}
+{{ invite_url }}
+
+{% blocktranslate with date=expires_at|date:"SHORT_DATE_FORMAT" trimmed %}The link is personal and works until {{ date }}.{% endblocktranslate %}
+
+{% translate "Didn't expect this invite? Just ignore this e-mail: no account is created without you." %}

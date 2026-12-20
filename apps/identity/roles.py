@@ -22,6 +22,7 @@ ROLE_CAPABILITIES: dict[str, frozenset[str]] = {
             "set_level",
             "delete_accounts",
             "manage_roles",
+            "manage_flags",
             "view_audit",
             "moderate",
             "curate",
@@ -61,6 +62,7 @@ def install() -> None:
         backoffice.Section("invites", _("Invites"), 20, "manage_invites", "backoffice:invites"),
         backoffice.Section("accounts", _("Accounts"), 30, "view_accounts", "backoffice:accounts"),
         backoffice.Section("team", _("Team and roles"), 40, "backoffice", "backoffice:team"),
+        backoffice.Section("flags", _("Feature switches"), 45, "manage_flags", "backoffice:flags"),
         backoffice.Section("audit", _("Activity log"), 50, "view_audit", "backoffice:audit"),
     ):
         backoffice.register(section)

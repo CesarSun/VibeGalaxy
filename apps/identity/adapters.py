@@ -12,6 +12,7 @@ from django.http import HttpRequest
 from django.utils.translation import get_language
 
 from apps.identity import services
+from apps.identity.flags import signup_invite_only
 from apps.identity.models import User
 
 INVITE_SESSION_KEY = "vg_invite"
@@ -29,7 +30,7 @@ def invite_code(request: HttpRequest) -> str:
 
 class AccountAdapter(DefaultAccountAdapter):
     def is_open_for_signup(self, request: HttpRequest) -> bool:
-        if not settings.SIGNUP_INVITE_ONLY:
+        if not signup_invite_only():
             return True
         return services.find_usable_invite(invite_code(request)) is not None
 
@@ -40,7 +41,7 @@ class AccountAdapter(DefaultAccountAdapter):
             raise TypeError("unexpected user model")
         user.ui_language = get_language() or settings.LANGUAGE_CODE
         saved = super().save_user(request, user, form, commit=commit)
-        if commit and settings.SIGNUP_INVITE_ONLY:
+        if commit and signup_invite_only():
             services.consume_invite(invite_code(request), user)
             request.session.pop(INVITE_SESSION_KEY, None)
         return saved

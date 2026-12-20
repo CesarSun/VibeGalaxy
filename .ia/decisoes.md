@@ -466,3 +466,9 @@ Dono aceitou as recomendações: **Tailwind CSS v4 pelo programa avulso** (MIT, 
 - Data: 2026-12-19
 - Origem: usuario
 Dono aceitou as recomendações: (1) **tema segue o aparelho** da pessoa (claro como reserva), com o botão de alternar; resolve a diferença entre D-032 (escuro) e a configuração A (clara); (2) a área de **Administração usa o azul do Explorar** (sem cor própria); (3) seguir para a **parte 2 do E-F3.4** (componentes de domínio COMP-22 a COMP-32).
+
+## D-078 · Serviços de base sem nada pago (E-F3.5)
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+(1) **Procrastinate 3.12.0** aprovado (MIT; fila no próprio PostgreSQL, sem Redis); dependências transitivas fixadas em versões com ≥ 2 semanas (`croniter<8`, `psycopg-pool<3.3.4`). (2) **Nada pago por enquanto**: e-mail pronto no código (caixa de saída + fila + modelos nos 3 idiomas), mas sem provedor nem conta; localmente aparece no terminal. Provedor escolhido depois, junto com a hospedagem (D-005). (3) **Arquivos em disco local** (`.media/`, fora do Git); `django-storages` entra com o provedor de nuvem. Detalhe técnico: e-mails de segurança do login (código, verificação, senha) continuam enviados na hora pelo allauth, fora da fila, para o código secreto nunca ficar gravado no banco.

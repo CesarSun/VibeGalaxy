@@ -1,0 +1,5 @@
+{% load i18n %}{% translate "Hello!" %}
+
+{% blocktranslate trimmed %}This is a test message from {{ site_name }}. If it arrived, e-mail delivery works.{% endblocktranslate %}
+
+{% translate "You don't need to do anything." %}

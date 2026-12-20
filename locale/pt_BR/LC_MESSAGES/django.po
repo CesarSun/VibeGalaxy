@@ -132,6 +132,14 @@ msgstr "Qualquer data"
 msgid "App"
 msgstr "App"
 
+#: apps/moderation/models.py
+msgid "Appeal"
+msgstr "Recurso"
+
+#: apps/moderation/models.py
+msgid "Approve"
+msgstr "Aprovar"
+
 #: apps/core/templates/backoffice/base.html
 msgid "Arrives with its feature"
 msgstr "Chega junto com a funcionalidade"
@@ -172,6 +180,10 @@ msgstr "Cancelar convite"
 msgid "Change level"
 msgstr "Mudar nível"
 
+#: apps/identity/templates/backoffice/flags.html
+msgid "Changed by the team."
+msgstr "Alterado pela equipe."
+
 #: apps/identity/templates/backoffice/audit.html
 msgid "Changes to this log"
 msgstr "Mudanças neste registro"
@@ -180,9 +192,21 @@ msgstr "Mudanças neste registro"
 msgid "Choose an account on the left to see its details."
 msgstr "Escolha uma conta à esquerda para ver os detalhes."
 
+#: apps/moderation/models.py
+msgid "Claim"
+msgstr "Reivindicação"
+
 #: apps/claims/apps.py
 msgid "Claims"
 msgstr "Reivindicações"
+
+#: apps/moderation/models.py
+msgid "Closed"
+msgstr "Encerrado"
+
+#: apps/moderation/models.py
+msgid "Collection"
+msgstr "Coleção"
 
 #: apps/collections/apps.py apps/core/templates/ui/base.html
 msgid "Collections"
@@ -200,9 +224,21 @@ msgstr "Página da comunidade."
 msgid "Contains macros or scripts"
 msgstr "Contém macros ou scripts"
 
+#: apps/moderation/models.py
+msgid "Copyright"
+msgstr "Direitos autorais"
+
+#: apps/moderation/models.py
+msgid "Correction"
+msgstr "Correção"
+
 #: apps/identity/templates/backoffice/invites.html
 msgid "Create invite"
 msgstr "Criar convite"
+
+#: apps/identity/templates/notifications/email/identity/invite_message.txt
+msgid "Create your account with this link (use this same e-mail address):"
+msgstr "Crie sua conta por este link (use este mesmo e-mail):"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Creations and activity"
@@ -215,6 +251,10 @@ msgstr "Criadores"
 #: apps/identity/backoffice_views.py
 msgid "Curator"
 msgstr "Curador"
+
+#: apps/moderation/models.py
+msgid "Decided"
+msgstr "Decidido"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Delete account"
@@ -238,6 +278,10 @@ msgstr ""
 msgid "Details"
 msgstr "Detalhes"
 
+#: apps/identity/templates/notifications/email/identity/invite_message.txt
+msgid "Didn't expect this invite? Just ignore this e-mail: no account is created without you."
+msgstr "Não esperava este convite? É só ignorar este e-mail: nenhuma conta é criada sem você."
+
 #: apps/identity/templates/identity/export.html
 msgid "Download"
 msgstr "Baixar"
@@ -245,6 +289,10 @@ msgstr "Baixar"
 #: apps/identity/templates/identity/account.html apps/identity/templates/identity/export.html
 msgid "Download my data"
 msgstr "Baixar meus dados"
+
+#: apps/moderation/models.py
+msgid "Duplicate"
+msgstr "Duplicado"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "E-mail"
@@ -265,6 +313,10 @@ msgstr "E-mail ou nº"
 #: apps/identity/templates/backoffice/team.html
 msgid "E-mail or #number of an existing account"
 msgstr "E-mail ou nº de uma conta existente"
+
+#: apps/moderation/models.py
+msgid "Edit"
+msgstr "Edição"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "End all sessions"
@@ -294,6 +346,10 @@ msgstr "Vencidos ou cancelados"
 msgid "Explore"
 msgstr "Explorar"
 
+#: apps/identity/roles.py apps/identity/templates/backoffice/flags.html
+msgid "Feature switches"
+msgstr "Interruptores"
+
 #: apps/identity/templates/backoffice/audit.html
 msgid "Filter"
 msgstr "Filtrar"
@@ -301,6 +357,10 @@ msgstr "Filtrar"
 #: apps/identity/templates/backoffice/overview.html
 msgid "Find an account"
 msgstr "Buscar uma conta"
+
+#: apps/moderation/models.py
+msgid "Follows the rules"
+msgstr "Segue as regras"
 
 #: apps/core/templatetags/ui.py
 msgid "Game"
@@ -323,12 +383,18 @@ msgid "Hello from VibeGalaxy"
 msgstr "Olá do VibeGalaxy"
 
 #: apps/identity/templates/account/email/base_message.txt
+#: apps/identity/templates/notifications/email/identity/invite_message.txt
+#: apps/notifications/templates/notifications/email/notifications/test_message.txt
 msgid "Hello!"
 msgstr "Olá!"
 
 #: apps/identity/templates/account/email/login_code_message.txt
 msgid "Here is your code to sign in to VibeGalaxy. Type it on the sign-in page you have open:"
 msgstr "Aqui está seu código para entrar no VibeGalaxy. Digite-o na página de login que está aberta:"
+
+#: apps/moderation/models.py
+msgid "Hide"
+msgstr "Ocultar"
 
 #: apps/core/templates/ui/components/queue_item.html
 msgid "High priority"
@@ -347,6 +413,7 @@ msgid "I am the creator"
 msgstr "Sou o criador"
 
 #: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/audit.html
+#: apps/identity/templates/backoffice/flags.html
 msgid "I confirm"
 msgstr "Confirmo"
 
@@ -362,6 +429,10 @@ msgstr "Confirmo. Não dá para desfazer."
 msgid "I understand, delete my account"
 msgstr "Entendi, excluir minha conta"
 
+#: apps/moderation/models.py
+msgid "In progress"
+msgstr "Em andamento"
+
 #: apps/core/templatetags/ui.py
 msgid "Indie team"
 msgstr "Equipe indie"
@@ -375,8 +446,16 @@ msgid "Invite cancelled."
 msgstr "Convite cancelado."
 
 #: apps/identity/backoffice_views.py
+msgid "Invite created and sent by e-mail."
+msgstr "Convite criado e enviado por e-mail."
+
+#: apps/identity/backoffice_views.py
 msgid "Invite created. Copy the link and send it to the person."
 msgstr "Convite criado. Copie o link e envie para a pessoa."
+
+#: apps/identity/backoffice_views.py
+msgid "Invite sent by e-mail."
+msgstr "Convite enviado por e-mail."
 
 #: apps/identity/roles.py apps/identity/templates/backoffice/audit.html
 #: apps/identity/templates/backoffice/invites.html
@@ -455,6 +534,14 @@ msgstr "Revisão manual"
 msgid "Medium priority"
 msgstr "Prioridade média"
 
+#: apps/moderation/models.py
+msgid "Merge"
+msgstr "Unificar"
+
+#: apps/moderation/models.py
+msgid "Missing or wrong information"
+msgstr "Informação faltando ou errada"
+
 #: apps/moderation/apps.py
 msgid "Moderation queue"
 msgstr "Fila de moderação"
@@ -496,6 +583,10 @@ msgstr "Nenhuma conta encontrada."
 msgid "No invites here."
 msgstr "Nenhum convite aqui."
 
+#: apps/identity/templates/backoffice/flags.html
+msgid "No switches yet."
+msgstr "Nenhum interruptor ainda."
+
 #: apps/identity/templates/backoffice/team.html
 msgid "Nobody yet."
 msgstr "Ninguém ainda."
@@ -512,13 +603,29 @@ msgstr "Não informado"
 msgid "Nothing recorded yet."
 msgstr "Nada registrado ainda."
 
+#: apps/identity/templates/backoffice/flags.html
+msgid "Off"
+msgstr "Desligado"
+
 #: apps/identity/backoffice_views.py
 msgid "Offensive or abusive behavior"
 msgstr "Comportamento ofensivo ou abusivo"
 
+#: apps/moderation/models.py
+msgid "Offensive or illegal"
+msgstr "Ofensivo ou ilegal"
+
 #: apps/core/templates/ui/components/modality.html
 msgid "Official page · published by the creator, link proven"
 msgstr "Página oficial · publicada pelo criador, vínculo comprovado"
+
+#: apps/identity/templates/backoffice/flags.html
+msgid "On"
+msgstr "Ligado"
+
+#: apps/identity/flags.py
+msgid "On during the closed beta. Off = anyone can create an account."
+msgstr "Ligado durante o beta fechado. Desligado = qualquer pessoa pode criar conta."
 
 #: apps/identity/backoffice_views.py
 msgid "Only a super admin can do this to a super admin."
@@ -530,7 +637,7 @@ msgstr ""
 "Só super administradores veem isto. Apagar registros gera um registro novo dizendo quais foram "
 "apagados."
 
-#: apps/identity/templates/backoffice/invites.html
+#: apps/identity/templates/backoffice/invites.html apps/moderation/models.py
 msgid "Open"
 msgstr "Abertos"
 
@@ -542,9 +649,17 @@ msgstr "Convites abertos"
 msgid "Open source community"
 msgstr "Comunidade de código aberto"
 
+#: apps/moderation/models.py
+msgid "Other"
+msgstr "Outro"
+
 #: apps/identity/backoffice_views.py
 msgid "Other reason under the code of conduct"
 msgstr "Outro motivo das regras de conduta"
+
+#: apps/moderation/models.py
+msgid "Other rule of conduct"
+msgstr "Outra regra de conduta"
 
 #: apps/identity/roles.py apps/identity/templates/backoffice/overview.html
 msgid "Overview"
@@ -570,9 +685,17 @@ msgstr "Preço"
 msgid "Profile"
 msgstr "Perfil"
 
+#: apps/moderation/models.py
+msgid "Publication"
+msgstr "Publicação"
+
 #: apps/core/templates/ui/components/modality.html
 msgid "Published by a user; not managed by the creator."
 msgstr "Publicada por um usuário; não é administrada pelo criador."
+
+#: apps/moderation/models.py
+msgid "Quarantine"
+msgstr "Quarentena"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Reactivate account"
@@ -586,13 +709,33 @@ msgstr "Motivo"
 msgid "Reason…"
 msgstr "Motivo…"
 
-#: apps/identity/templates/backoffice/team.html
+#: apps/moderation/models.py
+msgid "Recommendation"
+msgstr "Recomendação"
+
+#: apps/moderation/models.py
+msgid "Reject"
+msgstr "Recusar"
+
+#: apps/moderation/models.py
+msgid "Removal request"
+msgstr "Pedido de remoção"
+
+#: apps/identity/templates/backoffice/team.html apps/moderation/models.py
 msgid "Remove"
 msgstr "Remover"
 
 #: apps/identity/templates/backoffice/team.html
 msgid "Remove role"
 msgstr "Remover papel"
+
+#: apps/moderation/models.py
+msgid "Report"
+msgstr "Denúncia"
+
+#: apps/moderation/models.py
+msgid "Rights"
+msgstr "Direitos"
 
 #: apps/identity/templates/backoffice/team.html
 msgid "Role"
@@ -618,6 +761,10 @@ msgstr "Papéis e acesso"
 msgid "Save"
 msgstr "Salvar"
 
+#: apps/moderation/models.py
+msgid "Scam or dangerous link"
+msgstr "Golpe ou link perigoso"
+
 #: apps/identity/backoffice_views.py
 msgid "Scam, malware or dangerous link"
 msgstr "Golpe, vírus ou link perigoso"
@@ -634,6 +781,10 @@ msgstr "Buscar contas"
 msgid "Search apps, spreadsheets, games, books…"
 msgstr "Buscar apps, planilhas, jogos, livros…"
 
+#: apps/moderation/models.py
+msgid "Security"
+msgstr "Segurança"
+
 #: apps/core/templates/ui/components/feature_card.html
 msgid "See details"
 msgstr "Ver detalhes"
@@ -643,12 +794,12 @@ msgid "Select"
 msgstr "Selecionar"
 
 #: apps/identity/templates/backoffice/invites.html
-msgid ""
-"Sending by e-mail arrives with the e-mail service (E-F3.5). For now, copy the link and send it "
-"yourself."
-msgstr ""
-"O envio por e-mail chega com o serviço de e-mail (E-F3.5). Por enquanto, copie o link e envie "
-"você mesmo."
+msgid "Send by e-mail"
+msgstr "Enviar por e-mail"
+
+#: apps/identity/templates/backoffice/invites.html
+msgid "Send the link by e-mail now"
+msgstr "Enviar o link por e-mail agora"
 
 #: apps/identity/templates/allauth/layouts/base.html
 msgid "Sessions"
@@ -670,6 +821,10 @@ msgstr "Entrar"
 msgid "Sign out"
 msgstr "Sair"
 
+#: apps/identity/flags.py
+msgid "Sign-up only with an invite"
+msgstr "Cadastro só com convite"
+
 #: apps/identity/templates/identity/account.html
 #, python-format
 msgid "Signed in as %(email)s."
@@ -690,6 +845,10 @@ msgstr "Pular para o conteúdo"
 #: apps/core/templatetags/ui.py
 msgid "Solo creator"
 msgstr "Criador solo"
+
+#: apps/moderation/models.py
+msgid "Spam"
+msgstr "Spam"
 
 #: apps/identity/backoffice_views.py
 msgid "Spam or misleading promotion"
@@ -731,6 +890,10 @@ msgstr "Atividade suspeita"
 msgid "Switch light or dark theme"
 msgstr "Alternar tema claro ou escuro"
 
+#: apps/identity/backoffice_views.py
+msgid "Switch updated. It may take up to 30 seconds everywhere."
+msgstr "Interruptor alterado. Pode levar até 30 segundos para valer em todo o site."
+
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Target"
 msgstr "Alvo"
@@ -748,6 +911,10 @@ msgstr "Equipe e papéis"
 msgid "Technical admin (Django)"
 msgstr "Admin técnico (Django)"
 
+#: apps/notifications/templates/notifications/email/notifications/test_subject.txt
+msgid "Test message"
+msgstr "Mensagem de teste"
+
 #: apps/identity/templates/account/email/base_message.txt
 msgid "The VibeGalaxy team"
 msgstr "Equipe VibeGalaxy"
@@ -755,6 +922,11 @@ msgstr "Equipe VibeGalaxy"
 #: apps/identity/templates/account/email/login_code_message.txt
 msgid "The code works once and expires in 10 minutes."
 msgstr "O código vale uma vez só e expira em 10 minutos."
+
+#: apps/identity/templates/notifications/email/identity/invite_message.txt
+#, python-format
+msgid "The link is personal and works until %(date)s."
+msgstr "O link é pessoal e vale até %(date)s."
 
 #: apps/identity/backoffice_views.py
 msgid "The person asked for it"
@@ -800,6 +972,11 @@ msgstr "Este e-mail já tem um convite aberto."
 msgid "This invite is no longer open."
 msgstr "Este convite não está mais aberto."
 
+#: apps/notifications/templates/notifications/email/notifications/test_message.txt
+#, python-format
+msgid "This is a test message from %(site_name)s. If it arrived, e-mail delivery works."
+msgstr "Esta é uma mensagem de teste do %(site_name)s. Se ela chegou, o envio de e-mails funciona."
+
 #: apps/core/templates/core/hello.html
 #, python-format
 msgid "This test page lists %(counter)s creation."
@@ -811,6 +988,22 @@ msgstr[2] "Esta página de teste lista %(counter)s criações."
 #: apps/identity/backoffice_views.py apps/identity/views.py
 msgid "Tick the box to confirm."
 msgstr "Marque a caixa para confirmar."
+
+#: apps/identity/templates/backoffice/flags.html
+msgid ""
+"Turn a feature off for everyone, for example during a problem. Every change goes to the activity "
+"log."
+msgstr ""
+"Desligue uma função para todo mundo, por exemplo durante um problema. Toda mudança vai para o "
+"registro de ações."
+
+#: apps/identity/templates/backoffice/flags.html
+msgid "Turn off"
+msgstr "Desligar"
+
+#: apps/identity/templates/backoffice/flags.html
+msgid "Turn on"
+msgstr "Ligar"
 
 #: apps/identity/templates/allauth/layouts/base.html
 msgid "Two-factor authentication"
@@ -824,6 +1017,10 @@ msgstr "Use o endereço de e-mail que recebeu o convite."
 msgid "Used"
 msgstr "Usados"
 
+#: apps/identity/templates/backoffice/flags.html
+msgid "Using the default."
+msgstr "Usando o padrão."
+
 #: apps/identity/templates/backoffice/invites.html
 msgid "Valid for"
 msgstr "Validade"
@@ -835,6 +1032,10 @@ msgid ""
 msgstr ""
 "O VibeGalaxy nunca pede este código por telefone, chat ou outro e-mail. Se não foi você que "
 "tentou entrar, ignore esta mensagem: sua conta continua segura."
+
+#: apps/moderation/models.py
+msgid "Waiting for the requester"
+msgstr "Aguardando quem pediu"
 
 #: apps/core/templatetags/ui.py
 msgid "Warm"
@@ -868,6 +1069,18 @@ msgstr "Você é o único super administrador. Torne outra conta super administr
 msgid "You cannot do this to your own account."
 msgstr "Você não pode fazer isso com a própria conta."
 
+#: apps/notifications/templates/notifications/email/notifications/test_message.txt
+msgid "You don't need to do anything."
+msgstr "Você não precisa fazer nada."
+
+#: apps/identity/templates/notifications/email/identity/invite_message.txt
+msgid ""
+"You were invited to the closed beta of VibeGalaxy, a catalog of independent digital creations: "
+"apps, spreadsheets, games and books."
+msgstr ""
+"Você recebeu um convite para o beta fechado do VibeGalaxy, um catálogo de criações digitais "
+"independentes: apps, planilhas, jogos e livros."
+
 #: apps/identity/templates/identity/export.html
 msgid ""
 "You will get a JSON file with everything stored about your account. Passwords and two-factor "
@@ -895,6 +1108,10 @@ msgid ""
 msgstr ""
 "Seu e-mail, suas formas de entrar e suas sessões serão apagados, e você sairá do site. As "
 "criações que você publicou continuam no site como páginas comunitárias sem dono."
+
+#: apps/identity/templates/notifications/email/identity/invite_subject.txt
+msgid "Your invite to the VibeGalaxy beta"
+msgstr "Seu convite para o beta do VibeGalaxy"
 
 #: apps/identity/templates/identity/account.html
 msgid "Your role requires two-factor authentication."

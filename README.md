@@ -79,6 +79,15 @@ $env:PLAYWRIGHT_BROWSERS_PATH=".tools\browsers"
 .venv\Scripts\python scripts\tools.py icons          # gera o sprite de ícones
 ```
 
+Tarefas em segundo plano (Procrastinate, D-078): no computador elas rodam na hora (`VG_TASKS_EAGER=1`), então os e-mails continuam aparecendo no terminal do servidor. Para testar a fila de verdade:
+
+```powershell
+$env:VG_TASKS_EAGER="0"
+.venv\Scripts\python manage.py vg_ping                       # enfileira uma tarefa de teste
+.venv\Scripts\python manage.py procrastinate worker          # processa a fila (Ctrl+C para parar)
+.venv\Scripts\python manage.py vg_test_email voce@exemplo.com --language es   # e-mail de teste
+```
+
 Depois de mudar templates ou CSS, rode `tools.py css`. Sem o navegador, o teste de acessibilidade é pulado. Vitrine dos componentes: http://127.0.0.1:8000/pt-br/design/.
 
 Contas (allauth): no computador local os e-mails (códigos de login e de verificação) aparecem no terminal do servidor. Durante o beta o cadastro exige convite: crie um em **Admin → Beta invites** e envie o link mostrado (`/en/accounts/signup/?invite=...`) à pessoa; ela precisa usar o mesmo e-mail do convite. Páginas: http://127.0.0.1:8000/ (redireciona para o idioma), `/en-xa/` para testar textos longos.

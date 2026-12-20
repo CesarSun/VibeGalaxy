@@ -82,6 +82,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "procrastinate.contrib.django",  # task queue in PostgreSQL (D-078); before the apps using it
     *PROJECT_APPS,  # before allauth so project templates override its defaults
     "allauth",
     "allauth.account",
@@ -181,6 +182,23 @@ TIME_ZONE = "UTC"
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Uploaded files (covers, avatars). Local disk until a cloud provider is chosen with the
+# hosting (D-005, D-078); switching is a STORAGES change, code only uses default_storage.
+MEDIA_URL = "media/"
+MEDIA_ROOT = Path(os.environ.get("VG_MEDIA_ROOT", str(BASE_DIR / ".media")))
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+
+# Background tasks (E-F3.5, D-078): Procrastinate keeps the queue in PostgreSQL; the worker is
+# `python manage.py procrastinate worker`. Locally tasks run right after the transaction
+# commits, in the same process, so sign-in codes still show up in the server terminal.
+TASKS_EAGER = os.environ.get("VG_TASKS_EAGER", "0" if ENV == "prod" else "1") == "1"
+PROCRASTINATE_WORKER_DEFAULTS = {"delete_jobs": "successful"}  # failures stay for inspection
+if ENV == "prod" and TASKS_EAGER:
+    raise ImproperlyConfigured("VG_TASKS_EAGER must be 0 in prod (run the worker process)")
+
 # Accounts (E-F3.3, docs/06-seguranca.md §3): allauth with e-mail + password or a one-time
 # code sent by e-mail ("magic link" as a code). Google/GitHub sign-in comes later (needs keys).
 LOGIN_URL = "account_login"
@@ -202,10 +220,12 @@ MFA_ADAPTER = "apps.identity.adapters.MFAAdapter"
 MFA_SUPPORTED_TYPES = ["totp", "recovery_codes"]
 MFA_TOTP_ISSUER = "VibeGalaxy"
 USERSESSIONS_TRACK_ACTIVITY = False  # tracking would touch the session on public pages
-# Beta: signing up needs an invite (D-066). Becomes a feature flag in E-F3.5.
+# Beta: signing up needs an invite (D-066). Default of the `signup_invite_only` feature flag;
+# the team switches it in the administration area (E-F3.5).
 SIGNUP_INVITE_ONLY = os.environ.get("VG_SIGNUP_INVITE_ONLY", "1") == "1"
 
-# E-mail: printed to the terminal outside prod; real provider configured in E-F3.5.
+# E-mail: printed to the terminal outside prod. No paid provider yet (D-078): prod uses SMTP,
+# the standard any provider accepts, once one is chosen. Messages go through the task queue.
 MAILERS = {
     "default": {
         "BACKEND": os.environ.get(
@@ -216,6 +236,10 @@ MAILERS = {
         )
     }
 }
+# Absolute links in e-mails sent from the worker (no request there), e.g. invite links.
+SITE_URL = (
+    env_str("VG_SITE_URL") if ENV == "prod" else os.environ.get("VG_SITE_URL", "http://127.0.0.1:8000")
+).rstrip("/")
 DEFAULT_FROM_EMAIL = os.environ.get("DJANGO_DEFAULT_FROM_EMAIL", "VibeGalaxy <no-reply@localhost>")
 
 # Security baseline (docs/06-seguranca.md §3). CSP with nonce arrives with the first templates.

@@ -47,6 +47,7 @@ SIGNED_IN = [
     "/pt-br/manage/accounts/",
     "/pt-br/manage/team/",
     "/pt-br/manage/activity/",
+    "/pt-br/manage/switches/",
 ]
 VIEWS: list[tuple[Literal["light", "dark"], int]] = [("light", 1280), ("dark", 1280), ("light", 390)]
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]

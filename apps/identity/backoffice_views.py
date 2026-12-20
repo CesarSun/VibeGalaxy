@@ -27,6 +27,7 @@ from django.views.decorators.http import require_POST
 
 from apps.audit import services as audit
 from apps.audit.models import AuditLog
+from apps.core import flags
 from apps.core.backoffice import can
 from apps.identity import services
 from apps.identity.models import ROLE_GROUPS, BetaInvite, Level, User
@@ -147,7 +148,11 @@ def invites(request: HttpRequest) -> HttpResponse:
                 messages.error(request, _("Enter a valid e-mail address."))
             else:
                 invite = services.create_invite(email, language=language, days=days, actor=actor)
-                messages.success(request, _("Invite created. Copy the link and send it to the person."))
+                if request.POST.get("send_email") == "1":
+                    services.email_invite(invite, actor=actor)
+                    messages.success(request, _("Invite created and sent by e-mail."))
+                else:
+                    messages.success(request, _("Invite created. Copy the link and send it to the person."))
                 return redirect(f"{reverse('backoffice:invites')}?new={invite.pk}")
         except AdminActionRefused as error:
             _refused(request, error)
@@ -182,6 +187,17 @@ def _invite_link(request: HttpRequest, invite: BetaInvite) -> str:
     with translation.override(invite.language):
         path = reverse("account_signup")
     return request.build_absolute_uri(f"{path}?invite={invite.code}")
+
+
+@capability("manage_invites")
+@require_POST
+def invite_email(request: HttpRequest, pk: int) -> HttpResponseBase:
+    try:
+        services.email_invite(get_object_or_404(BetaInvite, pk=pk), actor=_actor(request))
+        messages.success(request, _("Invite sent by e-mail."))
+    except AdminActionRefused as error:
+        _refused(request, error)
+    return redirect(f"{reverse('backoffice:invites')}?new={pk}")
 
 
 @capability("manage_invites")
@@ -393,6 +409,31 @@ def team_remove(request: HttpRequest, pk: int, role: str) -> HttpResponseBase:
     except AdminActionRefused as error:
         _refused(request, error)
     return redirect("backoffice:team")
+
+
+# --- Feature switches (E-F3.5) -----------------------------------------------------------------
+
+
+@capability("manage_flags")
+def feature_flags(request: HttpRequest) -> HttpResponse:
+    if request.method == "POST":
+        key = request.POST.get("key", "")
+        if key not in {flag.key for flag in flags.registered()}:
+            raise PermissionDenied
+        if _confirmed(request):
+            services.set_flag(key, request.POST.get("enabled") == "1", actor=_actor(request))
+            messages.success(request, _("Switch updated. It may take up to 30 seconds everywhere."))
+        return redirect("backoffice:flags")
+    rows = [
+        {
+            "flag": flag,
+            "on": flags.is_enabled(flag.key),
+            "default": flag.default_value(),
+            "changed": flags.is_overridden(flag.key),
+        }
+        for flag in flags.registered()
+    ]
+    return render(request, "backoffice/flags.html", {"active": "flags", "rows": rows})
 
 
 # --- Activity log -------------------------------------------------------------------------------

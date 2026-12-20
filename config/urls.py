@@ -1,4 +1,5 @@
 from allauth.account.decorators import secure_admin_login
+from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
@@ -21,3 +22,8 @@ urlpatterns += i18n_patterns(
     path("manage/", include("apps.identity.backoffice_urls")),
     prefix_default_language=True,
 )
+
+if settings.DEBUG:  # uploaded files from local storage (D-078); a CDN/bucket serves them in prod
+    from django.conf.urls.static import static
+
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

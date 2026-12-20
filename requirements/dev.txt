@@ -12,6 +12,7 @@ asgiref==3.14.0 \
     #   -c requirements/base.txt
     #   django
     #   django-allauth
+    #   procrastinate
 ast-serialize==0.13.1 \
     --hash=sha256:02686b281ec9b8e9614f6f0db27e12e4cac515f336c5d05b678bc9eb73ff2af5 \
     --hash=sha256:032b09d86c785c3984e975378b7861f2a68ac44e22ba7b07b93a536b2524eeb8 \
@@ -70,6 +71,11 @@ ast-serialize==0.13.1 \
     --hash=sha256:f8b17e2921e56621bcb46792bd3e0b82ca3b85de78d5936e7b8174ba1758b0aa \
     --hash=sha256:fb8021f4dc3296de18737e3b8b34994411da725374d74a0b9eb32a738f2a23d0
     # via mypy
+attrs==26.1.0 \
+    --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
+    # via
+    #   -c requirements/base.txt
+    #   procrastinate
 babel==2.19.0 \
     --hash=sha256:6d49734aed1d595b2c065d012174df8c83964692f26fc461702281634dd7555b
     # via -r requirements/dev.in
@@ -86,6 +92,12 @@ colorama==0.4.6 \
     # via
     #   build
     #   pytest
+croniter==7.0.0 \
+    --hash=sha256:92090bce3cef195a037a46b78430c4cdd6250e90671d9d7dcd9e486147daaca4
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.in
+    #   procrastinate
 django==6.1.4 \
     --hash=sha256:941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b
     # via
@@ -94,6 +106,7 @@ django==6.1.4 \
     #   django-allauth
     #   django-stubs
     #   django-stubs-ext
+    #   procrastinate
 django-allauth==65.23.2 \
     --hash=sha256:e2e4d20f5a177772bf3f79955c722b7ac64b956946396b792a7b2e09eafe99a4
     # via
@@ -475,7 +488,9 @@ mypy-extensions==1.2.0 \
 packaging==26.4 \
     --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
     # via
+    #   -c requirements/base.txt
     #   build
+    #   procrastinate
     #   pytest
     #   wheel
 pathspec==1.1.1 \
@@ -497,11 +512,17 @@ playwright==1.65.3 \
 pluggy==1.7.0 \
     --hash=sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec
     # via pytest
+procrastinate==3.12.0 \
+    --hash=sha256:14c28c3d24bf77d4a15dfcd8053c7db4a671011eefab337e666ce69290d33932
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.in
 psycopg==3.3.10 \
     --hash=sha256:a0c6910e905c0bf28ece8a5c6374ecacdb21c32938dc376090add4b59b433440
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.in
+    #   procrastinate
 psycopg-binary==3.3.10 \
     --hash=sha256:01925fafcb837c7cd85863918c691f7dd38cabeda33ca68dc555c129591e2887 \
     --hash=sha256:0337fd690ffd6f1ed4086b4f5325cc93079f477ebf802321f41df5a84843745d \
@@ -572,6 +593,12 @@ psycopg-binary==3.3.10 \
     # via
     #   -c requirements/base.txt
     #   psycopg
+psycopg-pool==3.3.3 \
+    --hash=sha256:9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37
+    # via
+    #   -c requirements/base.txt
+    #   -r requirements/base.in
+    #   psycopg
 pygments==2.21.0 \
     --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9
     # via
@@ -590,6 +617,12 @@ pytest==9.2.0 \
 pytest-django==4.14.0 \
     --hash=sha256:c533b08d89cc675efcd5398eea270b34547e35f9a3608e2c9748dd88428ea187
     # via -r requirements/dev.in
+python-dateutil==4.0.0 \
+    --hash=sha256:a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c
+    # via
+    #   -c requirements/base.txt
+    #   croniter
+    #   procrastinate
 rich==15.0.0 \
     --hash=sha256:33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb
     # via import-linter
@@ -627,13 +660,17 @@ typing-extensions==4.16.0 \
     #   django-stubs
     #   django-stubs-ext
     #   mypy
+    #   procrastinate
     #   psycopg
+    #   psycopg-pool
 tzdata==2026.6 \
     --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec
     # via
     #   -c requirements/base.txt
     #   django
+    #   procrastinate
     #   psycopg
+    #   python-dateutil
 wheel==0.48.0 \
     --hash=sha256:3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab
     # via pip-tools

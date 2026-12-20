@@ -66,3 +66,6 @@ locale/en_XA/
 
 # --- Ferramentas baixadas (scripts/tools.py, versao e hash fixos) ---
 .tools/
+
+# uploaded files (local storage, D-078)
+.media/

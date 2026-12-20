@@ -216,6 +216,27 @@ def create_invite(email: str, *, language: str, days: int, actor: User) -> BetaI
     return invite
 
 
+def email_invite(invite: BetaInvite, *, actor: User) -> None:
+    """Queue the invite e-mail in the invite's language (E-F3.5). The outbox keeps only the id."""
+    from apps.notifications import services as notifications
+
+    if not invite.is_usable:
+        raise AdminActionRefused("not_open")
+    notifications.send_email("identity/invite", invite.email, invite.language, {"invite_id": invite.pk})
+    audit.record("invite.emailed", target_type="beta_invite", target_id=invite.pk, actor_id=actor.pk)
+
+
+def set_flag(key: str, enabled: bool, *, actor: User) -> None:
+    """Switch a feature on or off for everyone (E-F3.5). Audited with the key and new value."""
+    from apps.core import flags
+
+    flags.get(key)
+    flags.set_enabled(key, enabled, actor.pk)
+    audit.record(
+        "flag.changed", target_type="feature_flag", data={"key": key, "enabled": enabled}, actor_id=actor.pk
+    )
+
+
 def cancel_invite(invite: BetaInvite, *, actor: User) -> None:
     if not invite.is_usable:
         raise AdminActionRefused("not_open")
