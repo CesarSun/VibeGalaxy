@@ -1,5 +1,5 @@
 {% extends "allauth/layouts/manage.html" %}
-{% load i18n ui %}
+{% load i18n ui creators %}
 {% block head_title %}{% translate "My account" %}{% endblock head_title %}
 {% block content %}
 <h1>{% translate "My account" %}</h1>
@@ -7,6 +7,17 @@
 {% url 'mfa_activate_totp' as mfa_setup_url %}
 {% if is_privileged and not has_mfa and mfa_setup_url %}
 <p role="alert">{% translate "Your role requires two-factor authentication." %} <a href="{{ mfa_setup_url }}">{% translate "Set it up now" %}</a></p>
+{% endif %}
+{% profile_of user as my_profile %}
+<h2>{% translate "Your public profile" %}</h2>
+{% if my_profile|profile_complete %}
+<p><a href="{% url 'creators:profile' my_profile.handle %}">@{{ my_profile.handle }}</a> · {{ my_profile.display_name }}</p>
+<div class="flex flex-wrap gap-3">
+  <a class="vg-btn vg-btn--secondary" href="{% url 'creators:edit' %}">{% translate "Edit profile" %}</a>
+  <a class="vg-btn vg-btn--text" href="{% url 'creators:profile' my_profile.handle %}">{% translate "See it as others do" %}</a>
+</div>
+{% else %}
+<div class="vg-alert" role="note">{% icon "info" %}<span>{% translate "Complete your profile: choose a name and an address to appear in Creators." %} <a href="{% url 'creators:welcome' %}">{% translate "Complete" %}</a></span></div>
 {% endif %}
 <h2>{% translate "Your data" %}</h2>
 <div class="flex flex-wrap gap-3">

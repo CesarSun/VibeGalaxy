@@ -1,0 +1,23 @@
+{% extends "ui/base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Creators" %} · VibeGalaxy{% endblock %}
+{% block tab %}criadores{% endblock %}
+{% block main %}
+<h1 class="mt-0 mb-2">{% translate "Creators" %}</h1>
+<p class="vg-muted mt-0">{% translate "People and small studios, with everything they made, wherever it is." %}</p>
+<nav class="flex flex-wrap gap-2 my-6" aria-label="{% translate "Filter by classification" %}">
+  {% for key, label in filters %}<a class="vg-chip" href="?f={{ key }}"{% if key == filter %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+{% if cards %}
+<div class="vg-grid">{% for cr in cards %}{% creator_card cr %}{% endfor %}</div>
+{% if page.has_other_pages %}
+<nav class="flex justify-center items-center gap-4 mt-8" aria-label="{% translate "Pages" %}">
+  {% if page.has_previous %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="?f={{ filter }}&page={{ page.previous_page_number }}">{% translate "Previous" %}</a>{% endif %}
+  <span class="vg-help">{% blocktranslate with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="?f={{ filter }}&page={{ page.next_page_number }}">{% translate "Next" %}</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="vg-state">{% icon "users" %}<p class="m-0">{% translate "No creators here yet." %}</p></div>
+{% endif %}
+{% endblock %}

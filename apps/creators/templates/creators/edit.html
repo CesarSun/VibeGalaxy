@@ -1,0 +1,101 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Edit profile" %} · VibeGalaxy{% endblock %}
+{% block tab %}perfil{% endblock %}
+{% block page %}
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'identity:account' %}">{% translate "My account" %}</a></li><li aria-current="page">{% translate "Edit profile" %}</li></ol></nav>
+<div class="vg-aside">
+  <div>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <h1 class="m-0">{% translate "Edit profile" %}</h1>
+      {% if public_url %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ public_url }}">{% icon "arrow-up-right" "sm" %}{% translate "See it as others do" %}</a>{% endif %}
+    </div>
+    {% if errors.form %}<p class="vg-alert vg-alert--error" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
+    <form method="post" class="vg-form" novalidate data-vg-preview>
+      {% csrf_token %}
+      <fieldset>
+        <legend>{% translate "About you" %}</legend>
+        <div class="flex items-center gap-4">
+          <span class="vg-avatar vg-avatar--sz56 vg-avatar--h{{ values.display_name|hue }}" aria-hidden="true" data-preview="initials">{{ values.display_name|initials }}</span>
+          <p class="vg-help m-0">{% translate "Photo upload arrives soon. For now your initials are shown." %}</p>
+        </div>
+        <div class="vg-field">
+          <label for="f-name">{% translate "Name shown on your profile" %}</label>
+          <input class="vg-input" id="f-name" name="display_name" value="{{ values.display_name }}" maxlength="{{ name_max }}" autocomplete="name" required data-preview-source="name"{% if errors.display_name %} aria-invalid="true" aria-describedby="e-name"{% endif %}>
+          {% if errors.display_name %}<p class="vg-error" id="e-name">{% icon "circle-alert" "sm" %}{{ errors.display_name }}</p>{% endif %}
+        </div>
+        <div class="vg-field">
+          <label for="f-handle">{% translate "Profile address" %}</label>
+          <div class="vg-prefix"><span aria-hidden="true">{{ address_prefix }}@</span>
+            <input class="vg-input" id="f-handle" name="handle" value="{{ values.handle }}" maxlength="{{ handle_max }}" autocomplete="off" autocapitalize="none" spellcheck="false" required data-preview-source="handle" data-handle-check="{% url 'creators:handle_check' %}" aria-describedby="m-handle"{% if errors.handle %} aria-invalid="true"{% endif %}></div>
+          <p class="{% if errors.handle %}vg-error{% else %}vg-help{% endif %}" id="m-handle" aria-live="polite" data-handle-msg data-ok-text="{% translate "✓ Available" %}">{% if errors.handle %}{{ errors.handle }}{% else %}{% translate "If you change it, the old address keeps leading to your profile." %}{% endif %}</p>
+        </div>
+        <div class="vg-field">
+          <label for="f-bio">{% translate "Short bio" %}</label>
+          <textarea class="vg-input" id="f-bio" name="bio" maxlength="{{ bio_max }}" rows="3" data-preview-source="bio" aria-describedby="h-bio"{% if errors.bio %} aria-invalid="true"{% endif %}>{{ values.bio }}</textarea>
+          <p class="{% if errors.bio %}vg-error{% else %}vg-help{% endif %}" id="h-bio">{% if errors.bio %}{{ errors.bio }}{% else %}{% blocktranslate with n=bio_max %}What you make and for whom, in up to {{ n }} characters.{% endblocktranslate %}{% endif %}</p>
+        </div>
+        <div class="vg-field">
+          <label for="f-location">{% translate "City or country" %} <span class="vg-help">({% translate "optional" %})</span></label>
+          <input class="vg-input" id="f-location" name="location" value="{{ values.location }}" maxlength="{{ location_max }}" autocomplete="off" data-preview-source="location"{% if errors.location %} aria-invalid="true"{% endif %}>
+          {% if errors.location %}<p class="vg-error">{{ errors.location }}</p>{% endif %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{% translate "Links" %}</legend>
+        <p class="vg-help m-0">{% blocktranslate with n=links_max %}Your site and where your work is (Amazon, itch.io, Gumroad, GitHub…). Up to {{ n }}.{% endblocktranslate %}</p>
+        {% for url in link_rows %}
+        <div class="vg-field">
+          <label class="vg-sr" for="f-link{{ forloop.counter }}">{% blocktranslate with n=forloop.counter %}Link {{ n }}{% endblocktranslate %}</label>
+          <input class="vg-input" id="f-link{{ forloop.counter }}" name="links" type="url" inputmode="url" value="{{ url }}" placeholder="https://" autocomplete="off"{% if errors.links %} aria-invalid="true" aria-describedby="e-links"{% endif %}>
+        </div>
+        {% endfor %}
+        {% if errors.links %}<p class="vg-error" id="e-links">{% icon "circle-alert" "sm" %}{{ errors.links }}</p>{% endif %}
+      </fieldset>
+      <fieldset>
+        <legend>{% translate "How do you work?" %}</legend>
+        {% if locked %}
+          <p class="vg-alert" role="note">{% icon "info" %}<span>{% blocktranslate with c=profile.get_classification_display %}Moderation corrected your classification to “{{ c }}”. If you disagree, contest it below.{% endblocktranslate %}</span></p>
+        {% else %}
+          <p class="vg-help m-0">{% translate "Shown on your profile and used by the “Independent” filter. Moderation may review it, and you can contest a correction." %}</p>
+        {% endif %}
+        <div class="vg-options" role="radiogroup" aria-label="{% translate "How do you work?" %}">
+          {% for c in classes %}
+          <label class="vg-option"><input type="radio" name="classification" value="{{ c.value }}"{% if c.checked %} checked{% endif %}{% if locked %} disabled{% endif %} data-preview-source="classification" data-label="{{ c.label }}"><span><b>{{ c.label }}</b><small>{{ c.help }}</small></span></label>
+          {% endfor %}
+        </div>
+        {% if errors.classification %}<p class="vg-error">{{ errors.classification }}</p>{% endif %}
+      </fieldset>
+      <div><button class="vg-btn vg-btn--primary" type="submit">{% translate "Save" %}</button></div>
+    </form>
+
+    {% if contest == "can_contest" %}
+    <form method="post" action="{% url 'creators:contest' %}" class="vg-panel vg-form mt-6">
+      {% csrf_token %}
+      <h2 class="m-0">{% translate "Contest the correction" %}</h2>
+      <div class="vg-field">
+        <label for="f-contest">{% translate "Why is your classification different?" %}</label>
+        <textarea class="vg-input" id="f-contest" name="text" maxlength="2000" required></textarea>
+      </div>
+      <div><button class="vg-btn vg-btn--secondary" type="submit">{% translate "Send contest" %}</button></div>
+    </form>
+    {% elif contest == "contested" %}
+    <p class="vg-alert mt-6" role="status">{% icon "clock" %}<span>{% translate "Your contest is with moderation. You will be told the result." %}</span></p>
+    {% elif contest == "final" %}
+    <p class="vg-help mt-6">{% translate "Moderation already reviewed your contest." %}</p>
+    {% endif %}
+  </div>
+
+  <aside class="vg-hide-m" aria-label="{% translate "Preview" %}">
+    <div class="vg-preview">
+      <span class="vg-help">{% translate "Preview: how others will see you" %}</span>
+      <div class="vg-prof">
+        <span class="vg-avatar vg-avatar--sz56 vg-avatar--h{{ values.display_name|hue }}" aria-hidden="true" data-preview="initials">{{ values.display_name|initials }}</span>
+        <div class="vg-prof__body"><h2 data-preview="name">{{ values.display_name|default:_("Your name") }}</h2><span class="vg-prof__meta">@<span data-preview="handle">{{ values.handle|default:"…" }}</span></span></div>
+      </div>
+      <p class="vg-prof__meta m-0"><span data-preview="classification">{{ profile.get_classification_display }}</span><span data-preview-sep="location">{% if values.location %} · {% endif %}</span><span data-preview="location">{{ values.location }}</span></p>
+      <p class="vg-prof__bio" data-preview="bio">{{ values.bio }}</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

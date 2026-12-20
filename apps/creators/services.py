@@ -1,4 +1,603 @@
 """Public API of the `creators` app.
 
 Other apps must call only functions defined here (docs/04a-esquema-logico.md §1).
+
+E-F4.1 (D-079): personal profile per account, handle (`/@name`), profile editing,
+self-declared classification, correction by moderation and contestation, directory listing
+and the "Independent" filter (RF-CLS-01..03).
 """
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Any
+from urllib.parse import urlsplit
+
+from django.db import IntegrityError, transaction
+from django.db.models import Case, IntegerField, Q, QuerySet, Value, When
+
+from apps.audit import services as audit
+from apps.creators.models import (
+    BIO_MAX,
+    DISPLAY_NAME_MAX,
+    HANDLE_MAX,
+    LOCATION_MAX,
+    MAX_LINKS,
+    CreatorMembership,
+    CreatorProfile,
+    HandleRedirect,
+)
+from apps.identity.models import User
+from apps.moderation import services as moderation
+
+Profile = CreatorProfile
+Classification = CreatorProfile.Classification
+
+# "Independent" in filters and discovery (RF-CLS-03): "pending" counts as independent.
+INDEPENDENT = (
+    Classification.SOLO,
+    Classification.INDIE_TEAM,
+    Classification.OSS_COMMUNITY,
+    Classification.PENDING,
+)
+DECLARABLE = (
+    Classification.SOLO,
+    Classification.INDIE_TEAM,
+    Classification.STARTUP,
+    Classification.OSS_COMMUNITY,
+    Classification.ESTABLISHED,
+)
+
+HANDLE_MIN = 3
+_HANDLE_RE = re.compile(rf"^[a-z0-9_]{{{HANDLE_MIN},{HANDLE_MAX}}}$")
+# Words that look official or collide with routes and system names (lower case, no "_").
+RESERVED_HANDLES = frozenset(
+    [
+        "about",
+        "access",
+        "account",
+        "accounts",
+        "admin",
+        "administrator",
+        "api",
+        "app",
+        "apps",
+        "assets",
+        "auth",
+        "billing",
+        "blog",
+        "book",
+        "books",
+        "collection",
+        "collections",
+        "contact",
+        "creator",
+        "creators",
+        "design",
+        "docs",
+        "download",
+        "explore",
+        "feed",
+        "file",
+        "files",
+        "game",
+        "games",
+        "go",
+        "help",
+        "home",
+        "invite",
+        "invites",
+        "join",
+        "legal",
+        "login",
+        "logout",
+        "manage",
+        "me",
+        "media",
+        "mod",
+        "moderation",
+        "moderator",
+        "new",
+        "news",
+        "null",
+        "official",
+        "owner",
+        "privacy",
+        "profile",
+        "profiles",
+        "publish",
+        "register",
+        "root",
+        "search",
+        "security",
+        "settings",
+        "signin",
+        "signup",
+        "static",
+        "staff",
+        "status",
+        "support",
+        "system",
+        "team",
+        "terms",
+        "undefined",
+        "user",
+        "users",
+        "vibegalaxy",
+        "welcome",
+        "www",
+    ]
+)
+
+
+class ProfileRefused(Exception):
+    def __init__(self, code: str, field: str = "") -> None:
+        super().__init__(code)
+        self.code = code
+        self.field = field
+
+
+# --- Profiles ------------------------------------------------------------------------------------
+
+
+def ensure_personal_profile(user: User) -> CreatorProfile:
+    """The account's public profile, created with its owner membership if missing (D-057)."""
+    profile = CreatorProfile.objects.filter(personal_user=user).first()
+    if profile is not None:
+        return profile
+    with transaction.atomic():
+        profile, created = CreatorProfile.objects.get_or_create(
+            personal_user=user, defaults={"kind": CreatorProfile.Kind.PERSONAL}
+        )
+        if created:
+            CreatorMembership.objects.create(user=user, profile=profile, role=CreatorMembership.Role.OWNER)
+    return profile
+
+
+def personal_profile(user: Any) -> CreatorProfile | None:
+    if not isinstance(user, User) or not user.is_authenticated:
+        return None
+    return CreatorProfile.objects.filter(personal_user=user).first()
+
+
+def is_complete(profile: CreatorProfile | None) -> bool:
+    """Has a public address and a name: appears in lists (D-079)."""
+    return bool(profile and profile.handle and profile.display_name)
+
+
+def can_edit(user: Any, profile: CreatorProfile) -> bool:
+    if not isinstance(user, User) or not user.is_authenticated or not user.is_active:
+        return False
+    return CreatorMembership.objects.filter(
+        user=user, profile=profile, role__in=[CreatorMembership.Role.OWNER, CreatorMembership.Role.ADMIN]
+    ).exists()
+
+
+def visible() -> QuerySet[CreatorProfile]:
+    """Profiles anyone may open: active, with an address and a name."""
+    return CreatorProfile.objects.filter(status=CreatorProfile.Status.ACTIVE, handle__isnull=False).exclude(
+        display_name=""
+    )
+
+
+def find_by_handle(handle: str) -> tuple[CreatorProfile | None, str | None]:
+    """(profile, None) when `handle` is live; (None, current_handle) when it is an old address."""
+    normalized = normalize_handle(handle)
+    profile = visible().filter(handle__iexact=normalized).first()
+    if profile is not None:
+        return profile, None
+    old = (
+        HandleRedirect.objects.select_related("profile")
+        .filter(old_handle__iexact=normalized, profile__in=visible())
+        .first()
+    )
+    return None, (old.profile.handle if old else None)
+
+
+def has_public_content(profile: CreatorProfile) -> bool:
+    """Creations or recommendations (D-057). None exist before E-F4.2."""
+    return False
+
+
+# --- Handle ---------------------------------------------------------------------------------------
+
+
+def normalize_handle(value: str) -> str:
+    return value.strip().lstrip("@").lower()
+
+
+def handle_problem(value: str, profile: CreatorProfile | None = None) -> str | None:
+    """Why `value` cannot be this profile's address, or None. Codes: invalid, reserved, taken."""
+    handle = normalize_handle(value)
+    if not _HANDLE_RE.match(handle) or handle.strip("_") == "":
+        return "invalid"
+    if handle.replace("_", "") in RESERVED_HANDLES or handle in RESERVED_HANDLES:
+        return "reserved"
+    others = CreatorProfile.objects.filter(handle__iexact=handle)
+    old = HandleRedirect.objects.filter(old_handle__iexact=handle)
+    if profile is not None:
+        others = others.exclude(pk=profile.pk)
+        old = old.exclude(profile=profile)
+    if others.exists() or old.exists():
+        return "taken"
+    return None
+
+
+def suggest_handles(name: str, limit: int = 3) -> list[str]:
+    """Free addresses built from the display name (never from the e-mail)."""
+    import unicodedata
+
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    words = re.findall(r"[a-z0-9]+", ascii_name)
+    if not words:
+        return []
+    candidates = ["".join(words), "_".join(words), words[0]]
+    if len(words) > 1:
+        candidates.append(words[0] + words[-1][0])
+    candidates += [f"{''.join(words)}{n}" for n in range(1, 10)]
+    found: list[str] = []
+    for candidate in candidates:
+        candidate = candidate[:HANDLE_MAX]
+        if candidate not in found and handle_problem(candidate) is None:
+            found.append(candidate)
+        if len(found) == limit:
+            break
+    return found
+
+
+# --- Editing --------------------------------------------------------------------------------------
+
+LINK_KINDS: dict[str, tuple[str, ...]] = {
+    "github": ("github.com",),
+    "gitlab": ("gitlab.com",),
+    "itch": ("itch.io",),
+    "gumroad": ("gumroad.com",),
+    "amazon": ("amazon.com", "amazon.com.br", "amazon.es", "amazon.co.uk", "amazon.de", "amzn.to"),
+    "play_store": ("play.google.com",),
+    "app_store": ("apps.apple.com",),
+    "steam": ("store.steampowered.com", "steamcommunity.com"),
+    "youtube": ("youtube.com", "youtu.be"),
+    "instagram": ("instagram.com",),
+    "linkedin": ("linkedin.com",),
+    "x": ("x.com", "twitter.com"),
+    "bluesky": ("bsky.app",),
+}
+URL_MAX = 500
+
+
+def _host(url: str) -> str:
+    host = (urlsplit(url).hostname or "").lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def link_kind(url: str) -> str:
+    host = _host(url)
+    for kind, hosts in LINK_KINDS.items():
+        if any(host == h or host.endswith("." + h) for h in hosts):
+            return kind
+    return "website"
+
+
+def clean_links(urls: list[str]) -> list[dict[str, str]]:
+    """http(s) only, with a real host, no credentials; at most MAX_LINKS, no repeats."""
+    links: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for raw in urls:
+        url = raw.strip()
+        if not url:
+            continue
+        if "://" not in url:
+            url = "https://" + url
+        parts = urlsplit(url)
+        host = parts.hostname or ""
+        if (
+            len(url) > URL_MAX
+            or parts.scheme not in ("http", "https")
+            or "." not in host
+            or parts.username
+            or parts.password
+            or any(ch.isspace() for ch in url)
+        ):
+            raise ProfileRefused("invalid_link", "links")
+        if url.lower() in seen:
+            continue
+        seen.add(url.lower())
+        links.append({"kind": link_kind(url), "url": url})
+    if len(links) > MAX_LINKS:
+        raise ProfileRefused("too_many_links", "links")
+    return links
+
+
+def link_label(link: dict[str, str]) -> str:
+    """What the visitor reads: the host for websites, the platform name otherwise."""
+    return LINK_LABELS.get(link.get("kind", ""), "") or _host(link.get("url", ""))
+
+
+LINK_LABELS = {
+    "github": "GitHub",
+    "gitlab": "GitLab",
+    "itch": "itch.io",
+    "gumroad": "Gumroad",
+    "amazon": "Amazon",
+    "play_store": "Google Play",
+    "app_store": "App Store",
+    "steam": "Steam",
+    "youtube": "YouTube",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "bluesky": "Bluesky",
+}
+
+
+def _clean_text(value: str, limit: int, field: str, *, required: bool = False) -> str:
+    text = " ".join(value.split())
+    if required and not text:
+        raise ProfileRefused("required", field)
+    if len(text) > limit:
+        raise ProfileRefused("too_long", field)
+    return text
+
+
+@dataclass(frozen=True)
+class ProfileChanges:
+    display_name: str
+    handle: str
+    bio: str = ""
+    location: str = ""
+    links: tuple[str, ...] = ()
+    classification: str | None = None  # None = keep
+
+
+def _set_handle(profile: CreatorProfile, value: str) -> None:
+    handle = normalize_handle(value)
+    if profile.handle and profile.handle.lower() == handle:
+        profile.handle = handle
+        return
+    problem = handle_problem(handle, profile)
+    if problem:
+        raise ProfileRefused(problem, "handle")
+    HandleRedirect.objects.filter(profile=profile, old_handle__iexact=handle).delete()  # taking it back
+    if profile.handle:
+        HandleRedirect.objects.create(profile=profile, old_handle=profile.handle)
+    profile.handle = handle
+
+
+def set_identity(profile: CreatorProfile, display_name: str, handle: str, *, actor: User) -> CreatorProfile:
+    """Welcome step: name and address (D-079)."""
+    return update_profile(
+        profile,
+        ProfileChanges(
+            display_name=display_name,
+            handle=handle,
+            bio=profile.bio,
+            location=profile.location,
+            links=tuple(link["url"] for link in profile.links),
+        ),
+        actor=actor,
+    )
+
+
+def update_profile(
+    profile: CreatorProfile, changes: ProfileChanges, *, actor: User, language: str = ""
+) -> CreatorProfile:
+    if not can_edit(actor, profile):
+        raise ProfileRefused("forbidden")
+    if profile.status != CreatorProfile.Status.ACTIVE:
+        raise ProfileRefused("inactive")
+    display_name = _clean_text(changes.display_name, DISPLAY_NAME_MAX, "display_name", required=True)
+    bio = _clean_text(changes.bio, BIO_MAX, "bio")
+    location = _clean_text(changes.location, LOCATION_MAX, "location")
+    links = clean_links(list(changes.links))
+    classification = changes.classification
+    if classification is not None and classification != profile.classification:
+        if classification not in DECLARABLE:
+            raise ProfileRefused("invalid", "classification")
+        if profile.classification_source == CreatorProfile.ClassificationSource.MODERATION:
+            raise ProfileRefused("classification_locked", "classification")
+    try:
+        with transaction.atomic():
+            profile = CreatorProfile.objects.select_for_update().get(pk=profile.pk)
+            before = {"handle": profile.handle, "classification": profile.classification}
+            _set_handle(profile, changes.handle)
+            profile.display_name = display_name
+            if bio != profile.bio:
+                profile.bio_language = language or profile.bio_language
+            profile.bio = bio
+            profile.location = location
+            profile.links = links
+            if classification is not None and classification != profile.classification:
+                profile.classification = classification
+            profile.save()
+    except IntegrityError as error:  # someone took the same address at the same time
+        raise ProfileRefused("taken", "handle") from error
+    # Only codes in the (append-only) audit log: the address itself is personal data.
+    data: dict[str, Any] = {"handle_changed": before["handle"] != profile.handle}
+    if before["classification"] != profile.classification:
+        data["classification_from"] = before["classification"]
+        data["classification_to"] = profile.classification
+    audit.record(
+        "creator.profile_updated",
+        target_type="creator_profile",
+        target_id=profile.pk,
+        actor_id=actor.pk,
+        data=data,
+    )
+    return profile
+
+
+# --- Classification by moderation (RF-CLS-02, D-079 item 7) ----------------------------------------
+
+TARGET = "creator_profile"
+
+
+def correct_classification(
+    profile: CreatorProfile, classification: str, *, actor: User, note: str = ""
+) -> CreatorProfile:
+    """The team corrects a classification. Recorded as a decided moderation case, so the
+    creator can contest it (appeal). While corrected, the creator cannot change it alone."""
+    if classification not in Classification.values:
+        raise ProfileRefused("invalid", "classification")
+    if classification == profile.classification:
+        raise ProfileRefused("unchanged", "classification")
+    with transaction.atomic():
+        case, _created = moderation.open_case(
+            TARGET,
+            profile.pk,
+            moderation.Case.Kind.CORRECTION,
+            checks={"field": "classification", "from": profile.classification, "to": classification},
+        )
+        moderation.decide(
+            case,
+            moderation.Case.Decision.APPROVE,
+            moderation.Case.Reason.INCOMPLETE,
+            actor_id=actor.pk,
+            note=note,
+        )
+    profile.refresh_from_db()
+    return profile
+
+
+def _apply_decision(case: moderation.Case) -> None:
+    """Moderation handler for profiles; runs inside the decision's transaction."""
+    profile = CreatorProfile.objects.select_for_update().filter(pk=case.target_id).first()
+    if profile is None:
+        return
+    approved = case.decision == moderation.Case.Decision.APPROVE
+    if (
+        case.kind == moderation.Case.Kind.CORRECTION
+        and approved
+        and case.checks.get("field") == "classification"
+    ):
+        profile.classification = str(case.checks["to"])
+        profile.classification_source = CreatorProfile.ClassificationSource.MODERATION
+        profile.classification_case_id = case.pk
+        profile.save(
+            update_fields=["classification", "classification_source", "classification_case_id", "updated_at"]
+        )
+    elif case.kind == moderation.Case.Kind.DISPUTE and approved and case.appeal_of is not None:
+        original = case.appeal_of
+        if original.checks.get("field") == "classification" and profile.classification_case_id == original.pk:
+            profile.classification = str(original.checks["from"])
+            profile.classification_source = CreatorProfile.ClassificationSource.SELF
+            profile.classification_case_id = None
+            profile.save(
+                update_fields=[
+                    "classification",
+                    "classification_source",
+                    "classification_case_id",
+                    "updated_at",
+                ]
+            )
+
+
+def classification_case(profile: CreatorProfile) -> moderation.Case | None:
+    if profile.classification_case_id is None:
+        return None
+    return moderation.Case.objects.filter(pk=profile.classification_case_id).first()
+
+
+def contest_state(profile: CreatorProfile) -> str:
+    """'' (nothing to contest), 'can_contest', 'contested' (appeal open) or 'final'."""
+    case = classification_case(profile)
+    if case is None:
+        return ""
+    appeal = moderation.Case.objects.filter(appeal_of=case).first()
+    if appeal is None:
+        return "can_contest"
+    return (
+        "contested"
+        if appeal.status not in (moderation.Case.Status.DECIDED, moderation.Case.Status.CLOSED)
+        else "final"
+    )
+
+
+def contest_classification(profile: CreatorProfile, text: str, *, actor: User) -> None:
+    if not can_edit(actor, profile):
+        raise ProfileRefused("forbidden")
+    case = classification_case(profile)
+    if case is None:
+        raise ProfileRefused("nothing_to_contest")
+    text = text.strip()
+    if not text:
+        raise ProfileRefused("required", "text")
+    try:
+        moderation.appeal(case, reporter_id=actor.pk, text=text[:2000])
+    except moderation.ModerationRefused as error:
+        raise ProfileRefused(error.code) from error
+
+
+# --- Directory (aba Criadores) ----------------------------------------------------------------------
+
+FILTERS = ("all", "independent", *DECLARABLE)
+
+
+def directory(filter_key: str = "all") -> QuerySet[CreatorProfile]:
+    """Profiles with public content first (D-057); independents first in discovery (RF-CLS-03).
+    Before E-F4.2 nobody has content, so every complete profile is listed."""
+    profiles = visible()
+    if filter_key == "independent":
+        profiles = profiles.filter(classification__in=INDEPENDENT)
+    elif filter_key in DECLARABLE:
+        profiles = profiles.filter(classification=filter_key)
+    return profiles.annotate(
+        independent_first=Case(
+            When(classification__in=INDEPENDENT, then=Value(0)), default=Value(1), output_field=IntegerField()
+        )
+    ).order_by("independent_first", "-created_at", "pk")
+
+
+def independent_q(prefix: str = "") -> Q:
+    """Filter for other apps (catalog, discovery): `Product.objects.filter(independent_q("creator__"))`."""
+    return Q(**{f"{prefix}classification__in": INDEPENDENT})
+
+
+# --- Account lifecycle (signals) ------------------------------------------------------------------
+
+
+def anonymize_personal_profile(user_id: int) -> None:
+    """docs/04a-esquema-logico.md §6: the profile stays (ids stay valid) but shows nothing."""
+    profile = CreatorProfile.objects.select_for_update().filter(personal_user_id=user_id).first()
+    CreatorMembership.objects.filter(user_id=user_id).delete()
+    if profile is None:
+        return
+    if profile.avatar:
+        profile.avatar.delete(save=False)
+    HandleRedirect.objects.filter(profile=profile).delete()
+    profile.personal_user = None
+    profile.handle = None
+    profile.display_name = ""
+    profile.bio = ""
+    profile.location = ""
+    profile.links = []
+    profile.status = CreatorProfile.Status.ANONYMIZED
+    profile.save()
+
+
+def export_profiles(user: User) -> dict[str, Any]:
+    profiles = CreatorProfile.objects.filter(memberships__user=user).order_by("pk")
+    return {
+        "creator_profiles": [
+            {
+                "id": profile.pk,
+                "kind": profile.kind,
+                "role": profile.memberships.get(user=user).role,
+                "handle": profile.handle,
+                "display_name": profile.display_name,
+                "bio": profile.bio,
+                "location": profile.location,
+                "links": profile.links,
+                "classification": profile.classification,
+                "classification_source": profile.classification_source,
+                "old_handles": list(profile.old_handles.values_list("old_handle", flat=True)),
+                "created_at": profile.created_at.isoformat(),
+            }
+            for profile in profiles
+        ]
+    }
+
+
+def install() -> None:
+    """Called once from AppConfig.ready."""
+    moderation.register_handler(TARGET, _apply_decision)

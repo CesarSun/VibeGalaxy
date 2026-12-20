@@ -1,0 +1,42 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Welcome" %} · VibeGalaxy{% endblock %}
+{% block tab %}perfil{% endblock %}
+{% block page %}
+<div class="vg-aside" style="max-width:1000px;margin:0 auto">
+  <div>
+    <h1 class="mt-0">{% translate "How do you want to appear?" %}</h1>
+    <p class="vg-muted mb-6">{% translate "This is your public profile. It only shows what you choose to publish. It takes a minute and you can change everything later." %}</p>
+    {% if errors.form %}<p class="vg-alert vg-alert--error" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
+    <form method="post" class="vg-form" novalidate data-vg-preview>
+      {% csrf_token %}
+      <div class="vg-field">
+        <label for="f-name">{% translate "Name shown on your profile" %}</label>
+        <input class="vg-input" id="f-name" name="display_name" value="{{ values.display_name }}" maxlength="{{ name_max }}" autocomplete="name" required data-preview-source="name"{% if errors.display_name %} aria-invalid="true" aria-describedby="e-name"{% else %} aria-describedby="h-name"{% endif %}>
+        {% if errors.display_name %}<p class="vg-error" id="e-name">{% icon "circle-alert" "sm" %}{{ errors.display_name }}</p>{% else %}<p class="vg-help" id="h-name">{% translate "Your name, a nickname or the name of your studio." %}</p>{% endif %}
+      </div>
+      <div class="vg-field">
+        <label for="f-handle">{% translate "Profile address" %}</label>
+        <div class="vg-prefix"><span aria-hidden="true">{{ address_prefix }}@</span>
+          <input class="vg-input" id="f-handle" name="handle" value="{{ values.handle }}" maxlength="{{ handle_max }}" autocomplete="off" autocapitalize="none" spellcheck="false" required data-preview-source="handle" data-handle-check="{% url 'creators:handle_check' %}" aria-describedby="m-handle"{% if errors.handle %} aria-invalid="true"{% endif %}></div>
+        <p class="{% if errors.handle %}vg-error{% else %}vg-help{% endif %}" id="m-handle" aria-live="polite" data-handle-msg data-ok-text="{% translate "✓ Available" %}">{% if errors.handle %}{{ errors.handle }}{% else %}{% translate "3 to 30 characters: lowercase letters, numbers and _." %}{% endif %}</p>
+        {% if suggestions %}<p class="vg-help">{% translate "Free:" %} {% for s in suggestions %}<code>@{{ s }}</code>{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button class="vg-btn vg-btn--primary" type="submit" name="action" value="save">{% translate "Continue" %}</button>
+        <button class="vg-btn vg-btn--secondary" type="submit" name="action" value="skip" formnovalidate>{% translate "Do it later" %}</button>
+      </div>
+    </form>
+  </div>
+  <aside class="vg-hide-m" aria-label="{% translate "Preview" %}">
+    <div class="vg-preview">
+      <span class="vg-help">{% translate "Preview: how others will see you" %}</span>
+      <div class="vg-prof">
+        <span class="vg-avatar vg-avatar--sz56 vg-avatar--h{{ values.display_name|hue }}" aria-hidden="true" data-preview="initials">{{ values.display_name|initials }}</span>
+        <div class="vg-prof__body"><h2 data-preview="name">{{ values.display_name|default:_("Your name") }}</h2><span class="vg-prof__meta">@<span data-preview="handle">{{ values.handle|default:"…" }}</span></span></div>
+      </div>
+      <p class="vg-help">{% translate "Not classified yet" %}</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

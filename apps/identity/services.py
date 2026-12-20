@@ -25,6 +25,8 @@ from apps.identity.models import ROLE_GROUPS, BetaInvite, User
 # Sent inside the deletion transaction so other apps (creators, catalog, engagement...) can
 # apply their part of docs/04a-esquema-logico.md §6 without `identity` importing them.
 account_deleting = Signal()  # kwargs: user_id
+# Sent by `export_account`; each receiver returns a dict of its own top-level sections (RF-ID-06).
+account_exporting = Signal()  # kwargs: user
 
 
 class AccountDeletionRefused(Exception):
@@ -78,8 +80,8 @@ def consume_invite(code: str, user: User) -> None:
 
 
 def export_account(user: User) -> dict[str, Any]:
-    """Everything this app stores about the person (RF-ID-06). Secrets are never exported."""
-    return {
+    """Everything stored about the person (RF-ID-06). Secrets are never exported."""
+    data: dict[str, Any] = {
         "format": "vibegalaxy-account-export/1",
         "exported_at": timezone.now().isoformat(),
         "account": {
@@ -108,6 +110,17 @@ def export_account(user: User) -> dict[str, Any]:
         ],
         "beta_invite_used": BetaInvite.objects.filter(used_by=user).exists(),
     }
+    for _receiver, part in account_exporting.send(sender=User, user=user):
+        if isinstance(part, dict):
+            data.update(part)
+    return data
+
+
+def mark_onboarded(user: User) -> None:
+    """The person went through the welcome step (finished or skipped it)."""
+    if user.onboarded_at is None:
+        user.onboarded_at = timezone.now()
+        user.save(update_fields=["onboarded_at"])
 
 
 def deletion_refusal(user: User) -> str | None:

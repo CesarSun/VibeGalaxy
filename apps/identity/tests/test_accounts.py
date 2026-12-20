@@ -76,8 +76,9 @@ def test_signup_with_invite_verifies_email_by_code(client: Client) -> None:
     assert invite.used_by == user
     assert invite.used_at is not None
 
-    client.post(response["Location"], {"code": last_code()})
+    verified = client.post(response["Location"], {"code": last_code()})
     assert EmailAddress.objects.get(user=user).verified
+    assert verified["Location"] == url("creators:welcome", "pt-br")  # welcome step (D-079)
     assert AuditLog.objects.filter(action="invite.used", target_id=str(invite.pk)).exists()
 
 

@@ -203,6 +203,7 @@ if ENV == "prod" and TASKS_EAGER:
 # code sent by e-mail ("magic link" as a code). Google/GitHub sign-in comes later (needs keys).
 LOGIN_URL = "account_login"
 LOGIN_REDIRECT_URL = "identity:account"
+ACCOUNT_SIGNUP_REDIRECT_URL = "creators:welcome"  # welcome step after sign-up (D-079)
 ACCOUNT_ADAPTER = "apps.identity.adapters.AccountAdapter"
 ACCOUNT_FORMS = {"signup": "apps.identity.forms.SignupForm"}
 ACCOUNT_USER_MODEL_USERNAME_FIELD = None

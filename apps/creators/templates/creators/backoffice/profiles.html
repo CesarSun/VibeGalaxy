@@ -1,0 +1,53 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+{% block bo_title %}{% translate "Public profiles" %}{% endblock %}
+{% block bo_content %}
+<h1>{% translate "Public profiles" %}</h1>
+<div class="split inbox">
+  <section>
+    <form method="get" class="inline" style="margin-bottom:10px">
+      <input type="search" name="q" value="{{ query }}" placeholder="{% translate "@address, name or account #" %}" aria-label="{% translate "Search profiles" %}" style="flex:1">
+      <button class="ghost" type="submit">{% translate "Search" %}</button>
+    </form>
+    <div class="list">
+    {% for p in page %}
+      <a class="item{% if selected and selected.pk == p.pk %} on{% endif %}" href="?id={{ p.pk }}&q={{ query|urlencode }}">
+        <strong>{% if p.handle %}@{{ p.handle }}{% else %}<span class="muted">{% translate "no address yet" %}</span>{% endif %}{% if p.display_name %} · {{ p.display_name }}{% endif %}</strong><br>
+        <small>#{{ p.pk }} · {{ p.get_kind_display }} · {{ p.get_classification_display }}{% if p.classification_source == "moderation" %} · <b>{% translate "corrected" %}</b>{% endif %}{% if p.status != "active" %} · <b>{{ p.get_status_display }}</b>{% endif %}</small>
+      </a>
+    {% empty %}
+      <p class="muted">{% translate "No profiles found." %}</p>
+    {% endfor %}
+    </div>
+    {% if page.has_other_pages %}<p class="muted">{% if page.has_previous %}<a href="?q={{ query|urlencode }}&page={{ page.previous_page_number }}">‹</a>{% endif %} {{ page.number }} / {{ page.paginator.num_pages }} {% if page.has_next %}<a href="?q={{ query|urlencode }}&page={{ page.next_page_number }}">›</a>{% endif %}</p>{% endif %}
+  </section>
+  <section>
+  {% if selected %}
+    <div class="panel">
+      <h2 style="margin-top:0">{% translate "Profile" %} #{{ selected.pk }}</h2>
+      <dl class="facts">
+        <dt>{% translate "Address" %}</dt><dd>{% if selected.handle %}<a href="{% url 'creators:profile' selected.handle %}">@{{ selected.handle }}</a>{% else %}<span class="muted">{% translate "none" %}</span>{% endif %}</dd>
+        <dt>{% translate "Name" %}</dt><dd>{{ selected.display_name|default:"—" }}</dd>
+        <dt>{% translate "Type" %}</dt><dd>{{ selected.get_kind_display }}</dd>
+        {% if selected.personal_user_id %}<dt>{% translate "Account" %}</dt><dd><a href="{% url 'backoffice:account' selected.personal_user_id %}">#{{ selected.personal_user_id }}</a></dd>{% endif %}
+        <dt>{% translate "Classification" %}</dt><dd>{{ selected.get_classification_display }} <small class="muted">({{ selected.get_classification_source_display }})</small></dd>
+        {% if contest %}<dt>{% translate "Contest" %}</dt><dd>{% if contest == "can_contest" %}{% translate "not contested" %}{% elif contest == "contested" %}<b>{% translate "contested, waiting for moderation" %}</b>{% else %}{% translate "reviewed" %}{% endif %}</dd>{% endif %}
+      </dl>
+    </div>
+    <form method="post" action="{% url 'creators_backoffice:classification' selected.pk %}" class="panel">
+      {% csrf_token %}
+      <h3 style="margin-top:0">{% translate "Correct the classification" %}</h3>
+      <p class="muted">{% translate "Use objective criteria (RF-CLS-02). The creator sees the correction and can contest it once. Recorded in the activity log." %}</p>
+      <label for="b-class">{% translate "New classification" %}</label>
+      <select id="b-class" name="classification">{% for value, label in classes %}<option value="{{ value }}"{% if value == selected.classification %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <label for="b-note">{% translate "Note for the team (optional)" %}</label>
+      <input id="b-note" name="note" maxlength="500">
+      <label><input type="checkbox" name="confirm" value="yes"> {% translate "I confirm" %}</label>
+      <button type="submit">{% translate "Correct" %}</button>
+    </form>
+  {% else %}
+    <p class="muted">{% translate "Choose a profile on the list." %}</p>
+  {% endif %}
+  </section>
+</div>
+{% endblock %}

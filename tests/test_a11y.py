@@ -39,6 +39,8 @@ PUBLIC = [
     "/pt-br/design/?tab=criadores",
     "/pt-br/design/?tab=perfil",
     "/pt-br/accounts/login/",
+    "/pt-br/creators/",
+    "/pt-br/@a11y_tester/",
 ]
 SIGNED_IN = [
     "/pt-br/accounts/",
@@ -48,6 +50,9 @@ SIGNED_IN = [
     "/pt-br/manage/team/",
     "/pt-br/manage/activity/",
     "/pt-br/manage/switches/",
+    "/pt-br/accounts/welcome/",
+    "/pt-br/accounts/profile/",
+    "/pt-br/manage/profiles/",
 ]
 VIEWS: list[tuple[Literal["light", "dark"], int]] = [("light", 1280), ("dark", 1280), ("light", 390)]
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
@@ -81,6 +86,21 @@ def server(django_db_setup: None, django_db_blocker: Any) -> Iterator[tuple[str,
             is_superuser=True,
             is_staff=True,
         )
+        from apps.creators import services as creators
+        from apps.creators.models import CreatorProfile
+
+        profile = creators.ensure_personal_profile(user)
+        creators.update_profile(
+            profile,
+            creators.ProfileChanges(
+                "A11y Tester",
+                "a11y_tester",
+                bio="Testing",
+                links=("https://example.com",),
+                classification="solo",
+            ),
+            actor=user,
+        )
         client = Client()
         client.force_login(user)
         thread = LiveServerThread("localhost", StaticFilesHandler, port=0)
@@ -97,6 +117,7 @@ def server(django_db_setup: None, django_db_blocker: Any) -> Iterator[tuple[str,
                 with connection.cursor() as cursor:
                     cursor.execute("SET LOCAL vibegalaxy.audit_override = 'on'")
                 Session.objects.all().delete()
+                CreatorProfile.objects.filter(personal_user=user).delete()
                 user.delete()
                 with connection.cursor() as cursor:
                     cursor.execute("DELETE FROM audit_auditlog WHERE id > %s", [last_audit])

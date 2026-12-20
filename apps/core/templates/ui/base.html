@@ -20,7 +20,7 @@
       {% block nav %}
       <a href="{% url 'core:hello' %}"{% if nav == "explorar" %} aria-current="page"{% endif %}><span class="vg-dot vg-dot--explorar"></span>{% translate "Explore" %}</a>
       <a href="#"><span class="vg-dot vg-dot--colecoes"></span>{% translate "Collections" %}</a>
-      <a href="#"><span class="vg-dot vg-dot--criadores"></span>{% translate "Creators" %}</a>
+      <a href="{% url 'creators:directory' %}"{% if nav == "criadores" %} aria-current="page"{% endif %}><span class="vg-dot vg-dot--criadores"></span>{% translate "Creators" %}</a>
       {% endblock %}
     </nav>
     <form class="vg-search vg-hide-m" role="search" action="#">
@@ -39,7 +39,7 @@
 <nav class="vg-tabbar" aria-label="{% translate "Main" %}">
   <a href="{% url 'core:hello' %}"{% if nav == "explorar" %} aria-current="page"{% endif %}>{% icon "compass" "lg" %}{% translate "Explore" %}</a>
   <a href="#">{% icon "layers" "lg" %}{% translate "Collections" %}</a>
-  <a href="#">{% icon "users" "lg" %}{% translate "Creators" %}</a>
+  <a href="{% url 'creators:directory' %}"{% if nav == "criadores" %} aria-current="page"{% endif %}>{% icon "users" "lg" %}{% translate "Creators" %}</a>
   <a href="#">{% icon "search" "lg" %}{% translate "Search" %}</a>
   <a href="{% url 'account_login' %}">{% icon "user" "lg" %}{% translate "Profile" %}</a>
 </nav>

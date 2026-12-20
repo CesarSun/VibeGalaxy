@@ -1,0 +1,32 @@
+{% extends "ui/base.html" %}
+{% load i18n seo ui %}
+{% comment %}Public page (cache rule): nothing here depends on who is looking. The owner's
+invitation is fetched after the page loads (data-owner-state).{% endcomment %}
+{% block title %}{{ profile.display_name }} (@{{ profile.handle }}) · VibeGalaxy{% endblock %}
+{% block tab %}criadores{% endblock %}
+{% block head_meta %}{% if has_content %}{% robots_meta %}{% else %}<meta name="robots" content="noindex, nofollow">{% endif %}{% alternate_links %}{% endblock %}
+{% block main %}
+<nav class="vg-crumbs mb-6" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'creators:directory' %}">{% translate "Creators" %}</a></li><li aria-current="page">{{ profile.display_name }}</li></ol></nav>
+<section class="vg-prof">
+  <span class="vg-avatar vg-avatar--sz96 vg-avatar--h{{ profile.display_name|hue }}" aria-hidden="true">{{ profile.display_name|initials }}</span>
+  <div class="vg-prof__body">
+    <h1>{{ profile.display_name }}</h1>
+    <p class="vg-prof__meta m-0">@{{ profile.handle }} · {{ profile.get_classification_display }}{% if profile.location %} · {{ profile.location }}{% endif %}{% if independent and profile.classification != "pending" %} · <span class="vg-badge vg-badge--primary">{% translate "Independent" context "creator badge" %}</span>{% endif %}</p>
+    {% if profile.bio %}<p class="vg-prof__bio"{% if profile.bio_language %} lang="{{ profile.bio_language|bcp47 }}"{% endif %}>{{ profile.bio }}</p>{% endif %}
+    {% if links %}<div class="flex items-center gap-2">{% icon "link" "sm" %}<ul class="vg-prof__links" aria-label="{% translate "Links" %}">{% for link in links %}<li><a href="{{ link.url }}" rel="nofollow ugc noopener" target="_blank">{{ link.label }}<span class="vg-sr"> ({% translate "opens in a new tab" %})</span></a></li>{% endfor %}</ul></div>{% endif %}
+  </div>
+</section>
+{% if not has_content %}
+<div class="vg-state mt-8">
+  {% icon "layers" %}
+  <p class="m-0">{% translate "No creations published yet." %}</p>
+  <div hidden data-owner-state="{% url 'creators:owner_state' %}?h={{ profile.handle|urlencode }}">
+    <p class="m-0 mb-3">{% translate "This is your profile. Your first creation will appear here." %}</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'creators:edit' %}">{% translate "Edit profile" %}</a>
+      <span class="vg-btn vg-btn--secondary vg-btn--sm" aria-disabled="true">{% translate "Publishing arrives soon" %}</span>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,5 +1,5 @@
 {% extends "backoffice/base.html" %}
-{% load i18n backoffice %}
+{% load i18n backoffice creators %}
 {% block bo_title %}{% translate "Accounts" %}{% endblock %}
 {% block bo_content %}
 <h1>{% translate "Accounts" %}</h1>
@@ -36,6 +36,7 @@
         <dt>{% translate "Situation" %}</dt><dd>{% if selected.is_active %}{% translate "active" %}{% else %}<b>{% translate "suspended" %}</b>{% endif %}</dd>
         <dt>{% translate "Level" %}</dt><dd>{{ selected.get_level_display }}{% if selected.level_changed_at %} <small class="muted">({{ selected.level_changed_at|date:"d/m/Y" }})</small>{% endif %}</dd>
         <dt>{% translate "Roles" %}</dt><dd>{% for role in roles %}<span class="tag">{{ role }}</span> {% empty %}<span class="muted">{% translate "none" %}</span>{% endfor %} · <a href="{% url 'backoffice:team' %}">{% translate "Team and roles" %}</a></dd>
+        {% profile_of selected as selected_profile %}{% if selected_profile %}<dt>{% translate "Public profile" %}</dt><dd>{% if selected_profile.handle %}@{{ selected_profile.handle }}{% else %}<span class="muted">{% translate "no address yet" %}</span>{% endif %} · {{ selected_profile.get_classification_display }}{% can "moderate" as moderate_ok %}{% if moderate_ok %} · <a href="{% url 'creators_backoffice:profiles' %}?id={{ selected_profile.pk }}">{% translate "Correct the classification" %}</a>{% endif %}</dd>{% endif %}
         <dt>{% translate "Interface language" %}</dt><dd>{{ selected.ui_language }}</dd>
         <dt>{% translate "Joined" %}</dt><dd>{{ selected.date_joined|date:"d/m/Y H:i" }}</dd>
         <dt>{% translate "Last sign-in" %}</dt><dd>{{ selected.last_login|date:"d/m/Y H:i"|default:"—" }}</dd>

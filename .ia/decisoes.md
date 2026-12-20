@@ -472,3 +472,10 @@ Dono aceitou as recomendações: (1) **tema segue o aparelho** da pessoa (claro 
 - Data: 2026-12-19
 - Origem: usuario
 (1) **Procrastinate 3.12.0** aprovado (MIT; fila no próprio PostgreSQL, sem Redis); dependências transitivas fixadas em versões com ≥ 2 semanas (`croniter<8`, `psycopg-pool<3.3.4`). (2) **Nada pago por enquanto**: e-mail pronto no código (caixa de saída + fila + modelos nos 3 idiomas), mas sem provedor nem conta; localmente aparece no terminal. Provedor escolhido depois, junto com a hospedagem (D-005). (3) **Arquivos em disco local** (`.media/`, fora do Git); `django-storages` entra com o provedor de nuvem. Detalhe técnico: e-mails de segurança do login (código, verificação, senha) continuam enviados na hora pelo allauth, fora da fila, para o código secreto nunca ficar gravado no banco.
+
+## D-079 · Telas e escopo da E-F4.1 (criadores e classificação)
+- Estado: aprovada
+- Data: 2026-12-19
+- Origem: usuario
+Dono escolheu em `design/referencias/E-F4.1-criadores-blocos.html`: (1) **boas-vindas em uma página com prévia**, logo após o cadastro, com **"Fazer depois"** para quem quer navegar ou publicar logo; quem pula vê o lembrete "Complete seu perfil" em "Seu perfil" (sem bloquear); (2) **editar perfil = formulário + prévia ao lado**; (3) **classificação em cartões com o critério escrito**; (4) **perfil sem obras compacto** (só cabeçalho e "Ainda sem criações publicadas"; abas e destaque aparecem com a primeira obra; o dono vê convite para publicar); (5) endereço **`/@nome`**; (6) equipes, membros e verificação de domínio: **modelos agora, telas com a E-F4.2**; (7) classificação autodeclarada vale na hora; administração corrige (registrado) e a pessoa contesta pelo recurso da moderação; fila de moderação na E-F4.4.
+**Login com Google (altera a regra do esquema "nome e foto não são copiados"):** dados do Google são **sugeridos e a pessoa confirma** (nome pré-preenchido na boas-vindas; botão "Usar minha foto do Google", foto copiada para o nosso armazenamento). O login com Google fica para **uma entrega separada**; exige cadastro gratuito no Google Cloud feito pelo dono.

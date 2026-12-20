@@ -17,8 +17,10 @@ urlpatterns = [
 # Public pages always carry the language prefix: /en/, /pt-br/, /es/ (docs/04-arquitetura.md §7).
 urlpatterns += i18n_patterns(
     path("", include("apps.core.urls")),
+    path("", include("apps.creators.urls")),
     path("accounts/", include("apps.identity.urls")),
     path("accounts/", include("allauth.urls")),
+    path("manage/profiles/", include("apps.creators.backoffice_urls")),
     path("manage/", include("apps.identity.backoffice_urls")),
     prefix_default_language=True,
 )

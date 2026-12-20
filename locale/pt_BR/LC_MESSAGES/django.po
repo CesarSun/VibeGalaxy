@@ -52,9 +52,33 @@ msgstr[0] "%(days)s dia"
 msgstr[1] "%(days)s dias"
 msgstr[2] "%(days)s dias"
 
+#: apps/creators/views.py
+msgid "2 to 10 people, not controlled by a large business group."
+msgstr "De 2 a 10 pessoas, sem controle de um grupo empresarial grande."
+
+#: apps/creators/templates/creators/welcome.html
+msgid "3 to 30 characters: lowercase letters, numbers and _."
+msgstr "De 3 a 30 caracteres: letras minúsculas, números e _."
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "@address, name or account #"
+msgstr "@endereço, nome ou nº da conta"
+
 #: apps/core/templates/core/hello.html
 msgid "A catalog of independent digital creations: apps, spreadsheets, games and books."
 msgstr "Um catálogo de criações digitais independentes: apps, planilhas, jogos e livros."
+
+#: apps/creators/views.py
+msgid "A project governed by a community or a foundation."
+msgstr "Projeto governado por uma comunidade ou fundação."
+
+#: apps/creators/views.py
+msgid "A registered company that presents itself as a startup."
+msgstr "Empresa constituída que se apresenta como startup."
+
+#: apps/creators/templates/creators/edit.html
+msgid "About you"
+msgstr "Sobre você"
 
 #: apps/identity/templates/backoffice/team.html
 msgid "Above every rule, including the activity log. Only a super admin can add or remove another."
@@ -66,6 +90,7 @@ msgstr ""
 msgid "Access"
 msgstr "Acesso"
 
+#: apps/creators/templates/creators/backoffice/profiles.html
 #: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/backoffice/accounts.html
 #: apps/identity/templates/backoffice/team.html
 msgid "Account"
@@ -104,6 +129,10 @@ msgstr ""
 msgid "Action"
 msgstr "Ação"
 
+#: apps/creators/models.py
+msgid "Active"
+msgstr "Ativo"
+
 #: apps/identity/templates/backoffice/overview.html
 msgid "Active accounts"
 msgstr "Contas ativas"
@@ -112,17 +141,34 @@ msgstr "Contas ativas"
 msgid "Activity log"
 msgstr "Registro de ações"
 
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "Address"
+msgstr "Endereço"
+
 #: apps/core/templates/backoffice/base.html apps/core/templates/ui/app_base.html
 msgid "Administration"
 msgstr "Administração"
 
-#: apps/identity/backoffice_views.py
+#: apps/creators/models.py apps/identity/backoffice_views.py
 msgid "Administrator"
 msgstr "Administrador"
 
 #: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/invites.html
 msgid "All"
 msgstr "Todas"
+
+#: apps/creators/views.py
+msgctxt "creators filter"
+msgid "All"
+msgstr "Todos"
+
+#: apps/creators/views.py
+msgid "An established brand, a listed company or part of a large group."
+msgstr "Marca estabelecida, empresa listada em bolsa ou parte de um grupo grande."
+
+#: apps/creators/models.py
+msgid "Anonymized"
+msgstr "Anonimizado"
 
 #: apps/identity/templates/backoffice/audit.html
 msgid "Any time"
@@ -152,6 +198,10 @@ msgstr "Chega com o catálogo."
 msgid "Ask for removal"
 msgstr "Pedir remoção"
 
+#: apps/creators/views.py
+msgid "At most 6 links."
+msgstr "No máximo 6 links."
+
 #: apps/core/templatetags/ui.py
 msgid "Boiling"
 msgstr "Fervendo"
@@ -160,7 +210,8 @@ msgstr "Fervendo"
 msgid "Book"
 msgstr "Livro"
 
-#: apps/core/templates/core/design.html
+#: apps/core/templates/core/design.html apps/creators/templates/creators/edit.html
+#: apps/creators/templates/creators/profile.html
 msgid "Breadcrumb"
 msgstr "Trilha de navegação"
 
@@ -188,9 +239,17 @@ msgstr "Alterado pela equipe."
 msgid "Changes to this log"
 msgstr "Mudanças neste registro"
 
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "Choose a profile on the list."
+msgstr "Escolha um perfil na lista."
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Choose an account on the left to see its details."
 msgstr "Escolha uma conta à esquerda para ver os detalhes."
+
+#: apps/creators/templates/creators/edit.html
+msgid "City or country"
+msgstr "Cidade ou país"
 
 #: apps/moderation/models.py
 msgid "Claim"
@@ -199,6 +258,14 @@ msgstr "Reivindicação"
 #: apps/claims/apps.py
 msgid "Claims"
 msgstr "Reivindicações"
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "Classification"
+msgstr "Classificação"
+
+#: apps/creators/backoffice.py
+msgid "Classification corrected. The creator can contest it."
+msgstr "Classificação corrigida. O criador pode contestar."
 
 #: apps/moderation/models.py
 msgid "Closed"
@@ -220,13 +287,50 @@ msgstr "Coleções e destaques."
 msgid "Community page."
 msgstr "Página da comunidade."
 
+#: apps/identity/templates/identity/account.html
+msgid "Complete"
+msgstr "Completar"
+
+#: apps/identity/templates/identity/account.html
+msgid "Complete your profile: choose a name and an address to appear in Creators."
+msgstr "Complete seu perfil: escolha um nome e um endereço para aparecer em Criadores."
+
 #: apps/core/templatetags/ui.py
 msgid "Contains macros or scripts"
 msgstr "Contém macros ou scripts"
 
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "Contest"
+msgstr "Contestação"
+
+#: apps/creators/views.py
+msgid "Contest sent. Moderation will review it and you will be told the result."
+msgstr "Contestação enviada. A moderação vai analisar e você vai receber o resultado."
+
+#: apps/creators/templates/creators/edit.html
+msgid "Contest the correction"
+msgstr "Contestar a correção"
+
+#: apps/creators/templates/creators/welcome.html
+msgid "Continue"
+msgstr "Continuar"
+
 #: apps/moderation/models.py
 msgid "Copyright"
 msgstr "Direitos autorais"
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "Correct"
+msgstr "Corrigir"
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Correct the classification"
+msgstr "Corrigir a classificação"
+
+#: apps/creators/models.py
+msgid "Corrected by moderation"
+msgstr "Corrigida pela moderação"
 
 #: apps/moderation/models.py
 msgid "Correction"
@@ -244,7 +348,8 @@ msgstr "Crie sua conta por este link (use este mesmo e-mail):"
 msgid "Creations and activity"
 msgstr "Criações e atividade"
 
-#: apps/core/templates/ui/base.html
+#: apps/core/templates/ui/base.html apps/creators/templates/creators/directory.html
+#: apps/creators/templates/creators/profile.html
 msgid "Creators"
 msgstr "Criadores"
 
@@ -252,9 +357,17 @@ msgstr "Criadores"
 msgid "Curator"
 msgstr "Curador"
 
+#: apps/creators/models.py
+msgid "DNS TXT record"
+msgstr "Registro DNS TXT"
+
 #: apps/moderation/models.py
 msgid "Decided"
 msgstr "Decidido"
+
+#: apps/creators/models.py
+msgid "Declared by the creator"
+msgstr "Declarada pelo criador"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Delete account"
@@ -281,6 +394,10 @@ msgstr "Detalhes"
 #: apps/identity/templates/notifications/email/identity/invite_message.txt
 msgid "Didn't expect this invite? Just ignore this e-mail: no account is created without you."
 msgstr "Não esperava este convite? É só ignorar este e-mail: nenhuma conta é criada sem você."
+
+#: apps/creators/templates/creators/welcome.html
+msgid "Do it later"
+msgstr "Fazer depois"
 
 #: apps/identity/templates/identity/export.html
 msgid "Download"
@@ -318,6 +435,11 @@ msgstr "E-mail ou nº de uma conta existente"
 msgid "Edit"
 msgstr "Edição"
 
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/profile.html
+#: apps/identity/templates/identity/account.html
+msgid "Edit profile"
+msgstr "Editar perfil"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "End all sessions"
 msgstr "Encerrar todas as sessões"
@@ -326,7 +448,15 @@ msgstr "Encerrar todas as sessões"
 msgid "Enter a valid e-mail address."
 msgstr "Digite um e-mail válido."
 
-#: apps/core/templatetags/ui.py
+#: apps/creators/views.py
+msgid "Enter a valid link, for example https://example.com."
+msgstr "Informe um link válido, por exemplo https://exemplo.com."
+
+#: apps/creators/views.py
+msgid "Established companies"
+msgstr "Empresas estabelecidas"
+
+#: apps/core/templatetags/ui.py apps/creators/models.py
 msgid "Established company"
 msgstr "Empresa estabelecida"
 
@@ -346,13 +476,29 @@ msgstr "Vencidos ou cancelados"
 msgid "Explore"
 msgstr "Explorar"
 
+#: apps/creators/models.py
+msgid "Failed"
+msgstr "Falhou"
+
 #: apps/identity/roles.py apps/identity/templates/backoffice/flags.html
 msgid "Feature switches"
 msgstr "Interruptores"
 
+#: apps/creators/models.py
+msgid "File"
+msgstr "Arquivo"
+
+#: apps/creators/views.py
+msgid "Fill in this field."
+msgstr "Preencha este campo."
+
 #: apps/identity/templates/backoffice/audit.html
 msgid "Filter"
 msgstr "Filtrar"
+
+#: apps/creators/templates/creators/directory.html
+msgid "Filter by classification"
+msgstr "Filtrar por classificação"
 
 #: apps/identity/templates/backoffice/overview.html
 msgid "Find an account"
@@ -361,6 +507,10 @@ msgstr "Buscar uma conta"
 #: apps/moderation/models.py
 msgid "Follows the rules"
 msgstr "Segue as regras"
+
+#: apps/creators/templates/creators/welcome.html
+msgid "Free:"
+msgstr "Livres:"
 
 #: apps/core/templatetags/ui.py
 msgid "Game"
@@ -408,10 +558,19 @@ msgstr "Histórico desta conta"
 msgid "Hot"
 msgstr "Quente"
 
+#: apps/creators/templates/creators/welcome.html
+msgid "How do you want to appear?"
+msgstr "Como você quer aparecer?"
+
+#: apps/creators/templates/creators/edit.html
+msgid "How do you work?"
+msgstr "Como você trabalha?"
+
 #: apps/core/templates/ui/components/modality.html
 msgid "I am the creator"
 msgstr "Sou o criador"
 
+#: apps/creators/templates/creators/backoffice/profiles.html
 #: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/audit.html
 #: apps/identity/templates/backoffice/flags.html
 msgid "I confirm"
@@ -429,13 +588,30 @@ msgstr "Confirmo. Não dá para desfazer."
 msgid "I understand, delete my account"
 msgstr "Entendi, excluir minha conta"
 
+#: apps/creators/templates/creators/edit.html
+msgid "If you change it, the old address keeps leading to your profile."
+msgstr "Se você mudar, o endereço antigo continua levando ao seu perfil."
+
 #: apps/moderation/models.py
 msgid "In progress"
 msgstr "Em andamento"
 
-#: apps/core/templatetags/ui.py
+#: apps/creators/views.py
+msgid "Independent"
+msgstr "Independentes"
+
+#: apps/creators/templates/creators/profile.html
+msgctxt "creator badge"
+msgid "Independent"
+msgstr "Independente"
+
+#: apps/core/templatetags/ui.py apps/creators/models.py
 msgid "Indie team"
 msgstr "Equipe indie"
+
+#: apps/creators/views.py
+msgid "Indie teams"
+msgstr "Equipes indie"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Interface language"
@@ -518,6 +694,15 @@ msgstr "Nível alterado."
 msgid "Like"
 msgstr "Curtir"
 
+#: apps/creators/templates/creators/edit.html
+#, python-format
+msgid "Link %(n)s"
+msgstr "Link %(n)s"
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/profile.html
+msgid "Links"
+msgstr "Links"
+
 #: apps/core/templates/ui/components/queue_item.html
 msgid "Low priority"
 msgstr "Prioridade baixa"
@@ -534,13 +719,34 @@ msgstr "Revisão manual"
 msgid "Medium priority"
 msgstr "Prioridade média"
 
+#: apps/creators/models.py
+msgid "Member"
+msgstr "Membro"
+
 #: apps/moderation/models.py
 msgid "Merge"
 msgstr "Unificar"
 
+#: apps/creators/models.py
+msgid "Meta tag"
+msgstr "Meta tag"
+
 #: apps/moderation/models.py
 msgid "Missing or wrong information"
 msgstr "Informação faltando ou errada"
+
+#: apps/creators/templates/creators/edit.html
+msgid "Moderation already reviewed your contest."
+msgstr "A moderação já analisou sua contestação."
+
+#: apps/creators/templates/creators/edit.html
+#, python-format
+msgid "Moderation corrected your classification to “%(c)s”. If you disagree, contest it below."
+msgstr "A moderação corrigiu sua classificação para “%(c)s”. Se não concordar, conteste abaixo."
+
+#: apps/creators/views.py
+msgid "Moderation corrected your classification. You can contest it below."
+msgstr "A moderação corrigiu sua classificação. Você pode contestar abaixo."
 
 #: apps/moderation/apps.py
 msgid "Moderation queue"
@@ -554,10 +760,18 @@ msgstr "Fila de moderação, ocultar ou remover conteúdo, suspender contas, mud
 msgid "Moderator"
 msgstr "Moderador"
 
-#: apps/core/templates/ui/app_base.html apps/identity/templates/allauth/layouts/base.html
-#: apps/identity/templates/identity/account.html
+#: apps/core/templates/ui/app_base.html apps/creators/templates/creators/edit.html
+#: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/identity/account.html
 msgid "My account"
 msgstr "Minha conta"
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "Name"
+msgstr "Nome"
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
+msgid "Name shown on your profile"
+msgstr "Nome que aparece no perfil"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "New"
@@ -567,9 +781,17 @@ msgstr "Novas"
 msgid "New accounts (7 days)"
 msgstr "Contas novas (7 dias)"
 
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "New classification"
+msgstr "Nova classificação"
+
 #: apps/identity/templates/backoffice/invites.html apps/identity/templates/backoffice/overview.html
 msgid "New invite"
 msgstr "Novo convite"
+
+#: apps/creators/templates/creators/directory.html
+msgid "Next"
+msgstr "Próxima"
 
 #: apps/identity/backoffice_views.py
 msgid "No account found with this e-mail or number."
@@ -579,9 +801,25 @@ msgstr "Nenhuma conta com esse e-mail ou número."
 msgid "No accounts found."
 msgstr "Nenhuma conta encontrada."
 
+#: apps/creators/templates/creators/profile.html
+msgid "No creations published yet."
+msgstr "Ainda sem criações publicadas."
+
+#: apps/creators/templates/creators/directory.html
+msgid "No creators here yet."
+msgstr "Ainda não há criadores aqui."
+
 #: apps/identity/templates/backoffice/invites.html
 msgid "No invites here."
 msgstr "Nenhum convite aqui."
+
+#: apps/creators/views.py
+msgid "No problem. You can finish your profile any time, here in My account."
+msgstr "Tudo bem. Você pode terminar seu perfil quando quiser, aqui em Minha conta."
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "No profiles found."
+msgstr "Nenhum perfil encontrado."
 
 #: apps/identity/templates/backoffice/flags.html
 msgid "No switches yet."
@@ -591,13 +829,21 @@ msgstr "Nenhum interruptor ainda."
 msgid "Nobody yet."
 msgstr "Ninguém ainda."
 
-#: apps/core/templatetags/ui.py
+#: apps/creators/models.py
+msgid "Not claimed yet"
+msgstr "Ainda não reivindicado"
+
+#: apps/core/templatetags/ui.py apps/creators/models.py apps/creators/templates/creators/welcome.html
 msgid "Not classified yet"
 msgstr "Ainda sem classificação"
 
 #: apps/core/templates/ui/components/trust_sheet.html
 msgid "Not provided"
 msgstr "Não informado"
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "Note for the team (optional)"
+msgstr "Nota para a equipe (opcional)"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Nothing recorded yet."
@@ -627,6 +873,10 @@ msgstr "Ligado"
 msgid "On during the closed beta. Off = anyone can create an account."
 msgstr "Ligado durante o beta fechado. Desligado = qualquer pessoa pode criar conta."
 
+#: apps/creators/views.py
+msgid "One person is responsible for the work."
+msgstr "Uma pessoa é responsável pelo trabalho."
+
 #: apps/identity/backoffice_views.py
 msgid "Only a super admin can do this to a super admin."
 msgstr "Só um super administrador pode fazer isso com outro super administrador."
@@ -645,7 +895,11 @@ msgstr "Abertos"
 msgid "Open invites"
 msgstr "Convites abertos"
 
-#: apps/core/templatetags/ui.py
+#: apps/creators/views.py
+msgid "Open source communities"
+msgstr "Comunidades de código aberto"
+
+#: apps/core/templatetags/ui.py apps/creators/models.py
 msgid "Open source community"
 msgstr "Comunidade de código aberto"
 
@@ -665,9 +919,30 @@ msgstr "Outra regra de conduta"
 msgid "Overview"
 msgstr "Visão geral"
 
+#: apps/creators/models.py
+msgid "Owner"
+msgstr "Dono"
+
+#: apps/creators/templates/creators/directory.html
+#, python-format
+msgid "Page %(n)s of %(total)s"
+msgstr "Página %(n)s de %(total)s"
+
+#: apps/creators/templates/creators/directory.html
+msgid "Pages"
+msgstr "Páginas"
+
 #: apps/identity/templates/allauth/layouts/base.html
 msgid "Password"
 msgstr "Senha"
+
+#: apps/creators/models.py
+msgid "Pending"
+msgstr "Pendente"
+
+#: apps/creators/templates/creators/directory.html
+msgid "People and small studios, with everything they made, wherever it is."
+msgstr "Pessoas e pequenos estúdios, com tudo o que criaram, esteja onde estiver."
 
 #: apps/identity/templates/backoffice/overview.html
 msgid "People with a role"
@@ -677,13 +952,49 @@ msgstr "Pessoas com papel"
 msgid "Period"
 msgstr "Período"
 
+#: apps/creators/models.py
+msgid "Personal"
+msgstr "Pessoal"
+
+#: apps/creators/templates/creators/edit.html
+msgid "Photo upload arrives soon. For now your initials are shown."
+msgstr "O envio de foto chega em breve. Por enquanto, aparecem suas iniciais."
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
+msgid "Preview"
+msgstr "Prévia"
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
+msgid "Preview: how others will see you"
+msgstr "Prévia: como os outros vão ver você"
+
+#: apps/creators/templates/creators/directory.html
+msgid "Previous"
+msgstr "Anterior"
+
 #: apps/core/templatetags/ui.py
 msgid "Price"
 msgstr "Preço"
 
-#: apps/core/templates/ui/base.html
+#: apps/core/templates/ui/base.html apps/creators/templates/creators/backoffice/profiles.html
 msgid "Profile"
 msgstr "Perfil"
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
+msgid "Profile address"
+msgstr "Endereço do perfil"
+
+#: apps/creators/views.py
+msgid "Profile saved."
+msgstr "Perfil salvo."
+
+#: apps/identity/templates/backoffice/accounts.html
+msgid "Public profile"
+msgstr "Perfil público"
+
+#: apps/creators/backoffice.py apps/creators/templates/creators/backoffice/profiles.html
+msgid "Public profiles"
+msgstr "Perfis públicos"
 
 #: apps/moderation/models.py
 msgid "Publication"
@@ -692,6 +1003,10 @@ msgstr "Publicação"
 #: apps/core/templates/ui/components/modality.html
 msgid "Published by a user; not managed by the creator."
 msgstr "Publicada por um usuário; não é administrada pelo criador."
+
+#: apps/creators/templates/creators/profile.html
+msgid "Publishing arrives soon"
+msgstr "Publicar chega em breve"
 
 #: apps/moderation/models.py
 msgid "Quarantine"
@@ -757,7 +1072,7 @@ msgstr "Papéis"
 msgid "Roles and access"
 msgstr "Papéis e acesso"
 
-#: apps/core/templates/ui/components/recommendation.html
+#: apps/core/templates/ui/components/recommendation.html apps/creators/templates/creators/edit.html
 msgid "Save"
 msgstr "Salvar"
 
@@ -769,7 +1084,8 @@ msgstr "Golpe ou link perigoso"
 msgid "Scam, malware or dangerous link"
 msgstr "Golpe, vírus ou link perigoso"
 
-#: apps/core/templates/ui/base.html apps/identity/templates/backoffice/accounts.html
+#: apps/core/templates/ui/base.html apps/creators/templates/creators/backoffice/profiles.html
+#: apps/identity/templates/backoffice/accounts.html
 msgid "Search"
 msgstr "Buscar"
 
@@ -781,6 +1097,10 @@ msgstr "Buscar contas"
 msgid "Search apps, spreadsheets, games, books…"
 msgstr "Buscar apps, planilhas, jogos, livros…"
 
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "Search profiles"
+msgstr "Buscar perfis"
+
 #: apps/moderation/models.py
 msgid "Security"
 msgstr "Segurança"
@@ -789,6 +1109,10 @@ msgstr "Segurança"
 msgid "See details"
 msgstr "Ver detalhes"
 
+#: apps/creators/templates/creators/edit.html apps/identity/templates/identity/account.html
+msgid "See it as others do"
+msgstr "Ver como os outros veem"
+
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Select"
 msgstr "Selecionar"
@@ -796,6 +1120,10 @@ msgstr "Selecionar"
 #: apps/identity/templates/backoffice/invites.html
 msgid "Send by e-mail"
 msgstr "Enviar por e-mail"
+
+#: apps/creators/templates/creators/edit.html
+msgid "Send contest"
+msgstr "Enviar contestação"
 
 #: apps/identity/templates/backoffice/invites.html
 msgid "Send the link by e-mail now"
@@ -809,9 +1137,21 @@ msgstr "Sessões"
 msgid "Set it up now"
 msgstr "Configurar agora"
 
+#: apps/creators/templates/creators/edit.html
+msgid "Short bio"
+msgstr "Bio curta"
+
 #: apps/identity/templates/backoffice/overview.html
 msgid "Shortcuts"
 msgstr "Atalhos"
+
+#: apps/creators/templates/creators/edit.html
+msgid ""
+"Shown on your profile and used by the “Independent” filter. Moderation may review it, and you can"
+" contest a correction."
+msgstr ""
+"Aparece no seu perfil e no filtro “Independentes”. A moderação pode revisar, e você pode "
+"contestar uma correção."
 
 #: apps/core/templates/ui/app_base.html apps/core/templates/ui/base.html
 msgid "Sign in"
@@ -842,9 +1182,13 @@ msgstr "Situação"
 msgid "Skip to content"
 msgstr "Pular para o conteúdo"
 
-#: apps/core/templatetags/ui.py
+#: apps/core/templatetags/ui.py apps/creators/models.py
 msgid "Solo creator"
 msgstr "Criador solo"
+
+#: apps/creators/views.py
+msgid "Solo creators"
+msgstr "Criadores solo"
 
 #: apps/moderation/models.py
 msgid "Spam"
@@ -862,9 +1206,13 @@ msgstr "Patrocinado"
 msgid "Spreadsheet"
 msgstr "Planilha"
 
-#: apps/core/templatetags/ui.py
+#: apps/core/templatetags/ui.py apps/creators/models.py
 msgid "Startup"
 msgstr "Startup"
+
+#: apps/creators/views.py
+msgid "Startups"
+msgstr "Startups"
 
 #: apps/core/templates/ui/components/modality.html
 msgid "Suggest a fix"
@@ -878,7 +1226,7 @@ msgstr "Super administrador"
 msgid "Suspend account"
 msgstr "Suspender conta"
 
-#: apps/identity/templates/backoffice/accounts.html
+#: apps/creators/models.py apps/identity/templates/backoffice/accounts.html
 msgid "Suspended"
 msgstr "Suspensas"
 
@@ -901,6 +1249,10 @@ msgstr "Alvo"
 #: apps/identity/templates/backoffice/audit.html
 msgid "Target number"
 msgstr "Nº do alvo"
+
+#: apps/creators/models.py
+msgid "Team"
+msgstr "Equipe"
 
 #: apps/identity/roles.py apps/identity/templates/backoffice/accounts.html
 #: apps/identity/templates/backoffice/overview.html apps/identity/templates/backoffice/team.html
@@ -932,9 +1284,17 @@ msgstr "O link é pessoal e vale até %(date)s."
 msgid "The person asked for it"
 msgstr "A própria pessoa pediu"
 
+#: apps/creators/backoffice.py
+msgid "The profile already has this classification."
+msgstr "O perfil já tem esta classificação."
+
 #: apps/identity/backoffice_views.py
 msgid "There can be at most two super admins."
 msgstr "Pode haver no máximo dois super administradores."
+
+#: apps/creators/views.py
+msgid "There is nothing to contest."
+msgstr "Não há nada para contestar."
 
 #: apps/identity/backoffice_views.py
 msgid "There must always be at least one super admin."
@@ -952,13 +1312,25 @@ msgstr "Esta conta está suspensa ou excluída."
 msgid "This account was deleted and cannot be reactivated."
 msgstr "Esta conta foi excluída e não pode ser reativada."
 
-#: apps/identity/backoffice_views.py
+#: apps/creators/backoffice.py apps/identity/backoffice_views.py
 msgid "This action is not allowed."
 msgstr "Esta ação não é permitida."
+
+#: apps/creators/views.py
+msgid "This address is already in use. Choose another one."
+msgstr "Este endereço já está em uso. Escolha outro."
+
+#: apps/creators/views.py
+msgid "This address is reserved. Choose another one."
+msgstr "Este endereço é reservado. Escolha outro."
 
 #: apps/identity/templates/identity/delete.html
 msgid "This cannot be undone. Download your data first if you want a copy."
 msgstr "Não dá para desfazer. Baixe seus dados antes se quiser uma cópia."
+
+#: apps/creators/views.py
+msgid "This change is not allowed."
+msgstr "Esta alteração não é permitida."
 
 #: apps/identity/backoffice_views.py
 msgid "This e-mail already has an account."
@@ -977,6 +1349,22 @@ msgstr "Este convite não está mais aberto."
 msgid "This is a test message from %(site_name)s. If it arrived, e-mail delivery works."
 msgstr "Esta é uma mensagem de teste do %(site_name)s. Se ela chegou, o envio de e-mails funciona."
 
+#: apps/creators/templates/creators/profile.html
+msgid "This is your profile. Your first creation will appear here."
+msgstr "Este é o seu perfil. Sua primeira criação vai aparecer aqui."
+
+#: apps/creators/templates/creators/welcome.html
+msgid ""
+"This is your public profile. It only shows what you choose to publish. It takes a minute and you "
+"can change everything later."
+msgstr ""
+"Este é o seu perfil público. Ele mostra só o que você escolher publicar. Leva um minuto, e você "
+"pode mudar tudo depois."
+
+#: apps/creators/views.py
+msgid "This profile is suspended."
+msgstr "Este perfil está suspenso."
+
 #: apps/core/templates/core/hello.html
 #, python-format
 msgid "This test page lists %(counter)s creation."
@@ -985,7 +1373,11 @@ msgstr[0] "Esta página de teste lista %(counter)s criação."
 msgstr[1] "Esta página de teste lista %(counter)s criações."
 msgstr[2] "Esta página de teste lista %(counter)s criações."
 
-#: apps/identity/backoffice_views.py apps/identity/views.py
+#: apps/creators/views.py
+msgid "This text is too long."
+msgstr "Este texto está longo demais."
+
+#: apps/creators/backoffice.py apps/identity/backoffice_views.py apps/identity/views.py
 msgid "Tick the box to confirm."
 msgstr "Marque a caixa para confirmar."
 
@@ -1009,6 +1401,22 @@ msgstr "Ligar"
 msgid "Two-factor authentication"
 msgstr "Verificação em duas etapas"
 
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "Type"
+msgstr "Tipo"
+
+#: apps/creators/views.py
+msgid "Use 3 to 30 characters: lowercase letters, numbers and _."
+msgstr "Use de 3 a 30 caracteres: letras minúsculas, números e _."
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid ""
+"Use objective criteria (RF-CLS-02). The creator sees the correction and can contest it once. "
+"Recorded in the activity log."
+msgstr ""
+"Use critérios objetivos (RF-CLS-02). O criador vê a correção e pode contestar uma vez. Fica no "
+"registro de ações."
+
 #: apps/identity/forms.py
 msgid "Use the e-mail address that received the invite."
 msgstr "Use o endereço de e-mail que recebeu o convite."
@@ -1024,6 +1432,10 @@ msgstr "Usando o padrão."
 #: apps/identity/templates/backoffice/invites.html
 msgid "Valid for"
 msgstr "Validade"
+
+#: apps/creators/models.py
+msgid "Verified"
+msgstr "Verificado"
 
 #: apps/identity/templates/account/email/login_code_message.txt
 msgid ""
@@ -1041,6 +1453,15 @@ msgstr "Aguardando quem pediu"
 msgid "Warm"
 msgstr "Morno"
 
+#: apps/creators/templates/creators/welcome.html
+msgid "Welcome"
+msgstr "Boas-vindas"
+
+#: apps/creators/templates/creators/edit.html
+#, python-format
+msgid "What you make and for whom, in up to %(n)s characters."
+msgstr "O que você faz e para quem, em até %(n)s caracteres."
+
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "When"
 msgstr "Quando"
@@ -1053,6 +1474,10 @@ msgstr "Quem fez o quê e quando. Os registros guardam só números e códigos, 
 msgid "Who published"
 msgstr "Quem publicou"
 
+#: apps/creators/templates/creators/edit.html
+msgid "Why is your classification different?"
+msgstr "Por que sua classificação é outra?"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "With a role"
 msgstr "Com papel"
@@ -1061,6 +1486,10 @@ msgstr "Com papel"
 msgid "Works on"
 msgstr "Funciona em"
 
+#: apps/creators/views.py
+msgid "You already contested this correction."
+msgstr "Você já contestou esta correção."
+
 #: apps/identity/templates/identity/delete.html
 msgid "You are the only super admin. Make another account super admin before deleting yours."
 msgstr "Você é o único super administrador. Torne outra conta super administradora antes de excluir a sua."
@@ -1068,6 +1497,10 @@ msgstr "Você é o único super administrador. Torne outra conta super administr
 #: apps/identity/backoffice_views.py
 msgid "You cannot do this to your own account."
 msgstr "Você não pode fazer isso com a própria conta."
+
+#: apps/creators/views.py
+msgid "You cannot edit this profile."
+msgstr "Você não pode editar este perfil."
 
 #: apps/notifications/templates/notifications/email/notifications/test_message.txt
 msgid "You don't need to do anything."
@@ -1097,6 +1530,10 @@ msgstr "Seu código para entrar no VibeGalaxy"
 msgid "Your account was deleted and you are signed out."
 msgstr "Sua conta foi excluída e você saiu do site."
 
+#: apps/creators/templates/creators/edit.html
+msgid "Your contest is with moderation. You will be told the result."
+msgstr "Sua contestação está com a moderação. Você vai receber o resultado."
+
 #: apps/identity/templates/identity/account.html
 msgid "Your data"
 msgstr "Seus dados"
@@ -1113,6 +1550,22 @@ msgstr ""
 msgid "Your invite to the VibeGalaxy beta"
 msgstr "Seu convite para o beta do VibeGalaxy"
 
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
+msgid "Your name"
+msgstr "Seu nome"
+
+#: apps/creators/templates/creators/welcome.html
+msgid "Your name, a nickname or the name of your studio."
+msgstr "Seu nome, um apelido ou o nome do seu estúdio."
+
+#: apps/creators/views.py
+msgid "Your profile is ready."
+msgstr "Seu perfil está pronto."
+
+#: apps/identity/templates/identity/account.html
+msgid "Your public profile"
+msgstr "Seu perfil público"
+
 #: apps/identity/templates/identity/account.html
 msgid "Your role requires two-factor authentication."
 msgstr "Seu papel exige verificação em duas etapas."
@@ -1120,6 +1573,11 @@ msgstr "Seu papel exige verificação em duas etapas."
 #: apps/identity/middleware.py
 msgid "Your role requires two-factor authentication. Set it up to continue."
 msgstr "Seu papel exige verificação em duas etapas. Configure para continuar."
+
+#: apps/creators/templates/creators/edit.html
+#, python-format
+msgid "Your site and where your work is (Amazon, itch.io, Gumroad, GitHub…). Up to %(n)s."
+msgstr "Seu site e onde estão seus trabalhos (Amazon, itch.io, Gumroad, GitHub…). Até %(n)s."
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "account"
@@ -1147,6 +1605,14 @@ msgstr "por %(author)s"
 msgid "by %(by)s"
 msgstr "por %(by)s"
 
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "contested, waiting for moderation"
+msgstr "contestada, aguardando a moderação"
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "corrected"
+msgstr "corrigida"
+
 #: apps/identity/templates/backoffice/invites.html
 #, python-format
 msgid "created %(created)s · expires %(expires)s"
@@ -1164,9 +1630,19 @@ msgstr "depois"
 msgid "needs a look"
 msgstr "precisa de atenção"
 
+#: apps/creators/templates/creators/backoffice/profiles.html
+#: apps/identity/templates/backoffice/accounts.html
+msgid "no address yet"
+msgstr "ainda sem endereço"
+
+#: apps/creators/templates/creators/backoffice/profiles.html
 #: apps/identity/templates/backoffice/accounts.html
 msgid "none"
 msgstr "nenhum"
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "not contested"
+msgstr "não contestada"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "not verified"
@@ -1176,6 +1652,14 @@ msgstr "não verificado"
 msgid "only you see this"
 msgstr "só você vê"
 
+#: apps/creators/templates/creators/profile.html
+msgid "opens in a new tab"
+msgstr "abre em nova aba"
+
+#: apps/creators/templates/creators/edit.html
+msgid "optional"
+msgstr "opcional"
+
 #: apps/core/templates/ui/components/queue_item.html
 msgid "passed"
 msgstr "aprovado"
@@ -1184,6 +1668,10 @@ msgstr "aprovado"
 #, python-format
 msgid "recommended in the collection “%(collection)s”"
 msgstr "recomendou na coleção “%(collection)s”"
+
+#: apps/creators/templates/creators/backoffice/profiles.html
+msgid "reviewed"
+msgstr "analisada"
 
 #: apps/identity/templates/backoffice/overview.html
 msgid "see all"
@@ -1213,4 +1701,8 @@ msgstr "usado em"
 #: apps/identity/templates/backoffice/accounts.html
 msgid "verified"
 msgstr "verificado"
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
+msgid "✓ Available"
+msgstr "✓ Disponível"
 

@@ -85,7 +85,7 @@ Riscos (F2): escolha por gosto sem conteúdo real; protótipo mais bonito que o 
 ## F4 · Núcleo — beta fechado
 | ID | Objetivo | Escopo (RF) | Aceite verificável | Status |
 |---|---|---|---|---|
-| E-F4.1 | Criadores e classificação | RF-ID-03, RF-CLS-01…03 | Perfis públicos; filtro Independentes funcionando | a fazer |
+| E-F4.1 | Criadores e classificação | RF-ID-03, RF-CLS-01…03 | Perfis públicos; filtro Independentes funcionando | pronto localmente (D-079): perfil por conta, boas-vindas com "Fazer depois", editar com prévia, `/@endereço` com redirecionamento do antigo, classificação em cartões, correção pela moderação + contestação, aba Criadores com filtros; foto aguarda aprovação do Pillow; equipes e domínio com a E-F4.2; login com Google em entrega separada |
 | E-F4.2 | Publicação e proveniência (depende do motor de moderação de E-F3.5) | RF-PUB-01…05, RF-PUB-06 (detecção), RF-CAT-01…04 | Três modalidades; **Oficial só com prova de vínculo**; faixa de página comunitária com Sou o criador/Corrigir/Remover; criador sem conta representado; testes de isolamento e SSRF (checagens de URL) | a fazer |
 | E-F4.3 | Importação assistida GitHub | RF-IMP-01…03 | Rascunho a partir de URL; nenhuma chamada externa ao renderizar (teste); cache com ETag; falha da API degrada sem erro | a fazer |
 | E-F4.4 | Moderação e admin | RF-MOD-01…03, 05…07, RF-COM-06 (projetos) | Fila com prioridade e teto; quarentena automática; motivos em 3 idiomas | a fazer |
