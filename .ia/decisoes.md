@@ -479,3 +479,16 @@ Dono aceitou as recomendações: (1) **tema segue o aparelho** da pessoa (claro 
 - Origem: usuario
 Dono escolheu em `design/referencias/E-F4.1-criadores-blocos.html`: (1) **boas-vindas em uma página com prévia**, logo após o cadastro, com **"Fazer depois"** para quem quer navegar ou publicar logo; quem pula vê o lembrete "Complete seu perfil" em "Seu perfil" (sem bloquear); (2) **editar perfil = formulário + prévia ao lado**; (3) **classificação em cartões com o critério escrito**; (4) **perfil sem obras compacto** (só cabeçalho e "Ainda sem criações publicadas"; abas e destaque aparecem com a primeira obra; o dono vê convite para publicar); (5) endereço **`/@nome`**; (6) equipes, membros e verificação de domínio: **modelos agora, telas com a E-F4.2**; (7) classificação autodeclarada vale na hora; administração corrige (registrado) e a pessoa contesta pelo recurso da moderação; fila de moderação na E-F4.4.
 **Login com Google (altera a regra do esquema "nome e foto não são copiados"):** dados do Google são **sugeridos e a pessoa confirma** (nome pré-preenchido na boas-vindas; botão "Usar minha foto do Google", foto copiada para o nosso armazenamento). O login com Google fica para **uma entrega separada**; exige cadastro gratuito no Google Cloud feito pelo dono.
+
+## D-080 · Foto do perfil, definição de "Independente" e próximo bloco
+- Estado: aprovada
+- Data: 2026-12-21
+- Origem: usuario
+(1) **Pillow** aprovado (MIT-CMU; 13.0.0, travado com hash) para reduzir a foto do perfil e apagar a localização gravada nela. (2) **"Independente"** = criador solo, equipe indie, comunidade de código aberto e "ainda sem classificação"; startups e empresas estabelecidas ficam fora do filtro e da prioridade, mas continuam aparecendo. (3) Próximo bloco: **E-F4.2** (publicação de criações), começando pelos esboços em blocos.
+
+## D-081 · Telas e escopo da E-F4.2 (publicar criações)
+- Estado: aprovada
+- Data: 2026-12-21
+- Origem: usuario
+Dono aprovou todas as recomendações de `design/referencias/E-F4.2-publicar-blocos.html`: (1) começar com link + uma pergunta; (2) prova com um jeito sugerido e os outros abaixo; (3) lista com situação e detalhe; (4) corrigir ou remover em página própria, sem exigir conta; (5) página da equipe em "Seu perfil"; (6) site verificado junto dos links; (7) versão simples da fila de moderação entra na E-F4.2 (ver, aprovar, recusar com motivo); (8) entrega em três partes, com aprovação entre elas: publicar, provar, aprovar e página da criação; corrigir ou remover; equipes e site verificado.
+Dono pediu textos que animem quem cria por hobby a ver a chance de ganhar dinheiro. Aprovados: os textos do esboço (frase principal "Projeto de fim de semana também pode virar renda.") e a pergunta opcional "Quer ganhar dinheiro com isso?" já na primeira parte. Limite: a venda pelo VibeGalaxy segue adiada (D-006, D-011), então o texto não a promete como disponível.

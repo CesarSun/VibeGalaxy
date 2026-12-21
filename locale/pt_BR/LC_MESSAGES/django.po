@@ -642,6 +642,10 @@ msgstr "Convites"
 msgid "Invites used"
 msgstr "Convites usados"
 
+#: apps/creators/templates/creators/edit.html
+msgid "JPG, PNG or WebP, up to 5 MB. We crop it to a square and erase the location recorded in the file."
+msgstr "JPG, PNG ou WebP, até 5 MB. Cortamos em quadrado e apagamos a localização gravada no arquivo."
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Joined"
 msgstr "Entrou em"
@@ -957,8 +961,8 @@ msgid "Personal"
 msgstr "Pessoal"
 
 #: apps/creators/templates/creators/edit.html
-msgid "Photo upload arrives soon. For now your initials are shown."
-msgstr "O envio de foto chega em breve. Por enquanto, aparecem suas iniciais."
+msgid "Photo"
+msgstr "Foto"
 
 #: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
 msgid "Preview"
@@ -1043,6 +1047,10 @@ msgstr "Remover"
 #: apps/identity/templates/backoffice/team.html
 msgid "Remove role"
 msgstr "Remover papel"
+
+#: apps/creators/templates/creators/edit.html
+msgid "Remove the photo and show my initials"
+msgstr "Remover a foto e mostrar minhas iniciais"
 
 #: apps/moderation/models.py
 msgid "Report"
@@ -1340,6 +1348,10 @@ msgstr "Este e-mail já tem conta."
 msgid "This e-mail already has an open invite."
 msgstr "Este e-mail já tem um convite aberto."
 
+#: apps/creators/views.py
+msgid "This file is not a photo we can read. Use JPG, PNG or WebP."
+msgstr "Não conseguimos ler este arquivo como foto. Use JPG, PNG ou WebP."
+
 #: apps/identity/backoffice_views.py
 msgid "This invite is no longer open."
 msgstr "Este convite não está mais aberto."
@@ -1360,6 +1372,10 @@ msgid ""
 msgstr ""
 "Este é o seu perfil público. Ele mostra só o que você escolher publicar. Leva um minuto, e você "
 "pode mudar tudo depois."
+
+#: apps/creators/views.py
+msgid "This photo is too big. Use one of up to 5 MB."
+msgstr "Esta foto é grande demais. Use uma de até 5 MB."
 
 #: apps/creators/views.py
 msgid "This profile is suspended."

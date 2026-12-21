@@ -39,6 +39,8 @@ ERRORS = {
     "required": gettext_lazy("Fill in this field."),
     "too_long": gettext_lazy("This text is too long."),
     "invalid_link": gettext_lazy("Enter a valid link, for example https://example.com."),
+    "photo_invalid": gettext_lazy("This file is not a photo we can read. Use JPG, PNG or WebP."),
+    "photo_too_big": gettext_lazy("This photo is too big. Use one of up to 5 MB."),
     "too_many_links": gettext_lazy("At most 6 links."),
     "classification_locked": gettext_lazy(
         "Moderation corrected your classification. You can contest it below."
@@ -192,8 +194,10 @@ def edit(request: HttpRequest) -> HttpResponseBase:
             if locked
             else request.POST.get("classification") or None,
         }
+        upload = request.FILES.get("photo")
         try:
-            services.update_profile(
+            photo = services.clean_photo(upload) if upload else None
+            profile = services.update_profile(
                 profile,
                 services.ProfileChanges(
                     display_name=values["display_name"],
@@ -206,6 +210,8 @@ def edit(request: HttpRequest) -> HttpResponseBase:
                 actor=user,
                 language=get_language() or "",
             )
+            if photo is not None or (request.POST.get("remove_photo") and profile.avatar):
+                services.set_photo(profile, photo, actor=user)
         except services.ProfileRefused as error:
             errors[error.field or "form"] = _error(error)
         else:
@@ -292,10 +298,11 @@ def directory(request: HttpRequest) -> HttpResponse:
     if key not in services.FILTERS:
         key = "all"
     page = Paginator(services.directory(key), PER_PAGE).get_page(request.GET.get("page"))
-    cards = [
+    cards: list[dict[str, Any]] = [
         {
             "url": reverse("creators:profile", args=[p.handle]),
             "name": p.display_name,
+            "photo": p.avatar.url if p.avatar else "",
             "classification": p.classification,
             "summary": p.bio,
             "works": [],

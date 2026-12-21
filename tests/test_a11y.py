@@ -76,6 +76,10 @@ def server(django_db_setup: None, django_db_blocker: Any) -> Iterator[tuple[str,
     Here the rows are committed and removed one by one afterwards, audit entries included,
     through the super admin override; the test database ends as it started.
     """
+    # pytest-django only switches to the test database when some collected test asks for it.
+    # Without this guard, running this check alone would write to the development database.
+    if not str(connection.settings_dict["NAME"]).startswith("test_"):
+        pytest.fail("Refusing to run outside the test database. Run the whole file, not one test.")
     with django_db_blocker.unblock():
         with connection.cursor() as cursor:
             cursor.execute("SELECT coalesce(max(id), 0) FROM audit_auditlog")
@@ -121,6 +125,12 @@ def server(django_db_setup: None, django_db_blocker: Any) -> Iterator[tuple[str,
                 user.delete()
                 with connection.cursor() as cursor:
                     cursor.execute("DELETE FROM audit_auditlog WHERE id > %s", [last_audit])
+
+
+@pytest.mark.django_db
+def test_runs_on_the_test_database() -> None:
+    """Also makes pytest-django create the test database when only this file is run."""
+    assert str(connection.settings_dict["NAME"]).startswith("test_")
 
 
 def test_main_screens_have_no_axe_violations(server: tuple[str, str]) -> None:

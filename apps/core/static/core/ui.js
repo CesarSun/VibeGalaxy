@@ -53,6 +53,22 @@
       if (key === "name") out("initials").forEach((el) => { el.textContent = initials(value); });
       document.querySelectorAll(`[data-preview-sep="${key}"]`).forEach((el) => { el.textContent = value.trim() ? " · " : ""; });
     });
+    // Photo: shows the chosen file (or the initials when removing) before saving.
+    const input = form.querySelector("[data-photo-input]");
+    const remove = form.querySelector("[data-photo-remove]");
+    const images = document.querySelectorAll("[data-preview-photo]");
+    const saved = images.length ? images[0].getAttribute("src") : null;
+    let chosen = null;
+    const showPhoto = () => {
+      if (chosen) URL.revokeObjectURL(chosen);
+      const file = input.files[0];
+      chosen = file ? URL.createObjectURL(file) : null;
+      const src = chosen || (remove && remove.checked ? null : saved);
+      images.forEach((img) => { img.hidden = !src; if (src) img.src = src; });
+      out("initials").forEach((el) => { el.hidden = Boolean(src); });
+    };
+    if (input) input.addEventListener("change", showPhoto);
+    if (remove) remove.addEventListener("change", showPhoto);
   });
 
   // Address availability while typing; the server validates again on submit.

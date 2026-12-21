@@ -10,14 +10,17 @@ and the "Independent" filter (RF-CLS-01..03).
 from __future__ import annotations
 
 import re
+import uuid
 from dataclasses import dataclass
-from typing import Any
+from typing import IO, Any
 from urllib.parse import urlsplit
 
+from django.core.files.base import ContentFile, File
 from django.db import IntegrityError, transaction
 from django.db.models import Case, IntegerField, Q, QuerySet, Value, When
 
 from apps.audit import services as audit
+from apps.creators import photos
 from apps.creators.models import (
     BIO_MAX,
     DISPLAY_NAME_MAX,
@@ -427,6 +430,42 @@ def update_profile(
     return profile
 
 
+# --- Photo (D-080) --------------------------------------------------------------------------------
+
+
+def clean_photo(upload: File[Any] | IO[bytes]) -> bytes:
+    """Validate and process before saving anything, so a bad photo never half-saves the form."""
+    try:
+        return photos.process(upload)
+    except photos.PhotoRefused as error:
+        raise ProfileRefused(error.code, "photo") from error
+
+
+def set_photo(profile: CreatorProfile, photo: bytes | None, *, actor: User) -> CreatorProfile:
+    """`photo` comes from `clean_photo`; None removes the current one."""
+    if not can_edit(actor, profile):
+        raise ProfileRefused("forbidden")
+    if profile.status != CreatorProfile.Status.ACTIVE:
+        raise ProfileRefused("inactive")
+    with transaction.atomic():
+        profile = CreatorProfile.objects.select_for_update().get(pk=profile.pk)
+        storage, old = profile.avatar.storage, profile.avatar.name
+        if photo is None:
+            profile.avatar = ""
+        else:  # random name: says nothing about the person and never serves an old cached photo
+            profile.avatar.save(f"{uuid.uuid4().hex}.webp", ContentFile(photo), save=False)
+        profile.save(update_fields=["avatar"])
+        audit.record(
+            "creator.photo_changed" if photo is not None else "creator.photo_removed",
+            target_type="creator_profile",
+            target_id=profile.pk,
+            actor_id=actor.pk,
+        )
+        if old:
+            transaction.on_commit(lambda: storage.delete(old))
+    return profile
+
+
 # --- Classification by moderation (RF-CLS-02, D-079 item 7) ----------------------------------------
 
 TARGET = "creator_profile"
@@ -588,6 +627,7 @@ def export_profiles(user: User) -> dict[str, Any]:
                 "bio": profile.bio,
                 "location": profile.location,
                 "links": profile.links,
+                "photo": profile.avatar.url if profile.avatar else "",
                 "classification": profile.classification,
                 "classification_source": profile.classification_source,
                 "old_handles": list(profile.old_handles.values_list("old_handle", flat=True)),

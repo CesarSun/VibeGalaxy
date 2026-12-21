@@ -8,7 +8,7 @@ invitation is fetched after the page loads (data-owner-state).{% endcomment %}
 {% block main %}
 <nav class="vg-crumbs mb-6" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'creators:directory' %}">{% translate "Creators" %}</a></li><li aria-current="page">{{ profile.display_name }}</li></ol></nav>
 <section class="vg-prof">
-  <span class="vg-avatar vg-avatar--sz96 vg-avatar--h{{ profile.display_name|hue }}" aria-hidden="true">{{ profile.display_name|initials }}</span>
+  <span class="vg-avatar vg-avatar--sz96 vg-avatar--h{{ profile.display_name|hue }}" aria-hidden="true">{% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="" width="96" height="96">{% else %}{{ profile.display_name|initials }}{% endif %}</span>
   <div class="vg-prof__body">
     <h1>{{ profile.display_name }}</h1>
     <p class="vg-prof__meta m-0">@{{ profile.handle }} · {{ profile.get_classification_display }}{% if profile.location %} · {{ profile.location }}{% endif %}{% if independent and profile.classification != "pending" %} · <span class="vg-badge vg-badge--primary">{% translate "Independent" context "creator badge" %}</span>{% endif %}</p>

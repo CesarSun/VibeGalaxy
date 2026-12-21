@@ -3,7 +3,7 @@
 Regras para qualquer agente de IA que trabalhe neste repositório. Regras gerais de método ficam nos pacotes selecionados (`.ia/pacotes.json`), não aqui.
 
 ## Estado
-- Etapa atual: **F4 — E-F4.1 pronto localmente** (perfis públicos `/@endereço`, boas-vindas, editar perfil, classificação com correção e contestação, aba Criadores com filtro Independentes; D-079). F3 concluída exceto provedores pagos, que dependem da hospedagem (D-005). Próximo bloco a definir com o dono. Esquema de dados aprovado (D-065, `docs/04a-esquema-logico.md`); design system aprovado (D-055). Cada dependência nova continua exigindo aprovação explícita.
+- Etapa atual: **F4 — E-F4.1 pronto localmente; E-F4.2 em esboço, aguardando escolhas do dono** (perfis públicos `/@endereço`, boas-vindas, editar perfil, classificação com correção e contestação, aba Criadores com filtro Independentes; D-079; foto do perfil, D-080). F3 concluída exceto provedores pagos, que dependem da hospedagem (D-005). Esquema de dados aprovado (D-065, `docs/04a-esquema-logico.md`); design system aprovado (D-055). Cada dependência nova continua exigindo aprovação explícita.
 - Decisões: `.ia/decisoes.md`. Só o usuário aprova; proposta não é decisão.
 - Continuidade: `.ia/continuidade.md`. Leia primeiro ao retomar.
 

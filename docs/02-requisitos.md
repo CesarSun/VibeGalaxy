@@ -28,7 +28,7 @@
 | RF-CLM-03 | Convite ao criador | Por canal público oficial do projeto, sem spam (1 convite por projeto, opt-out) [⚖ verificar termos dos canais] | C | B | M |
 | RF-CLS-01 | Classificação do criador | Solo Developer · Indie Team · Startup · Open Source Community · Established Company; autodeclarada no perfil reivindicado, "pendente" em comunitárias | N | B | M |
 | RF-CLS-02 | Critérios objetivos (proposta) | Solo = 1 pessoa responsável; Indie Team = 2–10 pessoas sem controle por grupo empresarial grande; Startup = empresa constituída que se apresenta como tal; Open Source Community = projeto governado por comunidade/fundação; Established Company = marca/produtos estabelecidos, empresa listada ou subsidiária de grupo grande. Revisão pela moderação e contestação pelo criador; **sem faturamento ou investimento como critério absoluto** | N | B | M |
-| RF-CLS-03 | Independentes e filtros | **Todos os produtos exibidos por padrão** (D-024); independentes ("pendente" conta como independente) **priorizados nas áreas de descoberta** (vitrines, home); filtros por independentes, empresas estabelecidas e demais classificações; **na busca direcionada, relevância prevalece sobre a classificação do criador** | N | B | B |
+| RF-CLS-03 | Independentes e filtros | **Todos os produtos exibidos por padrão** (D-024); independentes (solo, equipe indie, comunidade de código aberto e "pendente"; startups e empresas estabelecidas não, D-080) **priorizados nas áreas de descoberta** (vitrines, home); filtros por independentes, empresas estabelecidas e demais classificações; **na busca direcionada, relevância prevalece sobre a classificação do criador** | N | B | B |
 
 ## 3. Importação e integrações (IMP)
 | ID | Requisito | Regras essenciais | Etapa | Cx | Rs |

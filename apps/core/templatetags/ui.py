@@ -137,7 +137,8 @@ def recommendation(post: Any) -> dict[str, Any]:
 
 @register.inclusion_tag("ui/components/creator_card.html")
 def creator_card(creator: Any) -> dict[str, Any]:
-    """COMP-26. `creator`: url, name, classification, summary, works (1-3 items). Works first."""
+    """COMP-26. `creator`: url, name, photo (optional), classification, summary, works (1-3 items).
+    Works first."""
     return {"cr": creator, "works": list(_get(creator, "works", []))[:3]}
 
 

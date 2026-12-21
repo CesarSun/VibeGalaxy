@@ -11,13 +11,18 @@
       {% if public_url %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ public_url }}">{% icon "arrow-up-right" "sm" %}{% translate "See it as others do" %}</a>{% endif %}
     </div>
     {% if errors.form %}<p class="vg-alert vg-alert--error" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
-    <form method="post" class="vg-form" novalidate data-vg-preview>
+    <form method="post" enctype="multipart/form-data" class="vg-form" novalidate data-vg-preview>
       {% csrf_token %}
       <fieldset>
         <legend>{% translate "About you" %}</legend>
         <div class="flex items-center gap-4">
-          <span class="vg-avatar vg-avatar--sz56 vg-avatar--h{{ values.display_name|hue }}" aria-hidden="true" data-preview="initials">{{ values.display_name|initials }}</span>
-          <p class="vg-help m-0">{% translate "Photo upload arrives soon. For now your initials are shown." %}</p>
+          <span class="vg-avatar vg-avatar--sz56 vg-avatar--h{{ values.display_name|hue }}" aria-hidden="true"><img data-preview-photo{% if profile.avatar %} src="{{ profile.avatar.url }}"{% else %} hidden{% endif %} alt="" width="56" height="56"><span data-preview="initials"{% if profile.avatar %} hidden{% endif %}>{{ values.display_name|initials }}</span></span>
+          <div class="vg-field min-w-0">
+            <label for="f-photo">{% translate "Photo" %} <span class="vg-help">({% translate "optional" %})</span></label>
+            <input class="vg-file" id="f-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" data-photo-input aria-describedby="h-photo"{% if errors.photo %} aria-invalid="true"{% endif %}>
+            <p class="{% if errors.photo %}vg-error{% else %}vg-help{% endif %} m-0" id="h-photo">{% if errors.photo %}{{ errors.photo }}{% else %}{% translate "JPG, PNG or WebP, up to 5 MB. We crop it to a square and erase the location recorded in the file." %}{% endif %}</p>
+            {% if profile.avatar %}<label class="flex items-center gap-2"><input type="checkbox" name="remove_photo" value="yes" data-photo-remove> {% translate "Remove the photo and show my initials" %}</label>{% endif %}
+          </div>
         </div>
         <div class="vg-field">
           <label for="f-name">{% translate "Name shown on your profile" %}</label>
@@ -90,7 +95,7 @@
     <div class="vg-preview">
       <span class="vg-help">{% translate "Preview: how others will see you" %}</span>
       <div class="vg-prof">
-        <span class="vg-avatar vg-avatar--sz56 vg-avatar--h{{ values.display_name|hue }}" aria-hidden="true" data-preview="initials">{{ values.display_name|initials }}</span>
+        <span class="vg-avatar vg-avatar--sz56 vg-avatar--h{{ values.display_name|hue }}" aria-hidden="true"><img data-preview-photo{% if profile.avatar %} src="{{ profile.avatar.url }}"{% else %} hidden{% endif %} alt="" width="56" height="56"><span data-preview="initials"{% if profile.avatar %} hidden{% endif %}>{{ values.display_name|initials }}</span></span>
         <div class="vg-prof__body"><h2 data-preview="name">{{ values.display_name|default:_("Your name") }}</h2><span class="vg-prof__meta">@<span data-preview="handle">{{ values.handle|default:"…" }}</span></span></div>
       </div>
       <p class="vg-prof__meta m-0"><span data-preview="classification">{{ profile.get_classification_display }}</span><span data-preview-sep="location">{% if values.location %} · {% endif %}</span><span data-preview="location">{{ values.location }}</span></p>

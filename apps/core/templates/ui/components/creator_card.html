@@ -2,7 +2,7 @@
 <a class="vg-card{% if not works %} vg-card--plain{% endif %}" href="{{ cr.url }}">
   {% if works %}{% include "ui/components/_mosaic.html" %}{% endif %}
   <div class="vg-card__who">
-    <span class="vg-avatar vg-avatar--sz32 vg-avatar--h{{ cr.name|hue }}" aria-hidden="true">{{ cr.name|initials }}</span>
+    <span class="vg-avatar vg-avatar--sz32 vg-avatar--h{{ cr.name|hue }}" aria-hidden="true">{% if cr.photo %}<img src="{{ cr.photo }}" alt="" width="32" height="32" loading="lazy">{% else %}{{ cr.name|initials }}{% endif %}</span>
     <div class="min-w-0"><h3 class="vg-card__title">{{ cr.name }}</h3><span class="vg-card__meta">{{ cr.classification|creator_class }}</span></div>
   </div>
   {% if cr.summary %}<p class="vg-card__line vg-card__line--2">{{ cr.summary }}</p>{% endif %}
