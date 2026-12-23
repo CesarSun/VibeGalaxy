@@ -147,6 +147,6 @@ App do GitHub do próprio VibeGalaxy, gratuito, sem chave privada e sem dependê
 6. **Permissions:** não mudar nada (fica só "Metadata: Read-only", obrigatório).
 7. **Where can this GitHub App be installed?** → **Any account**. Criar.
 8. Na página do App: copiar o **Client ID**; clicar em **Generate a new client secret** e copiar; o nome curto está no endereço público do App (`github.com/apps/<nome>`).
-9. No `.env`: `VG_GITHUB_APP_SLUG=<nome>`, `VG_GITHUB_APP_CLIENT_ID=<Client ID>`, `VG_GITHUB_APP_CLIENT_SECRET=<segredo>`. Reiniciar o site. O segredo nunca vai para o Git.
+9. No painel, botão **Guardar chaves do GitHub** (grava no `.env`: `VG_GITHUB_APP_SLUG`, `VG_GITHUB_APP_CLIENT_ID`, `VG_GITHUB_APP_CLIENT_SECRET`). Fechar e abrir o site. O segredo nunca vai para o Git.
 
 O site usa o acesso devolvido pelo GitHub uma única vez (lista os projetos em que o App foi instalado e o papel da pessoa em cada um) e não o guarda.

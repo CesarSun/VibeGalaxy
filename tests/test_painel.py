@@ -124,3 +124,17 @@ def test_save_and_send_needs_the_address_and_sends(tasks: Tasks, tmp_path: Path)
     assert tasks.unsaved() == 0
     assert git(shared, "log", "-1", "--format=%s", "main") == "first"
     tasks.save_and_send("")  # nothing new: sends what was saved
+
+
+def test_keeps_the_github_app_keys_in_env(tasks: Tasks) -> None:
+    env = tasks.root / ".env"
+    env.write_text("VG_OTHER=1\nVG_GITHUB_APP_SLUG=old\n", encoding="utf-8")
+    with pytest.raises(Failure):
+        tasks.set_github_app("vibegalaxy", "", "s3cret")
+    tasks.set_github_app("https://github.com/apps/vibegalaxy/", "Iv1.abc", "s3cret")
+    assert env.read_text(encoding="utf-8").splitlines() == [
+        "VG_OTHER=1",
+        "VG_GITHUB_APP_SLUG=vibegalaxy",
+        "VG_GITHUB_APP_CLIENT_ID=Iv1.abc",
+        "VG_GITHUB_APP_CLIENT_SECRET=s3cret",
+    ]

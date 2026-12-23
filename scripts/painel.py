@@ -172,6 +172,22 @@ class Tasks:
             raise Failure(lines[-1].removeprefix("CommandError: ") if lines else "A senha não foi trocada.")
         self.log(process.stdout.strip())
 
+    def set_github_app(self, slug: str, client_id: str, secret: str) -> None:
+        """Keep the GitHub App settings in .env (outside Git). Values are never shown."""
+        values = {
+            "VG_GITHUB_APP_SLUG": slug.strip().removeprefix("https://github.com/apps/").strip("/"),
+            "VG_GITHUB_APP_CLIENT_ID": client_id.strip(),
+            "VG_GITHUB_APP_CLIENT_SECRET": secret.strip(),
+        }
+        if not all(values.values()) or any(re.search(r"\s", v) for v in values.values()):
+            raise Failure("Preencha os três campos, sem espaços.")
+        env = self.root / ".env"
+        lines = env.read_text(encoding="utf-8").splitlines() if env.exists() else []
+        kept = [line for line in lines if line.split("=", 1)[0].strip() not in values]
+        kept += [f"{key}={value}" for key, value in values.items()]
+        env.write_text("\n".join(kept) + "\n", encoding="utf-8")
+        self.log("Chaves do GitHub guardadas no .env. Feche e abra o site para valerem.")
+
     def latest_sketch(self) -> Path:
         found = sorted(
             (self.root / "design" / "referencias").glob("*-blocos.html"), key=lambda f: f.stat().st_mtime
@@ -322,6 +338,7 @@ class Panel:
             (
                 ("Ver o esboço mais recente", self._sketch),
                 ("Trocar minha senha do site", self._password),
+                ("Guardar chaves do GitHub", self._github_app),
             ),
         )
         ttk.Label(body, text="O que está acontecendo").pack(anchor="w", pady=(6, 4))
@@ -435,6 +452,21 @@ class Panel:
             )
             return
         self._do(title, lambda: self.tasks.set_password(email.strip(), first))
+
+    def _github_app(self) -> None:
+        title = "Guardar chaves do GitHub"
+        slug = simpledialog.askstring(
+            title, "Nome curto do App (o fim de github.com/apps/…):", parent=self.window
+        )
+        if not slug:
+            return
+        client_id = simpledialog.askstring(title, "Client ID:", parent=self.window)
+        if not client_id:
+            return
+        secret = simpledialog.askstring(title, "Client secret:", show="•", parent=self.window)
+        if not secret:
+            return
+        self._do(title, lambda: self.tasks.set_github_app(slug, client_id, secret))
 
     def _save(self) -> None:
         message = simpledialog.askstring(
