@@ -1,4 +1,5 @@
 {% load i18n ui %}
+{% if item.slug %}<div class="vg-cardwrap">{% endif %}
 <a class="vg-card" href="{{ item.url }}">
   <div class="vg-cover{% if item.format == 'book' %} vg-cover--book{% endif %}">{% cover item %}</div>
   <div class="vg-card__body">
@@ -9,3 +10,4 @@
     {% heat item.heat %}
   </div>
 </a>
+{% if item.slug %}<a class="vg-save" href="{% url 'engagement:save' item.slug %}" data-vg-toggle="save" data-vg-key="{{ item.slug }}" data-on="{% translate "Saved" context "save button, after a click" %}" data-off="{% translate "Save" %}">{% icon "heart" "sm" %}<span class="vg-sr"><span data-label>{% translate "Save" %}</span> {{ item.name }}</span></a></div>{% endif %}

@@ -57,9 +57,9 @@ def send_email(
 
 
 def render(row: EmailOutbox) -> EmailMultiAlternatives:
-    context = {**_BUILDERS[row.template](dict(row.context)), "site_name": "VibeGalaxy"}
     base = f"notifications/email/{row.template}"
-    with translation.override(row.language):
+    with translation.override(row.language):  # the builder too: reasons and links follow the person
+        context = {**_BUILDERS[row.template](dict(row.context)), "site_name": "VibeGalaxy"}
         subject = " ".join(render_to_string(f"{base}_subject.txt", context).split())
         body = render_to_string(f"{base}_message.txt", context)
         try:

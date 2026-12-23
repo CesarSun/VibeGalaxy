@@ -1,0 +1,5 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% blocktranslate trimmed %}Our team checked the warning about “{{ name }}” and the link is fine. The page is back online:{% endblocktranslate %}
+{{ page_url }}
+{% endautoescape %}

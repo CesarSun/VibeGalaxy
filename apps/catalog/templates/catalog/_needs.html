@@ -1,0 +1,28 @@
+{% load i18n ui %}
+{% comment %}What it helps with (games: genre), D-082. Up to three; the first is the main one.{% endcomment %}
+<div id="f-needs">
+{% for g in need_groups %}
+<fieldset{% if g.show %} data-show-when="{{ g.show }}"{% endif %}>
+  <legend>{{ g.legend }}</legend>
+  <div class="vg-form">
+  {% for s in g.selects %}
+  {% if forloop.counter == 2 %}<div class="vg-pair">{% endif %}
+  <div class="vg-field">
+    <label for="f-{{ g.name }}{{ forloop.counter }}">{% if forloop.first %}{% translate "Main one" %}{% else %}{% translate "Also" %} <span class="vg-help">({% translate "optional" %})</span><span class="vg-sr"> {{ forloop.counter }}</span>{% endif %}</label>
+    <select class="vg-input" id="f-{{ g.name }}{{ forloop.counter }}" name="{{ g.name }}"{% if forloop.first and errors.needs %} aria-invalid="true" aria-describedby="e-{{ g.name }}"{% endif %}><option value="">{% if forloop.first %}{% translate "Choose…" %}{% else %}—{% endif %}</option>{% for o in g.options %}<option value="{{ o.value }}"{% if o.value == s %} selected{% endif %}>{{ o.label }}</option>{% endfor %}{% if forloop.first %}<option value="other"{% if s == "other" %} selected{% endif %}>{% translate "Other" %}</option>{% endif %}</select>
+    {% if forloop.first and errors.needs %}<p class="vg-error" id="e-{{ g.name }}">{% icon "circle-alert" "sm" %}{{ errors.needs }}</p>{% endif %}
+  </div>
+  {% if forloop.first %}
+  <div class="vg-field" data-show-when="{{ g.name }}=other">
+    <label for="f-{{ g.name }}-other">{% translate "Which one?" %}</label>
+    <input class="vg-input" id="f-{{ g.name }}-other" name="{{ g.name }}_other" type="text" value="{{ g.other }}" maxlength="{{ need_other_max }}" autocomplete="off" aria-describedby="h-{{ g.name }}-other"{% if errors.need_other %} aria-invalid="true"{% endif %}>
+    <p class="{% if errors.need_other %}vg-error{% else %}vg-help{% endif %} m-0" id="h-{{ g.name }}-other">{% if errors.need_other %}{% icon "circle-alert" "sm" %}<span>{{ errors.need_other }}</span>{% else %}{% translate "In a few words. It shows on the page and helps us improve the list." %}{% endif %}</p>
+  </div>
+  {% endif %}
+  {% if forloop.last %}</div>{% endif %}
+  {% endfor %}
+  {% if g.examples %}<details class="vg-more"><summary>{% translate "See examples" %}</summary><dl class="vg-facts vg-facts--1">{% for o in g.options %}{% if o.hint %}<div><dt>{{ o.label }}</dt><dd>{{ o.hint }}</dd></div>{% endif %}{% endfor %}</dl></details>{% endif %}
+  </div>
+</fieldset>
+{% endfor %}
+</div>

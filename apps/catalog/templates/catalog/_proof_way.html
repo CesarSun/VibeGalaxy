@@ -1,0 +1,32 @@
+{% load i18n ui %}
+<form method="post" class="vg-form">
+  {% csrf_token %}<input type="hidden" name="method" value="{{ way }}">
+  {% if chosen == way and errors.proof %}<p class="vg-alert vg-alert--error m-0" role="alert">{% icon "triangle-alert" %}<span>{{ errors.proof }}</span></p>{% endif %}
+  {% if way == "site_code" or way == "repo_file" %}
+    <p class="m-0"><b>{% translate "Made it with AI?" %}</b> {% if way == "site_code" %}{% translate "Copy the request below, paste it in the chat of the AI that made your site (Lovable, Bolt, Replit, Claude…) and ask it to publish. Then come back and click on Check now." %}{% else %}{% translate "Copy the request below and paste it in the AI that works on your code (Claude Code, Copilot, Cursor…). Then come back and click on Check now." %}{% endif %}</p>
+    <div class="vg-copy"><p class="m-0" id="c-ai-{{ way }}">{% if way == "site_code" %}{{ prompts.site_code }}{% else %}{{ prompts.repo_file }}{% endif %}</p><button class="vg-btn vg-btn--secondary vg-btn--sm" type="button" data-copy="c-ai-{{ way }}" data-copied="{% translate "Copied" %}" hidden>{% icon "copy" "sm" %}<span>{% translate "Copy request for your AI" %}</span></button></div>
+    <details class="vg-more">
+      <summary>{% translate "Prefer to do it yourself?" %}</summary>
+      {% if way == "site_code" %}
+      <ol class="vg-steps"><li>{% translate "Copy the line below." %}</li><li>{% translate "Paste it in the header of your site's home page, between &lt;head&gt; and &lt;/head&gt;. In site builders, look for “custom code” or “verification” in the settings." %}</li><li>{% translate "Publish the site, come back and click on Check now." %}</li></ol>
+      <div class="vg-copy"><code id="c-site">&lt;meta name="vibegalaxy" content="{{ product.proof_code }}"&gt;</code><button class="vg-btn vg-btn--secondary vg-btn--sm" type="button" data-copy="c-site" data-copied="{% translate "Copied" %}" hidden>{% icon "copy" "sm" %}<span>{% translate "Copy" %}</span></button></div>
+      <p class="vg-help m-0">{% translate "Leave the code there. Your next creations on this site will already count as proven." %}</p>
+      {% else %}
+      <ol class="vg-steps"><li>{% blocktranslate %}In the repository, create a file called {{ proof_file }} next to the README, on the main branch.{% endblocktranslate %}</li><li>{% translate "Paste the code below in it and save." %}</li><li>{% translate "Come back and click on Check now." %}</li></ol>
+      <div class="vg-copy"><code id="c-repo">{{ product.proof_code }}</code><button class="vg-btn vg-btn--secondary vg-btn--sm" type="button" data-copy="c-repo" data-copied="{% translate "Copied" %}" hidden>{% icon "copy" "sm" %}<span>{% translate "Copy" %}</span></button></div>
+      {% endif %}
+    </details>
+    <div><button class="vg-btn vg-btn--primary vg-btn--block-m" type="submit" data-busy>{% translate "Check now" %}</button></div>
+  {% elif way == "page_code" %}
+    <ol class="vg-steps"><li>{% translate "Edit the description of your creation on the store or site and paste the code at the end." %}</li><li>{% translate "Click on the button below. A person will look for the code during the review." %}</li><li>{% translate "After the approval, you can delete the code." %}</li></ol>
+    <div class="vg-copy"><code id="c-page">{{ product.proof_code }}</code><button class="vg-btn vg-btn--secondary vg-btn--sm" type="button" data-copy="c-page" data-copied="{% translate "Copied" %}" hidden>{% icon "copy" "sm" %}<span>{% translate "Copy" %}</span></button></div>
+    <div><button class="vg-btn {% if primary %}vg-btn--primary{% else %}vg-btn--secondary{% endif %} vg-btn--block-m" type="submit">{% translate "I pasted the code" %}</button></div>
+  {% else %}
+    <div class="vg-field">
+      <label for="f-note">{% translate "How can we check that it is yours?" %}</label>
+      <textarea class="vg-input" id="f-note" name="note" rows="4" maxlength="{{ note_max }}" aria-describedby="h-note">{{ note }}</textarea>
+      <p class="vg-help m-0" id="h-note">{% translate "For example: the public contact e-mail of the creation, or a social profile that links to it. Never send passwords or documents." %}</p>
+    </div>
+    <div><button class="vg-btn {% if primary %}vg-btn--primary{% else %}vg-btn--secondary{% endif %} vg-btn--block-m" type="submit">{% translate "Ask a person to check" %}</button></div>
+  {% endif %}
+</form>

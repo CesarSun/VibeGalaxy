@@ -1,0 +1,31 @@
+{% extends "backoffice/base.html" %}
+{% load i18n ui %}
+{% block bo_title %}{% translate "Correct the page" %}{% endblock %}
+{% block bo_content %}
+<p class="m-0"><a href="{{ back }}">{% translate "Back to the queue" %}</a></p>
+<h1>{% translate "Correct the page" %}</h1>
+{% if errors.form %}<p class="vg-alert vg-alert--error" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
+<form method="post" class="panel" novalidate>
+  {% csrf_token %}
+  <label for="x-name">{% translate "Name" %}</label>
+  <input id="x-name" name="name" type="text" value="{{ values.name }}" maxlength="{{ name_max }}" required{% if errors.name %} aria-invalid="true" aria-describedby="e-name"{% endif %}>
+  {% if errors.name %}<p class="vg-error" id="e-name">{% icon "circle-alert" "sm" %}{{ errors.name }}</p>{% endif %}
+  <label for="x-tagline">{% translate "In one line: what does it do?" %}</label>
+  <input id="x-tagline" name="tagline" type="text" value="{{ values.tagline }}" maxlength="{{ tagline_max }}" required{% if errors.tagline %} aria-invalid="true" aria-describedby="e-tagline"{% endif %}>
+  {% if errors.tagline %}<p class="vg-error" id="e-tagline">{% icon "circle-alert" "sm" %}{{ errors.tagline }}</p>{% endif %}
+  <label for="x-description">{% translate "What it is and who it is for" %}</label>
+  <textarea id="x-description" name="description" rows="8" maxlength="{{ description_max }}" required{% if errors.description %} aria-invalid="true" aria-describedby="e-description"{% endif %}>{{ values.description }}</textarea>
+  {% if errors.description %}<p class="vg-error" id="e-description">{% icon "circle-alert" "sm" %}{{ errors.description }}</p>{% endif %}
+  {% include "catalog/_needs.html" %}
+  <label for="x-price_model">{% translate "Price" %}</label>
+  <select id="x-price_model" name="price_model"{% if errors.price_model %} aria-invalid="true" aria-describedby="e-price_model"{% endif %}>{% for v, label in prices %}<option value="{{ v }}"{% if v == values.price_model %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  {% if errors.price_model %}<p class="vg-error" id="e-price_model">{% icon "circle-alert" "sm" %}{{ errors.price_model }}</p>{% endif %}
+  {% if not official %}
+  <label for="x-link">{% translate "Main link" %}</label>
+  <input id="x-link" name="link" type="text" inputmode="url" value="{{ values.link }}" maxlength="500" autocapitalize="none" spellcheck="false" required{% if errors.link %} aria-invalid="true" aria-describedby="e-link"{% endif %}>
+  {% if errors.link %}<p class="vg-error" id="e-link">{% icon "circle-alert" "sm" %}{{ errors.link }}</p>{% endif %}
+  {% else %}<p class="muted">{% translate "Only the creator can change the main link of an official page: it is part of the proof." %}</p>{% endif %}
+  <p class="muted">{% translate "Whoever published the page is told by e-mail that it was corrected." %}</p>
+  <button type="submit">{% translate "Save corrections" %}</button>
+</form>
+{% endblock %}

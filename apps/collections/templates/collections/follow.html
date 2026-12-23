@@ -1,0 +1,13 @@
+{% extends "ui/app_base.html" %}
+{% load i18n %}
+{% block title %}{{ text.title }} · VibeGalaxy{% endblock %}
+{% block page %}
+<div class="vg-narrow flex flex-col gap-4">
+  <h1 class="m-0">{% if following %}{% blocktranslate with name=text.title %}You follow “{{ name }}”{% endblocktranslate %}{% else %}{% blocktranslate with name=text.title %}Follow “{{ name }}”?{% endblocktranslate %}{% endif %}</h1>
+  <p class="vg-muted m-0">{% translate "Only you see which collections you follow; others see only the total. You find them in your account." %}</p>
+  <form method="post" class="flex flex-wrap gap-3">{% csrf_token %}
+    <button class="vg-btn {% if following %}vg-btn--secondary{% else %}vg-btn--primary{% endif %}" type="submit">{% if following %}{% translate "Stop following" %}{% else %}{% translate "Follow" %}{% endif %}</button>
+    <a class="vg-btn vg-btn--text" href="{% url 'collections:page' collection.slug %}">{% translate "Back to the collection" %}</a>
+  </form>
+</div>
+{% endblock %}

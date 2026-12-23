@@ -1,0 +1,43 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Correct or ask for removal" %} · VibeGalaxy{% endblock %}
+{% block page %}
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'catalog:explore' %}">{% translate "Explore" %}</a></li><li><a href="{% url 'catalog:product' product.slug %}">{{ product.name }}</a></li><li aria-current="page">{% translate "Correct or ask for removal" %}</li></ol></nav>
+<h1 class="mt-0 mb-6">{% translate "Correct or ask for removal" %}</h1>
+{% if errors.form %}<p class="vg-alert vg-alert--error mb-5" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
+<div class="vg-aside">
+  <form method="post" class="vg-form" novalidate>
+    {% csrf_token %}
+    <fieldset>
+      <legend>{% translate "What happened?" %}</legend>
+      <div class="vg-options" role="radiogroup" aria-label="{% translate "What happened?" %}">{% for t in topics %}<label class="vg-option"><input type="radio" name="topic" value="{{ t.value }}"{% if t.checked %} checked{% endif %}><span><b>{{ t.label }}</b>{% if t.help %}<small>{{ t.help }}</small>{% endif %}</span></label>{% endfor %}</div>
+      {% if errors.topic %}<p class="vg-error">{% icon "circle-alert" "sm" %}{{ errors.topic }}</p>{% endif %}
+    </fieldset>
+    <div class="vg-field">
+      <label for="f-text">{% translate "Tell us what is wrong" %}</label>
+      <textarea class="vg-input" id="f-text" name="text" rows="5" maxlength="{{ text_max }}" required aria-describedby="h-text"{% if errors.text %} aria-invalid="true"{% endif %}>{{ values.text }}</textarea>
+      <p class="{% if errors.text %}vg-error{% else %}vg-help{% endif %} m-0" id="h-text">{% if errors.text %}{% icon "circle-alert" "sm" %}<span>{{ errors.text }}</span>{% else %}{% translate "A few words are enough." %}{% endif %}</p>
+    </div>
+    <div class="vg-field">
+      <label for="f-evidence">{% translate "Link that helps to check" %} <small class="vg-help">({% translate "optional" %})</small></label>
+      <input class="vg-input" id="f-evidence" name="evidence" type="text" inputmode="url" value="{{ values.evidence }}" maxlength="500" placeholder="https://" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="h-evidence"{% if errors.evidence %} aria-invalid="true"{% endif %}>
+      <p class="{% if errors.evidence %}vg-error{% else %}vg-help{% endif %} m-0" id="h-evidence">{% if errors.evidence %}{% icon "circle-alert" "sm" %}<span>{{ errors.evidence }}</span>{% else %}{% translate "If it is about your own work, a page that shows it is yours helps us decide faster." %}{% endif %}</p>
+    </div>
+    {% if not user.is_authenticated %}
+    <div class="vg-field">
+      <label for="f-email">{% translate "Your e-mail for the answer" %}</label>
+      <input class="vg-input" id="f-email" name="email" type="email" value="{{ values.email }}" maxlength="254" autocomplete="email" required aria-describedby="h-email"{% if errors.email %} aria-invalid="true"{% endif %}>
+      <p class="{% if errors.email %}vg-error{% else %}vg-help{% endif %} m-0" id="h-email">{% if errors.email %}{% icon "circle-alert" "sm" %}<span>{{ errors.email }}</span>{% else %}{% translate "Used only for this answer and erased 90 days after it." %}{% endif %}</p>
+    </div>
+    {% endif %}
+    <div hidden><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div><button class="vg-btn vg-btn--primary vg-btn--block-m" type="submit" data-busy>{% translate "Send request" %}</button></div>
+  </form>
+  <aside class="vg-panel vg-form">
+    <div class="vg-cover">{% cover card %}</div>
+    <div><b>{{ product.name }}</b><p class="vg-help m-0">{{ product.get_publication_mode_display }}</p></div>
+    <div><b>{% translate "What happens next" %}</b><ul class="vg-steps"><li>{% translate "A person reads your request." %}</li><li>{% translate "You receive the answer by e-mail, with the reason." %}</li><li>{% translate "If you disagree, you can contest it once." %}</li></ul></div>
+    <p class="vg-help m-0">{% translate "We aim to answer within 7 days. Dangerous links and requests from whoever made it go first." %}</p>
+  </aside>
+</div>
+{% endblock %}

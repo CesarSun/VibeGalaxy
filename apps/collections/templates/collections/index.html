@@ -1,0 +1,54 @@
+{% extends "ui/base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Collections" %} · VibeGalaxy{% endblock %}
+{% block tab %}colecoes{% endblock %}
+{% block main %}
+<div class="flex flex-col gap-6">
+  <header class="flex flex-col gap-2">
+    <h1 class="m-0">{% translate "Collections" %}</h1>
+    <p class="vg-muted m-0">{% translate "Lists chosen by the VibeGalaxy team, with the reason each creation is there." %}</p>
+  </header>
+
+  {% if top or posts %}
+  <div class="vg-mag">
+    {% if top %}
+    <a class="vg-feature vg-mag__top" href="{{ top.url }}">
+      <div class="vg-feature__art">{% include "ui/components/_mosaic.html" with works=top.items|slice:":3" %}</div>
+      <div class="vg-feature__text">
+        <span class="vg-eyebrow">{% translate "Featured collection" %}</span>
+        <h2>{{ top.name }}</h2>
+        {% if top_text %}<p>{{ top_text|truncatewords:30 }}</p>{% endif %}
+        <span class="vg-card__meta"><b class="vg-team">{% translate "By the team" %}</b> · {% blocktranslate count counter=top.count trimmed %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %}</span>
+        <span class="vg-btn vg-btn--primary">{% translate "See the collection" %}</span>
+      </div>
+    </a>
+    {% endif %}
+    {% if posts %}
+    <section class="flex flex-col gap-3" aria-labelledby="trend-title">
+      <div class="flex flex-col gap-1"><h2 id="trend-title" class="m-0">{% translate "Trending in the community" %}</h2>
+      <p class="vg-help m-0">{% if trend_kind == "trending" %}{% translate "Creations with the most recommendations in the last 14 days." %}{% else %}{% translate "The latest recommendations." %}{% endif %}</p></div>
+      {% for post in posts|slice:":3" %}{% include "engagement/_post.html" %}{% endfor %}
+    </section>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if cards %}
+  <section class="flex flex-col gap-4" aria-labelledby="all-title">
+    <div class="flex flex-wrap gap-3 items-center justify-between">
+      <h2 id="all-title" class="m-0">{% translate "All collections" %} <span class="vg-count">{{ total }}</span></h2>
+      {% if modes %}<nav class="vg-filters" aria-label="{% translate "How to see" %}">{% for key, label in views %}<a class="vg-chip{% if key == view %} is-on{% endif %}" href="?view={{ key }}"{% if key == view %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>{% endif %}
+    </div>
+    {% if view == "list" %}
+    <ul class="vg-rows">{% for c in cards %}<li><a class="vg-row" href="{{ c.url }}"><span class="min-w-0"><b>{{ c.name }}</b><small>{% blocktranslate count counter=c.count trimmed %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %} · {% blocktranslate count counter=c.followers trimmed %}{{ counter }} follower{% plural %}{{ counter }} followers{% endblocktranslate %}</small></span>{% icon "chevron-right" "sm" %}</a></li>{% endfor %}</ul>
+    {% elif view == "feed" %}
+    {% for c in cards %}<section class="flex flex-col gap-3" aria-labelledby="feed-{{ c.slug }}"><h3 id="feed-{{ c.slug }}" class="m-0"><a href="{{ c.url }}">{{ c.name }}</a></h3>{% if c.description %}<p class="vg-help m-0">{{ c.description|truncatewords:24 }}</p>{% endif %}<div class="vg-shelf">{% for item in c.first %}{% product_card item %}{% endfor %}</div></section>{% endfor %}
+    {% else %}
+    <div class="vg-grid{% if view == "compact" %} vg-grid--compact{% endif %}">{% for c in cards %}{% collection_card c %}{% endfor %}</div>
+    {% endif %}
+  </section>
+  {% elif not top %}
+  <div class="vg-state">{% icon "layers" %}<h2 class="m-0">{% translate "No collections yet" %}</h2><p class="m-0">{% translate "The team is preparing the first ones. Meanwhile, explore all the creations." %}</p><a class="vg-btn vg-btn--primary" href="{% url 'catalog:explore' %}">{% translate "Explore" %}</a></div>
+  {% endif %}
+</div>
+{% endblock %}

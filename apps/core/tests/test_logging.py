@@ -39,19 +39,19 @@ def test_json_formatter_includes_exception() -> None:
 
 
 def test_request_id_is_generated_and_echoed(client: Client) -> None:
-    response = client.get("/en/")
+    response = client.get("/")
     request_id = response["X-Request-ID"]
     assert len(request_id) == 32
-    assert client.get("/en/")["X-Request-ID"] != request_id
+    assert client.get("/")["X-Request-ID"] != request_id
 
 
 def test_well_formed_incoming_request_id_is_kept(client: Client) -> None:
-    response = client.get("/en/", headers={"x-request-id": "cdn-ray-123456"})
+    response = client.get("/", headers={"x-request-id": "cdn-ray-123456"})
     assert response["X-Request-ID"] == "cdn-ray-123456"
 
 
 def test_malformed_incoming_request_id_is_replaced(client: Client) -> None:
-    response = client.get("/en/", headers={"x-request-id": "bad id\nwith newline"})
+    response = client.get("/", headers={"x-request-id": "bad id\nwith newline"})
     assert response["X-Request-ID"] != "bad id\nwith newline"
     assert len(response["X-Request-ID"]) == 32
 

@@ -1,0 +1,11 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% if accepted and removal %}{% blocktranslate trimmed %}Your request was accepted: the page of “{{ name }}” was taken down.{% endblocktranslate %}{% elif accepted %}{% blocktranslate trimmed %}Your request was accepted: the page of “{{ name }}” was checked and corrected.{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}Your request about “{{ name }}” was not accepted.{% endblocktranslate %}
+
+{% translate "Reason:" %} {{ reason }}{% endif %}
+{% if note %}
+{{ note }}
+{% endif %}
+{% if can_contest %}{% translate "If you disagree, you can contest it once:" %}{% else %}{% translate "The details are here:" %}{% endif %}
+{{ url }}
+{% endautoescape %}

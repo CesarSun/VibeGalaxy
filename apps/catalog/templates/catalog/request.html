@@ -1,0 +1,36 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Your request" %} · VibeGalaxy{% endblock %}
+{% block page %}
+<div class="vg-narrow">
+<h1 class="mt-0 mb-2">{% translate "Your request" %}</h1>
+<p class="vg-help mt-0 mb-5">{{ topic }} · {{ name }} · {{ report.created_at|date:"SHORT_DATE_FORMAT" }}</p>
+<div class="vg-panel vg-form">
+  {% if answer.state == "waiting" %}
+    <h2 class="m-0">{% translate "Request received" %}</h2>
+    <p class="m-0">{% blocktranslate count days=days trimmed %}A person is going to read it. We aim to answer by e-mail within {{ days }} day.{% plural %}A person is going to read it. We aim to answer by e-mail within {{ days }} days.{% endblocktranslate %}</p>
+    <div class="vg-copy"><code id="follow">{{ follow_url }}</code><button class="vg-btn vg-btn--secondary vg-btn--sm" type="button" data-copy="follow" data-copied="{% translate "Copied" %}" hidden>{% icon "copy" "sm" %}<span>{% translate "Copy" %}</span></button></div>
+    <p class="vg-help m-0">{% translate "Keep this address to follow your request. Don't share it: whoever has it can open the request." %}</p>
+  {% elif answer.state == "accepted" %}
+    <h2 class="m-0">{% translate "Request accepted" %}</h2>
+    <p class="m-0">{% if report.kind == "removal_request" %}{% translate "The page was taken down." %}{% else %}{% translate "The page was checked and corrected." %}{% endif %}</p>
+  {% elif answer.state == "closed" %}
+    <h2 class="m-0">{% translate "Request closed" %}</h2>
+    <p class="m-0">{% translate "It was closed without a decision." %}</p>
+  {% else %}
+    <h2 class="m-0">{% translate "Request not accepted" %}</h2>
+    <p class="m-0"><b>{% translate "Reason:" %}</b> {{ answer.case.get_decision_reason_display }}</p>
+  {% endif %}
+  {% if answer.case.decision_note %}<p class="m-0 vg-pre">{{ answer.case.decision_note }}</p>{% endif %}
+  {% if answer.state == "contested" %}<p class="vg-alert m-0" role="status">{% icon "clock" %}<span>{% translate "The decision was contested and is being reviewed." %}</span></p>{% elif answer.state == "final" %}<p class="vg-help m-0">{% translate "The decision was reviewed and is final." %}</p>{% endif %}
+  {% if page_url %}<div><a class="vg-btn vg-btn--secondary" href="{{ page_url }}">{% translate "See the page" %}</a></div>{% endif %}
+</div>
+{% if answer.state == "refused" %}
+<details class="vg-panel vg-more mt-4"><summary>{% translate "Contest the decision" %}</summary>
+  <form method="post" class="vg-form">{% csrf_token %}
+    <div class="vg-field"><label for="f-contest">{% translate "Why should we look at it again?" %}</label><textarea class="vg-input" id="f-contest" name="text" rows="4" maxlength="2000" required aria-describedby="h-contest"></textarea><p class="vg-help m-0" id="h-contest">{% translate "You can contest each decision once." %}</p></div>
+    <div><button class="vg-btn vg-btn--secondary" type="submit">{% translate "Send contest" %}</button></div>
+  </form></details>
+{% endif %}
+</div>
+{% endblock %}

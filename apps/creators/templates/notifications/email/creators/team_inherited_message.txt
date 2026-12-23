@@ -1,0 +1,7 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% blocktranslate trimmed %}The owner of {{ team }} deleted their account. As the oldest administrator, you now own the team.{% endblocktranslate %}
+
+{% translate "See the team:" %}
+{{ url }}
+{% endautoescape %}

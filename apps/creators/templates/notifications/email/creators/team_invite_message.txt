@@ -1,0 +1,12 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% if admin %}{% blocktranslate trimmed %}The team {{ team }} invited you to help run it on VibeGalaxy: invite people, edit the profile and publish.{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}The team {{ team }} invited you to show up on its page on VibeGalaxy.{% endblocktranslate %}{% endif %}
+
+{% translate "See the team:" %}
+{{ team_url }}
+
+{% translate "Accept or decline in your account:" %}
+{{ url }}
+
+{% translate "If you don't know this team, just ignore this e-mail: you don't show up in it without accepting." %}
+{% endautoescape %}

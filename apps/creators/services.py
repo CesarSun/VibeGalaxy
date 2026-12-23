@@ -11,13 +11,20 @@ from __future__ import annotations
 
 import re
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import IO, Any
+from datetime import datetime
+from typing import IO, Any, Protocol
 from urllib.parse import urlsplit
 
 from django.core.files.base import ContentFile, File
 from django.db import IntegrityError, transaction
 from django.db.models import Case, IntegerField, Q, QuerySet, Value, When
+from django.dispatch import Signal
+from django.urls import reverse
+from django.utils import timezone
+from django.utils.crypto import salted_hmac
+from django.utils.translation import gettext as _
 
 from apps.audit import services as audit
 from apps.creators import photos
@@ -29,7 +36,9 @@ from apps.creators.models import (
     MAX_LINKS,
     CreatorMembership,
     CreatorProfile,
+    DomainVerification,
     HandleRedirect,
+    TeamInvite,
 )
 from apps.identity.models import User
 from apps.moderation import services as moderation
@@ -51,6 +60,9 @@ DECLARABLE = (
     Classification.OSS_COMMUNITY,
     Classification.ESTABLISHED,
 )
+
+# Sent before a team disappears, so its creations can be released. kwargs: profile_id
+team_closing = Signal()
 
 HANDLE_MIN = 3
 _HANDLE_RE = re.compile(rf"^[a-z0-9_]{{{HANDLE_MIN},{HANDLE_MAX}}}$")
@@ -177,6 +189,11 @@ def can_edit(user: Any, profile: CreatorProfile) -> bool:
     ).exists()
 
 
+def belongs_to(user: User, profile: CreatorProfile) -> bool:
+    """In any role: whoever is in a team never judges what is the team's."""
+    return CreatorMembership.objects.filter(user=user, profile=profile).exists()
+
+
 def visible() -> QuerySet[CreatorProfile]:
     """Profiles anyone may open: active, with an address and a name."""
     return CreatorProfile.objects.filter(status=CreatorProfile.Status.ACTIVE, handle__isnull=False).exclude(
@@ -198,9 +215,203 @@ def find_by_handle(handle: str) -> tuple[CreatorProfile | None, str | None]:
     return None, (old.profile.handle if old else None)
 
 
-def has_public_content(profile: CreatorProfile) -> bool:
-    """Creations or recommendations (D-057). None exist before E-F4.2."""
-    return False
+def editable_profiles(user: Any) -> QuerySet[CreatorProfile]:
+    """Active profiles this person may publish as: their own and the teams they manage."""
+    if not isinstance(user, User) or not user.is_authenticated or not user.is_active:
+        return CreatorProfile.objects.none()
+    return CreatorProfile.objects.filter(
+        status=CreatorProfile.Status.ACTIVE,
+        memberships__user=user,
+        memberships__role__in=[CreatorMembership.Role.OWNER, CreatorMembership.Role.ADMIN],
+    ).order_by("kind", "pk")
+
+
+class Works(Protocol):
+    """The catalogue depends on this app, never the other way round, so it installs here what
+    the profile pages need to know about creations."""
+
+    def profiles_with_works(self) -> QuerySet[Any, Any]:
+        """Ids of the profiles with something published (used as a subquery)."""
+
+    def cards(self, profile_ids: list[int], limit: int | None) -> dict[int, list[dict[str, Any]]]:
+        """Newest first, ready for the card components."""
+
+    def summary(self, profile_ids: list[int]) -> dict[int, dict[str, Any]]:
+        """Per profile: {"formats": [...], "count": n} of what is live."""
+
+    def creators_making(self, fmt: str) -> QuerySet[Any, Any]:
+        """Ids of profiles with live creations of a format ("many" = more than one)."""
+
+    def recent_creators(self, limit: int = 200) -> list[int]:
+        """Profiles by their latest publication, newest first."""
+
+
+_works: Works | None = None
+
+
+def install_works(works: Works) -> None:
+    global _works
+    _works = works
+
+
+def works_of(profiles: list[CreatorProfile], limit: int | None = None) -> dict[int, list[dict[str, Any]]]:
+    return _works.cards([p.pk for p in profiles], limit) if _works is not None and profiles else {}
+
+
+ProfileExtra = Callable[[CreatorProfile], dict[str, Any]]
+_profile_extras: list[ProfileExtra] = []
+
+
+def register_profile_extra(extra: ProfileExtra) -> None:
+    """Other apps add tabs to the public profile (recommendations) without creators importing them."""
+    if extra not in _profile_extras:
+        _profile_extras.append(extra)
+
+
+def profile_extras(profile: CreatorProfile) -> dict[str, Any]:
+    found: dict[str, Any] = {}
+    for extra in _profile_extras:
+        found |= extra(profile)
+    return found
+
+
+def set_featured_work(profile: CreatorProfile, work_id: int | None, *, actor: User) -> None:
+    """The creation on top of the public profile (RF-ID-07); None = the newest."""
+    if not can_edit(actor, profile):
+        raise ProfileRefused("forbidden")
+    if work_id is not None and work_id not in {w["id"] for w in works_of([profile]).get(profile.pk, [])}:
+        raise ProfileRefused("invalid", "featured")
+    profile.featured_work_id = work_id
+    profile.save(update_fields=["featured_work_id", "updated_at"])
+
+
+def featured_and_rest(
+    profile: CreatorProfile, works: list[dict[str, Any]]
+) -> tuple[dict[str, Any] | None, list[Any]]:
+    if not works:
+        return None, []
+    top = next((w for w in works if w.get("id") == profile.featured_work_id), works[0])
+    return top, [w for w in works if w is not top]
+
+
+# --- Creators without an account (community pages, D-062, D-064) ----------------------------------
+
+
+def create_unclaimed(name: str) -> CreatorProfile:
+    """Stands for whoever made a creation someone else published. It has no address, so it never
+    shows up in lists, and it is never linked to a real person without their consent."""
+    return CreatorProfile.objects.create(
+        kind=CreatorProfile.Kind.UNCLAIMED, display_name=" ".join(name.split())[:DISPLAY_NAME_MAX]
+    )
+
+
+def rename_unclaimed(profile: CreatorProfile, name: str) -> None:
+    CreatorProfile.objects.filter(pk=profile.pk, kind=CreatorProfile.Kind.UNCLAIMED).update(
+        display_name=" ".join(name.split())[:DISPLAY_NAME_MAX]
+    )
+
+
+def delete_unclaimed(profile_id: int) -> None:
+    CreatorProfile.objects.filter(pk=profile_id, kind=CreatorProfile.Kind.UNCLAIMED).delete()
+
+
+# --- Verified addresses ----------------------------------------------------------------------------
+
+
+def mark_verified(profile: CreatorProfile, target: str, *, method: str, token: str) -> None:
+    if len(target) > 255:  # a cut address would prove more than was shown
+        return
+    DomainVerification.objects.update_or_create(
+        profile=profile,
+        target=target,
+        defaults={
+            "method": method,
+            "token": token,
+            "status": DomainVerification.Status.VERIFIED,
+            "verified_at": timezone.now(),
+        },
+    )
+
+
+def _covering(profile: CreatorProfile, address: str) -> list[DomainVerification]:
+    """What proves `address` (host + path): itself, or something it is inside of.
+    A proven page never proves its whole host, and a host never proves its subdomains."""
+    proven = profile.domains.filter(status=DomainVerification.Status.VERIFIED).order_by("verified_at")
+    return [d for d in proven if address == d.target or address.startswith((f"{d.target}/", f"{d.target}?"))]
+
+
+def has_verified(profile: CreatorProfile, address: str) -> bool:
+    return bool(_covering(profile, address))
+
+
+class Sites(Protocol):
+    """Opening outside pages belongs to the catalogue's proofs, installed here (see `Works`)."""
+
+    def address(self, url: str) -> str:
+        """Host + path to be proved, or '' when the address belongs to a platform."""
+
+    def check(self, url: str, code: str, user: User) -> str:
+        """Look for the code; returns what it proves or raises ProfileRefused."""
+
+
+_sites: Sites | None = None
+
+
+def install_sites(sites: Sites) -> None:
+    global _sites
+    _sites = sites
+
+
+@dataclass(frozen=True)
+class Site:
+    url: str
+    address: str
+    code: str
+    verified_at: datetime | None
+
+
+def site_of(profile: CreatorProfile, url: str) -> Site | None:
+    """A saved link that can be proved (D-081 item 6), or None: the address of a platform
+    belongs to the platform."""
+    address = _sites.address(url) if _sites is not None else ""
+    if not address or url not in [link["url"] for link in profile.links]:
+        return None
+    # Always the same for this profile and host, so there is nothing to keep before the proof.
+    host = re.split("[/?]", address, maxsplit=1)[0]
+    digest = salted_hmac("creators.site", f"{profile.pk}:{host}", algorithm="sha256").hexdigest()
+    proven = _covering(profile, address)
+    return Site(url, address, f"vg-{digest[:20]}", proven[0].verified_at if proven else None)
+
+
+def _editable_site(profile: CreatorProfile, url: str, actor: User) -> Site:
+    if not can_edit(actor, profile):
+        raise ProfileRefused("forbidden")
+    if profile.status != CreatorProfile.Status.ACTIVE:
+        raise ProfileRefused("inactive")
+    site = site_of(profile, url)
+    if site is None:
+        raise ProfileRefused("invalid_link")
+    return site
+
+
+def verify_site(profile: CreatorProfile, url: str, *, actor: User) -> None:
+    site = _editable_site(profile, url, actor)
+    if _sites is None:
+        raise ProfileRefused("invalid_link")
+    target = _sites.check(site.url, site.code, actor)  # may be slow: never inside a transaction
+    with transaction.atomic():
+        profile = CreatorProfile.objects.select_for_update().get(pk=profile.pk)
+        _editable_site(profile, url, actor)  # still theirs after the wait
+        mark_verified(profile, target, method=DomainVerification.Method.META_TAG, token=site.code)
+        audit.record("creator.site_verified", target_type=TARGET, target_id=profile.pk, actor_id=actor.pk)
+
+
+@transaction.atomic
+def remove_site_badge(profile: CreatorProfile, url: str, *, actor: User) -> None:
+    site = _editable_site(profile, url, actor)
+    for proven in _covering(profile, site.address):
+        proven.delete()
+    audit.record("creator.site_badge_removed", target_type=TARGET, target_id=profile.pk, actor_id=actor.pk)
 
 
 # --- Handle ---------------------------------------------------------------------------------------
@@ -334,7 +545,7 @@ LINK_LABELS = {
 }
 
 
-def _clean_text(value: str, limit: int, field: str, *, required: bool = False) -> str:
+def clean_text(value: str, limit: int, field: str, *, required: bool = False) -> str:
     text = " ".join(value.split())
     if required and not text:
         raise ProfileRefused("required", field)
@@ -367,6 +578,13 @@ def _set_handle(profile: CreatorProfile, value: str) -> None:
     profile.handle = handle
 
 
+def declarable(profile: CreatorProfile) -> tuple[Classification, ...]:
+    """A team is never one person."""
+    if profile.kind == CreatorProfile.Kind.TEAM:
+        return tuple(c for c in DECLARABLE if c != Classification.SOLO)
+    return DECLARABLE
+
+
 def set_identity(profile: CreatorProfile, display_name: str, handle: str, *, actor: User) -> CreatorProfile:
     """Welcome step: name and address (D-079)."""
     return update_profile(
@@ -389,13 +607,13 @@ def update_profile(
         raise ProfileRefused("forbidden")
     if profile.status != CreatorProfile.Status.ACTIVE:
         raise ProfileRefused("inactive")
-    display_name = _clean_text(changes.display_name, DISPLAY_NAME_MAX, "display_name", required=True)
-    bio = _clean_text(changes.bio, BIO_MAX, "bio")
-    location = _clean_text(changes.location, LOCATION_MAX, "location")
+    display_name = clean_text(changes.display_name, DISPLAY_NAME_MAX, "display_name", required=True)
+    bio = clean_text(changes.bio, BIO_MAX, "bio")
+    location = clean_text(changes.location, LOCATION_MAX, "location")
     links = clean_links(list(changes.links))
     classification = changes.classification
     if classification is not None and classification != profile.classification:
-        if classification not in DECLARABLE:
+        if classification not in declarable(profile):
             raise ProfileRefused("invalid", "classification")
         if profile.classification_source == CreatorProfile.ClassificationSource.MODERATION:
             raise ProfileRefused("classification_locked", "classification")
@@ -516,6 +734,9 @@ def _apply_decision(case: moderation.Case) -> None:
             update_fields=["classification", "classification_source", "classification_case_id", "updated_at"]
         )
     elif case.kind == moderation.Case.Kind.DISPUTE and approved and case.appeal_of is not None:
+        judge = User.objects.filter(pk=case.decided_by_id or 0).first()
+        if judge is not None and not judge.is_superuser and belongs_to(judge, profile):
+            raise moderation.ModerationRefused("own_item")
         original = case.appeal_of
         if original.checks.get("field") == "classification" and profile.classification_case_id == original.pk:
             profile.classification = str(original.checks["from"])
@@ -529,6 +750,27 @@ def _apply_decision(case: moderation.Case) -> None:
                     "updated_at",
                 ]
             )
+
+
+def _present(case: moderation.Case) -> moderation.Presentation | None:
+    """What the moderation queue shows about a contested classification."""
+    profile = CreatorProfile.objects.filter(pk=case.target_id).first()
+    if profile is None:
+        return None
+    original = case.appeal_of or case
+
+    def label(key: str) -> str:
+        return str(Classification(str(original.checks.get(key) or "pending")).label)
+
+    return moderation.Presentation(
+        title=f"@{profile.handle}" if profile.handle else profile.display_name or f"#{profile.pk}",
+        subtitle=_("Contested classification"),
+        url=reverse("creators_backoffice:profiles") + f"?id={profile.pk}",
+        facts=[
+            moderation.Fact(_("Declared by the creator"), label("from")),
+            moderation.Fact(_("Corrected by moderation"), label("to")),
+        ],
+    )
 
 
 def classification_case(profile: CreatorProfile) -> moderation.Case | None:
@@ -570,21 +812,91 @@ def contest_classification(profile: CreatorProfile, text: str, *, actor: User) -
 # --- Directory (aba Criadores) ----------------------------------------------------------------------
 
 FILTERS = ("all", "independent", *DECLARABLE)
+MAKES = ("software", "file", "game", "book", "many")  # what the person makes (D-090)
+MIN_WITH_WORKS = 20
 
 
-def directory(filter_key: str = "all") -> QuerySet[CreatorProfile]:
-    """Profiles with public content first (D-057); independents first in discovery (RF-CLS-03).
-    Before E-F4.2 nobody has content, so every complete profile is listed."""
+def directory(filter_key: str = "all", makes: str = "") -> QuerySet[CreatorProfile]:
+    """Profiles with creations first, then independents (RF-CLS-03). The list is only completed
+    with empty profiles while fewer than MIN_WITH_WORKS have something (D-057)."""
     profiles = visible()
+    if makes in MAKES:
+        profiles = profiles.filter(pk__in=_works.creators_making(makes)) if _works else profiles.none()
     if filter_key == "independent":
         profiles = profiles.filter(classification__in=INDEPENDENT)
     elif filter_key in DECLARABLE:
         profiles = profiles.filter(classification=filter_key)
+    with_works = Q(pk__in=_works.profiles_with_works()) if _works is not None else Q(pk__in=[])
+    if profiles.filter(with_works).count() >= MIN_WITH_WORKS:
+        profiles = profiles.filter(with_works)
     return profiles.annotate(
+        empty=Case(When(with_works, then=Value(0)), default=Value(1), output_field=IntegerField()),
         independent_first=Case(
             When(classification__in=INDEPENDENT, then=Value(0)), default=Value(1), output_field=IntegerField()
+        ),
+    ).order_by("empty", "independent_first", "-created_at", "pk")
+
+
+def featured_creator() -> CreatorProfile | None:
+    """Chosen by the team; otherwise the independent with the newest live creation (D-090)."""
+    chosen = visible().exclude(featured_at=None).order_by("-featured_at").first()
+    if chosen is not None or _works is None:
+        return chosen
+    recent = _works.recent_creators()
+    found = {p.pk: p for p in visible().filter(pk__in=recent, classification__in=INDEPENDENT)}
+    return next((found[pk] for pk in recent if pk in found), None)
+
+
+@transaction.atomic
+def set_featured_creator(profile: CreatorProfile, on: bool, note: str = "", *, actor_id: int) -> None:
+    """Only one at a time, like the highlight of Explore."""
+    CreatorProfile.objects.exclude(featured_at=None).update(featured_at=None)
+    if on:
+        profile.featured_at = timezone.now()
+        profile.featured_note = " ".join(note.split())[:160]
+        profile.save(update_fields=["featured_at", "featured_note", "updated_at"])
+    audit.record(
+        "creator.featured" if on else "creator.unfeatured",
+        target_type=TARGET,
+        target_id=profile.pk,
+        actor_id=actor_id,
+    )
+
+
+def summaries(profiles: list[CreatorProfile]) -> dict[int, dict[str, Any]]:
+    return _works.summary([p.pk for p in profiles]) if _works is not None and profiles else {}
+
+
+def search(text: str, limit: int = 12) -> list[CreatorProfile]:
+    """People for the search on Explore (D-051): every word in the name or the address,
+    without accents and with small typos in the name."""
+    profiles = visible()
+    for word in text.split()[:6]:
+        profiles = profiles.filter(
+            Q(display_name__unaccent__icontains=word)
+            | Q(handle__icontains=word)
+            | Q(display_name__unaccent__trigram_word_similar=word)
         )
-    ).order_by("independent_first", "-created_at", "pk")
+    return list(profiles.order_by("display_name", "pk")[:limit])
+
+
+def cards(profiles: list[CreatorProfile]) -> list[dict[str, Any]]:
+    """Data for the creator card (COMP-26), works first."""
+    works = works_of(profiles, limit=3)
+    made = summaries(profiles)
+    return [
+        {
+            "url": reverse("creators:profile", args=[p.handle]),
+            "name": p.display_name,
+            "photo": p.avatar.url if p.avatar else "",
+            "classification": p.classification,
+            "summary": p.bio,
+            "works": works.get(p.pk, []),
+            "formats": made.get(p.pk, {}).get("formats", []),
+            "count": made.get(p.pk, {}).get("count", 0),
+        }
+        for p in profiles
+    ]
 
 
 def independent_q(prefix: str = "") -> Q:
@@ -601,10 +913,16 @@ def anonymize_personal_profile(user_id: int) -> None:
     CreatorMembership.objects.filter(user_id=user_id).delete()
     if profile is None:
         return
+    profile.personal_user = None
+    erase(profile)
+
+
+def erase(profile: CreatorProfile) -> None:
+    """Nothing left to read, and the address is free again."""
     if profile.avatar:
         profile.avatar.delete(save=False)
     HandleRedirect.objects.filter(profile=profile).delete()
-    profile.personal_user = None
+    DomainVerification.objects.filter(profile=profile).delete()
     profile.handle = None
     profile.display_name = ""
     profile.bio = ""
@@ -634,10 +952,15 @@ def export_profiles(user: User) -> dict[str, Any]:
                 "created_at": profile.created_at.isoformat(),
             }
             for profile in profiles
-        ]
+        ],
+        "team_invites": [
+            {"team": invite.profile.handle, "role": invite.role, "status": invite.status}
+            for invite in TeamInvite.objects.filter(user=user).select_related("profile").order_by("pk")
+        ],
     }
 
 
 def install() -> None:
     """Called once from AppConfig.ready."""
     moderation.register_handler(TARGET, _apply_decision)
+    moderation.register_presenter(TARGET, _present)

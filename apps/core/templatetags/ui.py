@@ -8,6 +8,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from django import template
+from django.conf import settings
 from django.templatetags.static import static
 from django.utils.html import format_html
 from django.utils.safestring import SafeString
@@ -18,6 +19,20 @@ from apps.core.covers import cover_svg
 register = template.Library()
 _NAME = re.compile(r"[a-z0-9-]+")
 _SIZES = {"sm": " vg-icon--sm", "md": "", "lg": " vg-icon--lg"}
+
+
+@register.simple_tag
+def contact_email() -> str:
+    """The site's contact e-mail (E-F4.7); empty until the owner fills it in."""
+    return str(settings.CONTACT_EMAIL)
+
+
+@register.simple_tag
+def beta_version() -> str:
+    """Version of the legal texts: the beta notice comes back when it changes (D-091)."""
+    from apps.core import legal
+
+    return legal.VERSION.isoformat()
 
 
 @register.simple_tag
@@ -136,10 +151,12 @@ def recommendation(post: Any) -> dict[str, Any]:
 
 
 @register.inclusion_tag("ui/components/creator_card.html")
-def creator_card(creator: Any) -> dict[str, Any]:
+def creator_card(creator: Any, minis: bool = False) -> dict[str, Any]:
     """COMP-26. `creator`: url, name, photo (optional), classification, summary, works (1-3 items).
-    Works first."""
-    return {"cr": creator, "works": list(_get(creator, "works", []))[:3]}
+    Works first; with `minis`, the person first and the works as 3 small squares (Creators tab, D-090),
+    plus `formats` and `count` when given."""
+    formats = [str(FORMAT_LABELS.get(f, f)) for f in _get(creator, "formats", [])][:2]
+    return {"cr": creator, "works": list(_get(creator, "works", []))[:3], "minis": minis, "formats": formats}
 
 
 @register.inclusion_tag("ui/components/modality.html")

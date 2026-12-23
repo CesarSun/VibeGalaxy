@@ -1,0 +1,50 @@
+{% extends "backoffice/base.html" %}
+{% load i18n ui %}
+{% block bo_title %}{% translate "Categories" %}{% endblock %}
+{% block bo_content %}
+<h1>{% translate "Categories" %}</h1>
+<p class="muted">{% translate "What people choose when they publish. Switching one off hides it from new creations; the ones that already use it keep it." %}</p>
+<div class="split">
+  <section>
+  {% for group in groups %}
+    <h2>{{ group.label }}</h2>
+    <ul class="vg-rows">
+    {% for row in group.rows %}
+      <li class="vg-row{% if selected.pk == row.need.pk %} is-on{% endif %}">
+        <span class="min-w-0"><a href="?id={{ row.need.pk }}"{% if selected.pk == row.need.pk %} aria-current="true"{% endif %}><b>{{ row.label }}</b></a>{% if not row.need.is_active %} <span class="vg-badge">{% translate "Off" %}</span>{% endif %}<small>{% if row.hint %}{{ row.hint }} · {% endif %}{% blocktranslate count n=row.need.live trimmed %}{{ n }} live creation{% plural %}{{ n }} live creations{% endblocktranslate %}</small></span>
+        <form class="inline vg-moves" method="post" action="{% url 'catalog:category_move' row.need.pk %}">{% csrf_token %}
+          <button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit" name="to" value="up"{% if forloop.first %} disabled{% endif %} aria-label="{% blocktranslate with name=row.label %}Move {{ name }} up{% endblocktranslate %}">↑</button>
+          <button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit" name="to" value="down"{% if forloop.last %} disabled{% endif %} aria-label="{% blocktranslate with name=row.label %}Move {{ name }} down{% endblocktranslate %}">↓</button>
+        </form>
+      </li>
+    {% endfor %}
+    </ul>
+    <p><a href="?new={{ group.kind }}">{% translate "Add another" %}<span class="vg-sr"> ({{ group.label }})</span></a></p>
+  {% endfor %}
+    <h2>{% translate "What people wrote in “Other”" %}</h2>
+    {% if others %}<ul class="vg-rows">{% for p in others %}<li class="vg-row"><span class="min-w-0"><b>{{ p.need_other }}</b><small>{{ p.name }} · {{ p.get_format_display }}</small></span></li>{% endfor %}</ul>
+    {% else %}<p class="muted">{% translate "Nothing yet. These answers show what the list is missing." %}</p>{% endif %}
+  </section>
+  <section{% if editing %} class="vg-first-m"{% endif %}>
+  {% if editing %}
+    <form method="post" class="panel" novalidate>
+      {% csrf_token %}
+      <h2 style="margin-top:0">{% if selected %}{{ selected_label }}{% else %}{% translate "New category" %}{% endif %}</h2>
+      {% for f in fields %}
+      <label for="c-name-{{ f.code }}">{% translate "Name" %} · {{ f.language }}</label>
+      <input id="c-name-{{ f.code }}" name="name_{{ f.code }}" type="text" value="{{ f.name }}" maxlength="{{ name_max }}" required{% if f.name_error %} aria-invalid="true" aria-describedby="ce-name-{{ f.code }}"{% endif %}>
+      {% if f.name_error %}<p class="vg-error" id="ce-name-{{ f.code }}">{% icon "circle-alert" "sm" %}{{ f.name_error }}</p>{% endif %}
+      <label for="c-hint-{{ f.code }}">{% translate "Examples" %} · {{ f.language }}</label>
+      <input id="c-hint-{{ f.code }}" name="hint_{{ f.code }}" type="text" value="{{ f.hint }}" maxlength="{{ hint_max }}"{% if f.hint_error %} aria-invalid="true" aria-describedby="ce-hint-{{ f.code }}"{% endif %}>
+      {% if f.hint_error %}<p class="vg-error" id="ce-hint-{{ f.code }}">{% icon "circle-alert" "sm" %}{{ f.hint_error }}</p>{% endif %}
+      <label for="c-words-{{ f.code }}">{% translate "Words people use" %} · {{ f.language }}</label>
+      <input id="c-words-{{ f.code }}" name="words_{{ f.code }}" type="text" value="{{ f.words }}" maxlength="600" aria-describedby="ch-words-{{ f.code }}">
+      <p class="vg-help" id="ch-words-{{ f.code }}">{% translate "Separated by commas. They help the search understand phrases like “I want to organize my bills”." %}</p>
+      {% endfor %}
+      <label><input type="checkbox" name="active" value="yes"{% if is_on %} checked{% endif %}> {% translate "Offer it to new creations" %}</label>
+      <button type="submit">{% translate "Save" %}</button>
+    </form>
+  {% else %}<p class="muted">{% translate "Choose a category to change it." %}</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -3,7 +3,7 @@
 Regras para qualquer agente de IA que trabalhe neste repositório. Regras gerais de método ficam nos pacotes selecionados (`.ia/pacotes.json`), não aqui.
 
 ## Estado
-- Etapa atual: **F4 — E-F4.1 pronto localmente; E-F4.2 em esboço, aguardando escolhas do dono** (perfis públicos `/@endereço`, boas-vindas, editar perfil, classificação com correção e contestação, aba Criadores com filtro Independentes; D-079; foto do perfil, D-080). F3 concluída exceto provedores pagos, que dependem da hospedagem (D-005). Esquema de dados aprovado (D-065, `docs/04a-esquema-logico.md`); design system aprovado (D-055). Cada dependência nova continua exigindo aprovação explícita.
+- Etapa atual: **F4 — E-F4.1 pronto localmente; E-F4.2 (D-081) pronta localmente nas três partes (publicar; corrigir ou remover; equipes e site verificado, D-083), com as categorias (D-082), E-F4.3 (importar do GitHub, D-085), prova opcional (D-086) , E-F4.4 (moderação, D-087) a E-F4.5 nas duas partes (Explorar, vitrines, contagem sem IP e mapa do site, D-088) a E-F4.8 (coleções, salvar, recomendar e perfil, D-089) o ajuste das abas nas duas partes (Perfil como 4ª aba e Configurações; Explorar com coluna de filtros e Criadores com destaque, D-090) e a E-F4.7 nas duas partes (páginas legais, rodapé, aceite e Opinião; pedir convite, Beta em números e Catálogo inicial, D-091) e a 1ª parte da rodada de melhorias (Conectar com o GitHub, D-086) prontas localmente, aguardando avaliação do dono** (perfis públicos `/@endereço`, boas-vindas, editar perfil, classificação com correção e contestação, aba Criadores com filtro Independentes; D-079; foto do perfil, D-080). F3 concluída exceto provedores pagos, que dependem da hospedagem (D-005). Esquema de dados aprovado (D-065, `docs/04a-esquema-logico.md`); design system aprovado (D-055). Cada dependência nova continua exigindo aprovação explícita.
 - Decisões: `.ia/decisoes.md`. Só o usuário aprova; proposta não é decisão.
 - Continuidade: `.ia/continuidade.md`. Leia primeiro ao retomar.
 
@@ -18,6 +18,8 @@ Regras para qualquer agente de IA que trabalhe neste repositório. Regras gerais
 5. Credenciais nunca versionadas; `.env.example` sem valores reais.
 6. **Design e funcionalidades são decididos em conjunto com o usuário** (regra do usuário, 2026-12-14): a IA prepara análises, opções, referências e recomendações, mas não fecha sozinha identidade visual, telas, escopo funcional ou vitrines. O usuário pode trazer ideias e referências próprias; peça-as quando úteis.
 7. **Fase 2 e seguintes: uma entrega por vez** (regra do usuário, 2026-12-15): ao concluir um bloco, apresentar resultado e perguntas numeradas com alternativas e recomendação destacada; **não iniciar o bloco seguinte sem aprovação explícita** (D-040).
+
+8. **Tarefas recorrentes ficam no painel** (regra do usuário, 2026-12-21): `Painel.bat` (`scripts/painel.py`). Não passar comandos de terminal ao usuário: indicar o botão. Tarefa nova que vá se repetir ganha um botão. O clique do usuário no painel vale como aprovação daquele commit, junção ou envio; a IA continua precisando de autorização para fazê-los por conta própria.
 
 ## Fontes únicas
 | Assunto | Arquivo |

@@ -19,6 +19,7 @@
 - **Inventário (MVP):** e-mail, nome, avatar, dados OAuth, idioma/país, avaliações/favoritos, eventos de interação pseudonimizados, logs técnicos (IP com retenção curta), verificação de domínio. **Sem dados sensíveis**; dados de cartão **nunca** passam pela plataforma.
 - **Bases legais [H] ⚖:** contrato (conta, publicação); legítimo interesse (segurança, antifraude, métricas agregadas, rankings) com teste de balanceamento; consentimento (marketing, cookies não essenciais).
 - **Direitos do titular:** exportação (JSON) e exclusão de conta pelo próprio usuário; resposta em até 15 dias (LGPD) / 1 mês (GDPR).
+- **Textos publicados (D-091):** Termos, Privacidade, Regras de publicação e Direitos autorais em `apps/core/legal_texts/` (versão em `apps/core/legal.py`; mudança importante = nova data e novo aceite). Primeira versão escrita pela IA a partir deste documento; **revisão por advogado antes da abertura ao público** ⚖. Operador e e-mail de contato vêm do `.env`.
 - **Minimização e retenção:** IP bruto ≤ 30 dias; eventos brutos 13 meses e depois só agregados; logs sem PII; contas inativas sem conteúdo removidas após aviso (prazo a definir).
 - **Cookies/consentimento:** só essenciais + analytics sem cookies no MVP → sem banner de consentimento complexo [H ⚖ confirmar para UE]; qualquer pixel de publicidade futuro exige consentimento prévio.
 - **Transferência internacional:** provedores com cláusulas-padrão (SCCs) e DPA; registrar onde cada dado está — inclusive o **serviço de tradução automática interna** da moderação, que recebe conteúdo de usuários.

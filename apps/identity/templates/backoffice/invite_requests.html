@@ -1,0 +1,29 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+{% block bo_title %}{% translate "Invite requests" %}{% endblock %}
+{% block bo_content %}
+<h1>{% translate "Invite requests" %}</h1>
+<p class="muted">{% blocktranslate trimmed with days=invite_days kept=kept_days %}People without an invite who asked for one. Accepting sends an invite valid for {{ days }} days by e-mail, in the language of the request. Refused e-mails are erased {{ kept }} days after the answer.{% endblocktranslate %}</p>
+<nav class="chips" aria-label="{% translate "Status" %}">
+  <a href="?status=waiting"{% if status == "waiting" %} class="on"{% endif %}>{% translate "Waiting" %} ({{ counts.waiting }})</a>
+  <a href="?status=accepted"{% if status == "accepted" %} class="on"{% endif %}>{% translate "Accepted" %} ({{ counts.accepted }})</a>
+  <a href="?status=refused"{% if status == "refused" %} class="on"{% endif %}>{% translate "Refused" %} ({{ counts.refused }})</a>
+</nav>
+<div class="list">
+{% for item in rows %}
+  <div class="item">
+    <strong>{{ item.email }}</strong> <span class="tag">{{ item.language }}</span>
+    <small class="muted"> · {% blocktranslate with day=item.created_at|date:"d/m/Y" %}asked on {{ day }}{% endblocktranslate %}{% if item.decided_at %} · {% blocktranslate with day=item.decided_at|date:"d/m/Y" %}answered on {{ day }}{% endblocktranslate %}{% endif %}</small><br>
+    {% if item.plans %}<p style="margin:6px 0">“{{ item.plans }}”</p>{% else %}<p class="muted" style="margin:6px 0">{% translate "Did not say what they plan to publish." %}</p>{% endif %}
+    {% if item.status == "waiting" %}
+    <form method="post" action="{% url 'backoffice:invite_request_decide' item.pk %}" class="inline">{% csrf_token %}
+      <button type="submit" name="decision" value="accept">{% translate "Accept and send invite" %}</button>
+      <button class="ghost" type="submit" name="decision" value="refuse">{% translate "Refuse" %}</button>
+    </form>
+    {% endif %}
+  </div>
+{% empty %}
+  <p class="muted">{% translate "No requests here." %}</p>
+{% endfor %}
+</div>
+{% endblock %}

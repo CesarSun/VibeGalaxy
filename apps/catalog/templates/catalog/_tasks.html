@@ -1,0 +1,7 @@
+{% load i18n ui %}
+<h2 class="m-0">{% if tasks.ready %}{% translate "All set!" %}{% else %}{% blocktranslate with done=tasks.done total=tasks.total %}Almost there: {{ done }} of {{ total }}{% endblocktranslate %}{% endif %}</h2>
+<div class="vg-progress" aria-hidden="true"><span class="vg-progress__n{% widthratio tasks.done tasks.total 10 %}"></span></div>
+<ul class="vg-checklist">
+  {% for t in tasks.rows %}<li{% if t.done %} class="is-done"{% endif %}>{% if t.done %}{% icon "circle-check" "sm" _("done") %}{{ t.label }}{% else %}{% icon "circle-alert" "sm" _("missing") %}<a href="{{ t.url }}">{{ t.label }}</a>{% endif %}</li>{% endfor %}
+</ul>
+{% if tasks.badge %}<p class="vg-help m-0">{% icon "shield-check" "sm" %} <a href="{{ tasks.badge }}">{% translate "Optional: earn the Verified badge" %}</a> · {% translate "your creation is reviewed first" %}</p>{% endif %}

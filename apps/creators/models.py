@@ -1,8 +1,8 @@
 """Public profiles (docs/04a-esquema-logico.md §3.2, E-F4.1, D-057, D-079).
 
 Every account gets one `personal` profile, created by a signal when the account is created
-(`identity` never imports this app). Team and unclaimed profiles, memberships and domain
-verification have their models now; their screens arrive with E-F4.2 (D-079 item 6).
+(`identity` never imports this app). Teams are created by people (teams.py, D-083); unclaimed
+profiles stand for creators without an account.
 """
 
 from __future__ import annotations
@@ -61,6 +61,9 @@ class CreatorProfile(TimeStamped):
     bio = models.CharField(max_length=BIO_MAX, blank=True)
     bio_language = models.CharField(max_length=10, blank=True)
     avatar = models.FileField(upload_to="avatars/", blank=True)
+    featured_work_id = models.BigIntegerField(null=True, blank=True)  # chosen creation on top (RF-ID-07)
+    featured_at = models.DateTimeField(null=True, blank=True)  # creator of the Creators tab (D-090)
+    featured_note = models.CharField(max_length=160, blank=True)  # the team's sentence about them
     location = models.CharField(max_length=LOCATION_MAX, blank=True)  # city or country, free text
     links = models.JSONField(default=list, blank=True)  # [{kind, url}], validated in services
     classification = models.CharField(
@@ -134,13 +137,37 @@ class CreatorMembership(TimeStamped):
         return f"Membership {self.pk}"
 
 
+class TeamInvite(TimeStamped):
+    """Kept apart from memberships: an invitation gives no right at all until it is accepted."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", _("Pending")
+        DECLINED = "declined", _("Declined")
+
+    profile = models.ForeignKey(CreatorProfile, on_delete=models.CASCADE, related_name="invites")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="team_invites")
+    role = models.CharField(max_length=10, choices=CreatorMembership.Role.choices)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    answered_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints: ClassVar[list[models.BaseConstraint]] = [
+            models.UniqueConstraint(fields=["profile", "user"], name="creators_one_invite"),
+            models.CheckConstraint(condition=~models.Q(role="owner"), name="creators_invite_never_owner"),
+        ]
+
+    def __str__(self) -> str:
+        return f"Invite {self.pk}"
+
+
 class DomainVerification(TimeStamped):
-    """Screens arrive with E-F4.2 (proof of link for Official publications)."""
+    """An address this profile proved: by a creation's proof or by "Verify" next to its links."""
 
     class Method(models.TextChoices):
         META_TAG = "meta_tag", _("Meta tag")
         DNS_TXT = "dns_txt", _("DNS TXT record")
         FILE = "file", _("File")
+        GITHUB = "github", _("Connected with GitHub")
 
     class Status(models.TextChoices):
         PENDING = "pending", _("Pending")

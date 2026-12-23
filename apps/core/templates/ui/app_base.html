@@ -6,18 +6,19 @@
 <button class="vg-btn vg-btn--secondary vg-btn--icon" type="button" data-theme-toggle aria-label="{% translate "Switch light or dark theme" %}">{% icon "moon" %}</button>
 {% if user.is_authenticated %}
   {% can "backoffice" as backoffice_ok %}{% if backoffice_ok %}{% backoffice_pending as pending %}
-  <a class="vg-btn vg-btn--secondary vg-btn--sm vg-hide-m" href="{% url 'backoffice:overview' %}">{% icon "settings" "sm" %}{% translate "Administration" %}{% if pending %}<span class="vg-count">{{ pending }}</span>{% endif %}</a>
+  <a class="vg-btn vg-btn--secondary vg-btn--sm vg-hide-m" href="{% url 'backoffice:overview' %}" title="{% translate "Administration" %}">{% icon "settings" "sm" %}<span class="vg-label-xl">{% translate "Administration" %}</span>{% if pending %}<span class="vg-count">{{ pending }}</span>{% endif %}</a>
   {% endif %}
-  <a class="vg-avatar vg-avatar--sz32 vg-avatar--h{{ user.email|hue }}" href="{% url 'identity:account' %}"><span aria-hidden="true">{{ user.email|initials }}</span><span class="vg-sr">{% translate "My account" %}</span></a>
 {% else %}
   <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'account_login' %}">{% translate "Sign in" %}</a>
 {% endif %}
 {% endblock %}
 {% block main %}
 {% if messages %}
-<ul class="vg-msgs mb-5" role="status">
+<div role="status">
+<ul class="vg-msgs mb-5">
   {% for message in messages %}<li class="vg-alert{% if message.level >= 30 %} vg-alert--error{% else %} vg-alert--success{% endif %}">{% if message.level >= 30 %}{% icon "triangle-alert" %}{% else %}{% icon "circle-check" %}{% endif %}<span>{{ message }}</span></li>{% endfor %}
 </ul>
+</div>
 {% endif %}
 {% block page %}{% endblock %}
 {% endblock %}

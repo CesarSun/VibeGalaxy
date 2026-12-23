@@ -1,0 +1,32 @@
+{% extends "backoffice/base.html" %}
+{% load i18n ui %}
+{% block bo_title %}{% translate "Highlight and discoveries" %}{% endblock %}
+{% block bo_content %}
+<h1>{% translate "Highlight and discoveries" %}</h1>
+<p class="muted">{% translate "The wide card at the top of Explore. Without a choice, it shows the latest creation of an independent creator." %}</p>
+<p class="muted">{% blocktranslate trimmed with n=picked_count min=picked_min %}Discoveries of the week: chosen now {{ n }}. The showcase appears on Explore with {{ min }} or more; each choice stays for 7 days.{% endblocktranslate %}</p>
+{% if current %}<p>{% translate "Now" %}: <b>{{ current.name }}</b>{% if automatic %} <span class="vg-badge">{% translate "automatic" %}</span>{% endif %}</p>{% endif %}
+<ul class="vg-rows">
+{% for p in products %}
+  <li class="vg-row{% if p.featured_at %} is-on{% endif %}"><span class="min-w-0"><a href="{% url 'catalog:product' p.slug %}"><b>{{ p.name }}</b></a><small>{{ p.get_format_display }}{% if p.creator %} · {{ p.creator.display_name }}{% endif %}{% if p.is_picked %} · <span class="vg-badge">{% translate "discovery of the week" %}</span>{% endif %}</small></span>
+    <span class="flex flex-wrap gap-2"><form class="inline" method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ p.pk }}"><input type="hidden" name="what" value="pick">{% if p.is_picked %}<input type="hidden" name="on" value="0"><button class="vg-btn vg-btn--text vg-btn--sm" type="submit">{% translate "Remove from discoveries" %}<span class="vg-sr"> {{ p.name }}</span></button>{% else %}<input type="hidden" name="on" value="1"><button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit">{% translate "Discovery of the week" %}<span class="vg-sr"> {{ p.name }}</span></button>{% endif %}</form>
+    <form class="inline" method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ p.pk }}">{% if p.featured_at %}<input type="hidden" name="on" value="0"><button class="vg-btn vg-btn--text vg-btn--sm" type="submit">{% translate "Remove highlight" %}<span class="vg-sr"> {{ p.name }}</span></button>{% else %}<input type="hidden" name="on" value="1"><button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit">{% translate "Make it the highlight" %}<span class="vg-sr"> {{ p.name }}</span></button>{% endif %}</form></span>
+  </li>
+{% empty %}<li class="muted">{% translate "No live creation yet." %}</li>
+{% endfor %}
+</ul>
+
+<h2 id="creator">{% translate "Featured creator" %}</h2>
+<p class="muted">{% translate "Top of the Creators tab, with four of their works. Without a choice, it shows the independent creator with the newest live creation." %}</p>
+{% if star %}<p>{% translate "Now" %}: <b>{{ star.display_name }}</b>{% if star_automatic %} <span class="vg-badge">{% translate "automatic" %}</span>{% endif %}</p>{% endif %}
+<ul class="vg-rows">
+{% for p in people %}
+  <li class="vg-row{% if p.featured_at %} is-on{% endif %}"><span class="min-w-0"><a href="{% url 'creators:profile' p.handle %}"><b>{{ p.display_name }}</b></a><small>@{{ p.handle }} · {{ p.get_classification_display }}{% if p.featured_at and p.featured_note %} · “{{ p.featured_note }}”{% endif %}</small></span>
+    <form class="flex flex-wrap gap-2 items-center" method="post">{% csrf_token %}<input type="hidden" name="what" value="creator"><input type="hidden" name="id" value="{{ p.pk }}">
+    {% if p.featured_at %}<input type="hidden" name="on" value="0"><button class="vg-btn vg-btn--text vg-btn--sm" type="submit">{% translate "Remove highlight" %}<span class="vg-sr"> {{ p.display_name }}</span></button>
+    {% else %}<input type="hidden" name="on" value="1"><label class="vg-sr" for="note-{{ p.pk }}">{% blocktranslate with name=p.display_name %}Why {{ name }} is worth knowing{% endblocktranslate %}</label><input class="vg-input vg-input--sm" id="note-{{ p.pk }}" name="note" maxlength="160" placeholder="{% translate "One sentence from the team (optional)" %}"><button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit">{% translate "Feature this creator" %}<span class="vg-sr"> {{ p.display_name }}</span></button>{% endif %}</form>
+  </li>
+{% empty %}<li class="muted">{% translate "No creator with live creations yet." %}</li>
+{% endfor %}
+</ul>
+{% endblock %}

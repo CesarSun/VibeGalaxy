@@ -22,7 +22,7 @@
 | **Explorar** (entrada do site) | Catálogo de itens dos 4 formatos (D-041); formato e "Funciona no navegador" como filtros; destaque como card largo | Catálogo direto: filtros + grade |
 | **Coleções** | Listas temáticas da equipe e da comunidade; "em alta na comunidade" (recomendações de itens, D-045) | Revista: coleção em destaque + em alta; abaixo, modos de ver Galeria · Lista · Feed · Compacto (D-048) |
 | **Criadores** | Diretório de pessoas pelo que fazem, com portfólio em mosaico | Criador em destaque + grade (D-047) |
-| **Perfil** (avatar) | Área pessoal: favoritos, coleções que sigo (criar coleções: só administradores no beta, D-059), minhas recomendações, atividade (só a própria pessoa vê), minhas criações; **Publicar** como extensão | Painel (D-047); Publicar = "Rascunho primeiro" (D-049) |
+| **Perfil** (4ª aba, D-090) | Área pessoal: o que fazer agora, salvos, minhas criações com o estado, coleções que sigo (criar coleções: só administradores no beta, D-059), minhas recomendações, equipes; **Publicar** como extensão; configurações da conta em página própria (engrenagem). Atividade fica fora do beta | Painel (D-047, D-090); Publicar = "Rascunho primeiro" (D-049) |
 | **Busca** (sempre visível no cabeçalho) | Não é tela separada (D-051): ao digitar, o Explorar vira resultados com abas Itens · Coleções · Pessoas, relevância e, para frases, "Resposta guiada" com 3 escolhas explicadas | Explorar com busca |
 | Alternativas, Comunidade como feed próprio, Incubadora, Desafios | Entram só quando tiverem conteúdo/volume | Evolução |
 
@@ -124,7 +124,7 @@ Qualquer pessoa → motivo + evidência → fila (prioridade conforme o tipo) �
 Ação → login se necessário → regras do nível da conta (`03-descoberta.md` §1) → publicação ou fila → criador notificado → resposta oficial identificada.
 
 ## 5. Navegação
-- **Desktop:** cabeçalho mínimo (logo, Explorar, Coleções, Criadores, busca, idioma, Publicar como ação secundária, avatar/Perfil). Rodapé com transparência, legal, idioma e tema.
+- **Desktop:** cabeçalho mínimo (logo, Explorar, Coleções, Criadores, Perfil como 4ª aba (D-090), busca, idioma, tema; Administração só para a equipe). Rodapé com transparência, legal, idioma e tema.
 - **Mobile:** cabeçalho compacto com busca; barra inferior com 5 itens (Explorar, Coleções, Criadores, Buscar, Perfil); ação "Acessar" fixa na página do item.
 - **Idioma:** troca mantém a página; aviso "Original em português" quando a descrição não estiver no idioma da interface.
 - **Painéis:** barra lateral recolhível; filtros persistidos na URL.

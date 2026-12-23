@@ -1,0 +1,36 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Publish a creation" %} · VibeGalaxy{% endblock %}
+{% block tab %}perfil{% endblock %}
+{% block page %}
+<div class="vg-narrow">
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'catalog:mine' %}">{% translate "Your creations" %}</a></li><li aria-current="page">{% translate "Publish" %}</li></ol></nav>
+<h1 class="mt-0 mb-6">{% translate "Publish a creation" %}</h1>
+{% if errors.form %}<p class="vg-alert vg-alert--error mb-5" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
+<form method="post" class="vg-form" novalidate>
+  {% csrf_token %}
+  <div class="vg-field">
+    <label for="f-link">{% translate "Paste the link" %}</label>
+    <input class="vg-input vg-input--lg" id="f-link" name="link" type="text" inputmode="url" value="{{ values.link }}" maxlength="500" placeholder="https://" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="h-link"{% if errors.link %} aria-invalid="true"{% endif %}>
+    <p class="{% if errors.link %}vg-error{% else %}vg-help{% endif %} m-0" id="h-link">{% if errors.link %}{% icon "circle-alert" "sm" %}<span>{{ errors.link }}{% if twin %} <a href="{% url 'catalog:product' twin.slug %}">{% translate "See the page" %}</a>{% endif %}</span>{% else %}{% translate "Site, GitHub, Amazon, itch.io, Gumroad… wherever your creation is. From a public GitHub project, we fill in part of the page for you." %}{% endif %}</p>
+  </div>
+  <fieldset>
+    <legend>{% translate "Did you make this?" %}</legend>
+    <p class="vg-help m-0">{% translate "A weekend project can become income too." %}</p>
+    <div class="vg-options" role="radiogroup" aria-label="{% translate "Did you make this?" %}">
+      <label class="vg-option"><input type="radio" name="mine" value="yes"{% if values.mine == "yes" %} checked{% endif %}><span><b>{% translate "I did (or my team)" %}</b><small>{% translate "Get an official page and lead people who like it to where you sell or receive support. We ask for a simple proof." %}</small></span></label>
+      <label class="vg-option"><input type="radio" name="mine" value="no"{% if values.mine == "no" %} checked{% endif %}{% if not can_suggest %} disabled{% endif %}><span><b>{% translate "No, but it deserves to be discovered" %}</b><small>{% if can_suggest %}{% translate "It becomes a community page. Whoever made it can take it over later." %}{% else %}{% translate "Suggesting other people's creations needs a Standard account. You can already publish your own." %}{% endif %}</small></span></label>
+    </div>
+    {% if errors.mine %}<p class="vg-error">{% icon "circle-alert" "sm" %}{{ errors.mine }}</p>{% endif %}
+  </fieldset>
+  {% include "catalog/_money.html" with watch=True sales_value=values.sales_url %}
+  {% if profiles %}
+  <div class="vg-field" data-show-when="mine=yes">
+    <label for="f-profile">{% translate "Publish as" %}</label>
+    <select class="vg-input" id="f-profile" name="profile">{% for p in profiles %}<option value="{{ p.pk }}"{% if values.profile == p.pk|stringformat:"d" %} selected{% endif %}>{{ p.display_name|default:_("Your profile") }}</option>{% endfor %}</select>
+  </div>
+  {% endif %}
+  <div><button class="vg-btn vg-btn--primary vg-btn--block-m" type="submit" data-busy>{% translate "Create draft" %}</button></div>
+</form>
+</div>
+{% endblock %}

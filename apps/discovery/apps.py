@@ -5,3 +5,9 @@ class DiscoveryConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "apps.discovery"
     label = "discovery"
+
+    def ready(self) -> None:
+        from apps.discovery import backoffice, services
+
+        services.install()
+        backoffice.install()

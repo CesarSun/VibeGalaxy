@@ -7,7 +7,7 @@ from typing import Any
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
-from apps.creators import services
+from apps.creators import services, teams
 from apps.identity.models import User
 from apps.identity.services import account_deleting, account_exporting
 
@@ -20,6 +20,7 @@ def _create_personal_profile(sender: type[User], instance: User, created: bool, 
 
 @receiver(account_deleting)
 def _anonymize(sender: Any, user_id: int, **kwargs: Any) -> None:
+    teams.release_account(user_id)
     services.anonymize_personal_profile(user_id)
 
 

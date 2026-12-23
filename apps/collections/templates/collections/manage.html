@@ -1,0 +1,25 @@
+{% extends "backoffice/base.html" %}
+{% load i18n ui %}
+{% block bo_title %}{% translate "Collections" %}{% endblock %}
+{% block bo_content %}
+<h1>{% translate "Collections" %}</h1>
+<p class="muted">{% translate "Lists made by the team. A collection appears in the Collections tab when it is published and has at least one live creation." %}</p>
+<div class="split">
+  <section>
+    {% if rows %}<ul class="vg-rows">{% for r in rows %}
+      <li><a class="vg-row" href="{% url 'collections:edit' r.collection.slug %}"><span class="min-w-0"><b>{{ r.text.title }}</b><small>{{ r.collection.get_status_display }} · {% blocktranslate count counter=r.count trimmed %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %}{% if r.collection.is_featured %} · {% translate "featured" %}{% endif %}</small></span>{% icon "chevron-right" "sm" %}</a></li>
+    {% endfor %}</ul>{% else %}<p class="muted">{% translate "No collection yet." %}</p>{% endif %}
+  </section>
+  <section>
+    <form method="post" class="panel" novalidate>{% csrf_token %}
+      <h2 style="margin-top:0">{% translate "New collection" %}</h2>
+      <label for="c-title">{% translate "Title" %}</label>
+      <input id="c-title" name="title" type="text" value="{{ title }}" maxlength="{{ title_max }}" required{% if errors.title %} aria-invalid="true" aria-describedby="ce-title"{% endif %}>
+      {% if errors.title %}<p class="vg-error" id="ce-title">{% icon "circle-alert" "sm" %}{{ errors.title }}</p>{% endif %}
+      <label for="c-description">{% translate "Why this collection exists (optional)" %}</label>
+      <textarea id="c-description" name="description" rows="3" maxlength="{{ description_max }}"{% if errors.description %} aria-invalid="true"{% endif %}>{{ description }}</textarea>
+      <button class="vg-btn vg-btn--primary" type="submit">{% translate "Create and add creations" %}</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

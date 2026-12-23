@@ -1,0 +1,7 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% blocktranslate trimmed %}“{{ name }}” was approved and is now on VibeGalaxy:{% endblocktranslate %}
+{{ page_url }}
+
+{% if official %}{% translate "Share this page with the people who might like it: it leads them to where your creation is." %}{% else %}{% translate "Thank you for helping a good creation to be discovered." %}{% endif %}
+{% endautoescape %}

@@ -1,0 +1,83 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{{ team.display_name }} · VibeGalaxy{% endblock %}
+{% block tab %}perfil{% endblock %}
+{% block page %}
+<div class="vg-narrow">
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'identity:account' %}">{% translate "Profile" %}</a></li><li aria-current="page">{{ team.display_name }}</li></ol></nav>
+<div class="vg-prof mb-5">
+  <span class="vg-avatar vg-avatar--sz56 vg-avatar--h{{ team.display_name|hue }}" aria-hidden="true">{% if team.avatar %}<img src="{{ team.avatar.url }}" alt="" width="56" height="56">{% else %}{{ team.display_name|initials }}{% endif %}</span>
+  <div class="vg-prof__body"><h1>{{ team.display_name }}</h1><p class="vg-prof__meta m-0">@{{ team.handle }} · {{ team.get_classification_display }}</p></div>
+</div>
+<div class="flex flex-wrap gap-3 mb-6">
+  {% if manages %}<a class="vg-btn vg-btn--primary" href="{% url 'catalog:start' %}?as={{ team.pk }}">{% icon "plus" %}{% translate "Publish as the team" %}</a>
+  <a class="vg-btn vg-btn--secondary" href="{% url 'creators:team_edit' team.pk %}">{% translate "Edit the team's profile" %}</a>{% endif %}
+  {% if public_url %}<a class="vg-btn vg-btn--text" href="{{ public_url }}">{% translate "See it as others do" %}</a>{% endif %}
+</div>
+
+<h2 class="mb-3">{% translate "Who is in the team" %} ({{ people|length }})</h2>
+<ul class="vg-rows">
+  {% for p in people %}
+  <li class="vg-panel vg-form">
+    <div class="vg-person">
+      <span class="vg-avatar vg-avatar--h{{ p.profile.display_name|hue }}" aria-hidden="true">{% if p.profile.avatar %}<img src="{{ p.profile.avatar.url }}" alt="" width="36" height="36">{% else %}{{ p.profile.display_name|initials }}{% endif %}</span>
+      <span class="min-w-0"><b>{{ p.profile.display_name }}{% if p.me %} ({% translate "you" %}){% endif %}</b><small>@{{ p.profile.handle }} · {{ p.role_label }}: {{ p.help }}</small></span>
+    </div>
+    {% if p.can_change or p.can_remove %}
+    <details class="vg-more"><summary>{% translate "Change or remove" %}<span class="vg-sr"> {{ p.profile.display_name }}</span></summary>
+      <form method="post" action="{% url 'creators:team_member' team.pk p.pk %}" class="flex flex-wrap gap-3">{% csrf_token %}
+        {% if p.can_change %}<button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit" name="role" value="{% if p.is_admin %}member{% else %}admin{% endif %}">{% if p.is_admin %}{% translate "Change to member" %}{% else %}{% translate "Make administrator" %}{% endif %}</button>{% endif %}
+        {% if p.can_remove %}<button class="vg-btn vg-btn--danger vg-btn--sm" type="submit" name="action" value="remove">{% translate "Remove from the team" %}</button>{% endif %}
+      </form>
+    </details>
+    {% endif %}
+  </li>
+  {% endfor %}
+  {% for i in invites %}
+  <li class="vg-panel flex flex-wrap items-center justify-between gap-3">
+    <div class="vg-person">
+      <span class="vg-avatar vg-avatar--h{{ i.user.personal_profile.display_name|hue }}" aria-hidden="true">{{ i.user.personal_profile.display_name|initials }}</span>
+      <span class="min-w-0"><b>{{ i.user.personal_profile.display_name }}</b><small>@{{ i.user.personal_profile.handle }} · {{ i.get_role_display }}</small></span>
+    </div>
+    <form method="post" action="{% url 'creators:team_cancel' team.pk i.pk %}" class="flex flex-wrap items-center gap-3">{% csrf_token %}<span class="vg-badge vg-badge--warning">{% icon "clock" "sm" %}{% translate "invited, waiting" %}</span><button class="vg-btn vg-btn--text vg-btn--sm" type="submit">{% translate "Cancel" %}<span class="vg-sr"> {{ i.user.personal_profile.display_name }}</span></button></form>
+  </li>
+  {% endfor %}
+</ul>
+
+{% if manages %}
+<form method="post" action="{% url 'creators:team_invite' team.pk %}" class="vg-panel vg-form mt-6" novalidate>
+  {% csrf_token %}
+  <h2 class="m-0">{% translate "Invite" %}</h2>
+  {% if errors.form %}<p class="vg-alert vg-alert--error m-0" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
+  <div class="vg-field">
+    <label for="f-handle">{% translate "@address of the person" %}</label>
+    <input class="vg-input" id="f-handle" name="handle" value="{{ values.handle }}" maxlength="80" placeholder="@" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="h-handle"{% if errors.handle %} aria-invalid="true" autofocus{% endif %}>
+    <p class="{% if errors.handle %}vg-error{% else %}vg-help{% endif %} m-0" id="h-handle">{% if errors.handle %}{% icon "circle-alert" "sm" %}{{ errors.handle }}{% else %}{% translate "The person needs an account on VibeGalaxy. They only show up in the team after accepting." %}{% endif %}</p>
+  </div>
+  {% if owner %}
+  <div class="vg-field">
+    <label for="f-role">{% translate "Role" %}</label>
+    <select class="vg-input" id="f-role" name="role"><option value="member"{% if values.role != "admin" %} selected{% endif %}>{% translate "Member: shows up in the team, doesn't edit" %}</option><option value="admin"{% if values.role == "admin" %} selected{% endif %}>{% translate "Administrator: invites, edits and publishes" %}</option></select>
+    {% if errors.role %}<p class="vg-error">{{ errors.role }}</p>{% endif %}
+  </div>
+  {% else %}<p class="vg-help m-0">{% translate "The person comes in as a member. Only the owner makes administrators." %}</p>{% endif %}
+  <div><button class="vg-btn vg-btn--primary vg-btn--block-m" type="submit">{% translate "Send invitation" %}</button></div>
+</form>
+{% endif %}
+
+{% if owner %}
+<details class="vg-panel vg-more mt-6"><summary>{% translate "Close the team" %}</summary>
+  <form method="post" action="{% url 'creators:team_close' team.pk %}" class="vg-form">{% csrf_token %}
+    <p class="m-0">{% translate "The page of the team disappears and drafts are deleted. Published creations stay as community pages, without an owner." %}</p>
+    <label class="vg-check"><input type="checkbox" name="confirm" value="yes"> {% translate "I confirm. It can't be undone." %}</label>
+    <div><button class="vg-btn vg-btn--danger" type="submit">{% translate "Close the team" %}</button></div>
+  </form></details>
+{% else %}
+<details class="vg-panel vg-more mt-6"><summary>{% translate "Leave the team" %}</summary>
+  <form method="post" action="{% url 'creators:team_leave' team.pk %}" class="vg-form">{% csrf_token %}
+    <p class="m-0">{% translate "You stop showing up on its page. To come back, you need another invitation." %}</p>
+    <div><button class="vg-btn vg-btn--danger" type="submit">{% translate "Leave the team" %}</button></div>
+  </form></details>
+{% endif %}
+</div>
+{% endblock %}

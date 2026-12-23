@@ -1,0 +1,9 @@
+{% load i18n seo ui %}
+<article class="vg-post">
+  <div class="vg-post__who">
+    <span class="vg-avatar vg-avatar--sz32 vg-avatar--h{{ post.who|hue }}" aria-hidden="true">{{ post.who|initials }}</span>
+    <div>{% if post.who_url %}<a href="{{ post.who_url }}"><b>{{ post.who }}</b></a>{% else %}<b>{{ post.who }}</b>{% endif %}<span>{% if post.item and not show_card %}{% blocktranslate with name=post.item.name %}recommends {{ name }}{% endblocktranslate %}{% else %}{% translate "recommends" %}{% endif %}{% if post.when %} · {{ post.when|date:"SHORT_DATE_FORMAT" }}{% endif %}</span></div>
+  </div>
+  <q lang="{{ post.language|bcp47 }}">{{ post.text }}</q>
+  {% if post.item %}{% if show_card %}{% product_card post.item %}{% else %}<a class="vg-post__item" href="{{ post.item.url }}">{% translate "See the creation" %}<span class="vg-sr"> {{ post.item.name }}</span></a>{% endif %}{% endif %}
+</article>

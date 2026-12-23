@@ -1,0 +1,5 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% blocktranslate trimmed %}Our team corrected something on the page of “{{ name }}”. Take a look:{% endblocktranslate %}
+{{ url }}
+{% endautoescape %}

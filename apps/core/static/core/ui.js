@@ -91,6 +91,126 @@
     });
   });
 
+  // Parts of a form that only matter for one answer: data-show-when="field=value" or "field!=value".
+  document.querySelectorAll("form").forEach((form) => {
+    const parts = form.querySelectorAll("[data-show-when]");
+    if (!parts.length) return;
+    const refresh = () => parts.forEach((part) => {
+      const [, name, not, value] = part.dataset.showWhen.match(/^([^!=]+)(!?)=(.*)$/);
+      part.hidden = (new FormData(form).get(name) === value) === (not === "!");
+    });
+    form.addEventListener("change", refresh);
+    refresh();
+  });
+
+  // Fill a field with a text shown next to it (E-F4.3).
+  document.querySelectorAll("[data-fill]").forEach((button) => {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const field = document.getElementById(button.dataset.fill);
+      field.value = document.getElementById(button.dataset.from).textContent.trim();
+      field.focus();
+    });
+  });
+
+  // Copy a code; the button only appears where copying works.
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent); } catch (e) { return; }
+      const label = button.querySelector("span");
+      const before = label.textContent;
+      label.textContent = button.dataset.copied;
+      setTimeout(() => { label.textContent = before; }, 2000);
+    });
+  });
+
+  // Opening another site may take a few seconds: show that it is working.
+  document.addEventListener("submit", (event) => {
+    if (event.submitter && "busy" in event.submitter.dataset) event.submitter.setAttribute("aria-busy", "true");
+  });
+  window.addEventListener("pageshow", () => {
+    document.querySelectorAll("[data-busy][aria-busy]").forEach((el) => el.removeAttribute("aria-busy"));
+  });
+
+  // Counting without cookies or IP (docs/04-arquitetura.md §8.2): the page comes from the cache,
+  // so it tells the server itself that it was opened. Nothing is sent without sendBeacon.
+  document.querySelectorAll("[data-vg-event]").forEach((el) => {
+    if (!navigator.sendBeacon) return;
+    const note = new URLSearchParams({ event: el.dataset.vgEvent, lang: document.documentElement.lang });
+    if (el.dataset.vgTarget) note.set("target", el.dataset.vgTarget);
+    if (el.dataset.vgQ) { note.set("q", el.dataset.vgQ); note.set("n", el.dataset.vgN || "0"); }
+    navigator.sendBeacon(el.dataset.vgUrl, note);
+  });
+
+  // Save, follow and recommend on cached public pages (E-F4.8). The page asks afterwards what
+  // is this person's; actions go with the token of their cookie. Without it (signed out, or no
+  // script), the links lead to a small page that asks to sign in and confirms.
+  const stateUrl = document.body.dataset.vgState;
+  const toggles = [...document.querySelectorAll("[data-vg-toggle]")];
+  const recButtons = [...document.querySelectorAll("[data-vg-recommend]")];
+  const recForm = document.querySelector("[data-vg-recform]");
+  const token = () => { const m = document.cookie.match(/(?:^|; )csrftoken=([^;]+)/); return m ? decodeURIComponent(m[1]) : ""; };
+  let me = { signed_in: false };
+  const paint = (el, on) => {
+    el.setAttribute("role", "button");  // acts in place from now on; before, a plain link
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+    const label = el.querySelector("[data-label]");
+    if (label && el.dataset.on) label.textContent = on ? el.dataset.on : el.dataset.off;
+  };
+  const send = async (url, body) => {
+    const response = await fetch(url, { method: "POST", body, credentials: "same-origin",
+      headers: { "X-CSRFToken": token(), "X-Requested-With": "fetch" } });
+    return { ok: response.ok, data: await response.json() };
+  };
+  const signIn = document.querySelector("[data-vg-signin]");
+  if (stateUrl && (signIn || toggles.length || recButtons.length || document.querySelector("[data-vg-team]"))) {
+    const keys = (kind) => [...new Set(toggles.filter((t) => t.dataset.vgToggle === kind).map((t) => t.dataset.vgKey))].join(",");
+    const query = new URLSearchParams({ save: keys("save"), follow: keys("follow") });
+    if (recForm) query.set("recommend", recForm.dataset.vgKey);
+    fetch(`${stateUrl}?${query}`, { credentials: "same-origin" }).then((r) => r.json()).then((data) => {
+      me = data;
+      if (!me.signed_in) return;
+      if (signIn) signIn.hidden = true;  // the Profile tab is the way in
+      document.querySelectorAll("[data-vg-guest]").forEach((el) => { el.hidden = true; });
+      toggles.forEach((t) => paint(t, (t.dataset.vgToggle === "save" ? me.saved : me.following).includes(t.dataset.vgKey)));
+      if (me.team) document.querySelectorAll("[data-vg-team]").forEach((el) => { el.hidden = false; });
+      if (recForm && me.recommendation) recForm.querySelector("textarea").value = me.recommendation.text;
+    }).catch(() => {});
+  }
+  toggles.forEach((t) => t.addEventListener("click", async (event) => {
+    if (!me.signed_in || !token()) return;  // the link asks to sign in
+    event.preventDefault();
+    try {
+      const { ok, data } = await send(t.href);
+      if (!ok) return;
+      document.querySelectorAll(`[data-vg-toggle="${t.dataset.vgToggle}"][data-vg-key="${t.dataset.vgKey}"]`).forEach((el) => paint(el, data.on));
+    } catch (e) { window.location.href = t.href; }
+  }));
+  toggles.forEach((t) => t.addEventListener("keydown", (event) => {
+    if (event.key === " " && t.getAttribute("role") === "button") { event.preventDefault(); t.click(); }
+  }));
+  recButtons.forEach((b) => b.addEventListener("click", (event) => {
+    if (!recForm || !me.signed_in || !token() || me.own) return;  // the link explains
+    event.preventDefault();
+    recForm.hidden = false;
+    recForm.querySelector("textarea").focus();
+  }));
+  if (recForm) {
+    const message = recForm.querySelector("[data-vg-msg]");
+    recForm.querySelector("[data-vg-cancel]").addEventListener("click", () => { recForm.hidden = true; });
+    recForm.addEventListener("submit", async (event) => {
+      if (!token()) return;
+      event.preventDefault();
+      try {
+        const { data } = await send(recForm.action, new FormData(recForm));
+        message.textContent = data.message;
+        message.className = data.ok ? "m-0 vg-help" : "m-0 vg-error";
+      } catch (e) { window.location.href = recForm.action; }
+    });
+  }
+
   // Public pages stay identical for everyone; what only the owner sees is fetched afterwards.
   document.querySelectorAll("[data-owner-state]").forEach(async (el) => {
     try {
@@ -98,4 +218,59 @@
       if ((await response.json()).owner) el.hidden = false;
     } catch (e) {}
   });
+  // Beta notice (E-F4.7): closed once, it comes back only when the legal texts change.
+  const beta = document.querySelector("[data-vg-beta]");
+  if (beta) {
+    const betaKey = "vg-beta-closed";
+    let closed = "";
+    try { closed = localStorage.getItem(betaKey) || ""; } catch (e) {}
+    if (closed !== beta.dataset.vgBeta) beta.hidden = false;
+    beta.querySelector("[data-vg-beta-close]")?.addEventListener("click", () => {
+      beta.hidden = true;
+      try { localStorage.setItem(betaKey, beta.dataset.vgBeta); } catch (e) {}
+    });
+  }
+
+  // "Feedback" button (E-F4.7): opens the dialog; without JavaScript the link opens the page.
+  const fbDialog = document.getElementById("vg-feedback");
+  const fbForm = fbDialog?.querySelector("[data-vg-feedback-form]");
+  if (fbDialog && fbForm && typeof fbDialog.showModal === "function") {
+    const fields = fbForm.querySelector("[data-vg-feedback-fields]");
+    const msg = fbForm.querySelector("[data-vg-feedback-msg]");
+    const sendBtn = fbForm.querySelector("[data-vg-feedback-send]");
+    const reset = () => {
+      fbForm.reset();
+      fields.hidden = false; sendBtn.hidden = false;
+      msg.textContent = ""; msg.className = "m-0";
+      fbForm.querySelector("[data-vg-path]").value = location.pathname;
+      fbForm.querySelector("[data-vg-path-label]").textContent = location.pathname;
+    };
+    document.addEventListener("click", (event) => {
+      const opener = event.target.closest("[data-vg-feedback]");
+      if (!opener) return;
+      event.preventDefault();
+      reset();
+      fbDialog.showModal();
+      if (!token()) fetch(fbForm.action, { credentials: "same-origin" }).catch(() => {});  // gets the form cookie
+    });
+    fbForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!fbForm.querySelector("input[name=mood]:checked")) {
+        msg.textContent = fbForm.dataset.moodMissing || "";
+        msg.className = "m-0 vg-error";
+        fbForm.querySelector("input[name=mood]").focus();
+        return;
+      }
+      sendBtn.disabled = true;
+      try {
+        if (!token()) await fetch(fbForm.action, { credentials: "same-origin" });
+        const { ok, data } = await send(fbForm.action, new FormData(fbForm));
+        msg.textContent = data.message;
+        msg.className = ok ? "m-0 vg-help" : "m-0 vg-error";
+        if (ok) { fields.hidden = true; sendBtn.hidden = true; }
+      } catch (e) {
+        window.location.href = `${fbForm.action}?from=${encodeURIComponent(location.pathname)}`;
+      } finally { sendBtn.disabled = false; }
+    });
+  }
 })();

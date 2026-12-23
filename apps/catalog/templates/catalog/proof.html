@@ -1,0 +1,56 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Earn the Verified badge" %} · VibeGalaxy{% endblock %}
+{% block tab %}perfil{% endblock %}
+{% block page %}
+<div class="vg-narrow">
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'catalog:mine' %}">{% translate "Your creations" %}</a></li><li><a href="{% url 'catalog:draft' product.pk %}">{{ product.name|default:_("Draft") }}</a></li><li aria-current="page">{% translate "Verified badge" %}</li></ol></nav>
+<h1 class="mt-0 mb-2">{% translate "Earn the Verified badge" %} <span class="vg-muted">({% translate "optional" %})</span></h1>
+<p class="vg-muted mt-0 mb-3">{% translate "It shows everyone that the creation is yours, and your creation is reviewed first. If you prefer, send it without the badge: a person checks it during the review anyway." %}<br><b>{{ product.official_url|truncatechars:80 }}</b></p>
+<p class="mt-0 mb-5"><a class="vg-btn vg-btn--secondary vg-btn--block-m" href="{% url 'catalog:draft' product.pk %}#send">{% translate "Skip this step" %}</a></p>
+{% if product.proof_status == "verified" %}<p class="vg-alert vg-alert--success mb-5" role="status">{% icon "circle-check" %}<span>{% translate "Already proven. Nothing else to do here." %} <a href="{% url 'catalog:draft' product.pk %}">{% translate "Back to the draft" %}</a></span></p>
+{% elif product.proof_status == "awaiting" %}<p class="vg-alert mb-5" role="status">{% icon "clock" %}<span>{% translate "A person will look for the code during the review. If you prefer, use an automatic way instead." %} <a href="{% url 'catalog:draft' product.pk %}">{% translate "Back to the draft" %}</a></span></p>{% endif %}
+{% if product.proof_status != "verified" %}
+{% if github %}
+<section class="vg-panel vg-form mb-8" aria-labelledby="gh-title">
+  <h2 class="m-0" id="gh-title">{% translate "Suggested for you" %}: {% translate "Connect with GitHub" %}</h2>
+  <p class="m-0">{% if github_project %}{% blocktranslate with project=github_project %}GitHub confirms that you run <b>{{ project }}</b>. It works with private projects too.{% endblocktranslate %}{% else %}{% translate "If the site's code is on GitHub, GitHub confirms that you run the project. In the project, the Website field must have the address of this site; a person confirms it during the review." %}{% endif %}</p>
+  <form method="post" action="{% url 'catalog:proof_github' product.pk %}" class="vg-form">
+    {% csrf_token %}
+    {% if not github_project %}
+    <div class="vg-field">
+      <label for="f-repo">{% translate "Link of the project on GitHub" %}</label>
+      <input class="vg-input" id="f-repo" name="repo" type="text" inputmode="url" placeholder="https://github.com/…" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+    </div>
+    {% endif %}
+    <ol class="vg-steps"><li>{% translate "GitHub asks if you authorize VibeGalaxy." %}</li><li>{% translate "The first time, install the VibeGalaxy app and choose this project." %}</li><li>{% translate "You come back here with the badge." %}</li></ol>
+    <div class="flex flex-wrap gap-3">
+      <button class="vg-btn vg-btn--primary vg-btn--block-m" type="submit" data-busy>{% translate "Connect with GitHub" %}</button>
+      <button class="vg-btn {% if github_install %}vg-btn--primary{% else %}vg-btn--secondary{% endif %} vg-btn--block-m" type="submit" name="install" value="1">{% translate "Install the app on the project" %}</button>
+    </div>
+    <p class="vg-help m-0">{% translate "We only read the names of the projects you choose and your role in them. Nothing is changed on GitHub and the access is not kept." %}</p>
+  </form>
+</section>
+{% endif %}
+{% if private and not github %}
+<p class="vg-alert mb-5" role="note">{% icon "eye-off" %}<span>{% translate "This project is private on GitHub, so nobody else can see files in it and there is no automatic way yet. Your code stays private: send it without the badge and a person checks it during the review." %}</span></p>
+{% elif suggested %}
+<section class="vg-panel vg-form">
+  <h2 class="m-0">{% if github %}{% translate "Without GitHub" %}{% else %}{% translate "Suggested for you" %}{% endif %}: {% if suggested == "site_code" %}{% translate "code on the site" %}{% elif suggested == "repo_file" %}{% translate "file in the repository" %}{% else %}{% translate "code in the description" %}{% endif %}</h2>
+  {% include "catalog/_proof_way.html" with way=suggested primary=True %}
+</section>
+{% if others %}
+<h2 class="mt-8 mb-3">{% translate "Other ways" %}</h2>
+<div class="vg-options">
+{% for way in others %}
+<details class="vg-panel vg-more"{% if chosen == way %} open{% endif %}>
+  <summary>{% translate "On a store or platform? Code in the description" %} <span class="vg-help">{% translate "a person checks it" %}</span></summary>
+  {% include "catalog/_proof_way.html" with primary=False %}
+</details>
+{% endfor %}
+</div>
+{% endif %}
+{% endif %}
+{% endif %}
+</div>
+{% endblock %}

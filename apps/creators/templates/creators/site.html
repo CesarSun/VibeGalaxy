@@ -1,0 +1,28 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Verified site" %} · VibeGalaxy{% endblock %}
+{% block tab %}perfil{% endblock %}
+{% block page %}
+<div class="vg-narrow">
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'identity:account' %}">{% translate "Profile" %}</a></li><li><a href="{{ edit_url }}">{% translate "Edit profile" %}</a></li><li aria-current="page">{% translate "Verified site" %}</li></ol></nav>
+{% if site.verified_at %}
+<h1 class="mt-0 mb-2">{% translate "Remove the badge?" %}</h1>
+<p class="mt-0 mb-5"><b class="break-words">{{ site.address }}</b><br><span class="vg-badge vg-badge--success">{% icon "circle-check" "sm" %}{% blocktranslate with day=site.verified_at|date:"SHORT_DATE_FORMAT" %}site verified on {{ day }}{% endblocktranslate %}</span></p>
+<form method="post" class="vg-panel vg-form">{% csrf_token %}<input type="hidden" name="action" value="remove">
+  {% if problem %}<p class="vg-alert vg-alert--error m-0" role="alert">{% icon "triangle-alert" %}<span>{{ problem }}</span></p>{% endif %}
+  <p class="m-0">{% translate "The link stays on the profile, without the badge. Creations already published don't change; the next ones on this site ask for a proof again." %}</p>
+  <div class="flex flex-wrap gap-3"><button class="vg-btn vg-btn--danger" type="submit">{% translate "Remove badge" %}</button><a class="vg-btn vg-btn--text" href="{{ edit_url }}">{% translate "Keep it" %}</a></div>
+</form>
+{% else %}
+<h1 class="mt-0 mb-2">{% translate "Verify your site" %}</h1>
+<p class="vg-muted mt-0 mb-5">{% translate "It shows that the site is really yours. You can leave and come back: the code stays the same." %}<br><b class="break-words">{{ site.address }}</b></p>
+<form method="post" class="vg-panel vg-form">{% csrf_token %}
+  {% if problem %}<p class="vg-alert vg-alert--error m-0" role="alert">{% icon "triangle-alert" %}<span>{{ problem }}</span></p>{% endif %}
+  <ol class="vg-steps"><li>{% translate "Copy the line below." %}</li><li>{% translate "Paste it in the header of your site's home page, between &lt;head&gt; and &lt;/head&gt;. In site builders, look for “custom code” or “verification” in the settings." %}</li><li>{% translate "Publish the site, come back and click on Check now." %}</li></ol>
+  <div class="vg-copy"><code id="c-site">&lt;meta name="vibegalaxy" content="{{ site.code }}"&gt;</code><button class="vg-btn vg-btn--secondary vg-btn--sm" type="button" data-copy="c-site" data-copied="{% translate "Copied" %}" hidden>{% icon "copy" "sm" %}<span>{% translate "Copy" %}</span></button></div>
+  <p class="vg-help m-0">{% translate "Leave the code there. Your next creations on this site will already count as proven." %}</p>
+  <div class="flex flex-wrap gap-3"><button class="vg-btn vg-btn--primary vg-btn--block-m" type="submit" data-busy>{% translate "Check now" %}</button><a class="vg-btn vg-btn--text" href="{{ edit_url }}">{% translate "Do it later" %}</a></div>
+</form>
+{% endif %}
+</div>
+{% endblock %}

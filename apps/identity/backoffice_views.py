@@ -15,7 +15,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
-from django.db.models import Q, QuerySet
+from django.db.models import Count, Q, QuerySet
 from django.http import HttpRequest, HttpResponse, HttpResponseBase
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -28,9 +28,9 @@ from django.views.decorators.http import require_POST
 from apps.audit import services as audit
 from apps.audit.models import AuditLog
 from apps.core import flags
-from apps.core.backoffice import can
+from apps.core.backoffice import can, stats_for
 from apps.identity import services
-from apps.identity.models import ROLE_GROUPS, BetaInvite, Level, User
+from apps.identity.models import ROLE_GROUPS, BetaInvite, Feedback, InviteRequest, Level, User
 from apps.identity.services import AdminActionRefused
 
 View = Callable[..., HttpResponseBase]
@@ -68,6 +68,8 @@ ROLE_HELP = {
     "curator": gettext_lazy("Collections and highlights."),
 }
 INVITE_DAYS = (7, 14, 30)
+FACES = {"bad": "😕", "ok": "🙂", "great": "😍"}
+MOOD_LABELS = {"bad": gettext_lazy("Not good"), "ok": gettext_lazy("OK"), "great": gettext_lazy("Loved it")}
 PER_PAGE = 50
 
 
@@ -127,7 +129,12 @@ def overview(request: HttpRequest) -> HttpResponse:
     return render(
         request,
         "backoffice/overview.html",
-        {"active": "overview", "stats": stats, "recent": _with_actors(list(recent))},
+        {
+            "active": "overview",
+            "stats": stats,
+            "more": stats_for(request.user),
+            "recent": _with_actors(list(recent)),
+        },
     )
 
 
@@ -212,6 +219,85 @@ def invite_cancel(request: HttpRequest, pk: int) -> HttpResponseBase:
 
 
 # --- Accounts -----------------------------------------------------------------------------------
+
+
+@capability("manage_invites")
+def invite_requests(request: HttpRequest) -> HttpResponse:
+    """People who asked for an invite (E-F4.7 part 2, D-091): oldest first, accept or refuse."""
+    status = request.GET.get("status", "waiting")
+    queryset: QuerySet[InviteRequest] = InviteRequest.objects.select_related("decided_by")
+    filters = {
+        "waiting": queryset.filter(status=InviteRequest.Status.WAITING).order_by("created_at"),
+        "accepted": queryset.filter(status=InviteRequest.Status.ACCEPTED).order_by("-decided_at"),
+        "refused": queryset.filter(status=InviteRequest.Status.REFUSED).order_by("-decided_at"),
+    }
+    status = status if status in filters else "waiting"
+    return render(
+        request,
+        "backoffice/invite_requests.html",
+        {
+            "active": "invite_requests",
+            "status": status,
+            "counts": {key: value.count() for key, value in filters.items()},
+            "rows": filters[status][: PER_PAGE * 4],
+            "kept_days": services.REFUSED_KEPT_DAYS,
+            "invite_days": services.REQUEST_INVITE_DAYS,
+        },
+    )
+
+
+@capability("manage_invites")
+@require_POST
+def invite_request_decide(request: HttpRequest, pk: int) -> HttpResponseBase:
+    item = get_object_or_404(InviteRequest, pk=pk)
+    actor = _actor(request)
+    try:
+        if request.POST.get("decision") == "accept":
+            services.accept_invite_request(item, actor=actor)
+            messages.success(request, _("Invite sent by e-mail to %(email)s.") % {"email": item.email})
+        else:
+            services.refuse_invite_request(item, actor=actor)
+            messages.success(request, _("Request refused."))
+    except AdminActionRefused as error:
+        _refused(request, error)
+    return redirect("backoffice:invite_requests")
+
+
+@capability("backoffice")
+def feedback_inbox(request: HttpRequest) -> HttpResponse:
+    """Opinions sent with the "Feedback" button (E-F4.7, D-091), newest first."""
+    status = request.GET.get("status", "new")
+    mood = request.GET.get("mood", "")
+    queryset: QuerySet[Feedback] = Feedback.objects.select_related("user").order_by("-created_at")
+    filters = {
+        "new": queryset.filter(status=Feedback.Status.NEW),
+        "read": queryset.filter(status=Feedback.Status.READ),
+        "all": queryset,
+    }
+    status = status if status in filters else "new"
+    rows = filters[status]
+    if mood in Feedback.Mood.values:
+        rows = rows.filter(mood=mood)
+    moods = {row["mood"]: row["n"] for row in queryset.values("mood").annotate(n=Count("pk"))}
+    return render(
+        request,
+        "backoffice/feedback.html",
+        {
+            "active": "feedback",
+            "status": status,
+            "mood": mood,
+            "counts": {key: value.count() for key, value in filters.items()},
+            "moods": [(value, FACES[value], MOOD_LABELS[value], moods.get(value, 0)) for value in FACES],
+            "rows": [(row, f"{FACES[row.mood]} {MOOD_LABELS[row.mood]}") for row in rows[: PER_PAGE * 4]],
+        },
+    )
+
+
+@capability("backoffice")
+@require_POST
+def feedback_mark(request: HttpRequest, pk: int) -> HttpResponseBase:
+    services.mark_feedback(get_object_or_404(Feedback, pk=pk), read=request.POST.get("read") == "1")
+    return redirect(f"{reverse('backoffice:feedback')}?status={request.POST.get('back', 'new')}")
 
 
 def _account_queryset(request: HttpRequest) -> tuple[QuerySet[User], str, str]:

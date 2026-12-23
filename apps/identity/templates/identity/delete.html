@@ -9,6 +9,7 @@
 <p role="alert">{% translate "Accounts with administration roles cannot be deleted here. Ask a super admin to remove your roles first." %}</p>
 {% else %}
 <p>{% translate "Your e-mail, sign-in methods and sessions will be erased and you will be signed out. Creations you published stay on the site as community pages without an owner." %}</p>
+<p>{% translate "If you own a team, it goes to its oldest administrator. Without one, the team is closed and its creations stay as community pages." %}</p>
 <p>{% translate "This cannot be undone. Download your data first if you want a copy." %}</p>
 <form method="post">{% csrf_token %}
   <label><input type="checkbox" name="confirm" value="yes" required> {% translate "I understand, delete my account" %}</label>

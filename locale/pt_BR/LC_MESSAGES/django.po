@@ -18,6 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
+#: apps/moderation/templates/moderation/queue.html
+#, python-format
+msgid "%(age)s ago"
+msgstr "há %(age)s"
+
 #: apps/identity/backoffice_views.py
 #, python-format
 msgid "%(count)s entries deleted. A new entry records this."
@@ -28,6 +33,7 @@ msgstr "%(count)s registros apagados. Um novo registro anota isso."
 msgid "%(count)s session(s) ended."
 msgstr "%(count)s sessão(ões) encerrada(s)."
 
+#: apps/collections/templates/collections/index.html apps/collections/templates/collections/page.html
 #: apps/core/templates/ui/components/collection_card.html
 #, python-format
 msgid "%(counter)s follower"
@@ -36,6 +42,8 @@ msgstr[0] "%(counter)s seguidor"
 msgstr[1] "%(counter)s de seguidores"
 msgstr[2] "%(counter)s seguidores"
 
+#: apps/collections/templates/collections/index.html apps/collections/templates/collections/manage.html
+#: apps/collections/templates/collections/page.html
 #: apps/core/templates/ui/components/collection_card.html
 #, python-format
 msgid "%(counter)s item"
@@ -43,6 +51,30 @@ msgid_plural "%(counter)s items"
 msgstr[0] "%(counter)s item"
 msgstr[1] "%(counter)s de itens"
 msgstr[2] "%(counter)s itens"
+
+#: apps/identity/templates/identity/settings.html
+#, python-format
+msgid "%(counter)s open session"
+msgid_plural "%(counter)s open sessions"
+msgstr[0] "%(counter)s sessão aberta"
+msgstr[1] "%(counter)s sessões abertas"
+msgstr[2] "%(counter)s sessões abertas"
+
+#: apps/catalog/templates/catalog/explore.html
+#, python-format
+msgid "%(counter)s recommendation"
+msgid_plural "%(counter)s recommendations"
+msgstr[0] "%(counter)s recomendação"
+msgstr[1] "%(counter)s recomendações"
+msgstr[2] "%(counter)s recomendações"
+
+#: apps/creators/templates/creators/directory.html
+#, python-format
+msgid "%(counter)s work"
+msgid_plural "%(counter)s works"
+msgstr[0] "%(counter)s obra"
+msgstr[1] "%(counter)s obras"
+msgstr[2] "%(counter)s obras"
 
 #: apps/identity/templates/backoffice/invites.html
 #, python-format
@@ -52,6 +84,72 @@ msgstr[0] "%(days)s dia"
 msgstr[1] "%(days)s dias"
 msgstr[2] "%(days)s dias"
 
+#: apps/discovery/beta.py
+#, python-format
+msgid "%(goal)s of %(total)s"
+msgstr "%(goal)s de %(total)s"
+
+#: apps/catalog/templates/catalog/explore.html
+#, python-format
+msgid "%(n)s creation"
+msgid_plural "%(n)s creations"
+msgstr[0] "%(n)s criação"
+msgstr[1] "%(n)s criações"
+msgstr[2] "%(n)s criações"
+
+#: apps/moderation/backoffice.py
+#, python-format
+msgid "%(n)s d"
+msgstr "%(n)s d"
+
+#: apps/moderation/backoffice.py
+#, python-format
+msgid "%(n)s h"
+msgstr "%(n)s h"
+
+#: apps/catalog/templates/catalog/categories.html
+#, python-format
+msgid "%(n)s live creation"
+msgid_plural "%(n)s live creations"
+msgstr[0] "%(n)s criação no ar"
+msgstr[1] "%(n)s criações no ar"
+msgstr[2] "%(n)s criações no ar"
+
+#: apps/catalog/templates/notifications/email/catalog/back_online_subject.txt
+#, python-format
+msgid "%(name)s is back online"
+msgstr "%(name)s voltou ao ar"
+
+#: apps/catalog/templates/notifications/email/catalog/published_subject.txt
+#, python-format
+msgid "%(name)s is live!"
+msgstr "%(name)s está no ar!"
+
+#: apps/catalog/templates/notifications/email/catalog/quarantined_subject.txt
+#, python-format
+msgid "%(name)s is offline while we check a warning"
+msgstr "%(name)s está fora do ar enquanto conferimos um aviso"
+
+#: apps/catalog/templates/notifications/email/catalog/needs_changes_subject.txt
+#, python-format
+msgid "%(name)s needs changes"
+msgstr "%(name)s precisa de ajustes"
+
+#: apps/catalog/templates/notifications/email/catalog/removed_subject.txt
+#, python-format
+msgid "%(name)s was taken down"
+msgstr "A página de %(name)s saiu do ar"
+
+#: apps/creators/templates/notifications/email/creators/team_invite_subject.txt
+#, python-format
+msgid "%(team)s invited you to the team"
+msgstr "%(team)s convidou você para a equipe"
+
+#: apps/discovery/beta.py
+#, python-format
+msgid "+%(n)s this week"
+msgstr "+%(n)s na semana"
+
 #: apps/creators/views.py
 msgid "2 to 10 people, not controlled by a large business group."
 msgstr "De 2 a 10 pessoas, sem controle de um grupo empresarial grande."
@@ -60,13 +158,62 @@ msgstr "De 2 a 10 pessoas, sem controle de um grupo empresarial grande."
 msgid "3 to 30 characters: lowercase letters, numbers and _."
 msgstr "De 3 a 30 caracteres: letras minúsculas, números e _."
 
+#: apps/creators/templates/creators/team.html
+msgid "@address of the person"
+msgstr "@endereço da pessoa"
+
 #: apps/creators/templates/creators/backoffice/profiles.html
 msgid "@address, name or account #"
 msgstr "@endereço, nome ou nº da conta"
 
-#: apps/core/templates/core/hello.html
-msgid "A catalog of independent digital creations: apps, spreadsheets, games and books."
-msgstr "Um catálogo de criações digitais independentes: apps, planilhas, jogos e livros."
+#: apps/catalog/views.py apps/engagement/services.py
+msgid "A VibeGalaxy user"
+msgstr "Uma pessoa do VibeGalaxy"
+
+#: apps/catalog/templates/catalog/ask.html
+msgid "A few words are enough."
+msgstr "Poucas palavras bastam."
+
+#: apps/identity/templates/identity/settings.html
+msgid "A file with everything that is yours here."
+msgstr "Um arquivo com tudo o que é seu aqui."
+
+#: apps/catalog/templates/catalog/request.html
+#, python-format
+msgid "A person is going to read it. We aim to answer by e-mail within %(days)s day."
+msgid_plural "A person is going to read it. We aim to answer by e-mail within %(days)s days."
+msgstr[0] "Uma pessoa vai ler. Procuramos responder por e-mail em até %(days)s dia."
+msgstr[1] "Uma pessoa vai ler. Procuramos responder por e-mail em até %(days)s dias."
+msgstr[2] "Uma pessoa vai ler. Procuramos responder por e-mail em até %(days)s dias."
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "A person is going to read it. We'll tell you the result by e-mail."
+msgstr "Uma pessoa vai ler. Avisamos o resultado por e-mail."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "A person reads every creation before it goes live."
+msgstr "Uma pessoa lê cada criação antes de ir ao ar."
+
+#: apps/catalog/templates/catalog/ask.html
+msgid "A person reads your request."
+msgstr "Uma pessoa lê o seu pedido."
+
+#: apps/catalog/views.py
+msgid "A person reviews it"
+msgstr "Uma pessoa analisa"
+
+#: apps/catalog/models.py
+msgid "A person will check it"
+msgstr "Uma pessoa vai conferir"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "A person will look for the code during the review. If you prefer, use an automatic way instead."
+msgstr "Uma pessoa vai procurar o código durante a revisão. Se preferir, use um jeito automático."
+
+#: apps/discovery/templatetags/space.py
+#, python-format
+msgid "A photo and a sentence about you. %(done)s of 3 done."
+msgstr "Uma foto e uma frase sobre você. %(done)s de 3 feitos."
 
 #: apps/creators/views.py
 msgid "A project governed by a community or a foundation."
@@ -77,8 +224,40 @@ msgid "A registered company that presents itself as a startup."
 msgstr "Empresa constituída que se apresenta como startup."
 
 #: apps/creators/templates/creators/edit.html
+msgid ""
+"A site of your own can get a “verified site” badge: save the link and click on Verify. Amazon, "
+"itch.io, GitHub and the like don't have it, because the address belongs to the platform."
+msgstr ""
+"Um site seu pode ganhar o selo “site verificado”: salve o link e clique em Verificar. Amazon, "
+"itch.io, GitHub e parecidos não têm o selo, porque o endereço é da plataforma."
+
+#: apps/catalog/views.py
+msgid "A spreadsheet, template or file people download or copy."
+msgstr "Planilha, modelo ou arquivo que as pessoas baixam ou copiam."
+
+#: apps/creators/views.py
+msgid "A team has up to 20 people, open invitations included."
+msgstr "Uma equipe tem até 20 pessoas, contando os convites em aberto."
+
+#: apps/catalog/templates/catalog/start.html
+msgid "A weekend project can become income too."
+msgstr "Projeto de fim de semana também pode virar renda."
+
+#: apps/core/templates/ui/base.html
+msgid "About"
+msgstr "Sobre"
+
+#: apps/creators/templates/creators/edit.html
+msgid "About the team"
+msgstr "Sobre a equipe"
+
+#: apps/creators/templates/creators/edit.html
 msgid "About you"
 msgstr "Sobre você"
+
+#: apps/moderation/services.py
+msgid "Above 200 cases, new creations wait outside the queue, in order of arrival."
+msgstr "Acima de 200 casos, as novas criações esperam fora da fila, por ordem de chegada."
 
 #: apps/identity/templates/backoffice/team.html
 msgid "Above every rule, including the activity log. Only a super admin can add or remove another."
@@ -86,13 +265,37 @@ msgstr ""
 "Acima de todas as regras, inclusive do registro de ações. Só um super administrador adiciona ou "
 "remove outro."
 
+#: apps/identity/templates/identity/account.html
+msgid "Accept"
+msgstr "Aceitar"
+
+#: apps/identity/templates/backoffice/invite_requests.html
+msgid "Accept and send invite"
+msgstr "Aceitar e enviar convite"
+
+#: apps/creators/templates/notifications/email/creators/team_invite_message.txt
+msgid "Accept or decline in your account:"
+msgstr "Aceite ou recuse na sua conta:"
+
+#: apps/moderation/templates/moderation/queue.html
+msgid "Accept the contest"
+msgstr "Aceitar a contestação"
+
+#: apps/identity/forms.py
+msgid "Accept the terms of use to create the account."
+msgstr "Aceite os termos de uso para criar a conta."
+
+#: apps/identity/templates/backoffice/invite_requests.html
+msgid "Accepted"
+msgstr "Aceitos"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Access"
 msgstr "Acesso"
 
 #: apps/creators/templates/creators/backoffice/profiles.html
 #: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/backoffice/accounts.html
-#: apps/identity/templates/backoffice/team.html
+#: apps/identity/templates/backoffice/feedback.html apps/identity/templates/backoffice/team.html
 msgid "Account"
 msgstr "Conta"
 
@@ -108,14 +311,22 @@ msgstr "Conta excluída (anonimizada)."
 msgid "Account reactivated."
 msgstr "Conta reativada."
 
+#: apps/identity/templates/identity/settings.html
+msgid "Account settings"
+msgstr "Configurações da conta"
+
 #: apps/identity/backoffice_views.py
 msgid "Account suspended and signed out everywhere."
 msgstr "Conta suspensa e desconectada de todos os aparelhos."
 
-#: apps/identity/roles.py apps/identity/templates/backoffice/accounts.html
+#: apps/discovery/beta.py apps/identity/roles.py apps/identity/templates/backoffice/accounts.html
 #: apps/identity/templates/backoffice/audit.html
 msgid "Accounts"
 msgstr "Contas"
+
+#: apps/engagement/services.py
+msgid "Accounts that are new, or texts with a blocked word, wait for the team."
+msgstr "Contas novas, ou textos com palavra bloqueada, esperam a equipe."
 
 #: apps/identity/templates/identity/delete.html
 msgid ""
@@ -137,13 +348,70 @@ msgstr "Ativo"
 msgid "Active accounts"
 msgstr "Contas ativas"
 
-#: apps/identity/roles.py apps/identity/templates/backoffice/audit.html
+#: apps/identity/roles.py apps/identity/templates/backoffice/_audit_rows.html
+#: apps/identity/templates/backoffice/audit.html
 msgid "Activity log"
 msgstr "Registro de ações"
+
+#: apps/collections/templates/collections/add_to.html apps/collections/templates/collections/edit.html
+#: apps/moderation/templates/moderation/blocklist.html
+msgid "Add"
+msgstr "Adicionar"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Add a creation"
+msgstr "Adicionar uma criação"
+
+#: apps/catalog/templates/catalog/categories.html
+msgid "Add another"
+msgstr "Adicionar outra"
+
+#: apps/collections/views.py
+msgid "Add at least one live creation before publishing."
+msgstr "Adicione ao menos uma criação no ar antes de publicar."
+
+#: apps/catalog/views.py
+#, python-format
+msgid ""
+"Add this line inside the <head> of the home page of my site, without changing anything else, and "
+"publish the change: %(line)s It lets VibeGalaxy confirm that the site is mine."
+msgstr ""
+"Adicione esta linha dentro do <head> da página inicial do meu site, sem mudar mais nada, e "
+"publique a mudança: %(line)s Ela serve para o VibeGalaxy confirmar que o site é meu."
+
+#: apps/catalog/templates/catalog/_page.html apps/collections/templates/collections/add_to.html
+msgid "Add to a collection"
+msgstr "Adicionar a uma coleção"
+
+#: apps/moderation/templates/moderation/blocklist.html
+msgid "Add to the list"
+msgstr "Adicionar à lista"
+
+#: apps/collections/templates/collections/add_to.html
+#, python-format
+msgid "Add “%(name)s” to a collection"
+msgstr "Adicionar “%(name)s” a uma coleção"
+
+#: apps/collections/views.py
+#, python-format
+msgid "Added to “%(name)s”."
+msgstr "Adicionada a “%(name)s”."
+
+#: apps/collections/views.py
+msgid "Added."
+msgstr "Adicionada."
+
+#: apps/moderation/backoffice.py
+msgid "Added. New cases will show it to the reviewer."
+msgstr "Adicionado. Os novos casos vão mostrar isso para quem revisa."
 
 #: apps/creators/templates/creators/backoffice/profiles.html
 msgid "Address"
 msgstr "Endereço"
+
+#: apps/creators/templates/creators/team_new.html
+msgid "Address of the team"
+msgstr "Endereço da equipe"
 
 #: apps/core/templates/backoffice/base.html apps/core/templates/ui/app_base.html
 msgid "Administration"
@@ -153,7 +421,22 @@ msgstr "Administração"
 msgid "Administrator"
 msgstr "Administrador"
 
-#: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/invites.html
+#: apps/creators/templates/creators/team.html
+msgid "Administrator: invites, edits and publishes"
+msgstr "Administrador: convida, edita e publica"
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "After the approval, you can delete the code."
+msgstr "Depois da aprovação, você pode apagar o código."
+
+#: apps/catalog/explore_views.py apps/collections/views.py
+#: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/feedback.html
+#: apps/identity/templates/backoffice/invites.html
+msgid "All"
+msgstr "Todas"
+
+#: apps/catalog/views.py
+msgctxt "creations filter"
 msgid "All"
 msgstr "Todas"
 
@@ -161,6 +444,43 @@ msgstr "Todas"
 msgctxt "creators filter"
 msgid "All"
 msgstr "Todos"
+
+#: apps/collections/templates/collections/edit.html apps/collections/templates/collections/index.html
+msgid "All collections"
+msgstr "Todas as coleções"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "All creations"
+msgstr "Todas as criações"
+
+#: apps/catalog/templates/catalog/_tasks.html
+msgid "All set!"
+msgstr "Tudo pronto!"
+
+#: apps/catalog/templates/catalog/_tasks.html
+#, python-format
+msgid "Almost there: %(done)s of %(total)s"
+msgstr "Falta pouco: %(done)s de %(total)s"
+
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "Already have an invite? Open the link in the e-mail you received."
+msgstr "Já tem convite? Abra o link do e-mail que você recebeu."
+
+#: apps/catalog/templates/catalog/pick.html
+msgid "Already on VibeGalaxy"
+msgstr "Já está no VibeGalaxy"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Already proven. Nothing else to do here."
+msgstr "Já está provado. Não falta mais nada aqui."
+
+#: apps/catalog/templates/catalog/_needs.html
+msgid "Also"
+msgstr "Também"
+
+#: apps/catalog/views.py
+msgid "An e-book, guide or course in text."
+msgstr "E-book, guia ou curso em texto."
 
 #: apps/creators/views.py
 msgid "An established brand, a listed company or part of a large group."
@@ -170,6 +490,28 @@ msgstr "Marca estabelecida, empresa listada em bolsa ou parte de um grupo grande
 msgid "Anonymized"
 msgstr "Anonimizado"
 
+#: apps/moderation/backoffice.py
+msgid "Another creation with the same link is already live or in review."
+msgstr "Outra criação com o mesmo link já está no ar ou em revisão."
+
+#: apps/catalog/requests.py
+msgid "Another reason"
+msgstr "Outro motivo"
+
+#: apps/catalog/views.py
+msgid "Answer saved."
+msgstr "Resposta salva."
+
+#: apps/catalog/templates/notifications/email/catalog/removed_subject.txt
+#, python-format
+msgid "Answer to your contest about %(name)s"
+msgstr "Resposta à sua contestação sobre %(name)s"
+
+#: apps/catalog/templates/notifications/email/catalog/request_answer_subject.txt
+#, python-format
+msgid "Answer to your request about %(name)s"
+msgstr "Resposta ao seu pedido sobre %(name)s"
+
 #: apps/identity/templates/backoffice/audit.html
 msgid "Any time"
 msgstr "Qualquer data"
@@ -178,13 +520,46 @@ msgstr "Qualquer data"
 msgid "App"
 msgstr "App"
 
+#: apps/catalog/models.py
+msgid "App or website"
+msgstr "App ou site"
+
 #: apps/moderation/models.py
 msgid "Appeal"
 msgstr "Recurso"
 
-#: apps/moderation/models.py
+#: apps/moderation/models.py apps/moderation/templates/moderation/queue.html
 msgid "Approve"
 msgstr "Aprovar"
+
+#: apps/discovery/services.py
+msgid "Approved in the last 14 days, newest first."
+msgstr "Aprovadas nos últimos 14 dias, as mais novas primeiro."
+
+#: apps/discovery/services.py
+msgid "Approved in the last 30 days, newest first."
+msgstr "Aprovadas nos últimos 30 dias, as mais novas primeiro."
+
+#: apps/moderation/backoffice.py
+msgid "Approved."
+msgstr "Aprovada."
+
+#: apps/discovery/beta.py
+msgid "Approximation: accounts older than 14 days that signed in during the last 7."
+msgstr "Aproximação: contas com mais de 14 dias que entraram nos últimos 7."
+
+#: apps/creators/views.py
+msgctxt "creators filter"
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/core/templates/ui/base.html
+msgid "Apps, spreadsheets, games and books by independent creators."
+msgstr "Apps, planilhas, jogos e livros de criadores independentes."
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Apps, spreadsheets, games and books made by independent creators."
+msgstr "Apps, planilhas, jogos e livros feitos por criadores independentes."
 
 #: apps/core/templates/backoffice/base.html
 msgid "Arrives with its feature"
@@ -194,13 +569,107 @@ msgstr "Chega junto com a funcionalidade"
 msgid "Arrives with the catalog."
 msgstr "Chega com o catálogo."
 
-#: apps/core/templates/ui/components/modality.html
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "Ask a person to check"
+msgstr "Pedir que uma pessoa confira"
+
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "Ask for an invite"
+msgstr "Pedir convite"
+
+#: apps/core/templates/ui/base.html apps/core/templates/ui/components/modality.html
 msgid "Ask for removal"
 msgstr "Pedir remoção"
+
+#: apps/catalog/requests.py
+msgid "Asked by"
+msgstr "Quem pediu"
+
+#: apps/moderation/models.py
+msgid "Asked by the person who made it"
+msgstr "A pedido de quem criou"
+
+#: apps/catalog/templates/catalog/draft.html
+#, python-format
+msgid ""
+"At least %(n)s characters. Write it yourself, don't copy it from the site: say what problem it "
+"solves and for whom."
+msgstr ""
+"Pelo menos %(n)s caracteres. Escreva com suas palavras, sem copiar do site: diga que problema "
+"resolve e para quem."
+
+#: apps/catalog/views.py
+msgid "At most 3 other links."
+msgstr "No máximo 3 outros links."
 
 #: apps/creators/views.py
 msgid "At most 6 links."
 msgstr "No máximo 6 links."
+
+#: apps/catalog/requests.py
+msgid "Automatic check of GitHub"
+msgstr "Conferência automática do GitHub"
+
+#: apps/collections/views.py
+msgid "Back to draft."
+msgstr "De volta a rascunho."
+
+#: apps/collections/templates/collections/follow.html
+msgid "Back to the collection"
+msgstr "Voltar à coleção"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Back to the draft"
+msgstr "Voltar ao rascunho"
+
+#: apps/collections/templates/collections/add_to.html
+#: apps/engagement/templates/engagement/recommend.html apps/engagement/templates/engagement/save.html
+msgid "Back to the page"
+msgstr "Voltar à página"
+
+#: apps/identity/templates/identity/feedback.html
+msgid "Back to the page you were on"
+msgstr "Voltar à página em que você estava"
+
+#: apps/identity/templates/identity/settings.html
+msgid "Back to the profile"
+msgstr "Voltar ao perfil"
+
+#: apps/catalog/templates/catalog/fix.html
+msgid "Back to the queue"
+msgstr "Voltar para a fila"
+
+#: apps/creators/team_views.py
+msgid "Badge removed."
+msgstr "Selo removido."
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "Be the first"
+msgstr "Seja a primeira pessoa"
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "Before you click"
+msgstr "Antes de clicar"
+
+#: apps/discovery/backoffice.py apps/discovery/templates/discovery/beta.html
+msgid "Beta in numbers"
+msgstr "Beta em números"
+
+#: apps/core/templates/ui/base.html
+msgid "Beta version"
+msgstr "Versão beta"
+
+#: apps/discovery/beta.py
+msgid "Beta: hosting defined (D-005)"
+msgstr "Beta: hospedagem definida (D-005)"
+
+#: apps/discovery/beta.py
+msgid "Beta: terms reviewed by a lawyer"
+msgstr "Beta: termos revisados por advogado"
+
+#: apps/moderation/backoffice.py apps/moderation/templates/moderation/blocklist.html
+msgid "Blocked words and sites"
+msgstr "Palavras e sites bloqueados"
 
 #: apps/core/templatetags/ui.py
 msgid "Boiling"
@@ -210,34 +679,144 @@ msgstr "Fervendo"
 msgid "Book"
 msgstr "Livro"
 
+#: apps/catalog/models.py
+msgid "Book or guide"
+msgstr "Livro ou guia"
+
+#: apps/creators/views.py
+msgctxt "creators filter"
+msgid "Books"
+msgstr "Livros"
+
+#: apps/catalog/templates/catalog/ask.html apps/catalog/templates/catalog/draft.html
+#: apps/catalog/templates/catalog/mine.html apps/catalog/templates/catalog/pick.html
+#: apps/catalog/templates/catalog/product.html apps/catalog/templates/catalog/proof.html
+#: apps/catalog/templates/catalog/start.html apps/collections/templates/collections/page.html
 #: apps/core/templates/core/design.html apps/creators/templates/creators/edit.html
-#: apps/creators/templates/creators/profile.html
+#: apps/creators/templates/creators/profile.html apps/creators/templates/creators/site.html
+#: apps/creators/templates/creators/team.html apps/creators/templates/creators/team_new.html
 msgid "Breadcrumb"
 msgstr "Trilha de navegação"
+
+#: apps/catalog/requests.py
+msgid "Broken or dangerous link"
+msgstr "Link quebrado ou perigoso"
+
+#: apps/catalog/models.py
+msgctxt "platform"
+msgid "Browser"
+msgstr "Navegador"
+
+#: apps/catalog/templates/catalog/_page.html
+#, python-format
+msgid "Buy or support on %(to)s"
+msgstr "Comprar ou apoiar: %(to)s"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "By"
 msgstr "Por"
 
+#: apps/collections/templates/collections/index.html
 #: apps/core/templates/ui/components/collection_card.html
 msgid "By the team"
 msgstr "Da equipe"
+
+#: apps/catalog/templates/catalog/_page.html apps/creators/templates/creators/team.html
+msgid "Cancel"
+msgstr "Cancelar"
 
 #: apps/identity/templates/backoffice/invites.html
 msgid "Cancel invite"
 msgstr "Cancelar convite"
 
+#: apps/catalog/backoffice.py apps/catalog/templates/catalog/categories.html
+msgid "Categories"
+msgstr "Categorias"
+
+#: apps/discovery/beta.py
+#, python-format
+msgid "Categories with %(n)s or more creations"
+msgstr "Categorias com %(n)s ou mais criações"
+
+#: apps/discovery/templates/discovery/beta.html
+msgid "Category"
+msgstr "Categoria"
+
+#: apps/identity/templates/identity/settings.html
+msgid "Change"
+msgstr "Alterar"
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "Change and send again"
+msgstr "Ajustar e reenviar"
+
+#: apps/catalog/templates/notifications/email/catalog/needs_changes_message.txt
+msgid "Change it and send it again, or contest the decision once:"
+msgstr "Ajuste e reenvie, ou conteste a decisão uma vez:"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Change level"
 msgstr "Mudar nível"
+
+#: apps/creators/templates/creators/team.html
+msgid "Change or remove"
+msgstr "Mudar ou remover"
+
+#: apps/creators/templates/creators/team.html
+msgid "Change to member"
+msgstr "Mudar para membro"
 
 #: apps/identity/templates/backoffice/flags.html
 msgid "Changed by the team."
 msgstr "Alterado pela equipe."
 
+#: apps/creators/templates/creators/edit.html
+msgid "Changes by itself when you publish another"
+msgstr "Muda sozinha quando você publicar outra"
+
 #: apps/identity/templates/backoffice/audit.html
 msgid "Changes to this log"
 msgstr "Mudanças neste registro"
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "Changing a published page arrives soon."
+msgstr "Em breve será possível alterar uma página publicada."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Check each one and complete the rest."
+msgstr "Confira cada um e complete o resto."
+
+#: apps/moderation/backoffice.py
+msgid "Check it first and tick the box."
+msgstr "Confira primeiro e marque a caixa."
+
+#: apps/catalog/templates/catalog/_proof_way.html apps/creators/templates/creators/site.html
+msgid "Check now"
+msgstr "Conferir agora"
+
+#: apps/catalog/templates/catalog/pick.html
+msgid "Choose"
+msgstr "Escolher"
+
+#: apps/moderation/templates/moderation/queue.html
+msgid "Choose a case on the list."
+msgstr "Escolha um caso na lista."
+
+#: apps/catalog/templates/catalog/categories.html
+msgid "Choose a category to change it."
+msgstr "Escolha uma categoria para mudar."
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "Choose a creation to see where it is and what to do."
+msgstr "Escolha uma criação para ver em que ponto está e o que fazer."
+
+#: apps/moderation/backoffice.py
+msgid "Choose a decision and a reason."
+msgstr "Escolha uma decisão e um motivo."
+
+#: apps/identity/templates/identity/account.html
+msgid "Choose a name and an address to appear in Creators and publish."
+msgstr "Escolha um nome e um endereço para aparecer em Criadores e publicar."
 
 #: apps/creators/templates/creators/backoffice/profiles.html
 msgid "Choose a profile on the list."
@@ -246,6 +825,26 @@ msgstr "Escolha um perfil na lista."
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Choose an account on the left to see its details."
 msgstr "Escolha uma conta à esquerda para ver os detalhes."
+
+#: apps/core/templates/ui/base.html apps/identity/views.py
+msgid "Choose how it is going."
+msgstr "Escolha como está sendo."
+
+#: apps/catalog/views.py
+msgid "Choose one of the options."
+msgstr "Escolha uma das opções."
+
+#: apps/catalog/templates/catalog/pick.html
+msgid "Choose the project"
+msgstr "Escolher o projeto"
+
+#: apps/catalog/templates/catalog/_needs.html apps/moderation/templates/moderation/queue.html
+msgid "Choose…"
+msgstr "Escolha…"
+
+#: apps/discovery/services.py
+msgid "Chosen by the VibeGalaxy team this week."
+msgstr "Escolhidas pela equipe do VibeGalaxy nesta semana."
 
 #: apps/creators/templates/creators/edit.html
 msgid "City or country"
@@ -267,41 +866,131 @@ msgstr "Classificação"
 msgid "Classification corrected. The creator can contest it."
 msgstr "Classificação corrigida. O criador pode contestar."
 
+#: apps/catalog/templates/catalog/explore.html
+msgid "Clear filters"
+msgstr "Limpar filtros"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Clear it and start from scratch"
+msgstr "Limpar e preencher do zero"
+
+#: apps/catalog/views.py
+msgid "Cleared. Fill it in your way."
+msgstr "Tudo limpo. Preencha do seu jeito."
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "Click on the button below. A person will look for the code during the review."
+msgstr "Clique no botão abaixo. Uma pessoa vai procurar o código durante a análise."
+
+#: apps/catalog/templates/catalog/explore.html apps/core/templates/ui/base.html
+msgid "Close"
+msgstr "Fechar"
+
+#: apps/core/templates/ui/base.html
+msgid "Close the beta notice"
+msgstr "Fechar o aviso de beta"
+
+#: apps/creators/templates/creators/team.html
+msgid "Close the team"
+msgstr "Encerrar a equipe"
+
 #: apps/moderation/models.py
 msgid "Closed"
 msgstr "Encerrado"
+
+#: apps/core/templates/ui/base.html
+msgid "Closed beta: we are still fine-tuning."
+msgstr "Versão beta fechada: ainda estamos ajustando."
+
+#: apps/catalog/models.py
+msgid "Code in the page text"
+msgstr "Código no texto da página"
+
+#: apps/catalog/models.py
+msgid "Code on the site"
+msgstr "Código no site"
+
+#: apps/catalog/services.py
+msgid "Code to look for"
+msgstr "Código a procurar"
 
 #: apps/moderation/models.py
 msgid "Collection"
 msgstr "Coleção"
 
-#: apps/collections/apps.py apps/core/templates/ui/base.html
+#: apps/collections/templates/collections/page.html
+msgid "Collection by the team"
+msgstr "Coleção da equipe"
+
+#: apps/collections/apps.py apps/collections/templates/collections/index.html
+#: apps/collections/templates/collections/manage.html apps/collections/templates/collections/page.html
+#: apps/core/templates/ui/base.html
 msgid "Collections"
 msgstr "Coleções"
+
+#: apps/identity/templates/identity/account.html
+msgid "Collections I follow"
+msgstr "Coleções que sigo"
 
 #: apps/identity/backoffice_views.py
 msgid "Collections and highlights."
 msgstr "Coleções e destaques."
 
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "Come back and click on Check now."
+msgstr "Volte aqui e clique em Conferir agora."
+
+#: apps/collections/models.py
+msgid "Community"
+msgstr "Comunidade"
+
+#: apps/catalog/models.py
+msgid "Community page"
+msgstr "Página da comunidade"
+
 #: apps/core/templates/ui/components/modality.html
 msgid "Community page."
 msgstr "Página da comunidade."
 
-#: apps/identity/templates/identity/account.html
-msgid "Complete"
-msgstr "Completar"
+#: apps/collections/views.py
+msgid "Compact"
+msgstr "Compacta"
 
-#: apps/identity/templates/identity/account.html
-msgid "Complete your profile: choose a name and an address to appear in Creators."
-msgstr "Complete seu perfil: escolha um nome e um endereço para aparecer em Criadores."
+#: apps/discovery/templatetags/space.py apps/identity/templates/identity/account.html
+msgid "Complete your profile"
+msgstr "Complete seu perfil"
 
-#: apps/core/templatetags/ui.py
+#: apps/catalog/templates/catalog/proof.html
+msgid "Connect with GitHub"
+msgstr "Conectar com o GitHub"
+
+#: apps/catalog/models.py apps/creators/models.py
+msgid "Connected with GitHub"
+msgstr "Conectado com o GitHub"
+
+#: apps/catalog/views.py
+msgid "Connected. A person confirms the site during the review."
+msgstr "Conectado. Uma pessoa confirma o site durante a revisão."
+
+#: apps/core/templates/ui/base.html
+msgid "Contact"
+msgstr "Contato"
+
+#: apps/catalog/services.py apps/core/templatetags/ui.py
 msgid "Contains macros or scripts"
 msgstr "Contém macros ou scripts"
 
 #: apps/creators/templates/creators/backoffice/profiles.html
 msgid "Contest"
 msgstr "Contestação"
+
+#: apps/catalog/views.py
+msgid "Contest sent. A person will review it and you will be told the result."
+msgstr "Contestação enviada. Uma pessoa vai analisar e você será avisado do resultado."
+
+#: apps/catalog/request_views.py
+msgid "Contest sent. A person will review it."
+msgstr "Contestação enviada. Uma pessoa vai analisar."
 
 #: apps/creators/views.py
 msgid "Contest sent. Moderation will review it and you will be told the result."
@@ -311,11 +1000,61 @@ msgstr "Contestação enviada. A moderação vai analisar e você vai receber o 
 msgid "Contest the correction"
 msgstr "Contestar a correção"
 
+#: apps/catalog/templates/catalog/mine.html apps/catalog/templates/catalog/request.html
+msgid "Contest the decision"
+msgstr "Contestar a decisão"
+
+#: apps/creators/services.py
+msgid "Contested classification"
+msgstr "Classificação contestada"
+
 #: apps/creators/templates/creators/welcome.html
 msgid "Continue"
 msgstr "Continuar"
 
-#: apps/moderation/models.py
+#: apps/catalog/templates/catalog/mine.html
+msgid "Continue the draft"
+msgstr "Continuar o rascunho"
+
+#: apps/catalog/templates/catalog/_proof_way.html apps/catalog/templates/catalog/request.html
+#: apps/creators/templates/creators/site.html
+msgid "Copied"
+msgstr "Copiado"
+
+#: apps/catalog/templates/catalog/_proof_way.html apps/catalog/templates/catalog/request.html
+#: apps/creators/templates/creators/site.html
+msgid "Copy"
+msgstr "Copiar"
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "Copy request for your AI"
+msgstr "Copiar pedido para a sua IA"
+
+#: apps/catalog/templates/catalog/_proof_way.html apps/creators/templates/creators/site.html
+msgid "Copy the line below."
+msgstr "Copie a linha abaixo."
+
+#: apps/collections/templates/collections/page.html
+msgid "Copy the link"
+msgstr "Copiar o link"
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid ""
+"Copy the request below and paste it in the AI that works on your code (Claude Code, Copilot, "
+"Cursor…). Then come back and click on Check now."
+msgstr ""
+"Copie o pedido abaixo e cole na IA que mexe no seu código (Claude Code, Copilot, Cursor…). Depois"
+" volte e clique em Conferir agora."
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid ""
+"Copy the request below, paste it in the chat of the AI that made your site (Lovable, Bolt, "
+"Replit, Claude…) and ask it to publish. Then come back and click on Check now."
+msgstr ""
+"Copie o pedido abaixo, cole no chat da IA que fez o seu site (Lovable, Bolt, Replit, Claude…) e "
+"peça para publicar. Depois volte e clique em Conferir agora."
+
+#: apps/core/templates/core/legal.html apps/core/templates/ui/base.html apps/moderation/models.py
 msgid "Copyright"
 msgstr "Direitos autorais"
 
@@ -323,12 +1062,20 @@ msgstr "Direitos autorais"
 msgid "Correct"
 msgstr "Corrigir"
 
+#: apps/catalog/templates/catalog/ask.html
+msgid "Correct or ask for removal"
+msgstr "Corrigir ou pedir remoção"
+
 #: apps/creators/templates/creators/backoffice/profiles.html
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Correct the classification"
 msgstr "Corrigir a classificação"
 
-#: apps/creators/models.py
+#: apps/catalog/templates/catalog/fix.html apps/moderation/templates/moderation/queue.html
+msgid "Correct the page"
+msgstr "Corrigir a página"
+
+#: apps/creators/models.py apps/creators/services.py
 msgid "Corrected by moderation"
 msgstr "Corrigida pela moderação"
 
@@ -336,22 +1083,83 @@ msgstr "Corrigida pela moderação"
 msgid "Correction"
 msgstr "Correção"
 
+#: apps/catalog/templates/catalog/draft.html
+msgid "Cover"
+msgstr "Capa"
+
+#: apps/collections/templates/collections/edit.html
+#, python-format
+msgid "Cover: %(n)s of 4 marked. Without marks, the first ones make the cover."
+msgstr "Capa: %(n)s de 4 marcadas. Sem marcas, as primeiras formam a capa."
+
+#: apps/collections/templates/collections/add_to.html
+msgid "Create a collection"
+msgstr "Criar uma coleção"
+
+#: apps/creators/templates/creators/team_new.html apps/identity/templates/identity/account.html
+msgid "Create a team"
+msgstr "Criar uma equipe"
+
+#: apps/collections/templates/collections/manage.html
+msgid "Create and add creations"
+msgstr "Criar e adicionar criações"
+
+#: apps/catalog/templates/catalog/start.html
+msgid "Create draft"
+msgstr "Criar rascunho"
+
 #: apps/identity/templates/backoffice/invites.html
 msgid "Create invite"
 msgstr "Criar convite"
+
+#: apps/creators/templates/creators/team_new.html
+msgid "Create team"
+msgstr "Criar equipe"
 
 #: apps/identity/templates/notifications/email/identity/invite_message.txt
 msgid "Create your account with this link (use this same e-mail address):"
 msgstr "Crie sua conta por este link (use este mesmo e-mail):"
 
+#: apps/identity/templates/identity/account.html
+msgid "Creation no longer on the site"
+msgstr "Criação que saiu do site"
+
+#: apps/discovery/backoffice.py
+msgid "Creation pages seen today"
+msgstr "Páginas de criações vistas hoje"
+
+#: apps/catalog/templates/catalog/explore.html apps/creators/templates/creators/profile.html
+msgid "Creations"
+msgstr "Criações"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Creations and activity"
 msgstr "Criações e atividade"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Creations in the collection"
+msgstr "Criações na coleção"
+
+#: apps/discovery/beta.py
+msgid "Creations live"
+msgstr "Criações no ar"
+
+#: apps/collections/templates/collections/index.html
+msgid "Creations with the most recommendations in the last 14 days."
+msgstr "Criações com mais recomendações nos últimos 14 dias."
+
+#: apps/catalog/services.py
+msgid "Creator"
+msgstr "Criador"
 
 #: apps/core/templates/ui/base.html apps/creators/templates/creators/directory.html
 #: apps/creators/templates/creators/profile.html
 msgid "Creators"
 msgstr "Criadores"
+
+#: apps/discovery/templates/discovery/beta.html
+msgid "Criteria to leave the beta"
+msgstr "Critérios para sair do beta"
 
 #: apps/identity/backoffice_views.py
 msgid "Curator"
@@ -365,15 +1173,27 @@ msgstr "Registro DNS TXT"
 msgid "Decided"
 msgstr "Decidido"
 
-#: apps/creators/models.py
+#: apps/creators/models.py apps/creators/services.py
 msgid "Declared by the creator"
 msgstr "Declarada pelo criador"
+
+#: apps/identity/templates/identity/account.html
+msgid "Decline"
+msgstr "Recusar"
+
+#: apps/creators/models.py
+msgid "Declined"
+msgstr "Recusado"
+
+#: apps/catalog/templates/catalog/mine.html apps/identity/templates/identity/settings.html
+msgid "Delete"
+msgstr "Apagar"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Delete account"
 msgstr "Excluir conta"
 
-#: apps/identity/templates/identity/account.html apps/identity/templates/identity/delete.html
+#: apps/identity/templates/identity/delete.html apps/identity/templates/identity/settings.html
 msgid "Delete my account"
 msgstr "Excluir minha conta"
 
@@ -381,37 +1201,128 @@ msgstr "Excluir minha conta"
 msgid "Delete selected entries"
 msgstr "Apagar registros selecionados"
 
+#: apps/catalog/templates/catalog/mine.html
+msgid "Delete this draft"
+msgstr "Apagar este rascunho"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Deleting erases e-mail, sign-in methods and sessions; published creations stay as community pages."
 msgstr ""
 "Excluir apaga e-mail, formas de entrar e sessões; as criações publicadas continuam como páginas "
 "comunitárias."
 
+#: apps/catalog/services.py
+msgid "Description"
+msgstr "Descrição"
+
+#: apps/catalog/views.py
+msgid "Description in your words"
+msgstr "Descrição com suas palavras"
+
+#: apps/catalog/templates/catalog/_page.html apps/catalog/templates/catalog/mine.html
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Details"
 msgstr "Detalhes"
+
+#: apps/identity/templates/backoffice/invite_requests.html
+msgid "Did not say what they plan to publish."
+msgstr "Não disse o que pretende publicar."
+
+#: apps/catalog/templates/catalog/start.html
+msgid "Did you make this?"
+msgstr "Foi você que fez isso aqui?"
+
+#: apps/core/templates/ui/components/modality.html
+msgid ""
+"Did you make this? Take over the page, it's free, and lead people to where you sell or receive "
+"support."
+msgstr ""
+"Foi você que fez isso? Assuma a página, é grátis, e leve as pessoas até onde você vende ou recebe"
+" apoio."
 
 #: apps/identity/templates/notifications/email/identity/invite_message.txt
 msgid "Didn't expect this invite? Just ignore this e-mail: no account is created without you."
 msgstr "Não esperava este convite? É só ignorar este e-mail: nenhuma conta é criada sem você."
 
-#: apps/creators/templates/creators/welcome.html
+#: apps/catalog/templates/catalog/pick.html
+msgid "Didn't find it? Private projects don't show up here."
+msgstr "Não achou? Projetos privados não aparecem aqui."
+
+#: apps/discovery/services.py
+msgid "Discoveries of the week"
+msgstr "Descobertas da semana"
+
+#: apps/catalog/templates/catalog/featured.html
+#, python-format
+msgid ""
+"Discoveries of the week: chosen now %(n)s. The showcase appears on Explore with %(min)s or more; "
+"each choice stays for 7 days."
+msgstr ""
+"Descobertas da semana: escolhidas agora %(n)s. A vitrine aparece no Explorar com %(min)s ou mais;"
+" cada escolha fica por 7 dias."
+
+#: apps/catalog/templates/catalog/featured.html
+msgid "Discovery of the week"
+msgstr "Descoberta da semana"
+
+#: apps/creators/templates/creators/site.html apps/creators/templates/creators/welcome.html
 msgid "Do it later"
 msgstr "Fazer depois"
 
-#: apps/identity/templates/identity/export.html
+#: apps/catalog/templates/catalog/draft.html
+msgid "Does it contain macros or scripts?"
+msgstr "Contém macros ou scripts?"
+
+#: apps/catalog/models.py
+msgid "Does not apply"
+msgstr "Não se aplica"
+
+#: apps/identity/templates/identity/account.html
+msgid "Done."
+msgstr "Feito."
+
+#: apps/moderation/backoffice.py
+msgid "Done. The person will be told."
+msgstr "Pronto. A pessoa será avisada."
+
+#: apps/identity/templates/identity/export.html apps/identity/templates/identity/settings.html
 msgid "Download"
 msgstr "Baixar"
 
-#: apps/identity/templates/identity/account.html apps/identity/templates/identity/export.html
+#: apps/identity/templates/identity/export.html apps/identity/templates/identity/settings.html
 msgid "Download my data"
 msgstr "Baixar meus dados"
+
+#: apps/catalog/views.py
+msgid "Download on GitHub"
+msgstr "Baixar no GitHub"
+
+#: apps/catalog/models.py apps/catalog/templates/catalog/draft.html
+#: apps/catalog/templates/catalog/proof.html apps/catalog/views.py apps/collections/models.py
+msgid "Draft"
+msgstr "Rascunho"
+
+#: apps/catalog/views.py
+msgid "Draft created. Now complete the page."
+msgstr "Rascunho criado. Agora complete a página."
+
+#: apps/catalog/views.py
+msgid "Draft deleted."
+msgstr "Rascunho apagado."
+
+#: apps/catalog/views.py
+msgid "Draft saved."
+msgstr "Rascunho salvo."
+
+#: apps/catalog/views.py
+msgid "Drafts"
+msgstr "Rascunhos"
 
 #: apps/moderation/models.py
 msgid "Duplicate"
 msgstr "Duplicado"
 
-#: apps/identity/templates/backoffice/accounts.html
+#: apps/identity/templates/backoffice/accounts.html apps/identity/templates/identity/settings.html
 msgid "E-mail"
 msgstr "E-mail"
 
@@ -431,26 +1342,62 @@ msgstr "E-mail ou nº"
 msgid "E-mail or #number of an existing account"
 msgstr "E-mail ou nº de uma conta existente"
 
-#: apps/moderation/models.py
+#: apps/identity/templates/identity/account.html
+msgid "Each card goes away when it is done."
+msgstr "Cada cartão some quando estiver feito."
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Earn the Verified badge"
+msgstr "Ganhe o selo Verificado"
+
+#: apps/collections/templates/collections/page.html apps/moderation/models.py
 msgid "Edit"
 msgstr "Edição"
 
 #: apps/creators/templates/creators/edit.html apps/creators/templates/creators/profile.html
-#: apps/identity/templates/identity/account.html
+#: apps/creators/templates/creators/site.html apps/identity/templates/identity/account.html
 msgid "Edit profile"
 msgstr "Editar perfil"
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "Edit the description of your creation on the store or site and paste the code at the end."
+msgstr "Edite a descrição da sua criação na loja ou no site e cole o código no final."
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/team.html
+msgid "Edit the team's profile"
+msgstr "Editar o perfil da equipe"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Editing"
+msgstr "Editando"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Editing the collection"
+msgstr "Editando a coleção"
+
+#: apps/catalog/models.py
+msgid "Editorial page"
+msgstr "Página da equipe"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Empty. Search above for the first creation."
+msgstr "Vazia. Busque acima a primeira criação."
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "End all sessions"
 msgstr "Encerrar todas as sessões"
 
-#: apps/identity/backoffice_views.py
+#: apps/catalog/views.py apps/identity/backoffice_views.py apps/identity/views.py
 msgid "Enter a valid e-mail address."
 msgstr "Digite um e-mail válido."
 
-#: apps/creators/views.py
+#: apps/catalog/views.py apps/creators/views.py
 msgid "Enter a valid link, for example https://example.com."
 msgstr "Informe um link válido, por exemplo https://exemplo.com."
+
+#: apps/identity/templates/identity/settings.html
+msgid "Erases your data. It asks for your password."
+msgstr "Apaga seus dados. Pede a sua senha."
 
 #: apps/creators/views.py
 msgid "Established companies"
@@ -460,6 +1407,16 @@ msgstr "Empresas estabelecidas"
 msgid "Established company"
 msgstr "Empresa estabelecida"
 
+#: apps/moderation/templates/moderation/blocklist.html
+msgid ""
+"Every case that mentions one of them shows a warning to the reviewer. Nothing is refused "
+"automatically."
+msgstr "Todo caso que citar um deles mostra um aviso para quem revisa. Nada é recusado automaticamente."
+
+#: apps/identity/templates/backoffice/feedback.html
+msgid "Every mood"
+msgstr "Todas as carinhas"
+
 #: apps/identity/templates/backoffice/audit.html
 msgid "Everything"
 msgstr "Tudo"
@@ -468,79 +1425,335 @@ msgstr "Tudo"
 msgid "Everything, except changing the activity log."
 msgstr "Tudo, exceto alterar o registro de ações."
 
+#: apps/catalog/templates/catalog/categories.html
+msgid "Examples"
+msgstr "Exemplos"
+
+#: apps/discovery/beta.py
+msgid "Exit criterion of the beta. Turn on once a lawyer has reviewed the legal pages."
+msgstr "Critério de saída do beta. Ligue quando um advogado tiver revisado as páginas legais."
+
+#: apps/discovery/beta.py
+msgid "Exit criterion of the beta. Turn on once the hosting is chosen and paid."
+msgstr "Critério de saída do beta. Ligue quando a hospedagem estiver escolhida e paga."
+
+#: apps/catalog/models.py
+msgid "Experimental"
+msgstr "Experimental"
+
 #: apps/identity/templates/backoffice/invites.html
 msgid "Expired or cancelled"
 msgstr "Vencidos ou cancelados"
 
+#: apps/moderation/templates/moderation/queue.html
+msgid "Explain the decision (the person will read this)"
+msgstr "Explique a decisão (a pessoa vai ler isto)"
+
+#: apps/moderation/backoffice.py
+msgid "Explain the decision to the person."
+msgstr "Explique a decisão para a pessoa."
+
+#: apps/catalog/models.py
+msgid "Explained to the team"
+msgstr "Explicado à equipe"
+
+#: apps/catalog/templates/catalog/ask.html apps/catalog/templates/catalog/explore.html
+#: apps/catalog/templates/catalog/product.html apps/collections/templates/collections/index.html
 #: apps/core/templates/ui/base.html
 msgid "Explore"
 msgstr "Explorar"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Explore apps, spreadsheets, games and books"
+msgstr "Explore apps, planilhas, jogos e livros"
+
+#: apps/catalog/templates/catalog/removed.html
+msgid "Explore other creations"
+msgstr "Explorar outras criações"
 
 #: apps/creators/models.py
 msgid "Failed"
 msgstr "Falhou"
 
+#: apps/collections/templates/collections/edit.html
+msgid "Feature in the Collections tab"
+msgstr "Destacar na aba Coleções"
+
 #: apps/identity/roles.py apps/identity/templates/backoffice/flags.html
 msgid "Feature switches"
 msgstr "Interruptores"
+
+#: apps/catalog/templates/catalog/featured.html
+msgid "Feature this creator"
+msgstr "Destacar este criador"
+
+#: apps/collections/templates/collections/index.html
+msgid "Featured collection"
+msgstr "Coleção em destaque"
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/profile.html
+msgid "Featured creation"
+msgstr "Criação em destaque"
+
+#: apps/creators/views.py
+msgid "Featured creation saved."
+msgstr "Criação em destaque salva."
+
+#: apps/catalog/templates/catalog/featured.html apps/creators/templates/creators/directory.html
+msgid "Featured creator"
+msgstr "Criador em destaque"
+
+#: apps/catalog/backoffice.py
+msgid "Featured creator removed."
+msgstr "Criador em destaque retirado."
+
+#: apps/collections/views.py
+msgid "Feed"
+msgstr "Feed"
+
+#: apps/core/templates/ui/base.html apps/identity/roles.py
+#: apps/identity/templates/backoffice/feedback.html
+msgid "Feedback"
+msgstr "Opinião"
 
 #: apps/creators/models.py
 msgid "File"
 msgstr "Arquivo"
 
-#: apps/creators/views.py
+#: apps/catalog/models.py
+msgid "File in the repository"
+msgstr "Arquivo no repositório"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Fill from GitHub"
+msgstr "Preencher com o GitHub"
+
+#: apps/catalog/views.py apps/creators/views.py
 msgid "Fill in this field."
 msgstr "Preencha este campo."
+
+#: apps/collections/views.py
+msgid "Fill this in."
+msgstr "Preencha este campo."
+
+#: apps/catalog/views.py
+msgid "Filled with public data from GitHub. Check each field."
+msgstr "Preenchido com dados públicos do GitHub. Confira cada campo."
 
 #: apps/identity/templates/backoffice/audit.html
 msgid "Filter"
 msgstr "Filtrar"
 
-#: apps/creators/templates/creators/directory.html
-msgid "Filter by classification"
-msgstr "Filtrar por classificação"
+#: apps/catalog/templates/catalog/mine.html
+msgid "Filter by status"
+msgstr "Filtrar por situação"
+
+#: apps/catalog/explore_views.py apps/catalog/templates/catalog/explore.html
+msgid "Filters"
+msgstr "Filtros"
 
 #: apps/identity/templates/backoffice/overview.html
 msgid "Find an account"
 msgstr "Buscar uma conta"
 
+#: apps/creators/views.py
+msgid "First choose your own name and address. Then you can create a team."
+msgstr "Primeiro escolha o seu nome e o seu endereço. Depois você pode criar uma equipe."
+
+#: apps/catalog/requests.py
+msgid "First decision"
+msgstr "Primeira decisão"
+
+#: apps/collections/templates/collections/_follow.html
+#: apps/collections/templates/collections/follow.html
+msgid "Follow"
+msgstr "Seguir"
+
+#: apps/collections/templates/collections/follow.html
+#, python-format
+msgid "Follow “%(name)s”?"
+msgstr "Seguir “%(name)s”?"
+
+#: apps/collections/templates/collections/_follow.html
+msgid "Following"
+msgstr "Seguindo"
+
 #: apps/moderation/models.py
 msgid "Follows the rules"
 msgstr "Segue as regras"
+
+#: apps/moderation/templates/moderation/blocklist.html
+msgid "For a site, only the address: golpe.example also covers its subdomains."
+msgstr "Para site, só o endereço: golpe.example também vale para os subdomínios dele."
+
+#: apps/catalog/views.py
+msgid "For any platform."
+msgstr "Para qualquer plataforma."
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid ""
+"For example: the public contact e-mail of the creation, or a social profile that links to it. "
+"Never send passwords or documents."
+msgstr ""
+"Por exemplo: o e-mail de contato público da criação, ou um perfil em rede social que aponte para "
+"ela. Nunca envie senhas nem documentos."
+
+#: apps/catalog/services.py
+msgid "Format"
+msgstr "Formato"
+
+#: apps/catalog/explore_views.py apps/catalog/models.py
+msgid "Free"
+msgstr "Grátis"
+
+#: apps/catalog/models.py
+msgid "Free, with paid extras"
+msgstr "Grátis, com extras pagos"
 
 #: apps/creators/templates/creators/welcome.html
 msgid "Free:"
 msgstr "Livres:"
 
-#: apps/core/templatetags/ui.py
+#: apps/collections/views.py
+msgid "Gallery"
+msgstr "Galeria"
+
+#: apps/catalog/models.py apps/core/templatetags/ui.py
 msgid "Game"
 msgstr "Jogo"
+
+#: apps/catalog/models.py
+msgid "Game genres"
+msgstr "Gêneros de jogos"
+
+#: apps/discovery/beta.py
+msgid "Games"
+msgstr "Jogos"
+
+#: apps/creators/views.py
+msgctxt "creators filter"
+msgid "Games"
+msgstr "Jogos"
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "Genre"
+msgstr "Gênero"
+
+#: apps/catalog/templates/catalog/start.html
+msgid ""
+"Get an official page and lead people who like it to where you sell or receive support. We ask for"
+" a simple proof."
+msgstr ""
+"Ganhe uma página oficial e leve quem gostar até onde você vende ou recebe apoio. Pedimos uma "
+"prova simples."
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "GitHub asks if you authorize VibeGalaxy."
+msgstr "O GitHub pergunta se você autoriza o VibeGalaxy."
+
+#: apps/catalog/templates/catalog/proof.html
+#, python-format
+msgid "GitHub confirms that you run <b>%(project)s</b>. It works with private projects too."
+msgstr "O GitHub confirma que você administra <b>%(project)s</b>. Funciona também com projeto privado."
+
+#: apps/catalog/views.py
+msgid "GitHub didn't answer now, so we didn't fill in anything. You can fill it in yourself or try again."
+msgstr "O GitHub não respondeu agora, então não preenchemos nada. Você pode preencher ou tentar de novo."
+
+#: apps/catalog/views.py
+msgid "GitHub didn't answer now. Paste the link of the project itself, or try again in a few minutes."
+msgstr "O GitHub não respondeu agora. Cole o link do próprio projeto ou tente de novo em alguns minutos."
+
+#: apps/catalog/views.py
+msgid "GitHub didn't answer now. Try again in a few minutes."
+msgstr "O GitHub não respondeu agora. Tente de novo em alguns minutos."
+
+#: apps/catalog/views.py
+msgid "GitHub didn't authorize the connection. Try again."
+msgstr "O GitHub não autorizou a conexão. Tente de novo."
+
+#: apps/catalog/views.py
+msgid ""
+"GitHub didn't show this project to VibeGalaxy. Install the VibeGalaxy app on it (button below) "
+"and choose the project, then try again."
+msgstr ""
+"O GitHub não mostrou este projeto ao VibeGalaxy. Instale o app do VibeGalaxy nele (botão abaixo),"
+" escolha o projeto e tente de novo."
+
+#: apps/catalog/templates/catalog/draft.html apps/catalog/views.py
+msgid ""
+"GitHub says this project doesn't exist or is private, so nobody but you can open it. Make it "
+"public there, or use the address of its site."
+msgstr ""
+"O GitHub diz que este projeto não existe ou é privado, então ninguém além de você consegue abrir."
+" Deixe-o público lá ou use o endereço do site dele."
 
 #: apps/identity/templates/backoffice/team.html
 msgid "Give a role"
 msgstr "Dar um papel"
 
+#: apps/core/templates/ui/base.html apps/identity/templates/identity/feedback.html
+msgid "Give feedback"
+msgstr "Dar opinião"
+
 #: apps/identity/templates/backoffice/team.html
 msgid "Give role"
 msgstr "Dar papel"
+
+#: apps/discovery/templates/discovery/beta.html
+#, python-format
+msgid "Goal: %(goal)s real creations in each category. %(n)s category still needs more."
+msgid_plural "Goal: %(goal)s real creations in each category. %(n)s categories still need more."
+msgstr[0] "Meta: %(goal)s criações reais em cada categoria. %(n)s categoria ainda precisa de mais."
+msgstr[1] "Meta: %(goal)s criações reais em cada categoria. %(n)s categorias ainda precisam de mais."
+msgstr[2] "Meta: %(goal)s criações reais em cada categoria. %(n)s categorias ainda precisam de mais."
+
+#: apps/catalog/requests.py
+msgid "Goes to the front of the line."
+msgstr "Tem prioridade."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Good to know"
+msgstr "Bom saber"
 
 #: apps/identity/backoffice_views.py
 msgid "Good track record"
 msgstr "Bom histórico"
 
-#: apps/core/templates/core/hello.html
-msgid "Hello from VibeGalaxy"
-msgstr "Olá do VibeGalaxy"
-
+#: apps/catalog/templates/notifications/email/catalog/back_online_message.txt
+#: apps/catalog/templates/notifications/email/catalog/corrected_message.txt
+#: apps/catalog/templates/notifications/email/catalog/needs_changes_message.txt
+#: apps/catalog/templates/notifications/email/catalog/published_message.txt
+#: apps/catalog/templates/notifications/email/catalog/quarantined_message.txt
+#: apps/catalog/templates/notifications/email/catalog/removed_message.txt
+#: apps/catalog/templates/notifications/email/catalog/request_answer_message.txt
+#: apps/creators/templates/notifications/email/creators/team_inherited_message.txt
+#: apps/creators/templates/notifications/email/creators/team_invite_message.txt
 #: apps/identity/templates/account/email/base_message.txt
 #: apps/identity/templates/notifications/email/identity/invite_message.txt
 #: apps/notifications/templates/notifications/email/notifications/test_message.txt
 msgid "Hello!"
 msgstr "Olá!"
 
+#: apps/core/templates/ui/base.html
+msgid "Help"
+msgstr "Ajuda"
+
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "Helps the team choose the first invites."
+msgstr "Ajuda a equipe a escolher os primeiros convites."
+
+#: apps/catalog/services.py apps/catalog/templates/catalog/_page.html
+msgid "Helps with"
+msgstr "Ajuda a"
+
 #: apps/identity/templates/account/email/login_code_message.txt
 msgid "Here is your code to sign in to VibeGalaxy. Type it on the sign-in page you have open:"
 msgstr "Aqui está seu código para entrar no VibeGalaxy. Digite-o na página de login que está aberta:"
+
+#: apps/catalog/models.py apps/collections/models.py apps/engagement/models.py
+msgid "Hidden"
+msgstr "Oculta"
 
 #: apps/moderation/models.py
 msgid "Hide"
@@ -550,13 +1763,33 @@ msgstr "Ocultar"
 msgid "High priority"
 msgstr "Prioridade alta"
 
+#: apps/catalog/templates/catalog/explore.html
+msgid "Highlight"
+msgstr "Destaque"
+
+#: apps/catalog/backoffice.py apps/catalog/templates/catalog/featured.html
+msgid "Highlight and discoveries"
+msgstr "Destaque e descobertas"
+
+#: apps/catalog/backoffice.py
+msgid "Highlight removed."
+msgstr "Destaque tirado."
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "History of this account"
 msgstr "Histórico desta conta"
 
+#: apps/discovery/beta.py
+msgid "Hosting defined (D-005)"
+msgstr "Hospedagem definida (D-005)"
+
 #: apps/core/templatetags/ui.py
 msgid "Hot"
 msgstr "Quente"
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "How can we check that it is yours?"
+msgstr "Como podemos conferir que é seu?"
 
 #: apps/creators/templates/creators/welcome.html
 msgid "How do you want to appear?"
@@ -566,9 +1799,45 @@ msgstr "Como você quer aparecer?"
 msgid "How do you work?"
 msgstr "Como você trabalha?"
 
+#: apps/core/templates/ui/components/_feedback_fields.html
+msgid "How is it going with VibeGalaxy?"
+msgstr "Como está sendo usar o VibeGalaxy?"
+
+#: apps/identity/templates/backoffice/feedback.html
+msgid "How it is going"
+msgstr "Como está sendo"
+
+#: apps/core/templates/ui/base.html
+msgid "How it works"
+msgstr "Como funciona"
+
+#: apps/catalog/services.py
+msgid "How they explain that it is theirs"
+msgstr "Como a pessoa explica que é dela"
+
+#: apps/collections/templates/collections/index.html
+msgid "How to see"
+msgstr "Como ver"
+
+#: apps/identity/templates/identity/account.html
+msgid "I accept"
+msgstr "Aceito"
+
+#: apps/catalog/models.py
+msgid "I already sell it or receive support"
+msgstr "Já vendo ou recebo apoio"
+
 #: apps/core/templates/ui/components/modality.html
 msgid "I am the creator"
 msgstr "Sou o criador"
+
+#: apps/catalog/services.py
+msgid "I checked that this creation really belongs to this person."
+msgstr "Conferi que esta criação é mesmo desta pessoa."
+
+#: apps/catalog/requests.py
+msgid "I checked the request and this page must leave VibeGalaxy."
+msgstr "Conferi o pedido e esta página deve sair do VibeGalaxy."
 
 #: apps/creators/templates/creators/backoffice/profiles.html
 #: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/audit.html
@@ -580,21 +1849,155 @@ msgstr "Confirmo"
 msgid "I confirm (needed for super admin)"
 msgstr "Confirmo (necessário para super administrador)"
 
+#: apps/catalog/templates/catalog/mine.html apps/creators/templates/creators/team.html
+msgid "I confirm. It can't be undone."
+msgstr "Confirmo. Não dá para desfazer."
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "I confirm. This cannot be undone."
 msgstr "Confirmo. Não dá para desfazer."
+
+#: apps/catalog/templates/catalog/start.html
+msgid "I did (or my team)"
+msgstr "Fui eu (ou minha equipe)"
+
+#: apps/catalog/models.py
+msgid "I don't know"
+msgstr "Não sei"
+
+#: apps/identity/forms.py
+#, python-brace-format
+msgid "I have read and accept the {terms} and the {privacy}."
+msgstr "Li e aceito os {terms} e a {privacy}."
+
+#: apps/catalog/models.py
+msgid "I just want to show it"
+msgstr "Só quero mostrar"
+
+#: apps/catalog/requests.py
+msgid "I made it and want it taken down"
+msgstr "Sou o criador e quero que saia do ar"
+
+#: apps/catalog/requests.py
+msgid "I opened the link carefully and it is dangerous."
+msgstr "Abri o link com cuidado e ele é perigoso."
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "I pasted the code"
+msgstr "Já colei o código"
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "I recommend it"
+msgstr "Recomendo"
 
 #: apps/identity/templates/identity/delete.html
 msgid "I understand, delete my account"
 msgstr "Entendi, excluir minha conta"
 
+#: apps/catalog/models.py
+msgid "Idea"
+msgstr "Ideia"
+
+#: apps/catalog/templates/catalog/ask.html
+msgid "If it is about your own work, a page that shows it is yours helps us decide faster."
+msgstr "Se for sobre um trabalho seu, uma página que mostre que é seu ajuda a decidir mais rápido."
+
+#: apps/catalog/templates/notifications/email/catalog/quarantined_message.txt
+msgid "If the link is fine, the page comes back. Either way, we'll tell you by e-mail. Details:"
+msgstr "Se o link estiver ok, a página volta. De todo jeito, avisamos por e-mail. Detalhes:"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid ""
+"If the site's code is on GitHub, GitHub confirms that you run the project. In the project, the "
+"Website field must have the address of this site; a person confirms it during the review."
+msgstr ""
+"Se o código do site está no GitHub, o GitHub confirma que você administra o projeto. No projeto, "
+"o campo Website precisa ter o endereço deste site; uma pessoa confirma durante a revisão."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "If you change it to another address, you'll need to prove it again."
+msgstr "Se mudar para outro endereço, será preciso provar de novo."
+
 #: apps/creators/templates/creators/edit.html
 msgid "If you change it, the old address keeps leading to your profile."
 msgstr "Se você mudar, o endereço antigo continua levando ao seu perfil."
 
+#: apps/catalog/templates/catalog/ask.html
+msgid "If you disagree, you can contest it once."
+msgstr "Se não concordar, você pode contestar uma vez."
+
+#: apps/catalog/templates/notifications/email/catalog/removed_message.txt
+#: apps/catalog/templates/notifications/email/catalog/request_answer_message.txt
+msgid "If you disagree, you can contest it once:"
+msgstr "Se não concordar, você pode contestar uma vez:"
+
+#: apps/creators/templates/notifications/email/creators/team_invite_message.txt
+msgid "If you don't know this team, just ignore this e-mail: you don't show up in it without accepting."
+msgstr "Se você não conhece esta equipe, ignore este e-mail: você não aparece nela sem aceitar."
+
+#: apps/identity/templates/identity/delete.html
+msgid ""
+"If you own a team, it goes to its oldest administrator. Without one, the team is closed and its "
+"creations stay as community pages."
+msgstr ""
+"Se você é dono de uma equipe, ela passa para o administrador mais antigo. Sem administrador, a "
+"equipe é encerrada e as criações dela continuam como páginas da comunidade."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Image"
+msgstr "Imagem"
+
+#: apps/core/templates/core/legal.html
+msgid "In a few words"
+msgstr "Em poucas palavras"
+
+#: apps/catalog/templates/catalog/_needs.html
+msgid "In a few words. It shows on the page and helps us improve the list."
+msgstr "Em poucas palavras. Aparece na página e nos ajuda a melhorar a lista."
+
+#: apps/catalog/models.py
+msgid "In development"
+msgstr "Em desenvolvimento"
+
+#: apps/catalog/views.py
+#, python-format
+msgid ""
+"In my repository %(repository)s, create a file called %(file)s in the main folder, on the main "
+"branch, containing only this code: %(code)s Save it and send it to GitHub (commit and push). It "
+"lets VibeGalaxy confirm that the project is mine."
+msgstr ""
+"No meu repositório %(repository)s, crie um arquivo chamado %(file)s na pasta principal, no ramo "
+"principal, contendo só este código: %(code)s Salve e envie para o GitHub (commit e push). Ele "
+"serve para o VibeGalaxy confirmar que o projeto é meu."
+
+#: apps/catalog/templates/catalog/fix.html
+msgid "In one line: what does it do?"
+msgstr "Em uma linha: o que faz?"
+
 #: apps/moderation/models.py
 msgid "In progress"
 msgstr "Em andamento"
+
+#: apps/catalog/models.py apps/catalog/views.py
+msgid "In review"
+msgstr "Em revisão"
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "In the collections"
+msgstr "Nas coleções"
+
+#: apps/collections/templates/collections/edit.html
+msgid "In the cover"
+msgstr "Na capa"
+
+#: apps/catalog/templates/catalog/_proof_way.html
+#, python-format
+msgid "In the repository, create a file called %(proof_file)s next to the README, on the main branch."
+msgstr "No repositório, crie um arquivo chamado %(proof_file)s ao lado do README, no ramo principal."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "In your words"
+msgstr "Com suas palavras"
 
 #: apps/creators/views.py
 msgid "Independent"
@@ -613,9 +2016,29 @@ msgstr "Equipe indie"
 msgid "Indie teams"
 msgstr "Equipes indie"
 
+#: apps/catalog/templates/catalog/proof.html
+msgid "Install the app on the project"
+msgstr "Instalar o app no projeto"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Interface language"
 msgstr "Idioma da interface"
+
+#: apps/creators/team_views.py
+msgid "Invitation cancelled."
+msgstr "Convite cancelado."
+
+#: apps/creators/team_views.py
+msgid "Invitation declined. You don't show up in the team."
+msgstr "Convite recusado. Você não aparece na equipe."
+
+#: apps/creators/team_views.py
+msgid "Invitation sent. The person shows up in the team after accepting it."
+msgstr "Convite enviado. A pessoa aparece na equipe depois de aceitar."
+
+#: apps/creators/templates/creators/team.html
+msgid "Invite"
+msgstr "Convidar"
 
 #: apps/identity/backoffice_views.py
 msgid "Invite cancelled."
@@ -628,6 +2051,15 @@ msgstr "Convite criado e enviado por e-mail."
 #: apps/identity/backoffice_views.py
 msgid "Invite created. Copy the link and send it to the person."
 msgstr "Convite criado. Copie o link e envie para a pessoa."
+
+#: apps/identity/roles.py apps/identity/templates/backoffice/invite_requests.html
+msgid "Invite requests"
+msgstr "Pedidos de convite"
+
+#: apps/identity/backoffice_views.py
+#, python-format
+msgid "Invite sent by e-mail to %(email)s."
+msgstr "Convite enviado por e-mail para %(email)s."
 
 #: apps/identity/backoffice_views.py
 msgid "Invite sent by e-mail."
@@ -643,20 +2075,127 @@ msgid "Invites used"
 msgstr "Convites usados"
 
 #: apps/creators/templates/creators/edit.html
+msgid "It appears large on the top of your profile."
+msgstr "Ela aparece grande no topo do seu perfil."
+
+#: apps/catalog/templates/catalog/start.html
+msgid "It becomes a community page. Whoever made it can take it over later."
+msgstr "Vira uma página da comunidade. Quem fez pode assumir depois."
+
+#: apps/catalog/views.py
+msgid "It didn't work this time. Try again."
+msgstr "Não deu certo desta vez. Tente de novo."
+
+#: apps/catalog/backoffice.py
+msgid "It is a discovery of the week now."
+msgstr "Agora é uma descoberta da semana."
+
+#: apps/catalog/views.py
+msgid "It is a draft again. Change what you need and send it when ready."
+msgstr "Voltou a ser rascunho. Mude o que precisar e envie quando estiver pronto."
+
+#: apps/moderation/backoffice.py
+msgid "It is already on the list."
+msgstr "Já está na lista."
+
+#: apps/catalog/templates/catalog/removed.html
+msgid "It is no longer on VibeGalaxy."
+msgstr "Ela não está mais no VibeGalaxy."
+
+#: apps/catalog/backoffice.py
+msgid "It is the featured creator now."
+msgstr "Agora é o criador em destaque."
+
+#: apps/catalog/backoffice.py
+msgid "It is the highlight of Explore now."
+msgstr "Agora é o destaque do Explorar."
+
+#: apps/catalog/templates/catalog/proof.html
+msgid ""
+"It shows everyone that the creation is yours, and your creation is reviewed first. If you prefer,"
+" send it without the badge: a person checks it during the review anyway."
+msgstr ""
+"Mostra para todos que a criação é sua, e ela é revisada primeiro. Se preferir, envie sem o selo: "
+"uma pessoa confere na revisão do mesmo jeito."
+
+#: apps/creators/templates/creators/site.html
+msgid "It shows that the site is really yours. You can leave and come back: the code stays the same."
+msgstr "Mostra que o site é mesmo seu. Você pode sair e voltar: o código continua o mesmo."
+
+#: apps/catalog/requests.py
+msgid "It uses my work without permission"
+msgstr "Usa meu trabalho sem autorização"
+
+#: apps/catalog/templates/catalog/request.html
+msgid "It was closed without a decision."
+msgstr "Foi encerrado sem uma decisão."
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "It's live! Share the page with the people who might like it."
+msgstr "Está no ar! Compartilhe a página com quem pode gostar."
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "It's live! Thank you for helping a good creation to be discovered."
+msgstr "Está no ar! Obrigado por ajudar uma boa criação a ser descoberta."
+
+#: apps/creators/templates/creators/edit.html
 msgid "JPG, PNG or WebP, up to 5 MB. We crop it to a square and erase the location recorded in the file."
 msgstr "JPG, PNG ou WebP, até 5 MB. Cortamos em quadrado e apagamos a localização gravada no arquivo."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid ""
+"JPG, PNG or WebP, up to 8 MB. Without one, we draw a cover with the name. Use only images you may"
+" publish."
+msgstr ""
+"JPG, PNG ou WebP, até 8 MB. Sem imagem, desenhamos uma capa com o nome. Use só imagens que você "
+"pode publicar."
+
+#: apps/identity/templates/account/signup_closed.html
+#: apps/identity/templates/identity/request_invite.html
+msgid "Join the beta"
+msgstr "Entrar no beta"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Joined"
 msgstr "Entrou em"
 
-#: apps/core/templates/core/hello.html
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "Keep exploring"
+msgstr "Continuar explorando"
+
+#: apps/creators/templates/creators/site.html
+msgid "Keep it"
+msgstr "Manter"
+
+#: apps/moderation/templates/moderation/queue.html
+msgid "Keep the decision"
+msgstr "Manter a decisão"
+
+#: apps/catalog/templates/catalog/request.html
+msgid "Keep this address to follow your request. Don't share it: whoever has it can open the request."
+msgstr ""
+"Guarde este endereço para acompanhar o pedido. Não compartilhe: quem tiver o endereço consegue "
+"abrir o pedido."
+
+#: apps/catalog/models.py
+msgid "Kept up to date"
+msgstr "Mantida atualizada"
+
+#: apps/core/templates/ui/base.html apps/identity/templates/identity/settings.html
 msgid "Language"
 msgstr "Idioma"
 
 #: apps/identity/templates/backoffice/invites.html
 msgid "Language of the signup page"
 msgstr "Idioma da página de cadastro"
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "Languages"
+msgstr "Idiomas"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Languages of the creation"
+msgstr "Idiomas da criação"
 
 #: apps/identity/templates/backoffice/audit.html
 msgid "Last 24 hours"
@@ -670,9 +2209,21 @@ msgstr "Últimos 30 dias"
 msgid "Last 7 days"
 msgstr "Últimos 7 dias"
 
+#: apps/discovery/templates/discovery/beta.html
+msgid "Last 7 days. The test examples never count."
+msgstr "Últimos 7 dias. Os exemplos de teste nunca contam."
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "Last change"
+msgstr "Última mudança"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Last sign-in"
 msgstr "Último acesso"
+
+#: apps/discovery/templates/discovery/searches.html
+msgid "Last time"
+msgstr "Última vez"
 
 #: apps/core/templatetags/ui.py
 msgid "Last update"
@@ -682,9 +2233,29 @@ msgstr "Última atualização"
 msgid "Latest actions"
 msgstr "Últimas ações"
 
+#: apps/catalog/models.py
+msgid "Launched"
+msgstr "Lançada"
+
+#: apps/discovery/services.py
+msgid "Launches"
+msgstr "Lançamentos"
+
 #: apps/core/templatetags/ui.py
 msgid "Leads to"
 msgstr "Leva para"
+
+#: apps/catalog/templates/catalog/_proof_way.html apps/creators/templates/creators/site.html
+msgid "Leave the code there. Your next creations on this site will already count as proven."
+msgstr "Deixe o código lá. Suas próximas criações nesse site já contarão como provadas."
+
+#: apps/creators/templates/creators/team.html
+msgid "Leave the team"
+msgstr "Sair da equipe"
+
+#: apps/core/templates/ui/base.html
+msgid "Legal"
+msgstr "Legal"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Level"
@@ -694,30 +2265,140 @@ msgstr "Nível"
 msgid "Level changed."
 msgstr "Nível alterado."
 
+#: apps/catalog/templates/catalog/_page.html
+msgid "License"
+msgstr "Licença"
+
 #: apps/core/templates/ui/components/recommendation.html
 msgid "Like"
 msgstr "Curtir"
 
-#: apps/creators/templates/creators/edit.html
+#: apps/moderation/services.py
+msgid "Limit of the review queue"
+msgstr "Limite da fila de revisão"
+
+#: apps/catalog/views.py
+msgid "Link"
+msgstr "Link"
+
+#: apps/catalog/templates/catalog/draft.html apps/creators/templates/creators/edit.html
 #, python-format
 msgid "Link %(n)s"
 msgstr "Link %(n)s"
+
+#: apps/collections/templates/collections/page.html
+msgid "Link copied"
+msgstr "Link copiado"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Link of the project on GitHub"
+msgstr "Link do projeto no GitHub"
+
+#: apps/catalog/services.py
+msgid "Link proven"
+msgstr "Vínculo provado"
+
+#: apps/catalog/requests.py apps/catalog/templates/catalog/ask.html
+msgid "Link that helps to check"
+msgstr "Link que ajude a conferir"
+
+#: apps/catalog/templates/catalog/_money.html apps/catalog/views.py
+msgid "Link where you sell or receive support"
+msgstr "Link de onde você vende ou recebe apoio"
 
 #: apps/creators/templates/creators/edit.html apps/creators/templates/creators/profile.html
 msgid "Links"
 msgstr "Links"
 
+#: apps/collections/views.py
+msgid "List"
+msgstr "Lista"
+
+#: apps/collections/templates/collections/index.html
+msgid "Lists chosen by the VibeGalaxy team, with the reason each creation is there."
+msgstr "Listas escolhidas pela equipe do VibeGalaxy, com o motivo de cada criação estar ali."
+
+#: apps/collections/templates/collections/manage.html
+msgid ""
+"Lists made by the team. A collection appears in the Collections tab when it is published and has "
+"at least one live creation."
+msgstr ""
+"Listas feitas pela equipe. Uma coleção aparece na aba Coleções quando está publicada e tem ao "
+"menos uma criação no ar."
+
+#: apps/core/templates/ui/components/_feedback_fields.html apps/identity/backoffice_views.py
+msgid "Loved it"
+msgstr "Adorei"
+
 #: apps/core/templates/ui/components/queue_item.html
 msgid "Low priority"
 msgstr "Prioridade baixa"
+
+#: apps/catalog/templates/catalog/_page.html
+#, python-format
+msgid "Made by %(owner)s on GitHub · checked on %(day)s"
+msgstr "Feito por %(owner)s no GitHub · conferido em %(day)s"
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "Made it with AI?"
+msgstr "Fez com IA?"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Made something? Be one of the first to show it."
+msgstr "Fez alguma coisa? Seja um dos primeiros a mostrar."
 
 #: apps/core/templates/ui/base.html
 msgid "Main"
 msgstr "Principal"
 
+#: apps/catalog/models.py apps/catalog/templates/catalog/draft.html
+#: apps/catalog/templates/catalog/fix.html
+msgid "Main link"
+msgstr "Link principal"
+
+#: apps/catalog/templates/catalog/_needs.html
+msgid "Main one"
+msgstr "Principal"
+
+#: apps/creators/templates/creators/team.html
+msgid "Make administrator"
+msgstr "Tornar administrador"
+
+#: apps/catalog/templates/catalog/featured.html
+msgid "Make it the highlight"
+msgstr "Destacar"
+
+#: apps/identity/templates/identity/settings.html
+msgid "Manage"
+msgstr "Gerenciar"
+
 #: apps/identity/backoffice_views.py
 msgid "Manual review"
 msgstr "Revisão manual"
+
+#: apps/catalog/templates/catalog/mine.html
+msgid ""
+"Many creations are waiting right now. Yours enters the review as soon as there is room, in order "
+"of arrival. We'll tell you the result by e-mail."
+msgstr ""
+"Muitas criações estão esperando agora. A sua entra na revisão assim que abrir espaço, por ordem "
+"de chegada. Avisamos o resultado por e-mail."
+
+#: apps/catalog/requests.py
+msgid "Mark as corrected"
+msgstr "Marcar como corrigida"
+
+#: apps/identity/templates/backoffice/feedback.html
+msgid "Mark as new"
+msgstr "Marcar como nova"
+
+#: apps/identity/templates/backoffice/feedback.html
+msgid "Mark as read"
+msgstr "Marcar como lida"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Maybe you are looking for"
+msgstr "Talvez você procure"
 
 #: apps/core/templates/ui/components/queue_item.html
 msgid "Medium priority"
@@ -727,9 +2408,17 @@ msgstr "Prioridade média"
 msgid "Member"
 msgstr "Membro"
 
+#: apps/creators/templates/creators/team.html
+msgid "Member: shows up in the team, doesn't edit"
+msgstr "Membro: aparece na equipe, não edita"
+
 #: apps/moderation/models.py
 msgid "Merge"
 msgstr "Unificar"
+
+#: apps/moderation/templates/moderation/queue.html
+msgid "Message to the person (optional)"
+msgstr "Mensagem para a pessoa (opcional)"
 
 #: apps/creators/models.py
 msgid "Meta tag"
@@ -752,7 +2441,7 @@ msgstr "A moderação corrigiu sua classificação para “%(c)s”. Se não con
 msgid "Moderation corrected your classification. You can contest it below."
 msgstr "A moderação corrigiu sua classificação. Você pode contestar abaixo."
 
-#: apps/moderation/apps.py
+#: apps/moderation/backoffice.py apps/moderation/templates/moderation/queue.html
 msgid "Moderation queue"
 msgstr "Fila de moderação"
 
@@ -764,20 +2453,79 @@ msgstr "Fila de moderação, ocultar ou remover conteúdo, suspender contas, mud
 msgid "Moderator"
 msgstr "Moderador"
 
-#: apps/core/templates/ui/app_base.html apps/creators/templates/creators/edit.html
-#: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/identity/account.html
-msgid "My account"
-msgstr "Minha conta"
+#: apps/catalog/templates/catalog/draft.html
+msgid "More details"
+msgstr "Mais detalhes"
 
+#: apps/catalog/templates/catalog/_page.html
+msgid "More from the same creator"
+msgstr "Do mesmo criador"
+
+#: apps/catalog/views.py
+msgid "More in the category"
+msgstr "Mais na categoria"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Most recommended"
+msgstr "Mais recomendadas"
+
+#: apps/catalog/explore_views.py
+msgid "Most relevant"
+msgstr "Mais relevantes"
+
+#: apps/catalog/templates/catalog/categories.html apps/collections/templates/collections/edit.html
+#, python-format
+msgid "Move %(name)s down"
+msgstr "Descer %(name)s"
+
+#: apps/catalog/templates/catalog/categories.html apps/collections/templates/collections/edit.html
+#, python-format
+msgid "Move %(name)s up"
+msgstr "Subir %(name)s"
+
+#: apps/identity/templates/identity/account.html
+msgid "My creations"
+msgstr "Minhas criações"
+
+#: apps/identity/templates/identity/account.html
+msgid "My recommendations"
+msgstr "Minhas recomendações"
+
+#: apps/catalog/templates/catalog/categories.html apps/catalog/templates/catalog/draft.html
+#: apps/catalog/templates/catalog/fix.html apps/catalog/views.py
 #: apps/creators/templates/creators/backoffice/profiles.html
 msgid "Name"
 msgstr "Nome"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Name of the creation"
+msgstr "Nome da criação"
+
+#: apps/creators/templates/creators/team_new.html
+msgid "Name of the team"
+msgstr "Nome da equipe"
 
 #: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
 msgid "Name shown on your profile"
 msgstr "Nome que aparece no perfil"
 
-#: apps/identity/templates/backoffice/accounts.html
+#: apps/catalog/requests.py
+msgid "Name, price, link, category or description."
+msgstr "Nome, preço, link, categoria ou descrição."
+
+#: apps/catalog/views.py
+msgid "Need changes"
+msgstr "Precisam de ajuste"
+
+#: apps/catalog/models.py apps/catalog/views.py
+msgid "Needs changes"
+msgstr "Precisa de ajuste"
+
+#: apps/catalog/views.py
+msgid "Needs to be installed"
+msgstr "Precisa instalar"
+
+#: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/feedback.html
 msgid "New"
 msgstr "Novas"
 
@@ -785,17 +2533,37 @@ msgstr "Novas"
 msgid "New accounts (7 days)"
 msgstr "Contas novas (7 dias)"
 
+#: apps/catalog/templates/catalog/categories.html
+msgid "New category"
+msgstr "Nova categoria"
+
 #: apps/creators/templates/creators/backoffice/profiles.html
 msgid "New classification"
 msgstr "Nova classificação"
+
+#: apps/collections/templates/collections/manage.html
+msgid "New collection"
+msgstr "Nova coleção"
 
 #: apps/identity/templates/backoffice/invites.html apps/identity/templates/backoffice/overview.html
 msgid "New invite"
 msgstr "Novo convite"
 
+#: apps/catalog/explore_views.py
+msgid "Newest"
+msgstr "Mais novas"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Newest on VibeGalaxy"
+msgstr "Novidades no VibeGalaxy"
+
 #: apps/creators/templates/creators/directory.html
 msgid "Next"
 msgstr "Próxima"
+
+#: apps/catalog/models.py
+msgid "No"
+msgstr "Não"
 
 #: apps/identity/backoffice_views.py
 msgid "No account found with this e-mail or number."
@@ -805,9 +2573,34 @@ msgstr "Nenhuma conta com esse e-mail ou número."
 msgid "No accounts found."
 msgstr "Nenhuma conta encontrada."
 
+#: apps/catalog/services.py
+msgid "No badge: check that it is theirs"
+msgstr "Sem selo: confira se é da pessoa"
+
+#: apps/catalog/services.py apps/engagement/services.py
+msgid "No blocked words or sites"
+msgstr "Sem palavras ou sites bloqueados"
+
+#: apps/collections/templates/collections/add_to.html
+#: apps/collections/templates/collections/manage.html
+msgid "No collection yet."
+msgstr "Nenhuma coleção ainda."
+
+#: apps/collections/templates/collections/index.html
+msgid "No collections yet"
+msgstr "Ainda não há coleções"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "No creations here yet"
+msgstr "Ainda não há criações por aqui"
+
 #: apps/creators/templates/creators/profile.html
 msgid "No creations published yet."
 msgstr "Ainda sem criações publicadas."
+
+#: apps/catalog/templates/catalog/featured.html
+msgid "No creator with live creations yet."
+msgstr "Ainda não há criador com criações no ar."
 
 #: apps/creators/templates/creators/directory.html
 msgid "No creators here yet."
@@ -817,6 +2610,30 @@ msgstr "Ainda não há criadores aqui."
 msgid "No invites here."
 msgstr "Nenhum convite aqui."
 
+#: apps/collections/templates/collections/edit.html
+msgid "No live creation with this name."
+msgstr "Nenhuma criação no ar com esse nome."
+
+#: apps/catalog/templates/catalog/featured.html
+msgid "No live creation yet."
+msgstr "Ainda não há criação publicada."
+
+#: apps/catalog/models.py
+msgid "No longer updated"
+msgstr "Não é mais atualizada"
+
+#: apps/identity/templates/identity/settings.html
+msgid "No open session"
+msgstr "Nenhuma sessão aberta"
+
+#: apps/identity/templates/backoffice/feedback.html
+msgid "No opinions here."
+msgstr "Nenhuma opinião aqui."
+
+#: apps/catalog/services.py
+msgid "No other creation from the same site"
+msgstr "Nenhuma outra criação do mesmo site"
+
 #: apps/creators/views.py
 msgid "No problem. You can finish your profile any time, here in My account."
 msgstr "Tudo bem. Você pode terminar seu perfil quando quiser, aqui em Minha conta."
@@ -825,13 +2642,41 @@ msgstr "Tudo bem. Você pode terminar seu perfil quando quiser, aqui em Minha co
 msgid "No profiles found."
 msgstr "Nenhum perfil encontrado."
 
+#: apps/identity/templates/identity/account.html
+msgid "No recommendations yet"
+msgstr "Nenhuma recomendação ainda"
+
+#: apps/identity/templates/backoffice/invite_requests.html
+msgid "No requests here."
+msgstr "Nenhum pedido aqui."
+
 #: apps/identity/templates/backoffice/flags.html
 msgid "No switches yet."
 msgstr "Nenhum interruptor ainda."
 
+#: apps/identity/templates/backoffice/feedback.html
+msgid "No text."
+msgstr "Sem texto."
+
+#: apps/catalog/templates/catalog/start.html
+msgid "No, but it deserves to be discovered"
+msgstr "Não, mas merece ser descoberto"
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "Nobody recommended it yet."
+msgstr "Ninguém recomendou ainda."
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Nobody with this name"
+msgstr "Ninguém com esse nome"
+
 #: apps/identity/templates/backoffice/team.html
 msgid "Nobody yet."
 msgstr "Ninguém ainda."
+
+#: apps/discovery/templates/discovery/searches.html
+msgid "None so far."
+msgstr "Nenhuma até agora."
 
 #: apps/creators/models.py
 msgid "Not claimed yet"
@@ -841,19 +2686,91 @@ msgstr "Ainda não reivindicado"
 msgid "Not classified yet"
 msgstr "Ainda sem classificação"
 
+#: apps/core/templates/ui/components/_feedback_fields.html apps/identity/backoffice_views.py
+msgid "Not good"
+msgstr "Não gostei"
+
+#: apps/catalog/models.py
+msgid "Not proven yet"
+msgstr "Ainda sem prova"
+
 #: apps/core/templates/ui/components/trust_sheet.html
 msgid "Not provided"
 msgstr "Não informado"
 
+#: apps/catalog/templates/catalog/draft.html
+msgid "Not saved yet: fix the field marked below."
+msgstr "Ainda não foi salvo: corrija o campo marcado abaixo."
+
+#: apps/catalog/models.py
+msgid "Not yet, but I want to"
+msgstr "Ainda não, mas quero"
+
 #: apps/creators/templates/creators/backoffice/profiles.html
+#: apps/moderation/templates/moderation/blocklist.html
 msgid "Note for the team (optional)"
 msgstr "Nota para a equipe (opcional)"
+
+#: apps/catalog/views.py
+msgid "Noted. A person will check it during the review."
+msgstr "Anotado. Uma pessoa vai conferir durante a análise."
+
+#: apps/catalog/request_views.py
+msgid "Nothing changed."
+msgstr "Nada mudou."
+
+#: apps/core/templates/ui/components/_feedback_fields.html
+msgid "Nothing else."
+msgstr "Nada mais."
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Nothing found"
+msgstr "Nada encontrado"
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "Nothing here yet. Got something you made for fun? A weekend project can become income too."
+msgstr ""
+"Nada aqui ainda. Tem algo que você fez por diversão? Projeto de fim de semana também pode virar "
+"renda."
+
+#: apps/collections/templates/collections/page.html
+msgid "Nothing of this kind here."
+msgstr "Nada desse tipo aqui."
+
+#: apps/moderation/templates/moderation/blocklist.html
+msgid "Nothing on the list."
+msgstr "Nada na lista."
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Nothing recorded yet."
 msgstr "Nada registrado ainda."
 
-#: apps/identity/templates/backoffice/flags.html
+#: apps/identity/templates/identity/account.html
+msgid "Nothing saved yet"
+msgstr "Nada salvo ainda"
+
+#: apps/moderation/templates/moderation/queue.html
+msgid "Nothing waiting. All done!"
+msgstr "Nada esperando. Tudo em dia!"
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "Nothing with this status."
+msgstr "Nada nesta situação."
+
+#: apps/catalog/templates/catalog/categories.html
+msgid "Nothing yet. These answers show what the list is missing."
+msgstr "Nada ainda. Estas respostas mostram o que falta na lista."
+
+#: apps/catalog/templates/catalog/featured.html
+msgid "Now"
+msgstr "Agora"
+
+#: apps/core/templates/ui/components/_feedback_fields.html apps/identity/backoffice_views.py
+msgid "OK"
+msgstr "Mais ou menos"
+
+#: apps/catalog/templates/catalog/categories.html apps/identity/templates/backoffice/flags.html
+#: apps/identity/templates/identity/settings.html
 msgid "Off"
 msgstr "Desligado"
 
@@ -865,25 +2782,101 @@ msgstr "Comportamento ofensivo ou abusivo"
 msgid "Offensive or illegal"
 msgstr "Ofensivo ou ilegal"
 
+#: apps/catalog/templates/catalog/categories.html
+msgid "Offer it to new creations"
+msgstr "Oferecer para novas criações"
+
+#: apps/catalog/models.py
+msgid "Official page"
+msgstr "Página oficial"
+
 #: apps/core/templates/ui/components/modality.html
 msgid "Official page · published by the creator, link proven"
 msgstr "Página oficial · publicada pelo criador, vínculo comprovado"
 
-#: apps/identity/templates/backoffice/flags.html
+#: apps/catalog/requests.py
+msgid "Offline since the warnings. Refusing the request puts it back."
+msgstr "Fora do ar desde os avisos. Recusar o pedido coloca a página de volta."
+
+#: apps/moderation/backoffice.py
+msgid "Oldest case waiting"
+msgstr "Caso mais antigo esperando"
+
+#: apps/identity/templates/backoffice/flags.html apps/identity/templates/identity/settings.html
 msgid "On"
 msgstr "Ligado"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "On GitHub it says:"
+msgstr "No GitHub está escrito:"
+
+#: apps/catalog/views.py
+msgid ""
+"On GitHub, you don't administer this project. Ask whoever runs it to connect, or use another way "
+"below."
+msgstr ""
+"No GitHub, você não administra este projeto. Peça para quem administra conectar, ou use outro "
+"jeito abaixo."
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "On a store or platform? Code in the description"
+msgstr "Em loja ou plataforma? Código na descrição"
 
 #: apps/identity/flags.py
 msgid "On during the closed beta. Off = anyone can create an account."
 msgstr "Ligado durante o beta fechado. Desligado = qualquer pessoa pode criar conta."
 
+#: apps/catalog/services.py
+msgid "On the blocked list"
+msgstr "Na lista de bloqueio"
+
+#: apps/core/templates/core/legal.html
+msgid "On this page"
+msgstr "Nesta página"
+
+#: apps/creators/templates/creators/profile.html
+msgid "On this profile"
+msgstr "Neste perfil"
+
+#: apps/catalog/templates/catalog/pick.html
+msgid "One at a time: the others can come later."
+msgstr "Um de cada vez: os outros podem vir depois."
+
+#: apps/catalog/services.py apps/catalog/views.py
+msgid "One line"
+msgstr "Frase de uma linha"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "One line: what does it do?"
+msgstr "Em uma linha: o que faz?"
+
+#: apps/catalog/templates/catalog/_page.html apps/engagement/templates/engagement/recommend.html
+msgid "One or two sentences, up to 280 letters. New accounts wait for the team before it appears."
+msgstr "Uma ou duas frases, até 280 letras. Contas novas esperam a equipe antes de aparecer."
+
 #: apps/creators/views.py
 msgid "One person is responsible for the work."
 msgstr "Uma pessoa é responsável pelo trabalho."
 
+#: apps/catalog/templates/catalog/featured.html
+msgid "One sentence from the team (optional)"
+msgstr "Uma frase da equipe (opcional)"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Only a reminder: write it in your own words."
+msgstr "Só um lembrete: escreva com as suas palavras."
+
 #: apps/identity/backoffice_views.py
 msgid "Only a super admin can do this to a super admin."
 msgstr "Só um super administrador pode fazer isso com outro super administrador."
+
+#: apps/catalog/explore_views.py apps/creators/templates/creators/directory.html
+msgid "Only independent creators"
+msgstr "Só criadores independentes"
+
+#: apps/identity/templates/identity/settings.html
+msgid "Only on this device."
+msgstr "Só neste aparelho."
 
 #: apps/identity/templates/backoffice/audit.html
 msgid "Only super admins see this. Deleting entries leaves a new entry saying which ones were deleted."
@@ -891,13 +2884,64 @@ msgstr ""
 "Só super administradores veem isto. Apagar registros gera um registro novo dizendo quais foram "
 "apagados."
 
+#: apps/catalog/templates/catalog/fix.html
+msgid "Only the creator can change the main link of an official page: it is part of the proof."
+msgstr "Só quem criou pode mudar o link principal de uma página oficial: ele faz parte da prova."
+
+#: apps/creators/views.py
+msgid "Only the owner of the team can do this."
+msgstr "Só quem é dono da equipe pode fazer isso."
+
+#: apps/collections/views.py
+msgid "Only the team can do this."
+msgstr "Só a equipe pode fazer isso."
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "Only you and the team see this answer."
+msgstr "Só você e a equipe veem esta resposta."
+
+#: apps/identity/templates/identity/account.html
+msgid "Only you see what you saved."
+msgstr "Só você vê o que salvou."
+
+#: apps/engagement/templates/engagement/save.html
+msgid "Only you see what you saved. You find it in your account."
+msgstr "Só você vê o que salvou. Você encontra tudo na sua conta."
+
+#: apps/collections/templates/collections/follow.html
+msgid ""
+"Only you see which collections you follow; others see only the total. You find them in your "
+"account."
+msgstr "Só você vê quais coleções segue; os outros veem só o total. Você as encontra na sua conta."
+
 #: apps/identity/templates/backoffice/invites.html apps/moderation/models.py
 msgid "Open"
 msgstr "Abertos"
 
+#: apps/discovery/templates/discovery/searches.html
+msgid "Open Categories"
+msgstr "Abrir Categorias"
+
+#: apps/catalog/explore_views.py
+msgid "Open code"
+msgstr "Código aberto"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Open code doesn't always mean free: tell people."
+msgstr "Código aberto nem sempre quer dizer grátis: conte para as pessoas."
+
 #: apps/identity/templates/backoffice/overview.html
 msgid "Open invites"
 msgstr "Convites abertos"
+
+#: apps/catalog/templates/catalog/_page.html
+#, python-format
+msgid "Open on %(to)s"
+msgstr "Acessar: %(to)s"
+
+#: apps/catalog/views.py
+msgid "Open source"
+msgstr "Código aberto"
 
 #: apps/creators/views.py
 msgid "Open source communities"
@@ -907,9 +2951,38 @@ msgstr "Comunidades de código aberto"
 msgid "Open source community"
 msgstr "Comunidade de código aberto"
 
-#: apps/moderation/models.py
+#: apps/identity/templates/backoffice/feedback.html
+msgid "Opinions sent with the Feedback button on every page. Only the team sees them."
+msgstr "Opiniões enviadas pelo botão Opinião de todas as páginas. Só a equipe vê."
+
+#: apps/discovery/beta.py
+msgid "Opinions this week"
+msgstr "Opiniões na semana"
+
+#: apps/catalog/templates/catalog/_tasks.html
+msgid "Optional: earn the Verified badge"
+msgstr "Opcional: ganhe o selo Verificado"
+
+#: apps/catalog/templates/catalog/explore.html
+#, python-format
+msgid "Order: %(order)s"
+msgstr "Ordenar: %(order)s"
+
+#: apps/catalog/templates/catalog/_needs.html apps/moderation/models.py
 msgid "Other"
 msgstr "Outro"
+
+#: apps/collections/templates/collections/page.html
+msgid "Other collections by the team"
+msgstr "Outras coleções da equipe"
+
+#: apps/catalog/models.py
+msgid "Other link"
+msgstr "Outro link"
+
+#: apps/catalog/templates/catalog/_page.html apps/catalog/templates/catalog/draft.html
+msgid "Other official links"
+msgstr "Outros links oficiais"
 
 #: apps/identity/backoffice_views.py
 msgid "Other reason under the code of conduct"
@@ -918,6 +2991,24 @@ msgstr "Outro motivo das regras de conduta"
 #: apps/moderation/models.py
 msgid "Other rule of conduct"
 msgstr "Outra regra de conduta"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Other ways"
+msgstr "Outros jeitos"
+
+#: apps/catalog/templates/notifications/email/catalog/back_online_message.txt
+#, python-format
+msgid "Our team checked the warning about “%(name)s” and the link is fine. The page is back online:"
+msgstr "Nossa equipe conferiu o aviso sobre “%(name)s” e o link está ok. A página voltou ao ar:"
+
+#: apps/catalog/templates/notifications/email/catalog/corrected_message.txt
+#, python-format
+msgid "Our team corrected something on the page of “%(name)s”. Take a look:"
+msgstr "Nossa equipe corrigiu algo na página de “%(name)s”. Dê uma olhada:"
+
+#: apps/catalog/templates/catalog/removed.html
+msgid "Our team is checking a warning about it."
+msgstr "Nossa equipe está conferindo um aviso sobre ela."
 
 #: apps/identity/roles.py apps/identity/templates/backoffice/overview.html
 msgid "Overview"
@@ -932,25 +3023,112 @@ msgstr "Dono"
 msgid "Page %(n)s of %(total)s"
 msgstr "Página %(n)s de %(total)s"
 
-#: apps/creators/templates/creators/directory.html
+#: apps/catalog/request_views.py
+msgid "Page corrected. Now answer the request."
+msgstr "Página corrigida. Agora responda ao pedido."
+
+#: apps/catalog/templates/catalog/removed.html
+msgid "Page taken down"
+msgstr "Página fora do ar"
+
+#: apps/catalog/templates/catalog/explore.html apps/creators/templates/creators/directory.html
 msgid "Pages"
 msgstr "Páginas"
 
-#: apps/identity/templates/allauth/layouts/base.html
+#: apps/catalog/models.py
+msgid "Paid"
+msgstr "Pago"
+
+#: apps/catalog/explore_views.py
+msgid "Paid or supported"
+msgstr "Pago ou com apoio"
+
+#: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/identity/settings.html
 msgid "Password"
 msgstr "Senha"
+
+#: apps/catalog/templates/catalog/pick.html
+msgid "Paste another link"
+msgstr "Colar outro link"
+
+#: apps/catalog/templates/catalog/_proof_way.html apps/creators/templates/creators/site.html
+msgid ""
+"Paste it in the header of your site's home page, between &lt;head&gt; and &lt;/head&gt;. In site "
+"builders, look for “custom code” or “verification” in the settings."
+msgstr ""
+"Cole no cabeçalho da página inicial do seu site, entre &lt;head&gt; e &lt;/head&gt;. Em "
+"construtores de sites, procure “código personalizado” ou “verificação” nas configurações."
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "Paste the code below in it and save."
+msgstr "Cole nele o código abaixo e salve."
+
+#: apps/catalog/templates/catalog/start.html
+msgid "Paste the link"
+msgstr "Cole o link"
+
+#: apps/catalog/views.py
+msgid "Paste the link of the project on GitHub, like github.com/you/project."
+msgstr "Cole o link do projeto no GitHub, como github.com/voce/projeto."
+
+#: apps/identity/templates/identity/account.html
+msgid "Paste the link of what you made."
+msgstr "Cole o link do que você fez."
+
+#: apps/catalog/views.py
+msgid "Paste the link: it stands out on your page."
+msgstr "Cole o link: ele ganha destaque na sua página."
+
+#: apps/discovery/templatetags/space.py
+msgid "Paste the link; the draft fills itself in."
+msgstr "Cole o link; o rascunho se preenche sozinho."
+
+#: apps/catalog/models.py
+msgid "Pay what you want"
+msgstr "Pague quanto quiser"
 
 #: apps/creators/models.py
 msgid "Pending"
 msgstr "Pendente"
 
+#: apps/catalog/templates/catalog/explore.html apps/discovery/templates/discovery/searches.html
+msgid "People"
+msgstr "Pessoas"
+
 #: apps/creators/templates/creators/directory.html
 msgid "People and small studios, with everything they made, wherever it is."
 msgstr "Pessoas e pequenos estúdios, com tudo o que criaram, esteja onde estiver."
 
+#: apps/catalog/templates/notifications/email/catalog/quarantined_message.txt
+#, python-format
+msgid ""
+"People warned us that the link of “%(name)s” may be dangerous, so the page is offline until our "
+"team checks it. You don't need to do anything now."
+msgstr ""
+"Algumas pessoas avisaram que o link de “%(name)s” pode ser perigoso, então a página está fora do "
+"ar até nossa equipe conferir. Você não precisa fazer nada agora."
+
+#: apps/discovery/beta.py
+msgid "People who came back two weeks in a row"
+msgstr "Pessoas que voltaram em 2 semanas seguidas"
+
 #: apps/identity/templates/backoffice/overview.html
 msgid "People with a role"
 msgstr "Pessoas com papel"
+
+#: apps/identity/templates/backoffice/invite_requests.html
+#, python-format
+msgid ""
+"People without an invite who asked for one. Accepting sends an invite valid for %(days)s days by "
+"e-mail, in the language of the request. Refused e-mails are erased %(kept)s days after the "
+"answer."
+msgstr ""
+"Pessoas sem convite que pediram um. Aceitar envia por e-mail um convite válido por %(days)s dias,"
+" no idioma do pedido. E-mails recusados são apagados %(kept)s dias depois da resposta."
+
+#: apps/catalog/views.py
+msgid "Perfect. You can change your mind later."
+msgstr "Perfeito. Dá para mudar de ideia depois."
 
 #: apps/identity/templates/backoffice/audit.html
 msgid "Period"
@@ -964,23 +3142,56 @@ msgstr "Pessoal"
 msgid "Photo"
 msgstr "Foto"
 
-#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
+#: apps/catalog/explore_views.py
+msgid "Platform"
+msgstr "Plataforma"
+
+#: apps/identity/templates/identity/account.html
+msgid "Please read and accept the terms of use and the privacy policy of the beta."
+msgstr "Leia e aceite os termos de uso e a política de privacidade do beta."
+
+#: apps/catalog/templates/catalog/_proof_way.html
+msgid "Prefer to do it yourself?"
+msgstr "Prefere fazer você mesmo?"
+
+#: apps/catalog/templates/catalog/preview.html apps/creators/templates/creators/edit.html
+#: apps/creators/templates/creators/welcome.html
 msgid "Preview"
 msgstr "Prévia"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Preview of the last saved version"
+msgstr "Prévia da última versão salva"
 
 #: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
 msgid "Preview: how others will see you"
 msgstr "Prévia: como os outros vão ver você"
 
-#: apps/creators/templates/creators/directory.html
+#: apps/catalog/templates/catalog/preview.html
+msgid "Preview: only you and the team can see this page."
+msgstr "Prévia: só você e a equipe veem esta página."
+
+#: apps/catalog/templates/catalog/explore.html apps/creators/templates/creators/directory.html
 msgid "Previous"
 msgstr "Anterior"
 
-#: apps/core/templatetags/ui.py
+#: apps/catalog/services.py apps/catalog/templates/catalog/draft.html
+#: apps/catalog/templates/catalog/fix.html apps/core/templatetags/ui.py
 msgid "Price"
 msgstr "Preço"
 
-#: apps/core/templates/ui/base.html apps/creators/templates/creators/backoffice/profiles.html
+#: apps/core/templates/core/legal.html apps/core/templates/ui/base.html
+msgid "Privacy"
+msgstr "Privacidade"
+
+#: apps/identity/forms.py apps/identity/templates/identity/account.html
+msgid "Privacy policy"
+msgstr "Política de privacidade"
+
+#: apps/catalog/templates/catalog/mine.html apps/core/templates/ui/base.html
+#: apps/creators/templates/creators/backoffice/profiles.html apps/creators/templates/creators/edit.html
+#: apps/creators/templates/creators/site.html apps/creators/templates/creators/team.html
+#: apps/creators/templates/creators/team_new.html apps/identity/templates/identity/account.html
 msgid "Profile"
 msgstr "Perfil"
 
@@ -991,6 +3202,26 @@ msgstr "Endereço do perfil"
 #: apps/creators/views.py
 msgid "Profile saved."
 msgstr "Perfil salvo."
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "Project on GitHub"
+msgstr "Projeto no GitHub"
+
+#: apps/catalog/services.py
+msgid "Proof"
+msgstr "Prova"
+
+#: apps/catalog/models.py
+msgid "Proven"
+msgstr "Provado"
+
+#: apps/catalog/views.py
+msgid "Proven with GitHub! This creation is yours."
+msgstr "Comprovado com o GitHub! Esta criação é sua."
+
+#: apps/catalog/views.py
+msgid "Proven! This creation is yours."
+msgstr "Provado! Esta criação é sua."
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Public profile"
@@ -1004,13 +3235,72 @@ msgstr "Perfis públicos"
 msgid "Publication"
 msgstr "Publicação"
 
+#: apps/catalog/templates/catalog/pick.html apps/catalog/templates/catalog/start.html
+#: apps/collections/templates/collections/edit.html apps/identity/templates/identity/account.html
+msgid "Publish"
+msgstr "Publicar"
+
+#: apps/discovery/templates/discovery/beta.html
+msgid "Publish a community page"
+msgstr "Publicar uma página da comunidade"
+
+#: apps/catalog/templates/catalog/mine.html apps/catalog/templates/catalog/start.html
+#: apps/creators/templates/creators/profile.html apps/identity/templates/identity/account.html
+msgid "Publish a creation"
+msgstr "Publicar uma criação"
+
+#: apps/catalog/templates/catalog/start.html
+msgid "Publish as"
+msgstr "Publicar como"
+
+#: apps/creators/templates/creators/team.html
+msgid "Publish as the team"
+msgstr "Publicar como equipe"
+
+#: apps/collections/views.py
+msgid "Publish the collection first."
+msgstr "Publique a coleção primeiro."
+
+#: apps/catalog/templates/catalog/_page.html apps/engagement/templates/engagement/recommend.html
+msgid "Publish the recommendation"
+msgstr "Publicar a recomendação"
+
+#: apps/catalog/templates/catalog/_proof_way.html apps/creators/templates/creators/site.html
+msgid "Publish the site, come back and click on Check now."
+msgstr "Publique o site, volte aqui e clique em Conferir agora."
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Publish your creation"
+msgstr "Publicar a sua criação"
+
+#: apps/discovery/templatetags/space.py
+msgid "Publish your first creation"
+msgstr "Publique sua primeira criação"
+
+#: apps/catalog/models.py apps/catalog/views.py apps/collections/models.py apps/engagement/models.py
+msgid "Published"
+msgstr "Publicada"
+
+#: apps/catalog/views.py
+msgctxt "creations filter"
+msgid "Published"
+msgstr "Publicadas"
+
 #: apps/core/templates/ui/components/modality.html
 msgid "Published by a user; not managed by the creator."
 msgstr "Publicada por um usuário; não é administrada pelo criador."
 
-#: apps/creators/templates/creators/profile.html
-msgid "Publishing arrives soon"
-msgstr "Publicar chega em breve"
+#: apps/collections/views.py
+msgid "Published."
+msgstr "Publicada."
+
+#: apps/core/templates/core/legal.html apps/core/templates/ui/base.html
+msgid "Publishing rules"
+msgstr "Regras de publicação"
+
+#: apps/catalog/requests.py
+msgid "Put the page back"
+msgstr "Colocar a página de volta"
 
 #: apps/moderation/models.py
 msgid "Quarantine"
@@ -1020,17 +3310,87 @@ msgstr "Quarentena"
 msgid "Reactivate account"
 msgstr "Reativar conta"
 
-#: apps/identity/templates/backoffice/accounts.html
+#: apps/identity/templates/backoffice/feedback.html
+msgid "Read"
+msgstr "Lidas"
+
+#: apps/identity/templates/identity/account.html
+msgid "Read what changed"
+msgstr "Ler o que mudou"
+
+#: apps/discovery/templates/discovery/beta.html
+msgid "Real creations"
+msgstr "Criações reais"
+
+#: apps/discovery/beta.py
+msgid "Real creations live"
+msgstr "Criações reais no ar"
+
+#: apps/identity/templates/backoffice/accounts.html apps/moderation/templates/moderation/queue.html
 msgid "Reason"
 msgstr "Motivo"
+
+#: apps/catalog/templates/catalog/request.html
+#: apps/catalog/templates/notifications/email/catalog/needs_changes_message.txt
+#: apps/catalog/templates/notifications/email/catalog/removed_message.txt
+#: apps/catalog/templates/notifications/email/catalog/request_answer_message.txt
+msgid "Reason:"
+msgstr "Motivo:"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Reason…"
 msgstr "Motivo…"
 
+#: apps/discovery/services.py
+msgid "Recently arrived"
+msgstr "Recém-chegados"
+
+#: apps/catalog/explore_views.py
+msgid "Recently updated"
+msgstr "Atualizadas recentemente"
+
+#: apps/engagement/templates/engagement/recommend.html
+msgid "Recommend"
+msgstr "Recomendar"
+
+#: apps/engagement/templates/engagement/recommend.html
+#, python-format
+msgid "Recommend “%(name)s”"
+msgstr "Recomendar “%(name)s”"
+
 #: apps/moderation/models.py
 msgid "Recommendation"
 msgstr "Recomendação"
+
+#: apps/engagement/services.py
+#, python-format
+msgid "Recommendation of “%(name)s”"
+msgstr "Recomendação de “%(name)s”"
+
+#: apps/engagement/views.py
+msgid "Recommendation removed."
+msgstr "Recomendação retirada."
+
+#: apps/creators/templates/creators/profile.html apps/discovery/beta.py
+msgid "Recommendations"
+msgstr "Recomendações"
+
+#: apps/catalog/explore_views.py
+msgid "Recommended by the community"
+msgstr "Recomendadas pela comunidade"
+
+#: apps/identity/templates/backoffice/invite_requests.html
+#: apps/moderation/templates/moderation/queue.html
+msgid "Refuse"
+msgstr "Recusar"
+
+#: apps/identity/templates/backoffice/invite_requests.html
+msgid "Refused"
+msgstr "Recusados"
+
+#: apps/moderation/backoffice.py
+msgid "Refused. The person will see the reason."
+msgstr "Recusada. A pessoa verá o motivo."
 
 #: apps/moderation/models.py
 msgid "Reject"
@@ -1041,28 +3401,138 @@ msgid "Removal request"
 msgstr "Pedido de remoção"
 
 #: apps/identity/templates/backoffice/team.html apps/moderation/models.py
+#: apps/moderation/templates/moderation/blocklist.html
 msgid "Remove"
 msgstr "Remover"
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/site.html
+msgid "Remove badge"
+msgstr "Remover selo"
+
+#: apps/engagement/templates/engagement/save.html
+msgid "Remove from Saved"
+msgstr "Tirar dos Salvos"
+
+#: apps/catalog/templates/catalog/featured.html
+msgid "Remove from discoveries"
+msgstr "Tirar das descobertas"
+
+#: apps/creators/templates/creators/team.html
+msgid "Remove from the team"
+msgstr "Remover da equipe"
+
+#: apps/catalog/templates/catalog/featured.html
+msgid "Remove highlight"
+msgstr "Tirar destaque"
+
+#: apps/engagement/templates/engagement/recommend.html
+msgid "Remove my recommendation"
+msgstr "Retirar minha recomendação"
 
 #: apps/identity/templates/backoffice/team.html
 msgid "Remove role"
 msgstr "Remover papel"
 
+#: apps/creators/templates/creators/site.html
+msgid "Remove the badge?"
+msgstr "Remover o selo?"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Remove the image and use the drawn cover"
+msgstr "Remover a imagem e usar a capa desenhada"
+
 #: apps/creators/templates/creators/edit.html
 msgid "Remove the photo and show my initials"
 msgstr "Remover a foto e mostrar minhas iniciais"
+
+#: apps/catalog/models.py apps/collections/models.py apps/engagement/models.py
+msgid "Removed"
+msgstr "Removida"
+
+#: apps/engagement/views.py
+msgid "Removed from Saved."
+msgstr "Tirada dos Salvos."
+
+#: apps/catalog/backoffice.py
+msgid "Removed from the discoveries."
+msgstr "Retirada das descobertas."
+
+#: apps/moderation/backoffice.py
+msgid "Removed from the list."
+msgstr "Tirado da lista."
+
+#: apps/creators/team_views.py
+msgid "Removed from the team."
+msgstr "Pessoa removida da equipe."
 
 #: apps/moderation/models.py
 msgid "Report"
 msgstr "Denúncia"
 
+#: apps/core/templates/ui/base.html
+msgid "Report a problem"
+msgstr "Avisar um problema"
+
+#: apps/catalog/requests.py
+msgid "Request"
+msgstr "Pedido"
+
+#: apps/catalog/templates/catalog/request.html
+msgid "Request accepted"
+msgstr "Pedido aceito"
+
+#: apps/catalog/templates/catalog/request.html
+msgid "Request closed"
+msgstr "Pedido encerrado"
+
+#: apps/catalog/templates/catalog/request.html
+msgid "Request not accepted"
+msgstr "Pedido não aceito"
+
+#: apps/catalog/templates/catalog/request.html
+msgid "Request received"
+msgstr "Pedido recebido"
+
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "Request received. If the team accepts it, the invite arrives by e-mail."
+msgstr "Pedido recebido. Se a equipe aceitar, o convite chega por e-mail."
+
+#: apps/identity/backoffice_views.py
+msgid "Request refused."
+msgstr "Pedido recusado."
+
+#: apps/moderation/backoffice.py
+msgid "Requests and reports (7 days)"
+msgstr "Pedidos e avisos (7 dias)"
+
+#: apps/identity/templates/identity/settings.html
+msgid "Required for your role"
+msgstr "Obrigatória para a sua função"
+
+#: apps/catalog/views.py
+msgid "Requires signing up to use it"
+msgstr "Exige cadastro para usar"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Results"
+msgstr "Resultados"
+
+#: apps/catalog/templates/catalog/explore.html
+#, python-format
+msgid "Results for “%(q)s”"
+msgstr "Resultados para “%(q)s”"
+
 #: apps/moderation/models.py
 msgid "Rights"
 msgstr "Direitos"
 
-#: apps/identity/templates/backoffice/team.html
+#: apps/creators/templates/creators/team.html apps/identity/templates/backoffice/team.html
 msgid "Role"
 msgstr "Papel"
+
+#: apps/creators/team_views.py
+msgid "Role changed."
+msgstr "Papel alterado."
 
 #: apps/identity/backoffice_views.py
 msgid "Role given."
@@ -1080,9 +3550,71 @@ msgstr "Papéis"
 msgid "Roles and access"
 msgstr "Papéis e acesso"
 
+#: apps/catalog/views.py
+msgid "Runs in the browser, on the computer or on the phone."
+msgstr "Funciona no navegador, no computador ou no celular."
+
+#: apps/catalog/templates/catalog/_page.html apps/catalog/templates/catalog/categories.html
+#: apps/catalog/templates/catalog/mine.html apps/collections/templates/collections/edit.html
+#: apps/core/templates/ui/components/product_card.html
 #: apps/core/templates/ui/components/recommendation.html apps/creators/templates/creators/edit.html
+#: apps/engagement/templates/engagement/save.html
 msgid "Save"
 msgstr "Salvar"
+
+#: apps/discovery/templatetags/space.py
+msgid "Save a creation"
+msgstr "Salve uma criação"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Save and continue"
+msgstr "Salvar e continuar"
+
+#: apps/catalog/templates/catalog/fix.html
+msgid "Save corrections"
+msgstr "Salvar correções"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Save draft"
+msgstr "Salvar rascunho"
+
+#: apps/creators/templates/creators/edit.html
+msgid "Save featured creation"
+msgstr "Salvar criação em destaque"
+
+#: apps/engagement/templates/engagement/recommend.html
+msgid "Save the recommendation"
+msgstr "Salvar a recomendação"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Save title and text"
+msgstr "Salvar título e texto"
+
+#: apps/engagement/templates/engagement/save.html
+#, python-format
+msgid "Save “%(name)s”?"
+msgstr "Salvar “%(name)s”?"
+
+#: apps/engagement/templates/engagement/save.html apps/identity/templates/identity/account.html
+msgid "Saved"
+msgstr "Salvos"
+
+#: apps/catalog/templates/catalog/_page.html apps/core/templates/ui/components/product_card.html
+msgctxt "save button, after a click"
+msgid "Saved"
+msgstr "Salva"
+
+#: apps/catalog/backoffice.py apps/collections/views.py
+msgid "Saved."
+msgstr "Salvo."
+
+#: apps/engagement/views.py
+msgid "Saved. It is in “Saved”, in your account."
+msgstr "Salva. Está em “Salvos”, na sua conta."
+
+#: apps/catalog/views.py
+msgid "Say if it has macros"
+msgstr "Dizer se tem macros"
 
 #: apps/moderation/models.py
 msgid "Scam or dangerous link"
@@ -1092,8 +3624,9 @@ msgstr "Golpe ou link perigoso"
 msgid "Scam, malware or dangerous link"
 msgstr "Golpe, vírus ou link perigoso"
 
-#: apps/core/templates/ui/base.html apps/creators/templates/creators/backoffice/profiles.html
-#: apps/identity/templates/backoffice/accounts.html
+#: apps/catalog/templates/catalog/explore.html apps/core/templates/ui/base.html
+#: apps/creators/templates/creators/backoffice/profiles.html
+#: apps/discovery/templates/discovery/searches.html apps/identity/templates/backoffice/accounts.html
 msgid "Search"
 msgstr "Buscar"
 
@@ -1101,7 +3634,7 @@ msgstr "Buscar"
 msgid "Search accounts"
 msgstr "Buscar contas"
 
-#: apps/core/templates/ui/base.html
+#: apps/catalog/templates/catalog/explore.html apps/core/templates/ui/base.html
 msgid "Search apps, spreadsheets, games, books…"
 msgstr "Buscar apps, planilhas, jogos, livros…"
 
@@ -1109,33 +3642,153 @@ msgstr "Buscar apps, planilhas, jogos, livros…"
 msgid "Search profiles"
 msgstr "Buscar perfis"
 
+#: apps/discovery/backoffice.py
+msgid "Searches today"
+msgstr "Buscas hoje"
+
+#: apps/discovery/backoffice.py apps/discovery/templates/discovery/searches.html
+msgid "Searches with no results"
+msgstr "Buscas sem resultado"
+
+#: apps/discovery/beta.py
+msgid "Searches with no results this week"
+msgstr "Buscas sem resultado na semana"
+
+#: apps/discovery/backoffice.py
+msgid "Searches with no results today"
+msgstr "Buscas sem resultado hoje"
+
+#: apps/catalog/services.py
+msgid "Secure link (https)"
+msgstr "Link seguro (https)"
+
 #: apps/moderation/models.py
 msgid "Security"
 msgstr "Segurança"
+
+#: apps/discovery/beta.py
+msgid "Security and rights cases still in the queue."
+msgstr "Casos de segurança e de direitos ainda na fila."
+
+#: apps/identity/templates/identity/settings.html
+msgid "See"
+msgstr "Ver"
+
+#: apps/catalog/templates/catalog/explore.html apps/identity/templates/identity/account.html
+msgid "See all"
+msgstr "Ver todas"
+
+#: apps/core/templates/core/legal.html
+msgid "See also:"
+msgstr "Veja também:"
 
 #: apps/core/templates/ui/components/feature_card.html
 msgid "See details"
 msgstr "Ver detalhes"
 
-#: apps/creators/templates/creators/edit.html apps/identity/templates/identity/account.html
+#: apps/catalog/templates/catalog/_needs.html
+msgid "See examples"
+msgstr "Ver exemplos"
+
+#: apps/catalog/templates/catalog/draft.html apps/catalog/templates/catalog/mine.html
+msgid "See how it will look"
+msgstr "Ver como vai ficar"
+
+#: apps/collections/templates/collections/edit.html apps/creators/templates/creators/edit.html
+#: apps/creators/templates/creators/team.html apps/identity/templates/identity/account.html
 msgid "See it as others do"
 msgstr "Ver como os outros veem"
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "See on GitHub"
+msgstr "Ver no GitHub"
+
+#: apps/creators/templates/creators/directory.html
+msgid "See profile"
+msgstr "Ver perfil"
+
+#: apps/collections/templates/collections/index.html
+msgid "See the collection"
+msgstr "Ver a coleção"
+
+#: apps/identity/templates/identity/account.html
+msgid "See the collections"
+msgstr "Ver as coleções"
+
+#: apps/engagement/templates/engagement/_post.html
+msgid "See the creation"
+msgstr "Ver a criação"
+
+#: apps/moderation/templates/moderation/queue.html
+msgid "See the full page"
+msgstr "Ver a página completa"
+
+#: apps/catalog/templates/catalog/draft.html apps/catalog/templates/catalog/mine.html
+#: apps/catalog/templates/catalog/request.html apps/catalog/templates/catalog/start.html
+msgid "See the page"
+msgstr "Ver a página"
+
+#: apps/creators/templates/notifications/email/creators/team_inherited_message.txt
+#: apps/creators/templates/notifications/email/creators/team_invite_message.txt
+msgid "See the team:"
+msgstr "Veja a equipe:"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Select"
 msgstr "Selecionar"
 
+#: apps/core/templates/ui/base.html apps/identity/templates/identity/feedback.html
+msgid "Send"
+msgstr "Enviar"
+
 #: apps/identity/templates/backoffice/invites.html
 msgid "Send by e-mail"
 msgstr "Enviar por e-mail"
 
+#: apps/catalog/templates/catalog/mine.html apps/catalog/templates/catalog/request.html
 #: apps/creators/templates/creators/edit.html
 msgid "Send contest"
 msgstr "Enviar contestação"
 
+#: apps/catalog/templates/catalog/draft.html apps/catalog/templates/catalog/mine.html
+msgid "Send for review"
+msgstr "Enviar para revisão"
+
+#: apps/creators/templates/creators/team.html
+msgid "Send invitation"
+msgstr "Enviar convite"
+
+#: apps/catalog/templates/catalog/ask.html
+msgid "Send request"
+msgstr "Enviar pedido"
+
 #: apps/identity/templates/backoffice/invites.html
 msgid "Send the link by e-mail now"
 msgstr "Enviar o link por e-mail agora"
+
+#: apps/catalog/views.py
+msgid "Sent"
+msgstr "Enviada"
+
+#: apps/core/templates/ui/components/_feedback_fields.html
+msgid "Sent along: the page you are on"
+msgstr "Vai junto: a página em que você está"
+
+#: apps/moderation/templates/moderation/queue.html
+msgid "Sent by"
+msgstr "Enviada por"
+
+#: apps/catalog/views.py
+msgid "Sent for review. We'll tell you by e-mail."
+msgstr "Enviada para revisão. Avisamos você por e-mail."
+
+#: apps/catalog/templates/catalog/categories.html
+msgid "Separated by commas. They help the search understand phrases like “I want to organize my bills”."
+msgstr "Separadas por vírgula. Ajudam a busca a entender frases como “quero organizar minhas contas”."
+
+#: apps/discovery/beta.py
+msgid "Serious problems open"
+msgstr "Problemas graves abertos"
 
 #: apps/identity/templates/allauth/layouts/base.html
 msgid "Sessions"
@@ -1145,6 +3798,19 @@ msgstr "Sessões"
 msgid "Set it up now"
 msgstr "Configurar agora"
 
+#: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/identity/account.html
+msgid "Settings"
+msgstr "Configurações"
+
+#: apps/creators/views.py
+msgctxt "creators filter"
+msgid "Several kinds"
+msgstr "Vários tipos"
+
+#: apps/catalog/templates/notifications/email/catalog/published_message.txt
+msgid "Share this page with the people who might like it: it leads them to where your creation is."
+msgstr "Compartilhe esta página com quem pode gostar: ela leva as pessoas até onde sua criação está."
+
 #: apps/creators/templates/creators/edit.html
 msgid "Short bio"
 msgstr "Bio curta"
@@ -1152,6 +3818,14 @@ msgstr "Bio curta"
 #: apps/identity/templates/backoffice/overview.html
 msgid "Shortcuts"
 msgstr "Atalhos"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Show more"
+msgstr "Mostrar mais"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Shown on the page, so people know before opening the file."
+msgstr "Aparece na página, para as pessoas saberem antes de abrir o arquivo."
 
 #: apps/creators/templates/creators/edit.html
 msgid ""
@@ -1162,10 +3836,11 @@ msgstr ""
 "contestar uma correção."
 
 #: apps/core/templates/ui/app_base.html apps/core/templates/ui/base.html
+#: apps/identity/templates/identity/_request_invite_form.html
 msgid "Sign in"
 msgstr "Entrar"
 
-#: apps/identity/templates/allauth/layouts/base.html
+#: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/identity/settings.html
 msgid "Sign out"
 msgstr "Sair"
 
@@ -1173,18 +3848,41 @@ msgstr "Sair"
 msgid "Sign-up only with an invite"
 msgstr "Cadastro só com convite"
 
-#: apps/identity/templates/identity/account.html
-#, python-format
-msgid "Signed in as %(email)s."
-msgstr "Conectado como %(email)s."
+#: apps/identity/templates/identity/settings.html
+msgid "Signed-in devices"
+msgstr "Aparelhos conectados"
 
 #: apps/identity/templates/backoffice/invites.html
 msgid "Signup link"
 msgstr "Link de cadastro"
 
-#: apps/identity/templates/backoffice/accounts.html
+#: apps/catalog/views.py
+msgid "Similar creations"
+msgstr "Criações semelhantes"
+
+#: apps/moderation/models.py
+msgid "Site"
+msgstr "Site"
+
+#: apps/creators/team_views.py
+msgid "Site verified. The badge already shows on the profile."
+msgstr "Site verificado. O selo já aparece no perfil."
+
+#: apps/catalog/templates/catalog/start.html
+msgid ""
+"Site, GitHub, Amazon, itch.io, Gumroad… wherever your creation is. From a public GitHub project, "
+"we fill in part of the page for you."
+msgstr ""
+"Site, GitHub, Amazon, itch.io, Gumroad… onde a sua criação estiver. De um projeto público do "
+"GitHub, preenchemos parte da página para você."
+
+#: apps/catalog/requests.py apps/identity/templates/backoffice/accounts.html
 msgid "Situation"
 msgstr "Situação"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Skip this step"
+msgstr "Pular esta etapa"
 
 #: apps/core/templates/ui/base.html
 msgid "Skip to content"
@@ -1197,6 +3895,22 @@ msgstr "Criador solo"
 #: apps/creators/views.py
 msgid "Solo creators"
 msgstr "Criadores solo"
+
+#: apps/catalog/views.py
+msgid "Someone already sent this creation and it is being reviewed."
+msgstr "Alguém já enviou esta criação e ela está em revisão."
+
+#: apps/catalog/views.py
+msgid "Something is still missing. Check the list."
+msgstr "Ainda falta alguma coisa. Confira a lista."
+
+#: apps/collections/views.py
+msgid "Something went wrong. Try again."
+msgstr "Algo deu errado. Tente de novo."
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "Something wrong with this page?"
+msgstr "Algo errado nesta página?"
 
 #: apps/moderation/models.py
 msgid "Spam"
@@ -1214,6 +3928,33 @@ msgstr "Patrocinado"
 msgid "Spreadsheet"
 msgstr "Planilha"
 
+#: apps/catalog/models.py
+msgid "Spreadsheet or file"
+msgstr "Planilha ou arquivo"
+
+#: apps/creators/views.py
+msgctxt "creators filter"
+msgid "Spreadsheets and files"
+msgstr "Planilhas e arquivos"
+
+#: apps/catalog/explore_views.py apps/catalog/templates/catalog/draft.html
+msgid "Stage"
+msgstr "Estágio"
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "Stars"
+msgstr "Estrelas"
+
+#: apps/catalog/views.py
+msgid "Start for free, show it to people and see the interest. We'll tell you when you can sell here."
+msgstr ""
+"Comece grátis, mostre para as pessoas e veja o interesse. Avisamos quando der para vender por "
+"aqui."
+
+#: apps/discovery/templates/discovery/beta.html
+msgid "Starting catalog"
+msgstr "Catálogo inicial"
+
 #: apps/core/templatetags/ui.py apps/creators/models.py
 msgid "Startup"
 msgstr "Startup"
@@ -1222,9 +3963,34 @@ msgstr "Startup"
 msgid "Startups"
 msgstr "Startups"
 
+#: apps/identity/templates/backoffice/feedback.html
+#: apps/identity/templates/backoffice/invite_requests.html
+msgid "Status"
+msgstr "Situação"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Stop featuring"
+msgstr "Tirar do destaque"
+
+#: apps/collections/templates/collections/follow.html
+msgid "Stop following"
+msgstr "Deixar de seguir"
+
+#: apps/catalog/models.py
+msgid "Subscription"
+msgstr "Assinatura"
+
 #: apps/core/templates/ui/components/modality.html
 msgid "Suggest a fix"
 msgstr "Corrigir"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Suggested for you"
+msgstr "Sugerido para você"
+
+#: apps/catalog/templates/catalog/start.html apps/catalog/views.py
+msgid "Suggesting other people's creations needs a Standard account. You can already publish your own."
+msgstr "Indicar criações de outras pessoas exige uma conta de nível Padrão. As suas você já pode publicar."
 
 #: apps/identity/templates/backoffice/team.html
 msgid "Super admin"
@@ -1250,6 +4016,42 @@ msgstr "Alternar tema claro ou escuro"
 msgid "Switch updated. It may take up to 30 seconds everywhere."
 msgstr "Interruptor alterado. Pode levar até 30 segundos para valer em todo o site."
 
+#: apps/catalog/templates/catalog/mine.html
+msgid "Take it back to change something"
+msgstr "Retirar o envio para mudar algo"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Take off the site"
+msgstr "Tirar do site"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Take out"
+msgstr "Tirar"
+
+#: apps/catalog/requests.py
+msgid "Take the page down"
+msgstr "Tirar a página do ar"
+
+#: apps/catalog/views.py
+msgid "Taken down"
+msgstr "Fora do ar"
+
+#: apps/collections/views.py
+msgid "Taken off the site."
+msgstr "Tirada do site."
+
+#: apps/collections/views.py
+msgid "Taken out."
+msgstr "Tirada."
+
+#: apps/identity/templates/identity/account.html
+msgid "Tap the heart on a creation to keep it here."
+msgstr "Toque no coração de uma criação para guardá-la aqui."
+
+#: apps/discovery/templatetags/space.py
+msgid "Tap the heart on a creation to keep it on this page."
+msgstr "Toque no coração de uma criação para guardá-la nesta página."
+
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "Target"
 msgstr "Alvo"
@@ -1258,7 +4060,7 @@ msgstr "Alvo"
 msgid "Target number"
 msgstr "Nº do alvo"
 
-#: apps/creators/models.py
+#: apps/collections/models.py apps/creators/models.py
 msgid "Team"
 msgstr "Equipe"
 
@@ -1267,13 +4069,61 @@ msgstr "Equipe"
 msgid "Team and roles"
 msgstr "Equipe e papéis"
 
+#: apps/creators/team_views.py
+msgid "Team created. Now invite who works with you."
+msgstr "Equipe criada. Agora convide quem trabalha com você."
+
+#: apps/identity/templates/identity/account.html
+msgid "Teams"
+msgstr "Equipes"
+
 #: apps/identity/templates/backoffice/overview.html
 msgid "Technical admin (Django)"
 msgstr "Admin técnico (Django)"
 
+#: apps/catalog/views.py
+msgid "Tell us a little more, so a person can check it."
+msgstr "Conte um pouco mais, para uma pessoa poder conferir."
+
+#: apps/core/templates/ui/components/_feedback_fields.html
+msgid "Tell us what happened"
+msgstr "Conte o que aconteceu"
+
+#: apps/catalog/templates/catalog/ask.html
+msgid "Tell us what is wrong"
+msgstr "O que está errado?"
+
+#: apps/core/templates/core/legal.html apps/core/templates/ui/base.html apps/identity/forms.py
+msgid "Terms of use"
+msgstr "Termos de uso"
+
+#: apps/discovery/beta.py
+msgid "Terms reviewed by a lawyer"
+msgstr "Termos revisados por advogado"
+
 #: apps/notifications/templates/notifications/email/notifications/test_subject.txt
 msgid "Test message"
 msgstr "Mensagem de teste"
+
+#: apps/catalog/templates/notifications/email/catalog/published_message.txt
+msgid "Thank you for helping a good creation to be discovered."
+msgstr "Obrigado por ajudar uma boa criação a ser descoberta."
+
+#: apps/engagement/views.py
+msgid "Thank you! The team checks it before it appears."
+msgstr "Obrigado! A equipe confere antes de aparecer."
+
+#: apps/identity/templates/identity/feedback.html apps/identity/views.py
+msgid "Thank you! The team reads every opinion."
+msgstr "Obrigado! A equipe lê todas as opiniões."
+
+#: apps/engagement/views.py
+msgid "Thank you! Your recommendation is on the page."
+msgstr "Obrigado! Sua recomendação está na página."
+
+#: apps/identity/views.py
+msgid "Thank you. You accepted the new terms."
+msgstr "Obrigado. Você aceitou os novos termos."
 
 #: apps/identity/templates/account/email/base_message.txt
 msgid "The VibeGalaxy team"
@@ -1283,24 +4133,214 @@ msgstr "Equipe VibeGalaxy"
 msgid "The code works once and expires in 10 minutes."
 msgstr "O código vale uma vez só e expira em 10 minutos."
 
+#: apps/collections/views.py
+msgid "The collection is full."
+msgstr "A coleção está cheia."
+
+#: apps/collections/views.py
+msgid "The cover already has 4 creations. Take one out first."
+msgstr "A capa já tem 4 criações. Tire uma primeiro."
+
+#: apps/catalog/templates/catalog/request.html
+msgid "The decision was contested and is being reviewed."
+msgstr "A decisão foi contestada e está em análise."
+
+#: apps/catalog/templates/catalog/mine.html apps/catalog/templates/catalog/request.html
+msgid "The decision was reviewed and is final."
+msgstr "A decisão foi revista e é definitiva."
+
+#: apps/catalog/templates/notifications/email/catalog/request_answer_message.txt
+msgid "The details are here:"
+msgstr "Os detalhes estão aqui:"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "The essentials"
+msgstr "O essencial"
+
+#: apps/creators/templates/creators/profile.html
+msgid "The featured creation above is the only one so far."
+msgstr "A criação em destaque acima é a única até agora."
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "The first time, install the VibeGalaxy app and choose this project."
+msgstr "Na primeira vez, instale o app do VibeGalaxy e escolha este projeto."
+
+#: apps/collections/templates/collections/index.html
+msgid "The latest recommendations."
+msgstr "As recomendações mais recentes."
+
+#: apps/discovery/templates/discovery/beta.html
+msgid "The lawyer review and the hosting are marked by hand by an administrator."
+msgstr "A revisão do advogado e a hospedagem são marcadas à mão por um administrador."
+
+#: apps/discovery/templates/discovery/beta.html
+#, python-format
+msgid ""
+"The lawyer review and the hosting are marked by hand in <a href=\"%(flags_url)s\">Feature "
+"switches</a>."
+msgstr ""
+"A revisão do advogado e a hospedagem são marcadas à mão em <a "
+"href=\"%(flags_url)s\">Interruptores</a>."
+
 #: apps/identity/templates/notifications/email/identity/invite_message.txt
 #, python-format
 msgid "The link is personal and works until %(date)s."
 msgstr "O link é pessoal e vale até %(date)s."
 
+#: apps/catalog/services.py
+msgid "The link opens"
+msgstr "O link abre"
+
+#: apps/creators/templates/creators/site.html
+msgid ""
+"The link stays on the profile, without the badge. Creations already published don't change; the "
+"next ones on this site ask for a proof again."
+msgstr ""
+"O link continua no perfil, sem o selo. As criações já publicadas não mudam; as próximas deste "
+"site pedem a prova de novo."
+
+#: apps/creators/templates/creators/edit.html
+msgid "The newest one"
+msgstr "A mais nova"
+
+#: apps/creators/views.py
+msgid "The owner can't leave the team, only close it."
+msgstr "Quem é dono não pode sair da equipe, só encerrá-la."
+
+#: apps/creators/templates/notifications/email/creators/team_inherited_message.txt
+#, python-format
+msgid "The owner of %(team)s deleted their account. As the oldest administrator, you now own the team."
+msgstr ""
+"Quem era dono de %(team)s excluiu a conta. Você é o administrador mais antigo e agora a equipe é "
+"sua."
+
+#: apps/catalog/templates/catalog/mine.html
+msgid ""
+"The page is offline while our team checks a warning about the link. We'll tell you the result by "
+"e-mail."
+msgstr ""
+"A página está fora do ar enquanto nossa equipe confere um aviso sobre o link. Avisamos o "
+"resultado por e-mail."
+
+#: apps/creators/templates/creators/team.html
+msgid ""
+"The page of the team disappears and drafts are deleted. Published creations stay as community "
+"pages, without an owner."
+msgstr ""
+"A página da equipe some e os rascunhos são apagados. As criações publicadas continuam como "
+"páginas da comunidade, sem dono."
+
+#: apps/catalog/templates/notifications/email/catalog/removed_message.txt
+#, python-format
+msgid "The page of “%(name)s” left VibeGalaxy after a request that our team reviewed."
+msgstr "A página de “%(name)s” saiu do VibeGalaxy depois de um pedido analisado pela nossa equipe."
+
+#: apps/catalog/templates/catalog/request.html
+msgid "The page was checked and corrected."
+msgstr "A página foi conferida e corrigida."
+
+#: apps/catalog/templates/catalog/request.html
+msgid "The page was taken down."
+msgstr "A página foi retirada do ar."
+
 #: apps/identity/backoffice_views.py
 msgid "The person asked for it"
 msgstr "A própria pessoa pediu"
+
+#: apps/creators/templates/creators/team.html
+msgid "The person comes in as a member. Only the owner makes administrators."
+msgstr "A pessoa entra como membro. Só quem é dono escolhe administradores."
+
+#: apps/creators/templates/creators/team.html
+msgid "The person needs an account on VibeGalaxy. They only show up in the team after accepting."
+msgstr "A pessoa precisa ter conta no VibeGalaxy. Ela só aparece na equipe depois de aceitar."
 
 #: apps/creators/backoffice.py
 msgid "The profile already has this classification."
 msgstr "O perfil já tem esta classificação."
 
+#: apps/catalog/requests.py
+msgid ""
+"The project has another owner or address on GitHub. Check that the page still belongs to the same"
+" person."
+msgstr "O projeto tem outro dono ou endereço no GitHub. Confira se a página ainda é da mesma pessoa."
+
+#: apps/catalog/requests.py
+msgid ""
+"The project left GitHub or became private. Check that the main link still opens. The facts from "
+"GitHub no longer show on the page."
+msgstr ""
+"O projeto saiu do GitHub ou virou privado. Confira se o link principal ainda abre. Os dados do "
+"GitHub não aparecem mais na página."
+
+#: apps/catalog/views.py
+msgid ""
+"The project on GitHub doesn't point to this site. On GitHub, fill in the Website field of the "
+"project with the address of the site (About, gear icon), then try again."
+msgstr ""
+"O projeto no GitHub não aponta para este site. No GitHub, preencha o campo Website do projeto com"
+" o endereço do site (About, ícone de engrenagem) e tente de novo."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "The public name shown on the creation itself. No private data."
+msgstr "O nome público que aparece na própria criação. Sem dados particulares."
+
+#: apps/catalog/requests.py
+msgid "The request"
+msgstr "O pedido"
+
+#: apps/creators/templates/notifications/email/creators/team_invite_message.txt
+#, python-format
+msgid ""
+"The team %(team)s invited you to help run it on VibeGalaxy: invite people, edit the profile and "
+"publish."
+msgstr ""
+"A equipe %(team)s convidou você para ajudar a cuidar dela no VibeGalaxy: convidar pessoas, editar"
+" o perfil e publicar."
+
+#: apps/creators/templates/notifications/email/creators/team_invite_message.txt
+#, python-format
+msgid "The team %(team)s invited you to show up on its page on VibeGalaxy."
+msgstr "A equipe %(team)s convidou você para aparecer na página dela no VibeGalaxy."
+
+#: apps/creators/templates/creators/team_new.html
+msgid ""
+"The team has its own page, with who is in it and what you made together. When publishing, you "
+"choose who the creation belongs to: you or the team. Each person creates one team."
+msgstr ""
+"A equipe tem página própria, com quem faz parte e o que vocês criaram juntos. Ao publicar, você "
+"escolhe de quem é a criação: sua ou da equipe. Cada pessoa cria uma equipe."
+
+#: apps/collections/templates/collections/index.html
+msgid "The team is preparing the first ones. Meanwhile, explore all the creations."
+msgstr "A equipe está preparando as primeiras. Enquanto isso, explore todas as criações."
+
+#: apps/engagement/views.py
+msgid "The team removed your recommendation of this creation."
+msgstr "A equipe removeu sua recomendação desta criação."
+
+#: apps/creators/team_views.py
+msgid "The team was closed."
+msgstr "A equipe foi encerrada."
+
+#: apps/identity/templates/identity/account.html
+#, python-format
+msgid "The terms of use and the privacy policy changed on %(day)s. See what changed and accept them."
+msgstr "Os termos de uso e a política de privacidade mudaram em %(day)s. Veja o que mudou e aceite."
+
+#: apps/catalog/templates/catalog/featured.html
+msgid ""
+"The wide card at the top of Explore. Without a choice, it shows the latest creation of an "
+"independent creator."
+msgstr ""
+"O card largo no topo do Explorar. Sem escolha, mostra a criação mais recente de um criador "
+"independente."
+
 #: apps/identity/backoffice_views.py
 msgid "There can be at most two super admins."
 msgstr "Pode haver no máximo dois super administradores."
 
-#: apps/creators/views.py
+#: apps/catalog/views.py apps/creators/views.py
 msgid "There is nothing to contest."
 msgstr "Não há nada para contestar."
 
@@ -1320,7 +4360,7 @@ msgstr "Esta conta está suspensa ou excluída."
 msgid "This account was deleted and cannot be reactivated."
 msgstr "Esta conta foi excluída e não pode ser reativada."
 
-#: apps/creators/backoffice.py apps/identity/backoffice_views.py
+#: apps/creators/backoffice.py apps/identity/backoffice_views.py apps/moderation/backoffice.py
 msgid "This action is not allowed."
 msgstr "Esta ação não é permitida."
 
@@ -1336,9 +4376,41 @@ msgstr "Este endereço é reservado. Escolha outro."
 msgid "This cannot be undone. Download your data first if you want a copy."
 msgstr "Não dá para desfazer. Baixe seus dados antes se quiser uma cópia."
 
+#: apps/moderation/backoffice.py
+msgid "This case is no longer waiting."
+msgstr "Este caso não está mais esperando."
+
+#: apps/moderation/backoffice.py
+msgid "This case was already decided or taken back."
+msgstr "Este caso já foi decidido ou retirado."
+
 #: apps/creators/views.py
 msgid "This change is not allowed."
 msgstr "Esta alteração não é permitida."
+
+#: apps/catalog/views.py
+msgid "This creation can't be changed right now. Reload the page to see where it is."
+msgstr "Esta criação não pode ser alterada agora. Recarregue a página para ver em que ponto está."
+
+#: apps/collections/views.py
+msgid "This creation is already in the collection."
+msgstr "Esta criação já está na coleção."
+
+#: apps/catalog/views.py
+msgid "This creation is already on VibeGalaxy."
+msgstr "Esta criação já está no VibeGalaxy."
+
+#: apps/collections/views.py apps/engagement/views.py
+msgid "This creation is not on the site."
+msgstr "Esta criação não está no site."
+
+#: apps/catalog/views.py
+msgid "This creation was taken down and can't be suggested again. Whoever made it can still publish it."
+msgstr "Esta criação saiu do ar e não pode ser indicada de novo. Quem criou ainda pode publicar."
+
+#: apps/catalog/templates/notifications/email/catalog/removed_message.txt
+msgid "This decision is final. The details are here:"
+msgstr "Esta decisão é definitiva. Os detalhes estão aqui:"
 
 #: apps/identity/backoffice_views.py
 msgid "This e-mail already has an account."
@@ -1351,6 +4423,14 @@ msgstr "Este e-mail já tem um convite aberto."
 #: apps/creators/views.py
 msgid "This file is not a photo we can read. Use JPG, PNG or WebP."
 msgstr "Não conseguimos ler este arquivo como foto. Use JPG, PNG ou WebP."
+
+#: apps/catalog/views.py
+msgid "This file is not an image we can read. Use JPG, PNG or WebP."
+msgstr "Este arquivo não é uma imagem que conseguimos ler. Use JPG, PNG ou WebP."
+
+#: apps/catalog/views.py
+msgid "This image is too big. Use one of up to 8 MB."
+msgstr "Esta imagem é grande demais. Use uma de até 8 MB."
 
 #: apps/identity/backoffice_views.py
 msgid "This invite is no longer open."
@@ -1373,29 +4453,144 @@ msgstr ""
 "Este é o seu perfil público. Ele mostra só o que você escolher publicar. Leva um minuto, e você "
 "pode mudar tudo depois."
 
+#: apps/creators/templates/creators/profile.html
+msgid "This is your team's profile. Its first creation will appear here."
+msgstr "Este é o perfil da sua equipe. A primeira criação dela vai aparecer aqui."
+
+#: apps/catalog/views.py
+msgid ""
+"This link leads to another site, so the code there doesn't prove this address. Use the final "
+"address as the main link, or another way below."
+msgstr ""
+"Este link leva a outro site, então o código de lá não prova este endereço. Use o endereço final "
+"como link principal, ou outro jeito abaixo."
+
+#: apps/creators/views.py
+msgid "This link leads to another site. Use the final address in your links and verify it."
+msgstr "Este link leva a outro site. Use o endereço final nos seus links e verifique esse."
+
+#: apps/catalog/views.py
+msgid "This page is not live anymore."
+msgstr "Esta página não está mais no ar."
+
+#: apps/catalog/templates/catalog/removed.html
+msgid "This page is offline for now"
+msgstr "Esta página está fora do ar por enquanto"
+
+#: apps/catalog/templates/catalog/removed.html
+msgid "This page was taken down"
+msgstr "Esta página saiu do ar"
+
+#: apps/creators/views.py
+msgid "This person already has an open invitation."
+msgstr "Esta pessoa já tem um convite em aberto."
+
+#: apps/creators/views.py
+msgid "This person declined an invitation less than 30 days ago."
+msgstr "Esta pessoa recusou um convite há menos de 30 dias."
+
+#: apps/creators/views.py
+msgid "This person is already in the team."
+msgstr "Esta pessoa já está na equipe."
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "This person proved that the creation is theirs."
+msgstr "Esta pessoa provou que a criação é dela."
+
 #: apps/creators/views.py
 msgid "This photo is too big. Use one of up to 5 MB."
 msgstr "Esta foto é grande demais. Use uma de até 5 MB."
 
-#: apps/creators/views.py
+#: apps/catalog/views.py apps/creators/views.py
 msgid "This profile is suspended."
 msgstr "Este perfil está suspenso."
 
-#: apps/core/templates/core/hello.html
-#, python-format
-msgid "This test page lists %(counter)s creation."
-msgid_plural "This test page lists %(counter)s creations."
-msgstr[0] "Esta página de teste lista %(counter)s criação."
-msgstr[1] "Esta página de teste lista %(counter)s criações."
-msgstr[2] "Esta página de teste lista %(counter)s criações."
+#: apps/creators/templates/creators/profile.html
+msgid "This profile proved that the site is theirs."
+msgstr "Este perfil provou que o site é dele."
 
-#: apps/creators/views.py
+#: apps/catalog/templates/catalog/proof.html
+msgid ""
+"This project is private on GitHub, so nobody else can see files in it and there is no automatic "
+"way yet. Your code stays private: send it without the badge and a person checks it during the "
+"review."
+msgstr ""
+"Este projeto está privado no GitHub, então ninguém além de você vê os arquivos dele e ainda não "
+"há jeito automático. Seu código continua privado: envie sem o selo e uma pessoa confere na "
+"revisão."
+
+#: apps/catalog/views.py apps/creators/views.py
 msgid "This text is too long."
 msgstr "Este texto está longo demais."
 
-#: apps/creators/backoffice.py apps/identity/backoffice_views.py apps/identity/views.py
+#: apps/creators/views.py
+msgid "This was already changed. Check the page again."
+msgstr "Isto já tinha mudado. Confira a página de novo."
+
+#: apps/catalog/views.py apps/creators/backoffice.py apps/creators/team_views.py
+#: apps/identity/backoffice_views.py apps/identity/views.py
 msgid "Tick the box to confirm."
 msgstr "Marque a caixa para confirmar."
+
+#: apps/moderation/backoffice.py
+msgid "Time to decide (median, 30 days)"
+msgstr "Tempo até decidir (mediana, 30 dias)"
+
+#: apps/collections/templates/collections/edit.html apps/collections/templates/collections/manage.html
+msgid "Title"
+msgstr "Título"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "To another address"
+msgstr "Para outro endereço"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "To its page on GitHub"
+msgstr "Para a página do GitHub"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "To the site of the project"
+msgstr "Para o site do projeto"
+
+#: apps/collections/views.py apps/moderation/backoffice.py
+msgid "Too long."
+msgstr "Longo demais."
+
+#: apps/catalog/views.py apps/creators/views.py
+msgid "Too many checks in a row. Try again in an hour."
+msgstr "Muitas conferências seguidas. Tente de novo em uma hora."
+
+#: apps/catalog/views.py
+msgid "Too many requests in a row. Try again in an hour."
+msgstr "Muitos pedidos seguidos. Tente de novo em uma hora."
+
+#: apps/identity/views.py
+msgid "Too many requests in a short time. Try again later."
+msgstr "Muitos pedidos em pouco tempo. Tente mais tarde."
+
+#: apps/catalog/templates/catalog/featured.html
+msgid ""
+"Top of the Creators tab, with four of their works. Without a choice, it shows the independent "
+"creator with the newest live creation."
+msgstr ""
+"Topo da aba Criadores, com quatro obras da pessoa. Sem escolha, aparece o criador independente "
+"com a criação mais nova no ar."
+
+#: apps/collections/templates/collections/index.html
+msgid "Trending in the community"
+msgstr "Em alta na comunidade"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Try again"
+msgstr "Tentar de novo"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Try other words or fewer filters."
+msgstr "Tente outras palavras ou menos filtros."
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Try part of the name or the @address."
+msgstr "Tente parte do nome ou o @endereço."
 
 #: apps/identity/templates/backoffice/flags.html
 msgid ""
@@ -1413,17 +4608,33 @@ msgstr "Desligar"
 msgid "Turn on"
 msgstr "Ligar"
 
-#: apps/identity/templates/allauth/layouts/base.html
+#: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/identity/settings.html
 msgid "Two-factor authentication"
 msgstr "Verificação em duas etapas"
 
-#: apps/creators/templates/creators/backoffice/profiles.html
+#: apps/catalog/services.py apps/creators/templates/creators/backoffice/profiles.html
 msgid "Type"
 msgstr "Tipo"
 
-#: apps/creators/views.py
+#: apps/core/templates/ui/components/_feedback_fields.html
+msgid "Up to 1,000 characters."
+msgstr "Até 1.000 letras."
+
+#: apps/creators/templates/creators/team_new.html apps/creators/views.py
 msgid "Use 3 to 30 characters: lowercase letters, numbers and _."
 msgstr "Use de 3 a 30 caracteres: letras minúsculas, números e _."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Use as my line"
+msgstr "Usar como minha frase"
+
+#: apps/identity/views.py
+msgid "Use at most 1,000 characters."
+msgstr "Use no máximo 1.000 letras."
+
+#: apps/identity/views.py
+msgid "Use at most 200 characters."
+msgstr "Use no máximo 200 letras."
 
 #: apps/creators/templates/creators/backoffice/profiles.html
 msgid ""
@@ -1433,6 +4644,10 @@ msgstr ""
 "Use critérios objetivos (RF-CLS-02). O criador vê a correção e pode contestar uma vez. Fica no "
 "registro de ações."
 
+#: apps/identity/templates/identity/settings.html
+msgid "Use one you don't use anywhere else."
+msgstr "Use uma que você não usa em nenhum outro lugar."
+
 #: apps/identity/forms.py
 msgid "Use the e-mail address that received the invite."
 msgstr "Use o endereço de e-mail que recebeu o convite."
@@ -1440,6 +4655,18 @@ msgstr "Use o endereço de e-mail que recebeu o convite."
 #: apps/identity/templates/backoffice/invites.html
 msgid "Used"
 msgstr "Usados"
+
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "Used only for the invite. If the request is refused, it is erased within 90 days."
+msgstr "Usado só para o convite. Se o pedido for recusado, é apagado em até 90 dias."
+
+#: apps/catalog/templates/catalog/ask.html
+msgid "Used only for this answer and erased 90 days after it."
+msgstr "Usado só para esta resposta e apagado 90 dias depois dela."
+
+#: apps/catalog/views.py
+msgid "Uses artificial intelligence"
+msgstr "Usa inteligência artificial"
 
 #: apps/identity/templates/backoffice/flags.html
 msgid "Using the default."
@@ -1449,9 +4676,42 @@ msgstr "Usando o padrão."
 msgid "Valid for"
 msgstr "Validade"
 
-#: apps/creators/models.py
+#: apps/catalog/templates/catalog/_page.html apps/creators/models.py
 msgid "Verified"
 msgstr "Verificado"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Verified badge"
+msgstr "Selo Verificado"
+
+#: apps/creators/templates/creators/site.html
+msgid "Verified site"
+msgstr "Site verificado"
+
+#: apps/creators/templates/creators/edit.html
+msgid "Verify"
+msgstr "Verificar"
+
+#: apps/creators/templates/creators/site.html
+msgid "Verify your site"
+msgstr "Verifique o seu site"
+
+#: apps/catalog/templates/catalog/_page.html
+msgid "Version"
+msgstr "Versão"
+
+#: apps/core/templates/core/legal.html
+#, python-format
+msgid "Version of %(day)s"
+msgstr "Versão de %(day)s"
+
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "VibeGalaxy is in closed beta"
+msgstr "O VibeGalaxy está em beta fechado"
+
+#: apps/identity/templates/identity/feedback.html
+msgid "VibeGalaxy is in closed beta. Tell us what works and what gets in the way."
+msgstr "O VibeGalaxy está em beta fechado. Conte o que funciona e o que atrapalha."
 
 #: apps/identity/templates/account/email/login_code_message.txt
 msgid ""
@@ -1461,17 +4721,234 @@ msgstr ""
 "O VibeGalaxy nunca pede este código por telefone, chat ou outro e-mail. Se não foi você que "
 "tentou entrar, ignore esta mensagem: sua conta continua segura."
 
+#: apps/identity/templates/backoffice/feedback.html
+msgid "Visitor without e-mail"
+msgstr "Visitante sem e-mail"
+
+#: apps/discovery/backoffice.py
+msgid "Visits to the creators' sites today"
+msgstr "Visitas aos sites dos criadores hoje"
+
+#: apps/identity/templates/backoffice/invite_requests.html
+msgid "Waiting"
+msgstr "Esperando"
+
+#: apps/catalog/models.py
+msgid "Waiting for review"
+msgstr "Aguardando revisão"
+
 #: apps/moderation/models.py
 msgid "Waiting for the requester"
 msgstr "Aguardando quem pediu"
+
+#: apps/engagement/models.py
+msgid "Waiting for the team"
+msgstr "Esperando a equipe"
+
+#: apps/moderation/backoffice.py
+msgid "Waiting in the queue"
+msgstr "Esperando na fila"
+
+#: apps/catalog/templates/catalog/_money.html apps/catalog/templates/catalog/mine.html
+msgid "Want to earn money with it?"
+msgstr "Quer ganhar dinheiro com isso?"
 
 #: apps/core/templatetags/ui.py
 msgid "Warm"
 msgstr "Morno"
 
+#: apps/catalog/templates/catalog/ask.html
+msgid "We aim to answer within 7 days. Dangerous links and requests from whoever made it go first."
+msgstr "Procuramos responder em até 7 dias. Links perigosos e pedidos de quem criou vêm primeiro."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "We can fill in part of the page with public data from this project."
+msgstr "Podemos preencher parte da página com dados públicos deste projeto."
+
+#: apps/catalog/templates/notifications/email/catalog/corrected_subject.txt
+#, python-format
+msgid "We corrected the page of %(name)s"
+msgstr "Corrigimos a página de %(name)s"
+
+#: apps/catalog/views.py
+msgid "We couldn't open the page. Check that it is online and open to everyone, or use another way below."
+msgstr ""
+"Não conseguimos abrir a página. Confira se ela está no ar e aberta a todos, ou use outro jeito "
+"abaixo."
+
+#: apps/creators/views.py
+msgid "We couldn't open the page. Check that it is online and open to everyone."
+msgstr "Não conseguimos abrir a página. Confira se ela está no ar e aberta a todos."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid ""
+"We couldn't open this link automatically. If it opens for you, that's fine: some stores block "
+"these visits."
+msgstr ""
+"Não conseguimos abrir este link automaticamente. Se ele abre para você, tudo bem: algumas lojas "
+"bloqueiam essas visitas."
+
+#: apps/creators/views.py
+msgid "We didn't find a person with this address. Check it with them."
+msgstr "Não encontramos uma pessoa com este endereço. Confirme com ela."
+
+#: apps/catalog/views.py
+msgid ""
+"We didn't find the file vibegalaxy.txt with the code in the repository. Check the name of the "
+"file, that it is on the main branch and that the repository is public."
+msgstr ""
+"Não achamos o arquivo vibegalaxy.txt com o código no repositório. Confira o nome do arquivo, se "
+"ele está no ramo principal e se o repositório é público."
+
+#: apps/catalog/templates/catalog/draft.html
+#, python-format
+msgid "We filled in %(n)s field with public data from GitHub."
+msgid_plural "We filled in %(n)s fields with public data from GitHub."
+msgstr[0] "Preenchemos %(n)s campo com dados públicos do GitHub."
+msgstr[1] "Preenchemos %(n)s campos com dados públicos do GitHub."
+msgstr[2] "Preenchemos %(n)s campos com dados públicos do GitHub."
+
+#: apps/catalog/views.py
+msgid ""
+"We found no public project in this GitHub profile. Private projects don't show up here. You can "
+"also paste the link of the site."
+msgstr ""
+"Não encontramos projeto público neste perfil do GitHub. Projetos privados não aparecem aqui. Você"
+" também pode colar o link do site."
+
+#: apps/catalog/templates/catalog/proof.html
+msgid ""
+"We only read the names of the projects you choose and your role in them. Nothing is changed on "
+"GitHub and the access is not kept."
+msgstr ""
+"Só lemos o nome dos projetos que você escolher e o seu papel neles. Nada muda no GitHub e o "
+"acesso não fica guardado."
+
+#: apps/catalog/views.py apps/creators/views.py
+msgid ""
+"We opened the page but didn't find the code. Check that it was saved and published, then try "
+"again. Some sites take a few minutes to update."
+msgstr ""
+"Procuramos na página e não achamos o código. Confira se ele foi salvo e publicado e tente de "
+"novo. Alguns sites levam alguns minutos para atualizar."
+
+#: apps/catalog/templates/notifications/email/catalog/needs_changes_message.txt
+#: apps/catalog/templates/notifications/email/catalog/removed_message.txt
+#, python-format
+msgid "We reviewed your contest about “%(name)s” and kept the decision."
+msgstr "Analisamos sua contestação sobre “%(name)s” e mantivemos a decisão."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "We save and take you to what is missing."
+msgstr "Salvamos e levamos você ao que falta."
+
 #: apps/creators/templates/creators/welcome.html
 msgid "Welcome"
 msgstr "Boas-vindas"
+
+#: apps/identity/templates/identity/account.html
+msgid "Welcome!"
+msgstr "Boas-vindas!"
+
+#: apps/catalog/requests.py apps/core/templates/core/legal.html
+msgid "What changed"
+msgstr "O que mudou"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "What do you need?"
+msgstr "Do que você precisa?"
+
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "What do you plan to publish?"
+msgstr "O que você pretende publicar?"
+
+#: apps/catalog/views.py
+msgid "What does it help people do?"
+msgstr "Ajuda a fazer o quê?"
+
+#: apps/catalog/templates/catalog/ask.html
+msgid "What happened?"
+msgstr "O que aconteceu?"
+
+#: apps/catalog/templates/catalog/ask.html
+msgid "What happens next"
+msgstr "O que acontece depois"
+
+#: apps/catalog/templates/catalog/draft.html apps/moderation/templates/moderation/blocklist.html
+msgid "What is it?"
+msgstr "O que é?"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "What is missing"
+msgstr "O que falta"
+
+#: apps/catalog/views.py
+msgid "What is the genre?"
+msgstr "Qual é o gênero?"
+
+#: apps/catalog/models.py apps/catalog/views.py
+msgid "What it helps with"
+msgstr "Para que serve"
+
+#: apps/catalog/templates/catalog/explore.html apps/catalog/views.py
+#: apps/collections/templates/collections/page.html
+msgid "What it is"
+msgstr "O que é"
+
+#: apps/catalog/templates/catalog/_page.html apps/catalog/templates/catalog/draft.html
+#: apps/catalog/templates/catalog/fix.html
+msgid "What it is and who it is for"
+msgstr "O que é e para quem"
+
+#: apps/creators/templates/creators/edit.html
+msgid "What kind of team is it?"
+msgstr "Que tipo de equipe é?"
+
+#: apps/catalog/templates/catalog/_reason.html
+msgid "What needs to change"
+msgstr "O que precisa mudar"
+
+#: apps/moderation/templates/moderation/queue.html
+msgid "What needs to change (the person will read this)"
+msgstr "O que precisa mudar (a pessoa vai ler isto)"
+
+#: apps/catalog/templates/catalog/categories.html
+msgid ""
+"What people choose when they publish. Switching one off hides it from new creations; the ones "
+"that already use it keep it."
+msgstr ""
+"O que as pessoas escolhem ao publicar. Desligar uma categoria a esconde das novas criações; as "
+"que já usam continuam com ela."
+
+#: apps/discovery/templates/discovery/searches.html
+#, python-format
+msgid ""
+"What people looked for in the last %(n)s days and did not find. A word people use for a category "
+"can be added to it in Categories; the rest shows what is missing on the site."
+msgstr ""
+"O que as pessoas procuraram nos últimos %(n)s dias e não acharam. Uma palavra que as pessoas usam"
+" para uma categoria pode ser acrescentada a ela em Categorias; o resto mostra o que falta no "
+"site."
+
+#: apps/catalog/templates/catalog/categories.html
+msgid "What people wrote in “Other”"
+msgstr "O que as pessoas escreveram em “Outro”"
+
+#: apps/moderation/templates/moderation/queue.html
+msgid "What the person says"
+msgstr "O que a pessoa diz"
+
+#: apps/creators/templates/creators/directory.html
+msgid "What they make"
+msgstr "O que a pessoa faz"
+
+#: apps/discovery/templates/discovery/beta.html
+msgid "What to do"
+msgstr "O que fazer"
+
+#: apps/identity/templates/identity/account.html
+msgid "What to do now"
+msgstr "O que fazer agora"
 
 #: apps/creators/templates/creators/edit.html
 #, python-format
@@ -1482,33 +4959,228 @@ msgstr "O que você faz e para quem, em até %(n)s caracteres."
 msgid "When"
 msgstr "Quando"
 
+#: apps/identity/templates/identity/account.html
+msgid "When you recommend a creation, it appears here."
+msgstr "Quando você recomendar uma criação, ela aparece aqui."
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Where does the “Open” button lead?"
+msgstr "Para onde leva o botão “Acessar”?"
+
+#: apps/catalog/models.py
+msgid "Where it is sold or supported"
+msgstr "Onde vende ou recebe apoio"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Where people go when they click."
+msgstr "Para onde as pessoas vão ao clicar."
+
+#: apps/catalog/templates/catalog/_needs.html
+msgid "Which one?"
+msgstr "Qual?"
+
+#: apps/catalog/templates/catalog/pick.html
+msgid "Which project do you want to publish?"
+msgstr "Qual projeto você quer publicar?"
+
 #: apps/identity/templates/backoffice/audit.html
 msgid "Who did what and when. Entries hold only numbers and codes, never personal data."
 msgstr "Quem fez o quê e quando. Os registros guardam só números e códigos, nunca dados pessoais."
+
+#: apps/creators/templates/creators/profile.html apps/creators/templates/creators/team.html
+msgid "Who is in the team"
+msgstr "Quem faz parte"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Who made it"
+msgstr "Quem fez"
 
 #: apps/core/templatetags/ui.py
 msgid "Who published"
 msgstr "Quem publicou"
 
+#: apps/catalog/templates/catalog/_page.html
+msgid "Who recommends it"
+msgstr "Quem recomenda"
+
+#: apps/catalog/templates/catalog/fix.html
+msgid "Whoever published the page is told by e-mail that it was corrected."
+msgstr "Quem publicou a página recebe um e-mail avisando da correção."
+
+#: apps/collections/templates/collections/edit.html
+#, python-format
+msgid "Why %(name)s is here"
+msgstr "Por que %(name)s está aqui"
+
+#: apps/catalog/templates/catalog/featured.html
+#, python-format
+msgid "Why %(name)s is worth knowing"
+msgstr "Por que vale conhecer %(name)s"
+
+#: apps/catalog/templates/catalog/_page.html apps/engagement/templates/engagement/recommend.html
+msgid "Why do you recommend it?"
+msgstr "Por que você recomenda?"
+
 #: apps/creators/templates/creators/edit.html
 msgid "Why is your classification different?"
 msgstr "Por que sua classificação é outra?"
+
+#: apps/collections/templates/collections/add_to.html apps/collections/templates/collections/edit.html
+msgid "Why it is here"
+msgstr "Por que está aqui"
+
+#: apps/collections/templates/collections/add_to.html apps/collections/templates/collections/edit.html
+msgid "Why it is here (optional)"
+msgstr "Por que está aqui (opcional)"
+
+#: apps/catalog/services.py
+msgid "Why it was refused before"
+msgstr "Por que foi recusada antes"
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "Why should it be published as it is?"
+msgstr "Por que deve ser publicada como está?"
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "Why should the page come back?"
+msgstr "Por que a página deve voltar?"
+
+#: apps/catalog/templates/catalog/request.html
+msgid "Why should we look at it again?"
+msgstr "Por que devemos analisar de novo?"
+
+#: apps/catalog/templates/catalog/mine.html
+msgid "Why the page was taken down"
+msgstr "Por que a página saiu do ar"
+
+#: apps/engagement/services.py
+msgid "Why they recommend"
+msgstr "Por que recomenda"
+
+#: apps/collections/templates/collections/edit.html
+msgid "Why this collection exists"
+msgstr "Por que esta coleção existe"
+
+#: apps/collections/templates/collections/manage.html
+msgid "Why this collection exists (optional)"
+msgstr "Por que esta coleção existe (opcional)"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "With a role"
 msgstr "Com papel"
 
-#: apps/core/templatetags/ui.py
+#: apps/catalog/templates/catalog/proof.html
+msgid "Without GitHub"
+msgstr "Sem GitHub"
+
+#: apps/moderation/models.py
+msgid "Word or phrase"
+msgstr "Palavra ou frase"
+
+#: apps/moderation/templates/moderation/blocklist.html
+msgid "Word, phrase or site"
+msgstr "Palavra, frase ou site"
+
+#: apps/catalog/templates/catalog/categories.html
+msgid "Words people use"
+msgstr "Palavras que as pessoas usam"
+
+#: apps/catalog/explore_views.py apps/catalog/views.py
+msgid "Works in the browser"
+msgstr "Funciona no navegador"
+
+#: apps/catalog/templates/catalog/draft.html apps/core/templatetags/ui.py
 msgid "Works on"
 msgstr "Funciona em"
+
+#: apps/catalog/views.py
+msgid "Works without internet"
+msgstr "Funciona sem internet"
+
+#: apps/catalog/views.py
+msgid "Write a little more."
+msgstr "Escreva um pouco mais."
+
+#: apps/moderation/backoffice.py
+msgid "Write at least 3 letters."
+msgstr "Escreva pelo menos 3 letras."
+
+#: apps/engagement/views.py
+msgid "Write between 10 and 280 letters."
+msgstr "Escreva entre 10 e 280 letras."
+
+#: apps/moderation/backoffice.py
+msgid "Write only the site address, like golpe.example."
+msgstr "Escreva só o endereço do site, como golpe.example."
+
+#: apps/moderation/backoffice.py
+msgid "Write what the person needs to change."
+msgstr "Escreva o que a pessoa precisa mudar."
+
+#: apps/catalog/requests.py
+msgid "Wrong information"
+msgstr "Informação errada"
+
+#: apps/catalog/models.py
+msgid "Yes"
+msgstr "Sim"
+
+#: apps/catalog/views.py
+msgid "You already asked for this. We'll answer by e-mail."
+msgstr "Você já fez este pedido. Vamos responder por e-mail."
 
 #: apps/creators/views.py
 msgid "You already contested this correction."
 msgstr "Você já contestou esta correção."
 
+#: apps/catalog/views.py
+msgid "You already had a draft for this link. Continue here."
+msgstr "Você já tinha um rascunho para este link. Continue aqui."
+
+#: apps/catalog/views.py
+msgid "You already have 20 drafts. Finish or delete one first."
+msgstr "Você já tem 20 rascunhos. Termine ou apague um antes."
+
+#: apps/creators/views.py
+msgid "You already have a team. Each person creates one."
+msgstr "Você já tem uma equipe. Cada pessoa cria uma."
+
+#: apps/creators/team_views.py
+msgid "You are in the team now."
+msgstr "Agora você faz parte da equipe."
+
+#: apps/creators/templates/notifications/email/creators/team_inherited_subject.txt
+#, python-format
+msgid "You are now the owner of %(team)s"
+msgstr "A equipe %(team)s agora é sua"
+
 #: apps/identity/templates/identity/delete.html
 msgid "You are the only super admin. Make another account super admin before deleting yours."
 msgstr "Você é o único super administrador. Torne outra conta super administradora antes de excluir a sua."
+
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "You can already explore everything. To publish and recommend, ask for an invite."
+msgstr "Você já pode explorar tudo. Para publicar e recomendar, peça um convite."
+
+#: apps/catalog/templates/catalog/mine.html apps/catalog/templates/catalog/request.html
+msgid "You can contest each decision once."
+msgstr "Você pode contestar cada decisão uma vez."
+
+#: apps/catalog/templates/notifications/email/catalog/needs_changes_message.txt
+msgid "You can still change it and send it again:"
+msgstr "Você ainda pode ajustar e reenviar:"
+
+#: apps/catalog/views.py apps/moderation/backoffice.py
+msgid "You can't decide about something of your own. Ask another person in the team."
+msgstr "Você não pode decidir sobre algo seu. Peça a outra pessoa da equipe."
+
+#: apps/engagement/templates/engagement/recommend.html apps/engagement/views.py
+msgid "You can't recommend what you made."
+msgstr "Você não pode recomendar o que fez."
+
+#: apps/catalog/views.py
+msgid "You cannot change this creation."
+msgstr "Você não pode alterar esta criação."
 
 #: apps/identity/backoffice_views.py
 msgid "You cannot do this to your own account."
@@ -1518,9 +5190,50 @@ msgstr "Você não pode fazer isso com a própria conta."
 msgid "You cannot edit this profile."
 msgstr "Você não pode editar este perfil."
 
+#: apps/catalog/templates/catalog/proof.html
+msgid "You come back here with the badge."
+msgstr "Você volta para cá com o selo."
+
+#: apps/identity/templates/identity/account.html
+msgid "You don't follow any collection yet."
+msgstr "Você ainda não segue nenhuma coleção."
+
 #: apps/notifications/templates/notifications/email/notifications/test_message.txt
 msgid "You don't need to do anything."
 msgstr "Você não precisa fazer nada."
+
+#: apps/collections/views.py
+msgid "You follow this collection."
+msgstr "Você segue esta coleção."
+
+#: apps/collections/templates/collections/follow.html
+#, python-format
+msgid "You follow “%(name)s”"
+msgstr "Você segue “%(name)s”"
+
+#: apps/creators/team_views.py
+msgid "You left the team."
+msgstr "Você saiu da equipe."
+
+#: apps/catalog/templates/catalog/ask.html
+msgid "You receive the answer by e-mail, with the reason."
+msgstr "Você recebe a resposta por e-mail, com o motivo."
+
+#: apps/creators/views.py
+msgid "You sent 10 invitations today. Try again tomorrow."
+msgstr "Você enviou 10 convites hoje. Tente de novo amanhã."
+
+#: apps/identity/views.py
+msgid "You sent many opinions in a short time. Try again later."
+msgstr "Você enviou muitas opiniões em pouco tempo. Tente mais tarde."
+
+#: apps/creators/templates/creators/team.html
+msgid "You stop showing up on its page. To come back, you need another invitation."
+msgstr "Você deixa de aparecer na página dela. Para voltar, precisa de outro convite."
+
+#: apps/collections/views.py
+msgid "You stopped following it."
+msgstr "Você deixou de seguir."
 
 #: apps/identity/templates/notifications/email/identity/invite_message.txt
 msgid ""
@@ -1546,13 +5259,43 @@ msgstr "Seu código para entrar no VibeGalaxy"
 msgid "Your account was deleted and you are signed out."
 msgstr "Sua conta foi excluída e você saiu do site."
 
+#: apps/catalog/templates/catalog/mine.html
+msgid "Your contest is being reviewed. We'll tell you the result by e-mail."
+msgstr "Sua contestação está em análise. Avisamos o resultado por e-mail."
+
+#: apps/catalog/templates/catalog/mine.html apps/catalog/views.py
+msgid "Your contest is being reviewed. You can change the creation after the answer."
+msgstr "Sua contestação está em análise. Você poderá alterar a criação depois da resposta."
+
 #: apps/creators/templates/creators/edit.html
 msgid "Your contest is with moderation. You will be told the result."
 msgstr "Sua contestação está com a moderação. Você vai receber o resultado."
 
-#: apps/identity/templates/identity/account.html
-msgid "Your data"
-msgstr "Seus dados"
+#: apps/catalog/templates/catalog/mine.html
+msgid "Your contest was reviewed and the decision was kept. You can still change it and send it again."
+msgstr "Sua contestação foi analisada e a decisão foi mantida. Você ainda pode ajustar e reenviar."
+
+#: apps/catalog/templates/catalog/draft.html apps/catalog/templates/catalog/mine.html
+#: apps/catalog/templates/catalog/pick.html apps/catalog/templates/catalog/proof.html
+#: apps/catalog/templates/catalog/start.html
+msgid "Your creations"
+msgstr "Suas criações"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "Your draft"
+msgstr "Seu rascunho"
+
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "Your e-mail"
+msgstr "Seu e-mail"
+
+#: apps/catalog/templates/catalog/ask.html
+msgid "Your e-mail for the answer"
+msgstr "Seu e-mail para a resposta"
+
+#: apps/core/templates/ui/components/_feedback_fields.html
+msgid "Your e-mail, if you want an answer"
+msgstr "Seu e-mail, se quiser resposta"
 
 #: apps/identity/templates/identity/delete.html
 msgid ""
@@ -1574,13 +5317,44 @@ msgstr "Seu nome"
 msgid "Your name, a nickname or the name of your studio."
 msgstr "Seu nome, um apelido ou o nome do seu estúdio."
 
+#: apps/catalog/templates/catalog/start.html
+msgid "Your profile"
+msgstr "Seu perfil"
+
 #: apps/creators/views.py
 msgid "Your profile is ready."
 msgstr "Seu perfil está pronto."
 
+#: apps/catalog/views.py
+msgid "Your public name and address"
+msgstr "Seu nome público e endereço"
+
 #: apps/identity/templates/identity/account.html
 msgid "Your public profile"
 msgstr "Seu perfil público"
+
+#: apps/engagement/templates/engagement/recommend.html
+msgid "Your recommendation is waiting for the team."
+msgstr "Sua recomendação está esperando a equipe."
+
+#: apps/catalog/templates/catalog/request.html
+msgid "Your request"
+msgstr "Seu pedido"
+
+#: apps/catalog/templates/notifications/email/catalog/request_answer_message.txt
+#, python-format
+msgid "Your request about “%(name)s” was not accepted."
+msgstr "Seu pedido sobre “%(name)s” não foi aceito."
+
+#: apps/catalog/templates/notifications/email/catalog/request_answer_message.txt
+#, python-format
+msgid "Your request was accepted: the page of “%(name)s” was checked and corrected."
+msgstr "Seu pedido foi aceito: a página de “%(name)s” foi conferida e corrigida."
+
+#: apps/catalog/templates/notifications/email/catalog/request_answer_message.txt
+#, python-format
+msgid "Your request was accepted: the page of “%(name)s” was taken down."
+msgstr "Seu pedido foi aceito: a página de “%(name)s” foi retirada do ar."
 
 #: apps/identity/templates/identity/account.html
 msgid "Your role requires two-factor authentication."
@@ -1595,6 +5369,10 @@ msgstr "Seu papel exige verificação em duas etapas. Configure para continuar."
 msgid "Your site and where your work is (Amazon, itch.io, Gumroad, GitHub…). Up to %(n)s."
 msgstr "Seu site e onde estão seus trabalhos (Amazon, itch.io, Gumroad, GitHub…). Até %(n)s."
 
+#: apps/catalog/templates/catalog/proof.html
+msgid "a person checks it"
+msgstr "uma pessoa confere"
+
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "account"
 msgstr "conta"
@@ -1603,9 +5381,31 @@ msgstr "conta"
 msgid "active"
 msgstr "ativa"
 
+#: apps/collections/templates/collections/add_to.html
+msgid "already there"
+msgstr "já está"
+
+#: apps/identity/templates/backoffice/invite_requests.html
+#, python-format
+msgid "answered on %(day)s"
+msgstr "respondido em %(day)s"
+
+#: apps/identity/templates/identity/_request_invite_form.html
+msgid "app, spreadsheet, game, book…"
+msgstr "app, planilha, jogo, livro…"
+
+#: apps/identity/templates/backoffice/invite_requests.html
+#, python-format
+msgid "asked on %(day)s"
+msgstr "pedido em %(day)s"
+
 #: apps/identity/templates/backoffice/team.html
 msgid "at most 2"
 msgstr "no máximo 2"
+
+#: apps/catalog/templates/catalog/featured.html
+msgid "automatic"
+msgstr "automático"
 
 #: apps/identity/templates/backoffice/overview.html
 msgid "backup tool"
@@ -1621,6 +5421,23 @@ msgstr "por %(author)s"
 msgid "by %(by)s"
 msgstr "por %(by)s"
 
+#: apps/creators/team_views.py
+msgid "can do everything"
+msgstr "pode tudo"
+
+#: apps/catalog/templates/catalog/pick.html
+#, python-format
+msgid "changed on %(day)s"
+msgstr "mudou em %(day)s"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "code in the description"
+msgstr "código na descrição"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "code on the site"
+msgstr "código no site"
+
 #: apps/creators/templates/creators/backoffice/profiles.html
 msgid "contested, waiting for moderation"
 msgstr "contestada, aguardando a moderação"
@@ -1629,10 +5446,70 @@ msgstr "contestada, aguardando a moderação"
 msgid "corrected"
 msgstr "corrigida"
 
+#: apps/discovery/templates/discovery/beta.html
+msgid "covered"
+msgstr "coberta"
+
 #: apps/identity/templates/backoffice/invites.html
 #, python-format
 msgid "created %(created)s · expires %(expires)s"
 msgstr "criado em %(created)s · vence em %(expires)s"
+
+#: apps/catalog/templates/catalog/featured.html
+msgid "discovery of the week"
+msgstr "descoberta da semana"
+
+#: apps/catalog/templates/catalog/_tasks.html apps/catalog/templates/catalog/mine.html
+msgid "done"
+msgstr "feito"
+
+#: apps/catalog/templates/catalog/draft.html
+msgid "easier for people who don't code"
+msgstr "mais fácil para quem não programa"
+
+#: apps/collections/templates/collections/edit.html apps/collections/templates/collections/manage.html
+msgid "featured"
+msgstr "em destaque"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "file in the repository"
+msgstr "arquivo no repositório"
+
+#: apps/catalog/templates/catalog/_from.html
+msgid "from GitHub · check it"
+msgstr "veio do GitHub · confira"
+
+#: apps/catalog/templates/catalog/pick.html
+#, python-format
+msgid "github.com/%(owner)s · %(n)s public project"
+msgid_plural "github.com/%(owner)s · %(n)s public projects"
+msgstr[0] "github.com/%(owner)s · %(n)s projeto público"
+msgstr[1] "github.com/%(owner)s · %(n)s projetos públicos"
+msgstr[2] "github.com/%(owner)s · %(n)s projetos públicos"
+
+#: apps/discovery/templates/discovery/beta.html
+msgid "goal"
+msgstr "meta"
+
+#: apps/identity/templates/identity/account.html
+msgid "hidden by the team"
+msgstr "escondida pela equipe"
+
+#: apps/identity/templates/identity/account.html
+msgid "invited you to help run the team: invite people, edit and publish."
+msgstr "convidou você para ajudar a cuidar da equipe: convidar pessoas, editar e publicar."
+
+#: apps/identity/templates/identity/account.html
+msgid "invited you to show up on the team's page."
+msgstr "convidou você para aparecer na página da equipe."
+
+#: apps/creators/templates/creators/team.html
+msgid "invited, waiting"
+msgstr "convite enviado, aguardando"
+
+#: apps/creators/team_views.py
+msgid "invites, edits and publishes"
+msgstr "convida, edita e publica"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "joined"
@@ -1642,9 +5519,29 @@ msgstr "entrou em"
 msgid "later"
 msgstr "depois"
 
-#: apps/core/templates/ui/components/queue_item.html
+#: apps/core/templates/ui/components/creator_card.html
+#, python-format
+msgid "makes: %(what)s · %(counter)s work"
+msgid_plural "makes: %(what)s · %(counter)s works"
+msgstr[0] "faz: %(what)s · %(counter)s obra"
+msgstr[1] "faz: %(what)s · %(counter)s obras"
+msgstr[2] "faz: %(what)s · %(counter)s obras"
+
+#: apps/catalog/templates/catalog/_tasks.html
+msgid "missing"
+msgstr "falta"
+
+#: apps/identity/templates/identity/settings.html
+msgid "my account"
+msgstr "minha conta"
+
+#: apps/core/templates/ui/components/queue_item.html apps/moderation/templates/moderation/queue.html
 msgid "needs a look"
 msgstr "precisa de atenção"
+
+#: apps/discovery/templates/discovery/beta.html
+msgid "no"
+msgstr "não"
 
 #: apps/creators/templates/creators/backoffice/profiles.html
 #: apps/identity/templates/backoffice/accounts.html
@@ -1660,6 +5557,14 @@ msgstr "nenhum"
 msgid "not contested"
 msgstr "não contestada"
 
+#: apps/collections/templates/collections/edit.html
+msgid "not on the site"
+msgstr "fora do site"
+
+#: apps/catalog/views.py
+msgid "not the creator"
+msgstr "não é quem criou"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "not verified"
 msgstr "não verificado"
@@ -1668,15 +5573,20 @@ msgstr "não verificado"
 msgid "only you see this"
 msgstr "só você vê"
 
-#: apps/creators/templates/creators/profile.html
+#: apps/catalog/templates/catalog/_page.html apps/creators/templates/creators/profile.html
+#: apps/identity/forms.py apps/moderation/templates/moderation/queue.html
 msgid "opens in a new tab"
 msgstr "abre em nova aba"
 
+#: apps/catalog/templates/catalog/_money.html apps/catalog/templates/catalog/_needs.html
+#: apps/catalog/templates/catalog/ask.html apps/catalog/templates/catalog/draft.html
+#: apps/catalog/templates/catalog/proof.html apps/core/templates/ui/components/_feedback_fields.html
 #: apps/creators/templates/creators/edit.html
+#: apps/identity/templates/identity/_request_invite_form.html
 msgid "optional"
 msgstr "opcional"
 
-#: apps/core/templates/ui/components/queue_item.html
+#: apps/core/templates/ui/components/queue_item.html apps/moderation/templates/moderation/queue.html
 msgid "passed"
 msgstr "aprovado"
 
@@ -1684,6 +5594,15 @@ msgstr "aprovado"
 #, python-format
 msgid "recommended in the collection “%(collection)s”"
 msgstr "recomendou na coleção “%(collection)s”"
+
+#: apps/engagement/templates/engagement/_post.html
+msgid "recommends"
+msgstr "recomenda"
+
+#: apps/engagement/templates/engagement/_post.html
+#, python-format
+msgid "recommends %(name)s"
+msgstr "recomenda %(name)s"
 
 #: apps/creators/templates/creators/backoffice/profiles.html
 msgid "reviewed"
@@ -1698,6 +5617,15 @@ msgstr "ver tudo"
 msgid "sent by %(sender)s · %(age)s"
 msgstr "enviado por %(sender)s · %(age)s"
 
+#: apps/creators/team_views.py
+msgid "shows up in the team, doesn't edit"
+msgstr "aparece na equipe, não edita"
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/site.html
+#, python-format
+msgid "site verified on %(day)s"
+msgstr "site verificado em %(day)s"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "super admin"
 msgstr "super administrador"
@@ -1710,6 +5638,27 @@ msgstr "suspensa"
 msgid "system"
 msgstr "sistema"
 
+#: apps/catalog/views.py
+msgid "the creator"
+msgstr "quem criou"
+
+#: apps/catalog/views.py
+msgid "the creator, verified"
+msgstr "quem criou, verificado"
+
+#: apps/moderation/backoffice.py
+msgid "today"
+msgstr "hoje"
+
+#: apps/moderation/backoffice.py
+msgid "under 1 h"
+msgstr "menos de 1 h"
+
+#: apps/collections/templates/collections/page.html
+#, python-format
+msgid "updated on %(day)s"
+msgstr "atualizada em %(day)s"
+
 #: apps/identity/templates/backoffice/invites.html
 msgid "used on"
 msgstr "usado em"
@@ -1718,7 +5667,52 @@ msgstr "usado em"
 msgid "verified"
 msgstr "verificado"
 
-#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
+#: apps/creators/templates/creators/profile.html
+msgid "verified site"
+msgstr "site verificado"
+
+#: apps/identity/templates/identity/account.html
+msgid "waiting for the team"
+msgstr "esperando a equipe"
+
+#: apps/discovery/templates/discovery/beta.html
+msgid "yes"
+msgstr "sim"
+
+#: apps/discovery/beta.py
+msgid "yes or no"
+msgstr "sim ou não"
+
+#: apps/creators/templates/creators/team.html
+msgid "you"
+msgstr "você"
+
+#: apps/catalog/templates/catalog/_tasks.html
+msgid "your creation is reviewed first"
+msgstr "sua criação é revisada primeiro"
+
+#: apps/catalog/templates/notifications/email/catalog/needs_changes_message.txt
+#, python-format
+msgid "“%(name)s” can't be published yet."
+msgstr "“%(name)s” ainda não pode ser publicada."
+
+#: apps/engagement/templates/engagement/save.html
+#, python-format
+msgid "“%(name)s” is in your Saved"
+msgstr "“%(name)s” está nos seus Salvos"
+
+#: apps/catalog/templates/notifications/email/catalog/published_message.txt
+#, python-format
+msgid "“%(name)s” was approved and is now on VibeGalaxy:"
+msgstr "“%(name)s” foi aprovada e já está no VibeGalaxy:"
+
+#: apps/catalog/templates/catalog/explore.html
+#, python-format
+msgid "“%(q)s” on VibeGalaxy"
+msgstr "“%(q)s” no VibeGalaxy"
+
+#: apps/creators/templates/creators/edit.html apps/creators/templates/creators/team_new.html
+#: apps/creators/templates/creators/welcome.html
 msgid "✓ Available"
 msgstr "✓ Disponível"
 

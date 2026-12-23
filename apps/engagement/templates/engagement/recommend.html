@@ -1,0 +1,25 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Recommend" %} · VibeGalaxy{% endblock %}
+{% block page %}
+<div class="vg-narrow flex flex-col gap-4">
+  <h1 class="m-0">{% blocktranslate with name=product.name %}Recommend “{{ name }}”{% endblocktranslate %}</h1>
+  {% if own %}
+  <p class="vg-alert" role="note">{% icon "info" %}<span>{% translate "You can't recommend what you made." %}</span></p>
+  <p><a href="{% url 'catalog:product' product.slug %}">{% translate "Back to the page" %}</a></p>
+  {% else %}
+  {% if found and found.status == "pending" %}<p class="vg-alert" role="note">{% icon "clock" %}<span>{% translate "Your recommendation is waiting for the team." %}</span></p>{% endif %}
+  <form method="post" class="vg-form flex flex-col gap-3" novalidate>{% csrf_token %}
+    <div class="vg-field"><label for="f-text">{% translate "Why do you recommend it?" %}</label>
+      <textarea class="vg-input" id="f-text" name="text" rows="4" minlength="{{ text_min }}" maxlength="{{ text_max }}" required aria-describedby="h-text"{% if error %} aria-invalid="true"{% endif %}>{{ text }}</textarea>
+      {% if error %}<p class="vg-error" id="h-text">{% icon "circle-alert" "sm" %}<span>{{ error }}</span></p>{% else %}<p class="vg-help m-0" id="h-text">{% translate "One or two sentences, up to 280 letters. New accounts wait for the team before it appears." %}</p>{% endif %}
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <button class="vg-btn vg-btn--primary" type="submit">{% if found %}{% translate "Save the recommendation" %}{% else %}{% translate "Publish the recommendation" %}{% endif %}</button>
+      {% if found %}<button class="vg-btn vg-btn--text" type="submit" name="action" value="withdraw">{% translate "Remove my recommendation" %}</button>{% endif %}
+      <a class="vg-btn vg-btn--text" href="{% url 'catalog:product' product.slug %}">{% translate "Back to the page" %}</a>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

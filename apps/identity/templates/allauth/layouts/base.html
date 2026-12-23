@@ -2,12 +2,14 @@
 {% load i18n %}
 {% comment %}allauth pages (sign in, sign up, codes, password, e-mail, sessions) in the design system.{% endcomment %}
 {% block tab %}perfil{% endblock %}
+{% block profile_current %}{% if user.is_authenticated %} aria-current="page"{% endif %}{% endblock %}
+{% block profile_current_m %}{% if user.is_authenticated %} aria-current="page"{% endif %}{% endblock %}
 {% block title %}{% block head_title %}{% endblock head_title %} · VibeGalaxy{% endblock %}
 {% block page %}
 <div class="vg-auto mx-auto w-full max-w-xl">
   {% if user.is_authenticated %}
   <nav class="vg-tabs" aria-label="{% translate "Account" %}">
-    <a href="{% url 'identity:account' %}">{% translate "My account" %}</a>
+    <a href="{% url 'identity:settings' %}">{% translate "Settings" %}</a>
     <a href="{% url 'account_email' %}">{% translate "E-mail addresses" %}</a>
     <a href="{% url 'account_change_password' %}">{% translate "Password" %}</a>
     {% url 'mfa_index' as mfa_url %}{% if mfa_url %}<a href="{{ mfa_url }}">{% translate "Two-factor authentication" %}</a>{% endif %}

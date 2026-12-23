@@ -1,0 +1,136 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{{ product.name|default:_("Draft") }} · VibeGalaxy{% endblock %}
+{% block tab %}perfil{% endblock %}
+{% block page %}
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'catalog:mine' %}">{% translate "Your creations" %}</a></li><li aria-current="page">{% translate "Draft" %}</li></ol></nav>
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+  <h1 class="m-0">{{ product.name|default:_("Your draft") }}</h1>
+  <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'catalog:preview' product.pk %}">{% icon "arrow-up-right" "sm" %}{% translate "See how it will look" %}</a>
+</div>
+{% if case %}<div class="mb-5">{% include "catalog/_reason.html" %}</div>{% endif %}
+{% if errors.form %}<p class="vg-alert vg-alert--error mb-5" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>
+{% elif errors %}<p class="vg-alert vg-alert--error mb-5" role="alert">{% icon "triangle-alert" %}<span>{% translate "Not saved yet: fix the field marked below." %}</span></p>{% endif %}
+{% if product.imported %}<div class="vg-alert vg-alert--success mb-5">{% icon "circle-check" %}<div class="vg-stack"><span><b>{% blocktranslate count n=product.imported|length %}We filled in {{ n }} field with public data from GitHub.{% plural %}We filled in {{ n }} fields with public data from GitHub.{% endblocktranslate %}</b> {% translate "Check each one and complete the rest." %}</span>
+  <form method="post" action="{% url 'catalog:clear_import' product.pk %}">{% csrf_token %}<button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit">{% translate "Clear it and start from scratch" %}</button></form></div></div>{% endif %}
+<div class="vg-aside">
+  <form method="post" enctype="multipart/form-data" class="vg-form" id="draft" novalidate>
+    {% csrf_token %}
+    <fieldset>
+      <legend>{% translate "The essentials" %}</legend>
+      {% if leads %}
+      <fieldset>
+        <legend class="vg-label">{% translate "Where does the “Open” button lead?" %}{% if "link" in product.imported %} {% include "catalog/_from.html" %}{% endif %}</legend>
+        <div class="vg-options">
+          {% for lead in leads %}<label class="vg-option"><input type="radio" name="lead" value="{{ lead.url }}"{% if lead.checked %} checked{% endif %}><span><b>{% if lead.kind == "site" %}{% translate "To the site of the project" %}{% elif lead.kind == "github" %}{% translate "To its page on GitHub" %}{% else %}{% translate "To another address" %}{% endif %}</b><small>{% if lead.kind == "site" %}{{ lead.url|truncatechars:60 }} · {% translate "easier for people who don't code" %}{% elif lead.kind == "github" %}{{ lead.url|truncatechars:60 }}{% endif %}</small></span></label>{% endfor %}
+        </div>
+      </fieldset>
+      {% endif %}
+      <div class="vg-field"{% if leads %} data-show-when="lead=other"{% endif %}>
+        <label for="f-link">{% translate "Main link" %}</label>
+        <input class="vg-input" id="f-link" name="link" type="text" inputmode="url" value="{{ values.link }}" maxlength="500" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="h-link"{% if errors.link %} aria-invalid="true"{% endif %}>
+        <p class="{% if errors.link %}vg-error{% else %}vg-help{% endif %} m-0" id="h-link">{% if errors.link %}{% icon "circle-alert" "sm" %}<span>{{ errors.link }}{% if twin %} <a href="{% url 'catalog:product' twin.slug %}">{% translate "See the page" %}</a>{% endif %}</span>{% elif product.link_ok is False and not on_github %}{% translate "We couldn't open this link automatically. If it opens for you, that's fine: some stores block these visits." %}{% elif official and product.proof_status != "none" %}{% translate "If you change it to another address, you'll need to prove it again." %}{% else %}{% translate "Where people go when they click." %}{% endif %}</p>
+      </div>
+      {% if on_github and not github and not errors.link %}
+      <div class="vg-alert{% if product.link_ok is False %} vg-alert--warning{% endif %}">{% if product.link_ok is False %}{% icon "triangle-alert" %}{% else %}{% icon "arrow-up-right" %}{% endif %}<div class="vg-stack">
+        <span>{% if product.link_ok is False %}{% translate "GitHub says this project doesn't exist or is private, so nobody but you can open it. Make it public there, or use the address of its site." %}{% else %}{% translate "We can fill in part of the page with public data from this project." %}{% endif %}</span>
+        <div><button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit" name="action" value="github" data-busy>{% if product.link_ok is False %}{% translate "Try again" %}{% else %}{% translate "Fill from GitHub" %}{% endif %}</button></div></div></div>
+      {% endif %}
+      <div class="vg-field">
+        <label for="f-name">{% translate "Name" %}{% if "name" in product.imported %} {% include "catalog/_from.html" %}{% endif %}</label>
+        <input class="vg-input" id="f-name" name="name" value="{{ values.name }}" maxlength="{{ name_max }}" autocomplete="off" required{% if errors.name %} aria-invalid="true" aria-describedby="e-name"{% endif %}>
+        {% if errors.name %}<p class="vg-error" id="e-name">{% icon "circle-alert" "sm" %}{{ errors.name }}</p>{% endif %}
+      </div>
+      {% if not official %}
+      <div class="vg-field">
+        <label for="f-credit">{% translate "Who made it" %} <span class="vg-help">({% translate "optional" %})</span>{% if "credit" in product.imported %} {% include "catalog/_from.html" %}{% endif %}</label>
+        <input class="vg-input" id="f-credit" name="credit" value="{{ values.credit }}" maxlength="60" autocomplete="off" aria-describedby="h-credit"{% if errors.credit %} aria-invalid="true"{% endif %}>
+        <p class="{% if errors.credit %}vg-error{% else %}vg-help{% endif %} m-0" id="h-credit">{% if errors.credit %}{{ errors.credit }}{% else %}{% translate "The public name shown on the creation itself. No private data." %}{% endif %}</p>
+      </div>
+      {% endif %}
+    </fieldset>
+    <fieldset id="f-format">
+      <legend>{% translate "What is it?" %}</legend>
+      <div class="vg-options vg-options--2" role="radiogroup" aria-label="{% translate "What is it?" %}">
+        {% for f in formats %}<label class="vg-option"><input type="radio" name="format" value="{{ f.value }}"{% if f.checked %} checked{% endif %}><span><b>{{ f.label }}</b><small>{{ f.help }}</small></span></label>{% endfor %}
+      </div>
+      {% if errors.format %}<p class="vg-error">{{ errors.format }}</p>{% endif %}
+      <div class="vg-field" data-show-when="format=file">
+        <label for="f-macros">{% translate "Does it contain macros or scripts?" %}</label>
+        <select class="vg-input" id="f-macros" name="macros" aria-describedby="h-macros">{% for v, label in macro_choices %}<option value="{{ v }}"{% if v == values.macros %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+        <p class="vg-help m-0" id="h-macros">{% translate "Shown on the page, so people know before opening the file." %}</p>
+      </div>
+    </fieldset>
+    {% include "catalog/_needs.html" %}
+    <fieldset>
+      <legend>{% translate "In your words" %}</legend>
+      {% if github.description %}
+      <div class="vg-quote"><span class="vg-help">{% translate "On GitHub it says:" %}</span>
+        <blockquote id="gh-text">{{ github.description }}</blockquote><span class="vg-help">{{ github.owner }}/{{ github.name }}</span>
+        {% if official and tagline_fits %}<div><button class="vg-btn vg-btn--secondary vg-btn--sm" type="button" data-fill="f-tagline" data-from="gh-text" hidden>{% translate "Use as my line" %}</button></div>{% elif not official %}<p class="vg-help m-0">{% translate "Only a reminder: write it in your own words." %}</p>{% endif %}
+      </div>
+      {% endif %}
+      <div class="vg-field">
+        <label for="f-tagline">{% translate "One line: what does it do?" %}</label>
+        <input class="vg-input" id="f-tagline" name="tagline" value="{{ values.tagline }}" maxlength="{{ tagline_max }}" autocomplete="off"{% if errors.tagline %} aria-invalid="true" aria-describedby="e-tagline"{% endif %}>
+        {% if errors.tagline %}<p class="vg-error" id="e-tagline">{{ errors.tagline }}</p>{% endif %}
+      </div>
+      <div class="vg-field">
+        <label for="f-description">{% translate "What it is and who it is for" %}</label>
+        <textarea class="vg-input" id="f-description" name="description" rows="7" maxlength="{{ description_max }}" aria-describedby="h-description"{% if errors.description %} aria-invalid="true"{% endif %}>{{ values.description }}</textarea>
+        <p class="{% if errors.description %}vg-error{% else %}vg-help{% endif %} m-0" id="h-description">{% if errors.description %}{{ errors.description }}{% else %}{% blocktranslate with n=description_min %}At least {{ n }} characters. Write it yourself, don't copy it from the site: say what problem it solves and for whom.{% endblocktranslate %}{% endif %}</p>
+      </div>
+    </fieldset>
+    {% if official %}
+    <fieldset>
+      <legend>{% translate "Cover" %} <span class="vg-help">({% translate "optional" %})</span></legend>
+      <div class="vg-field">
+        <label for="f-cover">{% translate "Image" %}</label>
+        <input class="vg-file" id="f-cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="h-cover"{% if errors.cover %} aria-invalid="true"{% endif %}>
+        <p class="{% if errors.cover %}vg-error{% else %}vg-help{% endif %} m-0" id="h-cover">{% if errors.cover %}{{ errors.cover }}{% else %}{% translate "JPG, PNG or WebP, up to 8 MB. Without one, we draw a cover with the name. Use only images you may publish." %}{% endif %}</p>
+      </div>
+      {% if has_cover %}<label class="vg-check"><input type="checkbox" name="remove_cover" value="yes"> {% translate "Remove the image and use the drawn cover" %}</label>{% endif %}
+    </fieldset>
+    {% include "catalog/_money.html" with sales_value=values.sales_url %}
+    {% endif %}
+    <fieldset>
+      <legend>{% translate "Good to know" %}</legend>
+      <div class="vg-pair">
+        <div class="vg-field"><label for="f-price">{% translate "Price" %}</label><select class="vg-input" id="f-price" name="price_model"{% if github.license %} aria-describedby="h-price"{% endif %}>{% for v, label in prices %}<option value="{{ v }}"{% if v == values.price_model %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>{% if github.license %}<p class="vg-help m-0" id="h-price">{% translate "Open code doesn't always mean free: tell people." %}</p>{% endif %}</div>
+        <div class="vg-field"><label for="f-stage">{% translate "Stage" %}{% if "stage" in product.imported %} {% include "catalog/_from.html" %}{% endif %}</label><select class="vg-input" id="f-stage" name="stage">{% for v, label in stages %}<option value="{{ v }}"{% if v == values.stage %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      </div>
+      <details class="vg-more"{% if errors.extra_links or "platforms" in product.imported or "open_source" in product.imported or "extra_links" in product.imported %} open{% endif %}>
+        <summary>{% translate "More details" %} <span class="vg-help">({% translate "optional" %})</span></summary>
+        <div class="vg-form">
+          <fieldset><legend class="vg-label">{% translate "Works on" %}{% if "platforms" in product.imported %} {% include "catalog/_from.html" %}{% endif %}</legend><div class="vg-checks">{% for v, label in platforms %}<label class="vg-check"><input type="checkbox" name="platforms" value="{{ v }}"{% if v in values.platforms %} checked{% endif %}> {{ label }}</label>{% endfor %}</div></fieldset>
+          <fieldset><legend class="vg-label">{% translate "Languages of the creation" %}</legend><div class="vg-checks">{% for v, label in languages %}<label class="vg-check"><input type="checkbox" name="content_languages" value="{{ v }}"{% if v in values.content_languages %} checked{% endif %}> {{ label }}</label>{% endfor %}</div></fieldset>
+          <div class="vg-pair">
+            {% for t in tri_fields %}<div class="vg-field"><label for="f-{{ t.name }}">{{ t.label }}{% if t.name in product.imported %} {% include "catalog/_from.html" %}{% endif %}</label><select class="vg-input" id="f-{{ t.name }}" name="{{ t.name }}">{% for v, label in tri_choices %}<option value="{{ v }}"{% if v == t.value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>{% endfor %}
+          </div>
+          <fieldset><legend class="vg-label">{% translate "Other official links" %}{% if "extra_links" in product.imported %} {% include "catalog/_from.html" %}{% endif %}</legend>
+            {% for url in extras %}<div class="vg-field"><label class="vg-sr" for="f-extra{{ forloop.counter }}">{% blocktranslate with n=forloop.counter %}Link {{ n }}{% endblocktranslate %}</label><input class="vg-input" id="f-extra{{ forloop.counter }}" name="extra_links" type="text" inputmode="url" value="{{ url }}" maxlength="500" placeholder="https://" autocomplete="off" spellcheck="false"{% if errors.extra_links %} aria-invalid="true"{% endif %}></div>{% endfor %}
+            {% if errors.extra_links %}<p class="vg-error">{% icon "circle-alert" "sm" %}{{ errors.extra_links }}</p>{% endif %}
+          </fieldset>
+        </div>
+      </details>
+    </fieldset>
+    <div class="flex flex-wrap gap-3" id="send">
+      <button class="vg-btn vg-btn--primary vg-btn--block-m" type="submit" name="action" value="{% if tasks.ready %}send{% else %}next{% endif %}" data-busy>{% if tasks.ready %}{% translate "Send for review" %}{% else %}{% translate "Save and continue" %}{% endif %}</button>
+      <button class="vg-btn vg-btn--secondary vg-btn--block-m" type="submit" name="action" value="save" data-busy>{% translate "Save draft" %}</button>
+    </div>
+  </form>
+  <aside aria-label="{% translate "What is missing" %}">
+    <div class="vg-panel vg-form">
+      {% include "catalog/_tasks.html" %}
+      {% if tasks.ready %}
+      <p class="vg-help m-0">{% translate "A person reads every creation before it goes live." %}</p>
+      <button class="vg-btn vg-btn--primary" type="submit" form="draft" name="action" value="send" data-busy>{% translate "Send for review" %}</button>
+      {% else %}
+      <button class="vg-btn vg-btn--primary" type="submit" form="draft" name="action" value="next" data-busy>{% translate "Save and continue" %}</button>
+      <p class="vg-help m-0">{% translate "We save and take you to what is missing." %}</p>
+      {% endif %}
+    </div>
+    <div class="vg-hide-m mt-5"><span class="vg-help">{% translate "Preview of the last saved version" %}</span><div class="vg-card mt-2"><div class="vg-cover{% if card.format == "book" %} vg-cover--book{% endif %}">{% cover card %}</div><div class="vg-card__body"><b class="vg-card__title">{{ card.name }}</b><p class="vg-card__line">{{ card.tagline }}</p></div></div></div>
+  </aside>
+</div>
+{% endblock %}

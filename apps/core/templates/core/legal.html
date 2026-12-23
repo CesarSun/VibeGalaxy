@@ -1,0 +1,36 @@
+{% extends "ui/base.html" %}
+{% load i18n %}
+{% block title %}{{ document.title }} · VibeGalaxy{% endblock %}
+{% block main %}
+<article class="vg-legal">
+  <header class="vg-legal__head">
+    <h1 class="m-0">{{ document.title }}</h1>
+    {% if versioned %}<p class="vg-muted text-sm m-0">{% blocktranslate with day=document.version|date:"SHORT_DATE_FORMAT" %}Version of {{ day }}{% endblocktranslate %} · <a class="underline" href="#changes">{% translate "What changed" %}</a></p>{% endif %}
+  </header>
+  <section class="vg-legal__sum" aria-labelledby="legal-sum">
+    <h2 id="legal-sum">{% translate "In a few words" %}</h2>
+    <ul>{% for line in document.summary %}<li>{{ line }}</li>{% endfor %}</ul>
+  </section>
+  <div class="vg-legal__body">
+    <nav class="vg-legal__toc" aria-label="{% translate "On this page" %}">
+      <b>{% translate "On this page" %}</b>
+      <ol>{% for s in document.sections %}<li><a href="#{{ s.anchor }}">{{ s.title }}</a></li>{% endfor %}</ol>
+    </nav>
+    <div class="vg-legal__text">
+      {% for s in document.sections %}
+      <section id="{{ s.anchor }}">
+        <h2>{{ forloop.counter }}. {{ s.title }}</h2>
+        {% for kind, lines in s.blocks %}{% if kind == "ul" %}<ul>{% for item in lines %}<li>{{ item }}</li>{% endfor %}</ul>{% else %}<p>{{ lines.0 }}</p>{% endif %}{% endfor %}
+      </section>
+      {% endfor %}
+      {% if versioned %}
+      <section id="changes">
+        <h2>{% translate "What changed" %}</h2>
+        <p>{{ document.version|date:"SHORT_DATE_FORMAT" }}: {{ document.changes }}</p>
+      </section>
+      {% endif %}
+      <p class="vg-muted text-sm">{% translate "See also:" %} <a href="{% url 'core:terms' %}">{% translate "Terms of use" %}</a> · <a href="{% url 'core:privacy' %}">{% translate "Privacy" %}</a> · <a href="{% url 'core:rules' %}">{% translate "Publishing rules" %}</a> · <a href="{% url 'core:copyright' %}">{% translate "Copyright" %}</a></p>
+    </div>
+  </div>
+</article>
+{% endblock %}

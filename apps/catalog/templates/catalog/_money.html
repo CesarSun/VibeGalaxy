@@ -1,0 +1,16 @@
+{% load i18n ui %}
+{% comment %}Optional question, only for who made it (D-081).{% endcomment %}
+<fieldset id="f-money"{% if watch %} data-show-when="mine=yes"{% endif %}>
+  <legend>{% translate "Want to earn money with it?" %} <span class="vg-help">({% translate "optional" %})</span></legend>
+  <div class="vg-options" role="radiogroup" aria-label="{% translate "Want to earn money with it?" %}">
+    {% for o in money_options %}
+    <label class="vg-option"><input type="radio" name="money" value="{{ o.value }}"{% if o.checked %} checked{% endif %}><span><b>{{ o.label }}</b><small>{{ o.help }}</small></span></label>
+    {% endfor %}
+  </div>
+  <div class="vg-field" data-show-when="money=sells">
+    <label for="f-sales">{% translate "Link where you sell or receive support" %}</label>
+    <input class="vg-input" id="f-sales" name="sales_url" type="text" inputmode="url" value="{{ sales_value }}" maxlength="500" placeholder="https://" autocomplete="off" spellcheck="false"{% if errors.sales_url %} aria-invalid="true" aria-describedby="e-sales"{% endif %}>
+    {% if errors.sales_url %}<p class="vg-error" id="e-sales">{% icon "circle-alert" "sm" %}{{ errors.sales_url }}</p>{% endif %}
+  </div>
+  {% if errors.money %}<p class="vg-error">{% icon "circle-alert" "sm" %}{{ errors.money }}</p>{% endif %}
+</fieldset>

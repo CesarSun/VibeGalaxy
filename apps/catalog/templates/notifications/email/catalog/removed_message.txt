@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% if appeal %}{% blocktranslate trimmed %}We reviewed your contest about “{{ name }}” and kept the decision.{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}The page of “{{ name }}” left VibeGalaxy after a request that our team reviewed.{% endblocktranslate %}{% endif %}
+
+{% translate "Reason:" %} {{ reason }}
+{% if note %}{{ note }}
+{% endif %}
+{% if appeal %}{% translate "This decision is final. The details are here:" %}{% else %}{% translate "If you disagree, you can contest it once:" %}{% endif %}
+{{ url }}
+{% endautoescape %}

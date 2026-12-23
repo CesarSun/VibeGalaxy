@@ -40,6 +40,8 @@ class AccountAdapter(DefaultAccountAdapter):
         if not isinstance(user, User):
             raise TypeError("unexpected user model")
         user.ui_language = get_language() or settings.LANGUAGE_CODE
+        if form.cleaned_data.get("accept"):  # required by the signup form (D-091)
+            services.note_terms_accepted(user, save=False)
         saved = super().save_user(request, user, form, commit=commit)
         if commit and signup_invite_only():
             services.consume_invite(invite_code(request), user)

@@ -62,14 +62,16 @@ Os 12 apps de `04-arquitetura.md` §3.3, mais **`collections`**. Sem ciclos (imp
 **BetaInvite** (beta fechado: navegação livre, cadastro por convite, D-066) — `email` (normalizado) · `code` (aleatório, único) · `invited_by_id` · `expires_at` · `used_by` (User, `SET_NULL`) · `used_at`. Cadastro no beta só com convite válido (interruptor em `FeatureFlag`, desligado na abertura pública).
 
 ### 3.2 creators
-**CreatorProfile** (perfil público de pessoa, equipe ou criador ainda sem conta) — `kind` (`personal | team | unclaimed`) · `personal_user` (OneToOne User, único, nulo; preenchido só em `personal`, `SET_NULL` na anonimização) · `handle` (único, sem diferenciar maiúsculas; lista de reservados: `admin`, `vibegalaxy`, `explore`, nomes de rotas etc.) · `display_name` · `bio` + `bio_language` · `avatar` · `location` (cidade ou país, texto livre curto; substitui `country`, D-079) · `links` (JSON `[{kind, url}]`, validado, até 6) · `classification` (`solo | indie_team | startup | oss_community | established | pending`) + `classification_source` (`self | moderation`) + `classification_case_id` (caso de correção; enquanto corrigida, só muda por contestação) · `status` (`active | suspended | anonymized`) · `external_ref` (único quando preenchido, ex.: `github:<owner_id>`; só em `unclaimed`/`team`).
+**CreatorProfile** (perfil público de pessoa, equipe ou criador ainda sem conta) — `kind` (`personal | team | unclaimed`) · `personal_user` (OneToOne User, único, nulo; preenchido só em `personal`, `SET_NULL` na anonimização) · `handle` (único, sem diferenciar maiúsculas; lista de reservados: `admin`, `vibegalaxy`, `explore`, nomes de rotas etc.) · `display_name` · `bio` + `bio_language` · `avatar` · `location` (cidade ou país, texto livre curto; substitui `country`, D-079) · `links` (JSON `[{kind, url}]`, validado, até 6) · `classification` (`solo | indie_team | startup | oss_community | established | pending`) + `classification_source` (`self | moderation`) + `classification_case_id` (caso de correção; enquanto corrigida, só muda por contestação) · `status` (`active | suspended | anonymized`) · `external_ref` (único quando preenchido, ex.: `github:<owner_id>`; só em `unclaimed`/`team`) · `featured_at` + `featured_note` (criador em destaque da aba Criadores, escolhido pela equipe; um por vez, D-090) · `featured_work_id` (obra em destaque do perfil, número sem chave estrangeira porque `creators` não conhece `catalog`; nulo ou obra fora do ar = a mais recente, D-089).
 - `CHECK (kind='personal') = (personal_user IS NOT NULL)` enquanto `status <> 'anonymized'`.
 - **Cadastro (D-057):** `creators` reage ao sinal de cadastro do allauth e cria o perfil `personal` + `CreatorMembership(owner)` na mesma transação. `identity` não importa `creators`. Nome e foto do Google/GitHub são **sugeridos, nunca aplicados sem a pessoa confirmar** (D-079; foto copiada para o nosso armazenamento): a pessoa confirma `display_name` e escolhe o `handle` no passo de boas-vindas (o `handle` nunca deriva do e-mail). `handle` fica nulo até ser escolhido; sem `handle` e nome, o perfil não aparece em listas. Implementado com `post_save` do `User` (cobre todos os caminhos de criação).
 - **Listagem (D-057, rev.):** perfil sem conteúdo público abre pelo link, mas fica com `noindex`. Na aba Criadores e na aba Pessoas da busca, entram primeiro os perfis com conteúdo público (criação ou recomendação); **só quando houver menos de 20 resultados com conteúdo**, a lista é completada com perfis sem conteúdo.
 - Selos derivados, sem coluna: **Domínio verificado** = `DomainVerification` verificado; **Conta vinculada** = um `owner` tem OAuth cujo id bate com `external_ref`.
 - "O que a pessoa faz" = formatos das obras publicadas, calculado na leitura com cache.
 
-**CreatorMembership** — `user` (`CASCADE`) · `profile` (`CASCADE`) · `role` (`owner | admin | member`). `UNIQUE(user, profile)`. Interações de membros no próprio item pesam 0 e membros não recomendam o próprio item (serviço).
+**CreatorMembership** — `user` (`CASCADE`) · `profile` (`CASCADE`) · `role` (`owner | admin | member`). `UNIQUE(user, profile)`. Equipes (D-083): uma por pessoa como `owner`; `owner` e `admin` convidam, editam e publicam; só o `owner` escolhe administradores e encerra; `member` só aparece. Quem está na equipe, em qualquer papel, não modera o que é dela; quem sai perde o acesso às criações dela. Interações de membros no próprio item pesam 0 e membros não recomendam o próprio item (serviço).
+
+**TeamInvite** — `profile` (`CASCADE`) · `user` (`CASCADE`) · `role` (nunca `owner`, `CHECK`) · `status` (`pending | declined`) · `answered_at`. `UNIQUE(profile, user)`. Separado de `CreatorMembership`: convite não dá direito nenhum até o aceite, que o apaga e cria o vínculo. Recusa vale por 30 dias; até 20 pessoas por equipe (convites abertos incluídos) e 10 convites por pessoa ao dia.
 
 **DomainVerification** — `profile` (`CASCADE`) · `target` (host, ou host + caminho em hospedagem por caminho) · `method` (`meta_tag | dns_txt | file`) · `token` · `status` (`pending | verified | failed`) · `verified_at`. `UNIQUE(profile, target)`. Revalidação periódica fica para os complementos.
 
@@ -82,7 +84,7 @@ Os 12 apps de `04-arquitetura.md` §3.3, mais **`collections`**. Sem ciclos (imp
 | Identificação | `slug` (único global, do nome) · `name` (não traduzido) · `kind` (`project / reference`) · `format` (`software / file / game / book`) |
 | Ciclo | `status` (§4.1) · `stage` (`idea / in_development / experimental / launched / maintained / archived`, D-025) · `published_at` · `source_updated_at` |
 | Proveniência (RF-PUB-02) | `publication_mode` (`official / community / editorial`) · `submitted_by` (FK User, `SET_NULL`) · `creator` (FK CreatorProfile, `PROTECT`, nulo só em `draft`) · `managed_by` (FK CreatorProfile, `SET_NULL`, nulo até reivindicar) · `claim_status` (`unclaimed / pending / claimed / disputed`; **só o serviço de `claims` altera**, §4.2) · `distribution_mode` (`external_official / external_store`; `direct` na evolução) · `creator_invited_at` (1 convite por projeto, RF-CLM-03) |
-| Fonte e duplicidade (RF-PUB-06) | `official_url` · `official_url_normalized` (host em minúsculas, sem `www`, sem barra final, sem parâmetros de rastreio; **caminho mantido**) · `official_domain` (domínio registrável pela Public Suffix List; só sinal de duplicidade, não único) · `repository_key` (ex.: `github:<repo_id>`, nulo) · `snapshot` (FK `integrations.SourceSnapshot`, `SET_NULL`) |
+| Fonte e duplicidade (RF-PUB-06) | `official_url` · `official_url_normalized` (host em minúsculas, sem `www`, sem barra final, sem parâmetros de rastreio; **caminho mantido**) · `official_domain` (domínio registrável pela Public Suffix List; só sinal de duplicidade, não único) · `source` (FK `integrations.SourceSnapshot`, `SET_NULL`; também identifica o repositório, no lugar de um `repository_key` próprio, D-085) · `imported` (JSONB: campos do rascunho vindos do GitHub, até salvar) |
 | Classificação | `category` (FK, principal) · `needs` (M2M Need) · `tags` (M2M Tag, máx. 5 no serviço) |
 | Atributos universais (RF-CAT-03) | `price_model` (`free / freemium / paid / subscription / donation / unknown`) · `price_from` (unidade mínima, nulo) + `price_currency` · `open_source` Tri · `uses_ai` Tri · `license_spdx` · `platforms` (Array, GIN) · `content_languages` (Array, GIN) |
 | Forma de uso (D-034) | `runs_in_browser` · `needs_install` · `in_official_store` · `works_offline` · `needs_signup` · `needs_tech_skill` · `on_mobile` — todos Tri. `needs_signup` = "exige cadastro para usar a função principal" (ler/ver não conta) |
@@ -107,6 +109,13 @@ Restrições e índices:
 
 **Category / Need / Tag** — `key` · `position` · `is_active` · `formats` (Array). Traduções: `language` · `name` · `slug` (`UNIQUE(language, slug)`) · `synonyms` (só Need; "Resposta guiada", D-051). `Category.parent` opcional (1 nível).
 
+**Implementado na E-F4.2, 1ª parte (`catalog 0001`), diferente do desenho acima:**
+- `Product` ganhou `official_host` (host exato, indexado, no lugar de `official_domain`), `link_ok`/`link_checked_at`, `creator_credit` (autor digitado no rascunho comunitário), `money_intent` (privado, D-081), `review_case_id` e a prova: `proof_code`, `proof_method` (`site_code | repo_file | page_code | manual`), `proof_status` (`none | awaiting | verified`), `proof_note`, `proof_verified_at`. O banco recusa página Oficial publicada sem prova verificada.
+- `platforms` e `content_languages` são JSON (lista), não Array; o índice entra com os filtros (E-F4.5).
+- `DistributionLink` usa `role` (`primary | sales | extra`), com no máximo um principal e um de venda por criação. `ProductMedia` guarda só a imagem e a posição (0 = capa).
+- **Categorias (D-082, `catalog 0002` e `0003`):** `Need` — `key` · `kind` (`need | genre`) · `names` e `hints` (JSON por idioma público) · `position` · `is_active`. `ProductNeed` — `product` · `need` (`PROTECT`) · `position` (0 = principal), até 3 no serviço. `Product.need_other` guarda o texto de "Outro", que vale como principal. `slug` por idioma e `synonyms` entram com Explorar e a busca (E-F4.5).
+- Ainda sem coluna ou tabela: `Category`/`Tag`, `ProductRevision`, `SlugRedirect`, `repository_key`, valor do preço, `license_spdx`, `in_official_store`, `needs_tech_skill`, `on_mobile`, obra em destaque e campos de busca. Entram com a entrega que os usa.
+
 **ProductRevision** — `product` (`CASCADE`) · `author` (User, `SET_NULL`) · `payload` (JSONB só com os campos alterados) · `status` (`pending | approved | rejected | superseded`) · `case_id` (bigint).
 
 **OwnershipHistory** (somente inserção) — `product` (`PROTECT`) · `from_profile` · `to_profile` (`PROTECT`) · `reason` (`claim | merge | transfer | dispute | admin | account_deleted`) · `claim_id` (bigint) · `actor_id` (bigint, sem FK) · `created_at`.
@@ -116,7 +125,7 @@ Restrições e índices:
 **Alternative** (complemento) — `product` · `alternative_to` · `status` · `suggested_by`. `UNIQUE(product, alternative_to)`, `CHECK(product <> alternative_to)`.
 
 ### 3.4 integrations
-**SourceSnapshot** — `source_key` (único, `github:<repo_id>`) · `fetched_at` · `etag` · `data` (JSONB só com os campos permitidos, RF-IMP-02) · `status` (`ok | stale | error | gone`) · `error`. Repositórios privados não são lidos no beta (o OAuth do login não pede acesso a eles); leitura privada só com GitHub App (RF-IMP-05, evolução).
+**SourceSnapshot** — `source_key` (único, `github:<repo_id>`) · `fetched_at` · `etag` · `data` (JSONB só com os campos permitidos, RF-IMP-02) · `status` (`ok | stale | gone`) · `error` · `checked_at` (última tentativa; `fetched_at` = data dos dados). Repositórios privados não são lidos no beta (o OAuth do login não pede acesso a eles); leitura privada só com GitHub App (RF-IMP-05, evolução).
 
 ### 3.5 claims
 **Claim** — `product` (`PROTECT`) · `requester` (User, `SET_NULL`) · `target_profile` (perfil **já existente** em que o solicitante é `owner` ou `admin`, normalmente o pessoal; nenhum perfil é criado no pedido) · `method` (`oauth_repo | meta_tag | dns_txt | repo_file | manual`) · `proof` (JSONB; **nunca guarda tokens OAuth**, só o resultado da verificação) · `status` (§4.2) · `case_id` (bigint) · `resolution` (`transfer_only | merge_profiles`, escolhida pelo administrador) · `decided_at` · `decision_reason`.
@@ -129,7 +138,7 @@ Restrições e índices:
 **ClaimDispute** (complemento) — `claim` · `opened_by` · `reason` · `deadline` · `status` (`open | upheld | rejected`). Contestação aberta = `Product.claim_status='disputed'` (única fonte; edições bloqueadas enquanto durar).
 
 ### 3.6 collections
-**Collection** — criação pela permissão `collections.create_collection`: hoje grupos `admin`/`curator`; no futuro, contas pagas (D-059; sem tabela de plano agora). `slug` (único) · `owner_kind` (`team | community`; no beta só `team`) · `author` (User, `SET_NULL`) · `profile` (CreatorProfile pelo qual aparece, `SET_NULL`; nulo na equipe) · `status` (`draft | published | hidden | removed`) · `is_featured` (`CHECK is_featured → owner_kind='team'`) · `published_at`.
+**Collection** — criação pela permissão `collections.create_collection`: hoje grupos `admin`/`curator`; no futuro, contas pagas (D-059; sem tabela de plano agora). `slug` (único) · `owner_kind` (`team | community`; no beta só `team`) · `author` (User, `SET_NULL`) · `profile_id` (CreatorProfile pelo qual aparece, guardado como número; nulo na equipe) · `status` (`draft | published | hidden | removed`) · `is_featured` (`CHECK is_featured → owner_kind='team'`) · `published_at`.
 - Contagens de itens e seguidores **calculadas na leitura** (volume pequeno no beta), contando só itens de `public()`.
 
 **CollectionTranslation** — `collection` (`CASCADE`) · `language` · `is_original` · `title` · `description` · `ts_config` · `search_vector` (mesma regra dos produtos).
@@ -143,7 +152,7 @@ Restrições e índices:
 ### 3.7 engagement
 **Favorite** — `user` (`CASCADE`) · `product` (`CASCADE`). `UNIQUE(user, product)`. **Privado**: só contagens agregadas são públicas.
 
-**Recommendation** (D-045, D-058) — `user` (`CASCADE`) · `product` (`CASCADE`) · `text` (até 280) · `language` · `status` (`pending | published | hidden | removed`; contas `new` e `suspect` entram como `pending`). `UNIQUE(user, product)`. Membros do perfil criador não recomendam o próprio item (serviço). Aparece no item, na aba Recomendações do perfil e no "em alta" de Coleções (D-060).
+**Recommendation** (D-045, D-058, D-089) — `user` (`CASCADE`) · `product` (`CASCADE`) · `text` (10 a 280) · `language` · `status` (`pending | published | hidden | removed`; contas `new` e `suspect`, ou texto com palavra bloqueada, entram como `pending` e abrem caso `recommendation` na fila) · `published_at`. `UNIQUE(user, product)`. Membros do perfil criador não recomendam o próprio item (serviço). Aparece no item, na aba Recomendações do perfil e no "em alta" de Coleções (D-060).
 
 Complementos (fora do beta): `Vote`, `Review`, `Comment`, `CommentRevision`.
 
@@ -152,12 +161,13 @@ Complementos (fora do beta): `Vote`, `Review`, `Comment`, `CommentRevision`.
 - **Agrupamento:** único parcial `(target_type, target_id, kind) WHERE status IN ('open','in_progress','waiting')`. Nova denúncia sobre o mesmo alvo entra no caso aberto.
 - Índice `(status, priority, created_at)` (Caixa de entrada, D-050).
 
-**Report** — `case` (`CASCADE`) · `reporter_id` (bigint, nulo sem conta) · `contact_email` (pedidos sem conta; apagado 90 dias após o encerramento) · `kind` (`report | correction | removal_request`) · `reason` (enum) · `text` · `payload` (JSONB) · `reporter_weight`. Único parcial `(case, reporter_id) WHERE reporter_id IS NOT NULL`.
+**Report** — `case` (`CASCADE`) · `reporter_id` (bigint, nulo sem conta) · `contact_email` (pedidos sem conta; apagado 90 dias após o encerramento) · `kind` (`report | correction | removal_request`) · `reason` (enum) · `text` · `payload` (JSONB) · `reporter_weight`. Único parcial `(case, reporter_id) WHERE reporter_id IS NOT NULL`. Pedidos sobre criações guardam em `payload` o assunto, o link de apoio e o idioma da resposta; um mesmo e-mail não pede duas vezes no mesmo caso. O contato é apagado 90 dias após a resposta, exceto com contestação em andamento (E-F4.2). O limite de um caso aberto por alvo e tipo não vale para contestações, que já são uma por caso.
 
 **Teto de fila (RF-MOD-01):** acima do teto (`FeatureFlag`), novos envios ficam em `Product.status='queued'` e entram em revisão por ordem de chegada.
 
 ### 3.9 events
-**InteractionEvent** — `id` + `day` (PK composta, para permitir particionar por mês depois sem migração dolorosa) · `type` (`product_view | outbound_click | search | recommend | …`, versionado no código) · `target_type` · `target_id` (bigint) · `actor_hash` (pseudônimo com sal diário, sem IP) · `props` (JSONB). `UNIQUE(actor_hash, type, target_type, target_id, day)`.
+**InteractionEvent** — `id` · `day` · `type` (`product_view | outbound_click | search | recommend | …`, versionado no código) · `target_type` (`product | term`) · `target_id` (bigint; para buscas, número derivado do termo) · `visitor` (pseudônimo do dia, sem IP) · `props` (JSONB). `UNIQUE(visitor, type, target_type, target_id, day)`. No beta a chave é só `id`; a PK composta `(id, day)` entra se e quando a tabela for particionada por mês.
+**DaySecret** — `day` (único) · `value`: chave aleatória do dia usada no pseudônimo; apagada quando o dia acaba, para que ninguém refaça o pseudônimo.
 - Termo de busca gravado normalizado e **saneado** (e-mails, telefones e sequências numéricas longas substituídos), até 100 caracteres.
 - Retenção dos eventos brutos: 13 meses (`06-seguranca.md`), apagados por job; agregados mantidos.
 - Favoritos **não** são contados por evento: vêm do estado de `Favorite`.
@@ -257,7 +267,8 @@ Executada por um serviço em uma transação. Exportação (JSON) disponível an
 | Perfil `personal` | `display_name` = "Conta excluída", bio/avatar/links/país apagados (e arquivos do armazenamento), `status=anonymized`, `personal_user` nulo, handle liberado após 90 dias via `HandleRedirect` removido |
 | Criações (`Product.creator` = esse perfil) | **viram páginas comunitárias sem dono**: passam para um perfil `unclaimed` novo e neutro (nome do projeto), `managed_by` nulo, `claim_status=unclaimed`, `OwnershipHistory(reason=account_deleted)` |
 | `Recommendation` | mantidas sem autor identificável ("pessoa que excluiu a conta"); texto mantido (conteúdo público já publicado). Alternativa a confirmar no E-F1.3 |
-| `Favorite`, `CollectionFollow`, `CreatorMembership` | apagados |
+| `Favorite`, `CollectionFollow`, `CreatorMembership`, `TeamInvite`, `DomainVerification` do perfil pessoal | apagados |
+| Equipe de quem era `owner` | passa ao administrador mais antigo (avisado por e-mail); sem administrador, é encerrada e as criações publicadas viram páginas da comunidade |
 | `Report.text`, `ProductRevision.payload`, `Claim.proof` do usuário | apagados ou esvaziados; registro mínimo mantido |
 | `EmailOutbox` | linhas da pessoa apagadas |
 | `AuditLog` | mantido (só IDs, sem dado pessoal) |

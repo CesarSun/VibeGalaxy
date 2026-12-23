@@ -82,6 +82,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",  # unaccent and trigram lookups for search (E-F4.5)
+    "django.contrib.sitemaps",  # site map, off in the beta (E-F4.5)
     "procrastinate.contrib.django",  # task queue in PostgreSQL (D-078); before the apps using it
     *PROJECT_APPS,  # before allauth so project templates override its defaults
     "allauth",
@@ -224,6 +226,16 @@ USERSESSIONS_TRACK_ACTIVITY = False  # tracking would touch the session on publi
 # Beta: signing up needs an invite (D-066). Default of the `signup_invite_only` feature flag;
 # the team switches it in the administration area (E-F3.5).
 SIGNUP_INVITE_ONLY = os.environ.get("VG_SIGNUP_INVITE_ONLY", "1") == "1"
+
+# Who runs the site and how to reach them, shown on the legal pages and in the footer (E-F4.7, D-091).
+# Empty shows "(to be filled in)": the owner fills them in the .env before inviting people.
+OPERATOR_NAME = os.environ.get("VG_OPERATOR_NAME", "")
+CONTACT_EMAIL = os.environ.get("VG_CONTACT_EMAIL", "")
+
+# "Connect with GitHub" (D-086): the site's GitHub App. Empty = the option does not appear.
+GITHUB_APP_SLUG = os.environ.get("VG_GITHUB_APP_SLUG", "")
+GITHUB_APP_CLIENT_ID = os.environ.get("VG_GITHUB_APP_CLIENT_ID", "")
+GITHUB_APP_CLIENT_SECRET = os.environ.get("VG_GITHUB_APP_CLIENT_SECRET", "")
 
 # E-mail: printed to the terminal outside prod. No paid provider yet (D-078): prod uses SMTP,
 # the standard any provider accepts, once one is chosen. Messages go through the task queue.

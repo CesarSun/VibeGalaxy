@@ -1,0 +1,32 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+{% block bo_title %}{% translate "Beta in numbers" %}{% endblock %}
+{% block bo_content %}
+<h1>{% translate "Beta in numbers" %}</h1>
+<p class="muted">{% translate "Last 7 days. The test examples never count." %}</p>
+<div class="cards">
+  {% for kpi in kpis %}<div class="card"><b>{{ kpi.value }}</b><span>{{ kpi.label }}{% if kpi.note %}<br><small class="muted">{{ kpi.note }}</small>{% endif %}</span></div>{% endfor %}
+</div>
+
+<h2>{% translate "Criteria to leave the beta" %}</h2>
+<div class="vg-crit">
+  {% for c in criteria %}
+  <div class="vg-crit__row{% if c.done %} is-done{% endif %}">
+    <div class="vg-crit__text">
+      <b>{{ c.label }}</b>
+      <small class="muted">{% translate "goal" %}: {{ c.goal }}{% if c.help %} · {{ c.help }}{% endif %}</small>
+    </div>
+    <progress class="vg-meter" max="100" value="{{ c.percent }}" aria-label="{{ c.label }}">{{ c.percent }}%</progress>
+    <span class="vg-crit__val">{% if c.yes_no %}{% if c.value %}{% translate "yes" %}{% else %}{% translate "no" %}{% endif %}{% else %}{{ c.value }}{% endif %}</span>
+  </div>
+  {% endfor %}
+</div>
+<p class="muted">{% if can_switch %}{% url 'backoffice:flags' as flags_url %}{% blocktranslate trimmed %}The lawyer review and the hosting are marked by hand in <a href="{{ flags_url }}">Feature switches</a>.{% endblocktranslate %}{% else %}{% translate "The lawyer review and the hosting are marked by hand by an administrator." %}{% endif %}</p>
+
+<h2 id="coverage">{% translate "Starting catalog" %}</h2>
+<p class="muted">{% blocktranslate trimmed count n=missing with goal=per_category %}Goal: {{ goal }} real creations in each category. {{ n }} category still needs more.{% plural %}Goal: {{ goal }} real creations in each category. {{ n }} categories still need more.{% endblocktranslate %}</p>
+<table>
+  <thead><tr><th scope="col">{% translate "Category" %}</th><th scope="col">{% translate "Real creations" %}</th><th scope="col"><span class="vg-sr">{% translate "What to do" %}</span></th></tr></thead>
+  <tbody>{% for row in coverage %}<tr><td>{{ row.label }}</td><td><b>{{ row.count }}/{{ per_category }}</b></td><td>{% if row.missing %}<a href="{% url 'catalog:start' %}">{% translate "Publish a community page" %}</a>{% else %}✓ {% translate "covered" %}{% endif %}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

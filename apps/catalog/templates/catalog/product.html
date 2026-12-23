@@ -1,0 +1,9 @@
+{% extends "ui/base.html" %}
+{% load i18n %}
+{% comment %}Public page (cache rule): nothing here depends on who is looking.{% endcomment %}
+{% block title %}{{ card.name }} · VibeGalaxy{% endblock %}
+{% block main %}
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'catalog:explore' %}">{% translate "Explore" %}</a></li><li aria-current="page">{{ card.name }}</li></ol></nav>
+{% include "catalog/_page.html" %}
+<div hidden data-vg-event="view" data-vg-target="{{ product.slug }}" data-vg-url="{% url 'discovery:beacon' %}"></div>
+{% endblock %}

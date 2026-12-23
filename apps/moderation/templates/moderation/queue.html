@@ -1,0 +1,49 @@
+{% extends "backoffice/base.html" %}
+{% load i18n ui %}
+{% block bo_title %}{% translate "Moderation queue" %}{% endblock %}
+{% block bo_content %}
+<h1>{% translate "Moderation queue" %} ({{ total }})</h1>
+<div class="split inbox">
+  <section>
+    <div class="list">
+    {% for row in rows %}
+      <a class="item{% if selected.pk == row.case.pk %} on{% endif %}" href="?id={{ row.case.pk }}"{% if selected.pk == row.case.pk %} aria-current="true"{% endif %}><strong>{{ row.about.title }}</strong><br><small>{{ row.case.get_kind_display }} · {% blocktranslate with age=row.case.created_at|timesince %}{{ age }} ago{% endblocktranslate %}</small></a>
+    {% empty %}<p class="muted">{% translate "Nothing waiting. All done!" %}</p>{% endfor %}
+    </div>
+  </section>
+  <section>
+  {% if selected %}
+    <div class="panel">
+      <h2 style="margin-top:0">{{ about.title }}</h2>
+      {% if about.subtitle %}<p class="muted">{{ about.subtitle }}</p>{% endif %}
+      {% if about.checks %}<ul class="vg-checklist">{% for c in about.checks %}<li{% if c.ok %} class="is-done"{% endif %}>{% if c.ok %}{% icon "circle-check" "sm" _("passed") %}{% else %}{% icon "triangle-alert" "sm" _("needs a look") %}{% endif %}{{ c.label }}</li>{% endfor %}</ul>{% endif %}
+      <dl class="facts">
+        {% if about.sender %}<dt>{% translate "Sent by" %}</dt><dd><a href="{% url 'backoffice:accounts' %}?q={{ about.sender|urlencode }}">{{ about.sender }}</a></dd>{% endif %}
+        {% for f in about.facts %}<dt>{{ f.label }}</dt><dd>{% if f.url %}<a href="{{ f.url }}" rel="nofollow noopener noreferrer" target="_blank">{{ f.value }}<span class="vg-sr"> ({% translate "opens in a new tab" %})</span></a>{% else %}{{ f.value }}{% endif %}</dd>{% endfor %}
+      </dl>
+      {% for t in about.texts %}<div><b>{{ t.label }}</b><p class="vg-pre">{{ t.value }}</p></div>{% endfor %}
+      {% for r in reports %}<div><b>{% translate "What the person says" %}</b><p class="vg-pre">{{ r.text }}</p></div>{% endfor %}
+      {% if about.edit_url %}<p><a href="{{ about.edit_url }}">{% translate "Correct the page" %}</a></p>{% endif %}
+      {% if about.url %}<p><a href="{{ about.url }}">{% translate "See the full page" %}</a></p>{% endif %}
+    </div>
+    <form method="post" action="{% url 'moderation:decide' selected.pk %}" class="panel">
+      {% csrf_token %}<input type="hidden" name="decision" value="approve">
+      <h3 style="margin-top:0">{% if about.approve_label %}{{ about.approve_label }}{% elif selected.kind == "dispute" %}{% translate "Accept the contest" %}{% else %}{% translate "Approve" %}{% endif %}</h3>
+      {% if about.confirm %}<label><input type="checkbox" name="confirm" value="yes"> {{ about.confirm }}</label>{% endif %}
+      {% if request_case %}<label for="q-message">{% translate "Message to the person (optional)" %}</label>
+      <textarea id="q-message" name="note" rows="2" maxlength="1000"></textarea>{% endif %}
+      <button type="submit">{% if about.approve_label %}{{ about.approve_label }}{% elif selected.kind == "dispute" %}{% translate "Accept the contest" %}{% else %}{% translate "Approve" %}{% endif %}</button>
+    </form>
+    <form method="post" action="{% url 'moderation:decide' selected.pk %}" class="panel">
+      {% csrf_token %}<input type="hidden" name="decision" value="reject">
+      <h3 style="margin-top:0">{% if selected.kind == "dispute" %}{% translate "Keep the decision" %}{% else %}{% translate "Refuse" %}{% endif %}</h3>
+      <label for="q-reason">{% translate "Reason" %}</label>
+      <select id="q-reason" name="reason"><option value="">{% translate "Choose…" %}</option>{% for v, label in reasons %}<option value="{{ v }}">{{ label }}</option>{% endfor %}</select>
+      <label for="q-note">{% if request_case %}{% translate "Explain the decision (the person will read this)" %}{% else %}{% translate "What needs to change (the person will read this)" %}{% endif %}</label>
+      <textarea id="q-note" name="note" rows="3" maxlength="1000"></textarea>
+      <button class="ghost" type="submit">{% if selected.kind == "dispute" %}{% translate "Keep the decision" %}{% else %}{% translate "Refuse" %}{% endif %}</button>
+    </form>
+  {% elif rows %}<p class="muted">{% translate "Choose a case on the list." %}</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

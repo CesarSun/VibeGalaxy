@@ -14,13 +14,15 @@ from allauth.account.models import EmailAddress
 from allauth.usersessions.models import UserSession
 from django.conf import settings
 from django.contrib.auth.models import AbstractBaseUser, AnonymousUser
+from django.core.cache import cache
 from django.db import transaction
 from django.dispatch import Signal
 from django.http import HttpRequest
 from django.utils import timezone
 
 from apps.audit import services as audit
-from apps.identity.models import ROLE_GROUPS, BetaInvite, User
+from apps.core import legal
+from apps.identity.models import FEEDBACK_TEXT_MAX, ROLE_GROUPS, BetaInvite, Feedback, InviteRequest, User
 
 # Sent inside the deletion transaction so other apps (creators, catalog, engagement...) can
 # apply their part of docs/04a-esquema-logico.md §6 without `identity` importing them.
@@ -92,6 +94,8 @@ def export_account(user: User) -> dict[str, Any]:
             "date_joined": user.date_joined.isoformat(),
             "last_login": user.last_login.isoformat() if user.last_login else None,
             "onboarded_at": user.onboarded_at.isoformat() if user.onboarded_at else None,
+            "terms_version": user.terms_version.isoformat() if user.terms_version else None,
+            "terms_accepted_at": user.terms_accepted_at.isoformat() if user.terms_accepted_at else None,
             "roles": sorted(user.groups.values_list("name", flat=True)),
         },
         "email_addresses": [
@@ -109,6 +113,10 @@ def export_account(user: User) -> dict[str, Any]:
             for session in UserSession.objects.filter(user=user).order_by("pk")
         ],
         "beta_invite_used": BetaInvite.objects.filter(used_by=user).exists(),
+        "feedback": [
+            {"mood": f.mood, "text": f.text, "page": f.path, "sent_at": f.created_at.isoformat()}
+            for f in Feedback.objects.filter(user=user).order_by("pk")
+        ],
     }
     for _receiver, part in account_exporting.send(sender=User, user=user):
         if isinstance(part, dict):
@@ -116,11 +124,74 @@ def export_account(user: User) -> dict[str, Any]:
     return data
 
 
+def session_count(user: User) -> int:
+    return int(UserSession.objects.filter(user=user).count())
+
+
 def mark_onboarded(user: User) -> None:
     """The person went through the welcome step (finished or skipped it)."""
     if user.onboarded_at is None:
         user.onboarded_at = timezone.now()
         user.save(update_fields=["onboarded_at"])
+
+
+# --- Terms and feedback (E-F4.7, D-091) ---------------------------------------------------------
+
+FEEDBACK_PER_HOUR = 10
+
+
+def note_terms_accepted(user: User, *, save: bool = True) -> None:
+    """The person accepted the current terms and privacy policy."""
+    user.terms_version = legal.VERSION
+    user.terms_accepted_at = timezone.now()
+    if save:
+        user.save(update_fields=["terms_version", "terms_accepted_at"])
+
+
+def needs_terms(user: User) -> bool:
+    """True when the terms changed since the person last accepted them (or never did)."""
+    return user.terms_version is None or user.terms_version < legal.VERSION
+
+
+INVITE_REQUESTS_PER_HOUR = 5
+
+
+def _allow(kind: str, key: str, per_hour: int) -> bool:
+    cache_key = f"identity:{kind}:{key}"
+    cache.add(cache_key, 0, 3600)
+    try:
+        return int(cache.incr(cache_key)) <= per_hour
+    except ValueError:  # expired between the two calls
+        return True
+
+
+def allow_feedback(key: str) -> bool:
+    """A limit per person (or per browser for visitors) keeps the inbox from being flooded."""
+    return _allow("feedback", key, FEEDBACK_PER_HOUR)
+
+
+def allow_invite_request(key: str) -> bool:
+    return _allow("invite_request", key, INVITE_REQUESTS_PER_HOUR)
+
+
+def send_feedback(
+    *, mood: str, text: str, path: str, language: str, user: User | None, email: str = ""
+) -> Feedback:
+    if mood not in Feedback.Mood.values:
+        raise ValueError("mood")
+    return Feedback.objects.create(
+        mood=mood,
+        text=text.strip()[:FEEDBACK_TEXT_MAX],
+        path=path.split("?", 1)[0][:300],
+        language=language[:10],
+        user=user,
+        email="" if user is not None else email.strip().lower()[:254],
+    )
+
+
+def mark_feedback(feedback: Feedback, *, read: bool) -> None:
+    feedback.status = Feedback.Status.READ if read else Feedback.Status.NEW
+    feedback.save(update_fields=["status"])
 
 
 def deletion_refusal(user: User) -> str | None:
@@ -156,6 +227,8 @@ def _anonymize(user: User, *, actor_id: int, reason: str) -> None:
         for session in UserSession.objects.filter(user=user):
             session.end()
         EmailAddress.objects.filter(user=user).delete()
+        Feedback.objects.filter(user=user).update(user=None, email="")
+        InviteRequest.objects.filter(email=user.email.lower()).delete()
         if settings.MFA_ENABLED:
             from allauth.mfa.models import Authenticator
 
@@ -237,6 +310,60 @@ def email_invite(invite: BetaInvite, *, actor: User) -> None:
         raise AdminActionRefused("not_open")
     notifications.send_email("identity/invite", invite.email, invite.language, {"invite_id": invite.pk})
     audit.record("invite.emailed", target_type="beta_invite", target_id=invite.pk, actor_id=actor.pk)
+
+
+# --- Invite requests (E-F4.7 part 2, D-091) ------------------------------------------------------
+
+REQUEST_INVITE_DAYS = 14
+REFUSED_KEPT_DAYS = 90
+
+
+def request_invite(email: str, plans: str, *, language: str) -> InviteRequest | None:
+    """Someone without an invite asks for one. Returns None when nothing new is needed (account,
+    open invite or a waiting request for the e-mail); the page says the same either way, so it
+    never tells whether an e-mail has an account."""
+    email = email.strip().lower()
+    if User.objects.filter(email__iexact=email).exists():
+        return None
+    if any(invite.is_usable for invite in BetaInvite.objects.filter(email=email)):
+        return None
+    if InviteRequest.objects.filter(email=email, status=InviteRequest.Status.WAITING).exists():
+        return None
+    return InviteRequest.objects.create(email=email, plans=plans.strip()[:200], language=language[:10])
+
+
+def accept_invite_request(item: InviteRequest, *, actor: User) -> BetaInvite:
+    """Creates the invite and sends it by e-mail, in the language the person asked in."""
+    if item.status != InviteRequest.Status.WAITING:
+        raise AdminActionRefused("not_open")
+    with transaction.atomic():
+        invite = create_invite(item.email, language=item.language, days=REQUEST_INVITE_DAYS, actor=actor)
+        item.status = InviteRequest.Status.ACCEPTED
+        item.decided_at = timezone.now()
+        item.decided_by = actor
+        item.invite = invite
+        item.save(update_fields=["status", "decided_at", "decided_by", "invite"])
+        email_invite(invite, actor=actor)
+    return invite
+
+
+def refuse_invite_request(item: InviteRequest, *, actor: User) -> None:
+    if item.status != InviteRequest.Status.WAITING:
+        raise AdminActionRefused("not_open")
+    item.status = InviteRequest.Status.REFUSED
+    item.decided_at = timezone.now()
+    item.decided_by = actor
+    item.save(update_fields=["status", "decided_at", "decided_by"])
+    audit.record("invite_request.refused", target_type="invite_request", target_id=item.pk, actor_id=actor.pk)
+
+
+def erase_refused_requests(days: int = REFUSED_KEPT_DAYS) -> int:
+    """Refused requests (with their e-mail) are deleted 90 days after the answer (D-091)."""
+    limit = timezone.now() - timedelta(days=days)
+    deleted, _rows = InviteRequest.objects.filter(
+        status=InviteRequest.Status.REFUSED, decided_at__lt=limit
+    ).delete()
+    return int(deleted)
 
 
 def set_flag(key: str, enabled: bool, *, actor: User) -> None:

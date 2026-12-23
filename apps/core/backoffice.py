@@ -57,5 +57,26 @@ def sections_for(user: Any) -> list[Section]:
     return sorted((s for s in _sections.values() if can(user, s.capability)), key=lambda s: s.order)
 
 
+@dataclass(frozen=True)
+class Stat:
+    """A number on the overview. Apps add theirs, so `identity` never imports them."""
+
+    label: Any
+    value: str
+    url_name: str = ""
+
+
+StatsSource = Callable[[], list[Stat]]
+_stats: list[tuple[str, StatsSource]] = []
+
+
+def register_stats(capability: str, source: StatsSource) -> None:
+    _stats.append((capability, source))
+
+
+def stats_for(user: Any) -> list[Stat]:
+    return [stat for capability, source in _stats if can(user, capability) for stat in source()]
+
+
 def pending_total(user: Any) -> int:
     return sum(s.pending() for s in sections_for(user) if s.pending is not None and s.url_name)

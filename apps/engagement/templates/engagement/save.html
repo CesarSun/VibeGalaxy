@@ -1,0 +1,13 @@
+{% extends "ui/app_base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Saved" %} · VibeGalaxy{% endblock %}
+{% block page %}
+<div class="vg-narrow flex flex-col gap-4">
+  <h1 class="m-0">{% if saved %}{% blocktranslate with name=product.name %}“{{ name }}” is in your Saved{% endblocktranslate %}{% else %}{% blocktranslate with name=product.name %}Save “{{ name }}”?{% endblocktranslate %}{% endif %}</h1>
+  <p class="vg-muted m-0">{% translate "Only you see what you saved. You find it in your account." %}</p>
+  <form method="post" class="flex flex-wrap gap-3">{% csrf_token %}
+    <button class="vg-btn {% if saved %}vg-btn--secondary{% else %}vg-btn--primary{% endif %}" type="submit">{% if saved %}{% translate "Remove from Saved" %}{% else %}{% translate "Save" %}{% endif %}</button>
+    <a class="vg-btn vg-btn--text" href="{% url 'catalog:product' product.slug %}">{% translate "Back to the page" %}</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Your creations" %} · VibeGalaxy{% endblock %}
+{% block tab %}perfil{% endblock %}
+{% block page %}
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'identity:account' %}">{% translate "Profile" %}</a></li>{% if selected %}<li><a href="{% url 'catalog:mine' %}">{% translate "Your creations" %}</a></li><li aria-current="page">{{ selected.name|default:selected.official_host }}</li>{% else %}<li aria-current="page">{% translate "Your creations" %}</li>{% endif %}</ol></nav>
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+  <h1 class="m-0">{% translate "Your creations" %}</h1>
+  <a class="vg-btn vg-btn--primary" href="{% url 'catalog:start' %}">{% icon "plus" %}{% translate "Publish a creation" %}</a>
+</div>
+{% if not products and filter == "all" %}
+<div class="vg-state">{% icon "layers" %}<p class="m-0">{% translate "Nothing here yet. Got something you made for fun? A weekend project can become income too." %}</p></div>
+{% else %}
+<div class="vg-aside vg-aside--even">
+  <div{% if selected %} class="vg-hide-m"{% endif %}>
+    <nav class="flex flex-wrap gap-2 mb-4" aria-label="{% translate "Filter by status" %}">{% for f in filters %}<a class="vg-chip" href="{% url 'catalog:mine' %}?f={{ f.key }}"{% if f.key == filter %} aria-current="page"{% endif %}>{{ f.label }} ({{ f.count }})</a>{% endfor %}</nav>
+    <ul class="vg-rows">
+      {% for p in products %}<li><a class="vg-row{% if selected.pk == p.pk %} is-on{% endif %}" href="{% url 'catalog:detail' p.pk %}{% if filter != "all" %}?f={{ filter }}{% endif %}"{% if selected.pk == p.pk %} aria-current="true"{% endif %}><span class="min-w-0"><b>{{ p.name|default:p.official_host }}</b><small>{% if p.format %}{{ p.get_format_display }} · {% endif %}{{ p.get_publication_mode_display }}</small></span><span class="vg-badge{% if p.status == "published" %} vg-badge--success{% elif p.status == "rejected" or p.status == "removed" %} vg-badge--warning{% elif p.status == "in_review" %} vg-badge--primary{% endif %}">{{ p.get_status_display }}</span></a></li>
+      {% empty %}<li class="vg-help">{% translate "Nothing with this status." %}</li>{% endfor %}
+    </ul>
+  </div>
+  <section aria-label="{% translate "Details" %}">
+  {% if selected %}
+    <div class="vg-panel vg-form">
+      <h2 class="m-0">{{ selected.name|default:selected.official_host }}</h2>
+      <ol class="vg-flow">{% for s in steps %}<li class="{% if s.done %}is-done{% endif %}{% if s.now %} is-now{% endif %}"{% if s.now %} aria-current="step"{% endif %}>{% if s.done %}{% icon "circle-check" "sm" _("done") %}{% elif s.now %}{% icon "clock" "sm" %}{% else %}<i aria-hidden="true"></i>{% endif %}<span>{{ s.label }}</span></li>{% endfor %}</ol>
+      {% if case %}{% include "catalog/_reason.html" %}{% endif %}
+      {% if removal %}<div class="vg-alert vg-alert--warning" role="note">{% icon "triangle-alert" %}<div><b>{% translate "Why the page was taken down" %}: {{ removal.get_decision_reason_display }}</b>{% if removal.decision_note %}<p class="m-0">{{ removal.decision_note|linebreaksbr }}</p>{% endif %}</div></div>{% endif %}
+      {% if selected.status == "in_review" or selected.status == "queued" %}
+        <p class="m-0">{% if selected.status == "queued" %}{% translate "Many creations are waiting right now. Yours enters the review as soon as there is room, in order of arrival. We'll tell you the result by e-mail." %}{% else %}{% translate "A person is going to read it. We'll tell you the result by e-mail." %}{% endif %}</p>
+        <div class="flex flex-wrap gap-3"><a class="vg-btn vg-btn--secondary" href="{% url 'catalog:preview' selected.pk %}">{% translate "See how it will look" %}</a>
+        <form method="post" action="{% url 'catalog:withdraw' selected.pk %}">{% csrf_token %}<button class="vg-btn vg-btn--text" type="submit">{% translate "Take it back to change something" %}</button></form></div>
+      {% elif selected.status == "published" %}
+        <p class="m-0">{% if official %}{% translate "It's live! Share the page with the people who might like it." %}{% else %}{% translate "It's live! Thank you for helping a good creation to be discovered." %}{% endif %}</p>
+        <div><a class="vg-btn vg-btn--primary" href="{% url 'catalog:product' selected.slug %}">{% translate "See the page" %}</a></div>
+        <p class="vg-help m-0">{% translate "Changing a published page arrives soon." %}</p>
+      {% elif selected.status == "hidden" %}
+        <p class="vg-alert m-0" role="status">{% icon "clock" %}<span>{% translate "The page is offline while our team checks a warning about the link. We'll tell you the result by e-mail." %}</span></p>
+      {% elif contest == "contested" %}
+        <p class="vg-alert m-0" role="status">{% icon "clock" %}<span>{% if removal %}{% translate "Your contest is being reviewed. We'll tell you the result by e-mail." %}{% else %}{% translate "Your contest is being reviewed. You can change the creation after the answer." %}{% endif %}</span></p>
+      {% elif tasks %}
+        {% include "catalog/_tasks.html" %}
+        <div class="flex flex-wrap gap-3"><a class="vg-btn {% if tasks.ready and not case %}vg-btn--secondary{% else %}vg-btn--primary{% endif %}" href="{% if case or tasks.ready %}{% url 'catalog:draft' selected.pk %}{% else %}{% url 'catalog:next' selected.pk %}{% endif %}">{% if case %}{% translate "Change and send again" %}{% else %}{% translate "Continue the draft" %}{% endif %}</a>
+        {% if tasks.ready and not case %}<form method="post" action="{% url 'catalog:submit' selected.pk %}">{% csrf_token %}<button class="vg-btn vg-btn--primary" type="submit">{% translate "Send for review" %}</button></form>{% endif %}</div>
+      {% endif %}
+    </div>
+    {% if contest == "can_contest" %}
+    <details class="vg-panel vg-more mt-4"><summary>{% translate "Contest the decision" %}</summary>
+      <form method="post" action="{% url 'catalog:contest' selected.pk %}" class="vg-form">{% csrf_token %}
+        <div class="vg-field"><label for="f-contest">{% if removal %}{% translate "Why should the page come back?" %}{% else %}{% translate "Why should it be published as it is?" %}{% endif %}</label><textarea class="vg-input" id="f-contest" name="text" rows="4" maxlength="2000" required aria-describedby="h-contest"></textarea><p class="vg-help m-0" id="h-contest">{% translate "You can contest each decision once." %}</p></div>
+        <div><button class="vg-btn vg-btn--secondary" type="submit">{% translate "Send contest" %}</button></div>
+      </form></details>
+    {% elif contest == "final" %}<p class="vg-help mt-4">{% if removal %}{% translate "The decision was reviewed and is final." %}{% else %}{% translate "Your contest was reviewed and the decision was kept. You can still change it and send it again." %}{% endif %}</p>{% endif %}
+    {% if official and selected.status == "published" and selected.money_intent != "sells" %}
+    <form method="post" action="{% url 'catalog:money' selected.pk %}" class="vg-panel vg-form mt-4">{% csrf_token %}
+      <fieldset><legend>{% translate "Want to earn money with it?" %}</legend><p class="vg-help m-0">{% translate "Only you and the team see this answer." %}</p>
+      <div class="vg-options" role="radiogroup" aria-label="{% translate "Want to earn money with it?" %}">{% for o in money_options %}<label class="vg-option"><input type="radio" name="money" value="{{ o.value }}"{% if o.checked %} checked{% endif %}><span><b>{{ o.label }}</b><small>{{ o.help }}</small></span></label>{% endfor %}</div></fieldset>
+      <div><button class="vg-btn vg-btn--secondary" type="submit">{% translate "Save" %}</button></div>
+    </form>{% endif %}
+    {% if tasks and contest != "contested" %}
+    <details class="vg-panel vg-more mt-4"><summary>{% translate "Delete this draft" %}</summary>
+      <form method="post" action="{% url 'catalog:delete' selected.pk %}" class="vg-form">{% csrf_token %}<label class="vg-check"><input type="checkbox" name="confirm" value="yes"> {% translate "I confirm. It can't be undone." %}</label><div><button class="vg-btn vg-btn--danger" type="submit">{% translate "Delete" %}</button></div></form></details>
+    {% endif %}
+  {% else %}
+    <p class="vg-help vg-hide-m">{% translate "Choose a creation to see where it is and what to do." %}</p>
+  {% endif %}
+  </section>
+</div>
+{% endif %}
+{% endblock %}

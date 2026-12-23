@@ -105,6 +105,7 @@ def test_switching_off_invites_opens_signup(admin: User, client: Client) -> None
             "email": "free@example.test",
             "password1": "not-a-secret-pass-9876",
             "password2": "not-a-secret-pass-9876",
+            "accept": "on",
         },
     )
     assert response.status_code == 302

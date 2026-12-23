@@ -14,6 +14,7 @@
   <div class="card"><b>{{ stats.active_accounts }}</b><span>{% translate "Active accounts" %}</span></div>
   {% endif %}
   <div class="card"><b>{{ stats.team }}</b><span>{% translate "People with a role" %}</span></div>
+  {% for stat in more %}<div class="card"><b>{{ stat.value }}</b><span>{% if stat.url_name %}<a href="{% url stat.url_name %}">{{ stat.label }}</a>{% else %}{{ stat.label }}{% endif %}</span></div>{% endfor %}
 </div>
 <div class="split">
   <section>

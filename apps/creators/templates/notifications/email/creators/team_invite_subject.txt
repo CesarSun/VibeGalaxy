@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate %}{{ team }} invited you to the team{% endblocktranslate %}{% endautoescape %}

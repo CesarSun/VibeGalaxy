@@ -1,0 +1,2 @@
+{% load i18n ui %}
+<div class="vg-alert vg-alert--warning" role="note">{% icon "triangle-alert" %}<div><b>{% translate "What needs to change" %}: {{ case.get_decision_reason_display }}</b>{% if case.decision_note %}<p class="m-0">{{ case.decision_note|linebreaksbr }}</p>{% endif %}</div></div>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeGalaxy · E-F4.8 · Coleções, recomendações e perfil: esboço em blocos</title>
+<style>
+:root{--bg:#EDEDEF;--page:#FAFAFA;--b1:#E2E2E6;--b2:#D2D2D8;--b3:#BEBEC6;--tx:#3F3F46;--mu:#71717A;--ink:#18181B;--warn:#B42318;--fut:#F4F4F6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ctrl{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ddd;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ctrl h1{font-size:14px;margin:0 8px 0 0;color:var(--ink)}
+.ctrl .g{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctrl .g>span{font-size:12px;color:var(--mu)}
+.ctrl button{border:1px solid #ccc;background:#fff;border-radius:7px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--tx)}
+.ctrl button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.info{max-width:1280px;margin:14px auto 0;padding:0 16px;color:var(--mu);font-size:13px}
+.info b{color:var(--ink)}
+.stage{padding:16px;display:flex;justify-content:center}
+.frame{position:relative;background:var(--page);width:1280px;max-width:100%;border-radius:12px;box-shadow:0 1px 3px rgb(0 0 0/.08),0 12px 40px -18px rgb(0 0 0/.25);overflow:hidden}
+.frame.m{width:390px}
+.top{display:flex;align-items:center;gap:14px;height:60px;padding:0 28px;border-bottom:1px solid #e6e6e9;background:#fff}
+.logo{width:110px;height:22px;border-radius:5px;background:var(--b3);flex:none}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs span{padding:8px 14px;border-radius:8px;color:var(--mu);font-weight:500;white-space:nowrap}
+.tabs span.on{color:var(--ink);background:var(--b1)}
+.tabs span.adm{border:1px dashed var(--b3)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;text-align:center}
+.srch{flex:1;max-width:300px;margin-left:auto;height:36px;border-radius:10px;background:var(--b1);display:flex;align-items:center;padding:0 12px;color:var(--mu);font-size:13px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--b3);flex:none;position:relative}
+.av .badge{position:absolute;top:-4px;right:-8px;margin:0}
+.m .top{padding:0 16px;height:54px}.m .tabs{display:none}.m .srch{max-width:none;margin-left:12px}
+.admbar{display:flex;align-items:center;gap:14px;padding:7px 28px;background:var(--ink);color:#fff;font-size:12.5px}
+.admbar span{opacity:.75}.admbar b{font-weight:600}.admbar i{font-style:normal;padding:3px 10px;border:1px solid #fff5;border-radius:7px}
+.m .admbar{padding:7px 16px;flex-wrap:wrap;gap:8px}
+.pg{padding:24px 28px 40px;display:flex;flex-direction:column;gap:20px}
+.m .pg{padding:16px 16px 28px;gap:16px}
+.b{background:var(--b1);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.b>strong{color:var(--ink);font-size:13px;font-weight:600}
+.b>em{font-style:normal;color:var(--mu);font-size:12px;margin-top:2px}
+.b.d{background:var(--b2)}.b.c{align-items:center;text-align:center}.b.t{justify-content:flex-start}
+.b.w{background:#FBE9E7;border:1px solid #F3C1B9}.b.w>strong{color:var(--warn)}
+.b.f{background:var(--fut);border:1px dashed var(--b3)}.b.f>strong{color:var(--mu)}
+.b.k{background:var(--ink)}.b.k>strong{color:#fff}.b.k>em{color:#ddd}
+.st{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.st span{font-weight:650;color:var(--ink);font-size:15px}.st em{font-style:normal;color:var(--mu);font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{padding:6px 13px;border-radius:99px;background:var(--b1);font-size:12.5px;color:var(--tx)}
+.chips span.on{background:var(--ink);color:#fff}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.split{display:grid;gap:18px}
+.m .g3,.m .g4{grid-template-columns:repeat(2,1fr)}
+.m .split{grid-template-columns:1fr!important}
+.m .hide-m{display:none!important}
+.col{display:flex;flex-direction:column;gap:8px}
+.rowf{display:flex;gap:8px;flex-wrap:wrap}
+.lbl{font-size:11.5px;color:var(--mu);margin-top:2px}
+.cv{aspect-ratio:16/10;background:var(--b2);border-radius:9px}
+.l1,.l2{height:9px;border-radius:4px;background:var(--b3)}.l1{width:70%}.l2{width:45%;background:var(--b2)}
+.card{display:flex;flex-direction:column;gap:6px;position:relative}
+.more{position:absolute;top:6px;right:6px;background:#fff;border:1px solid var(--b3);border-radius:7px;padding:1px 8px;font-size:13px;color:var(--ink)}
+.side{display:flex;flex-direction:column;gap:4px}
+.side span{padding:8px 12px;border-radius:8px;color:var(--tx);font-size:13px;display:flex;justify-content:space-between}
+.side span.on{background:var(--ink);color:#fff}
+.side span.f{color:var(--mu);border:1px dashed var(--b3)}
+.side small{font-size:11px;opacity:.8}
+.scrim{position:absolute;inset:0;background:rgb(24 24 27/.45);z-index:6;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{background:#fff;border-radius:14px;width:520px;max-width:100%;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px -20px #000a}
+.radio{display:flex;flex-direction:column;gap:6px}
+.radio span{padding:8px 12px;border:1px solid var(--b2);border-radius:9px;font-size:13px}
+.radio span.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.note{max-width:1280px;margin:0 auto 30px;padding:0 16px;font-size:13px;color:var(--mu)}
+.note ul{margin:6px 0 0;padding-left:18px}
+@media (max-width:700px){.ctrl{gap:8px}}
+.pv{border:2px dashed var(--b3);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.pv>small{color:var(--mu);font-size:11.5px}
+.avbig{width:72px;height:72px;border-radius:50%;background:var(--b3);flex:none}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:6px;border-radius:9px;background:var(--b2)}.steps i.on{background:var(--ink)}
+.pen{font-size:11px;color:var(--mu);border:1px dashed var(--b3);border-radius:6px;padding:1px 6px;margin-left:6px}
+.code{font:12.5px ui-monospace,Consolas,monospace;background:var(--ink);color:#fff;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
+.m .srch{min-width:0}
+</style>
+</head>
+<body>
+<div class="ctrl">
+  <h1>E-F4.8 · Coleções, recomendações e perfil (esboço em blocos)</h1>
+  <div class="g"><span>Tela</span><span id="cTab"></span></div>
+  <div class="g"><span>Disposição</span><span id="cLay"></span></div>
+  <div class="g"><span>Ver em</span><button data-v="d" aria-pressed="true">Desktop</button><button data-v="m" aria-pressed="false">Celular</button></div>
+</div>
+<p class="info" id="info"></p>
+<div class="stage"><div class="frame" id="frame"></div></div>
+<div class="note">
+  <b style="color:var(--ink)">Como ler:</b> blocos cinza = áreas da tela (o visual será o já aprovado). Tracejado = entra depois. Preto = botão principal. A disposição 1 de cada tela é a recomendada. Telas marcadas “já aprovada” só mostram como fica no beta.
+  <ul>
+    <li><b>Já decidido:</b> aba Coleções = “Revista + modos de ver” (D-048); página de uma coleção = “Playlist” (D-052); perfil público = “Vitrine + abas” (D-050); no beta só a equipe cria coleções, qualquer conta segue (D-059); “Em alta na comunidade” mostra recomendações (D-060).</li>
+    <li><b>Privado:</b> o que você salvou e as coleções que segue só você vê; para os outros aparece só o total.</li>
+    <li><b>Recomendação</b> = “Eu recomendo” + motivo de até 280 letras, uma por pessoa e criação; quem tem conta nova passa pela equipe antes; ninguém recomenda a própria criação.</li>
+    <li><b>Exemplos:</b> as telas vão aparecer com os 10 exemplos e algumas coleções de exemplo que eu acrescento.</li>
+  </ul>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const B=(t,n,h,cls='')=>`<div class="b ${cls}" style="${h?'min-height:'+h+'px':''}"><strong>${t}</strong>${n?`<em>${n}</em>`:''}</div>`;
+const ST=(t,r='')=>`<div class="st"><span>${t}</span><em>${r}</em></div>`;
+const chips=(a,on=0)=>`<div class="chips">${a.map((x,i)=>`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div>`;
+const BTN=(t,cls='d c')=>B(t,'',44,cls);
+const CARD=(n='',k='')=>`<div class="card"><div class="cv"></div><div class="l1"></div><div class="l2"></div>${k?`<span class="more">${k}</span>`:''}${n?`<div class="lbl">${n}</div>`:''}</div>`;
+const MOSAIC=(w='100%')=>`<div style="width:${w};display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:none">${'<div class="cv" style="aspect-ratio:1"></div>'.repeat(4)}</div>`;
+const COLL=(n='')=>`<div class="card">${MOSAIC()}<div class="l1"></div><div class="l2"></div>${n?`<div class="lbl">${n}</div>`:''}</div>`;
+const REC=(w)=>B(`“${w}”`,'nome da pessoa · recomenda · há 2 dias',0,'t');
+const ITEM=(i)=>`<div class="b" style="flex-direction:row;align-items:center;gap:12px"><strong style="width:22px">${i}</strong><div class="cv" style="width:90px;flex:none"></div><div style="flex:1;min-width:0"><div class="l1"></div><div class="lbl">por que está aqui: nota da equipe</div></div><div class="lbl hide-m">App · leva a site.com</div></div>`;
+const HEAD=(extra='')=>`<div class="rowf" style="gap:18px;align-items:center"><div class="cv" style="width:220px"></div><div class="col" style="flex:1;min-width:180px"><div class="l1"></div><div class="l2"></div><div class="rowf">${B('Acessar','',0,'k')}${extra}</div></div></div>`;
+const AVROW=`<div class="rowf" style="align-items:center;gap:16px"><div class="avbig"></div><div class="col" style="flex:1"><div class="l1"></div><div class="l2"></div></div></div>`;
+
+const TABS={
+ aba:{name:'Aba Coleções',on:1,lays:[
+  ['Revista, com poucas coleções','Como aprovado (D-048): coleção em destaque da equipe e, ao lado, “Em alta na comunidade” (as criações mais recomendadas). No beta haverá poucas coleções: com menos de 8, a grade mostra todas e o seletor de modos fica escondido; ele aparece sozinho quando houver mais.',()=>`
+   <div class="split" style="grid-template-columns:1.6fr 1fr;align-items:stretch">
+    <div class="b t" style="gap:10px"><div class="lbl">COLEÇÃO EM DESTAQUE · equipe</div><div class="rowf" style="align-items:center;gap:16px">${MOSAIC('180px')}<div class="col" style="flex:1"><div class="l1"></div><div class="l2"></div>${B('Ver coleção','',0,'k')}</div></div></div>
+    <div class="col">${ST('Em alta na comunidade','mais recomendadas em 14 dias')}${REC('Uso todo dia para…')}${REC('Melhor que o pago…')}${REC('Salvou meu TCC…')}</div></div>
+   ${ST('Todas as coleções','5 coleções')}<div class="grid g4">${COLL('12 itens · 8 seguidores')}${COLL('7 itens')}${COLL('9 itens')}${COLL('5 itens')}</div>`],
+  ['Revista, sempre com seletor','Igual, mas o seletor Galeria · Lista · Feed · Compacto aparece desde o início, mesmo com 3 ou 4 coleções.',()=>`
+   <div class="split" style="grid-template-columns:1.6fr 1fr">${B('Coleção em destaque','mosaico + Ver coleção',180,'t')}<div class="col">${ST('Em alta na comunidade','')}${REC('…')}${REC('…')}</div></div>
+   <div class="rowf" style="justify-content:space-between;align-items:center">${ST('Todas as coleções','')}${chips(['Galeria','Lista','Feed','Compacto'])}</div><div class="grid g4">${COLL()}${COLL()}${COLL()}</div>`],
+ ]},
+ colecao:{name:'Uma coleção',on:1,lays:[
+  ['Playlist no beta (já aprovada)','Como aprovado (D-052): mosaico, dados, Seguir e Compartilhar, lista numerada com o motivo de cada item e filtro por formato. “Sugerir um item” fica para quando existirem coleções da comunidade.',()=>`
+   <div class="rowf" style="gap:20px;align-items:center">${MOSAIC('200px')}<div class="col" style="flex:1;min-width:200px"><div class="lbl">COLEÇÃO DA EQUIPE</div><div class="l1"></div><div class="l2"></div><div class="lbl">12 itens · 8 seguidores · atualizada em 20/12</div><div class="rowf">${B('Seguir','',0,'k')}${B('Compartilhar','',0,'d')}${B('Sugerir um item','depois',0,'f')}</div></div></div>
+   ${chips(['Todos','App ou site','Planilha','Jogo','Livro'])}<div class="col">${ITEM(1)}${ITEM(2)}${ITEM(3)}</div>${ST('Outras coleções da equipe','')}<div class="grid g4">${COLL()}${COLL()}${COLL()}${COLL()}</div>`],
+ ]},
+ recomendar:{name:'Recomendar uma criação',lays:[
+  ['Botão no topo, caixa ali mesmo','“Recomendo” fica ao lado de Acessar. O clique abre a caixa do motivo no mesmo lugar, sem mudar de página. As recomendações aparecem num bloco “Quem recomenda”, depois da descrição. Quem não entrou na conta é convidado a entrar.',()=>`
+   ${HEAD(B('♡ Salvar','',0,'d')+B('👍 Recomendo','',0,'d'))}
+   <div class="b t" style="gap:8px;border:2px solid var(--ink)"><strong>Por que você recomenda?</strong>${B('Conte em uma ou duas frases','até 280 letras',70,'t')}<div class="rowf">${B('Publicar recomendação','',0,'k')}${B('Cancelar','',0,'')}</div><div class="lbl">Contas novas: a equipe confere antes de aparecer.</div></div>
+   ${B('Descrição','',80,'t')}${ST('Quem recomenda','3 pessoas')}${REC('Uso todo dia para…')}${REC('Simples e grátis…')}`],
+  ['Janela por cima','O clique em “Recomendo” abre uma janela no meio da tela. Chama mais atenção; no celular cobre a página.',()=>`
+   <div style="position:relative">${HEAD(B('Recomendo','',0,'d'))}${B('Descrição','',160,'t')}<div class="scrim"><div class="dlg"><strong>Por que você recomenda?</strong>${B('Motivo','até 280 letras',70,'t')}${B('Publicar','',0,'k')}</div></div></div>`],
+  ['Só no fim da página','Nada no topo: o bloco “Quem recomenda” no fim tem o botão e a caixa. Mais discreto; menos gente acha.',()=>`
+   ${HEAD()}${B('Descrição','',80,'t')}${ST('Quem recomenda','')}${REC('…')}${B('Você recomenda? Escreva o motivo','caixa aberta aqui',60,'t')}`],
+ ]},
+ salvar:{name:'Salvar (favoritos)',lays:[
+  ['Na página e nos cards','Um coração no canto de cada card e “Salvar” na página da criação. Um clique salva; outro tira. Quem não entrou é convidado a entrar. Ninguém vê o que você salvou.',()=>`
+   ${ST('Explorar','')}<div class="grid g4">${CARD('','♡')}${CARD('','♥')}${CARD('','♡')}${CARD('','♡')}</div>${HEAD(B('♡ Salvar','',0,'d'))}`],
+  ['Só na página','Os cards ficam como estão; salvar só dentro da página da criação. Visual mais limpo; um clique a mais.',()=>`
+   <div class="grid g4">${CARD()}${CARD()}${CARD()}${CARD()}</div>${HEAD(B('♡ Salvar','',0,'d'))}`],
+ ]},
+ espaco:{name:'Seu espaço (Perfil)',lays:[
+  ['Painel em blocos','Como na planta aprovada (D-047, “Painel”): uma página só com blocos: Salvos, Coleções que sigo, Minhas recomendações e Suas criações, cada um com “Ver tudo”. Conta, perfil e equipe continuam nos atalhos do topo.',()=>`
+   ${AVROW}${chips(['Ver meu perfil público','Editar perfil','Conta e segurança'],-1)}
+   ${ST('Salvos','4 · só você vê')}<div class="grid g4">${CARD()}${CARD()}${CARD()}${CARD()}</div>
+   <div class="split" style="grid-template-columns:1fr 1fr">${`<div class="col">${ST('Coleções que sigo','2')}<div class="grid g2">${COLL()}${COLL()}</div></div>`}<div class="col">${ST('Minhas recomendações','3')}${REC('…')}${B('1 aguardando a equipe','',0,'f')}</div></div>
+   ${ST('Suas criações','2 no ar · 1 na fila')}${B('Atalho para “Suas criações”','',44,'t')}`],
+  ['Abas','As mesmas coisas separadas em abas: Salvos · Seguindo · Recomendações · Criações. Mais arrumado quando houver muito conteúdo; esconde o que não está na aba aberta.',()=>`
+   ${AVROW}${chips(['Salvos','Seguindo','Recomendações','Criações'])}<div class="grid g4">${CARD()}${CARD()}${CARD()}${CARD()}${CARD()}${CARD()}</div>`],
+ ]},
+ montar:{name:'Montar coleção (equipe)',lays:[
+  ['Editar na própria página','A equipe abre a coleção e clica “Editar”: a mesma Playlist vira modo de edição (título, texto, adicionar criação pela busca, motivo de cada item, arrastar para ordenar, escolher as 4 da capa). Junto vem o botão “Adicionar a uma coleção” na página de cada criação, só para a equipe.',()=>`
+   <div class="b k" style="flex-direction:row;justify-content:space-between;align-items:center"><strong>Editando a coleção</strong><em>Salvar · Publicar · Tirar do ar</em></div>
+   <div class="rowf" style="gap:20px;align-items:center">${MOSAIC('180px')}<div class="col" style="flex:1">${B('Título','',44,'t')}${B('Por que esta coleção existe','',60,'t')}</div></div>
+   ${B('+ Adicionar criação','busca pelo nome, aqui mesmo',44,'d')}
+   <div class="col">${[1,2,3].map(i=>`<div class="b" style="flex-direction:row;align-items:center;gap:12px"><strong>⠿ ${i}</strong><div class="cv" style="width:80px;flex:none"></div><div style="flex:1">${B('Motivo deste item','até 200 letras',0,'t')}</div><div class="lbl">☐ capa · Tirar</div></div>`).join('')}</div>`],
+  ['Formulário na administração','Uma tela na Administração, como Categorias: lista de coleções à esquerda e formulário à direita. Separado do site; a equipe não vê como vai ficar enquanto edita.',()=>`
+   <div class="split" style="grid-template-columns:240px 1fr"><div class="side"><span class="on">Coleções</span><span>Categorias</span><span>Destaque</span></div>
+   <div class="split" style="grid-template-columns:1fr 1.4fr"><div class="col">${B('Para quem trabalha de casa','publicada · 12',0,'d')}${B('Jogos de 5 minutos','rascunho · 4',0)}${BTN('+ Nova coleção')}</div><div class="col">${B('Título','',44,'t')}${B('Texto','',60,'t')}${B('Itens','lista com motivo e ordem',140,'t')}</div></div></div>`],
+ ]},
+ obra:{name:'Obra em destaque (perfil público)',lays:[
+  ['Escolher em “Editar perfil”','Em “Editar perfil”, uma lista das suas criações no ar com “Deixar em destaque”. A prévia ao lado já mostra o topo do perfil. Sem escolha, aparece a mais recente.',()=>`
+   <div class="split" style="grid-template-columns:1.2fr 1fr;align-items:start"><div class="col">${ST('Obra em destaque','aparece no topo do seu perfil')}${['Minha planilha','Meu jogo'].map((n,i)=>B(n,i?'Deixar em destaque':'✓ em destaque',0,i?'':'d')).join('')}${B('Sem escolha: a mais recente','',0,'f')}</div>
+   <div class="pv"><small>Prévia do seu perfil</small>${AVROW}${B('Obra em destaque','card largo',120,'d')}${chips(['Criações','Coleções','Recomendações'])}</div></div>`],
+  ['Botão na página da criação','Na página de cada criação sua aparece “Destacar no meu perfil”, para quem administra o perfil. Rápido; a escolha fica espalhada pelo site.',()=>`
+   ${HEAD(B('Destacar no meu perfil','só você vê',0,'d'))}${B('Descrição','',120,'t')}`],
+ ]},
+};
+const ORDER=Object.keys(TABS);
+const S={tab:'aba',lay:Object.fromEntries(ORDER.map(k=>[k,0])),view:'d'};
+function render(){
+  const T=TABS[S.tab],L=T.lays[S.lay[S.tab]];
+  $('cTab').innerHTML=ORDER.map(k=>`<button data-tab="${k}" aria-pressed="${k===S.tab}">${TABS[k].name}</button>`).join(' ');
+  $('cLay').innerHTML=T.lays.map((l,i)=>`<button data-lay="${i}" aria-pressed="${i===S.lay[S.tab]}">${i+1} · ${l[0]}</button>`).join(' ');
+  $('info').innerHTML=`<b>${T.name} · ${L[0]}</b> — ${L[1]}`;
+  const on=T.on??-1;
+  const tabs=['Explorar','Coleções','Criadores'].map((n,i)=>`<span class="${i===on?'on':''}">${n}</span>`).join('');
+  const f=$('frame');
+  f.className='frame'+(S.view==='m'?' m':'');
+  f.innerHTML=`<div class="top"><div class="logo"></div><div class="tabs">${tabs}</div><div class="srch">Buscar…</div><div class="av"></div></div><div class="pg">${L[2]()}</div>`;
+  document.querySelectorAll('.ctrl [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.ctrl [data-tab]');if(t){S.tab=t.dataset.tab;render();return}
+  const l=e.target.closest('[data-lay]');if(l){S.lay[S.tab]=+l.dataset.lay;render();return}
+  const v=e.target.closest('.ctrl [data-v]');if(v){S.view=v.dataset.v;render()}
+});
+render();
+</script>
+</body>
+</html>

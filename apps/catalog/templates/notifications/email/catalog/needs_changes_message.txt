@@ -1,0 +1,10 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% if appeal %}{% blocktranslate trimmed %}We reviewed your contest about “{{ name }}” and kept the decision.{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}“{{ name }}” can't be published yet.{% endblocktranslate %}{% endif %}
+
+{% translate "Reason:" %} {{ reason }}
+{% if note %}{{ note }}
+{% endif %}
+{% if appeal %}{% translate "You can still change it and send it again:" %}{% else %}{% translate "Change it and send it again, or contest the decision once:" %}{% endif %}
+{{ url }}
+{% endautoescape %}

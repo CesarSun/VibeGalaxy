@@ -1,0 +1,7 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Preview" %} · {{ card.name }} · VibeGalaxy{% endblock %}
+{% block page %}
+<p class="vg-alert mb-5" role="note">{% icon "eye-off" %}<span>{% translate "Preview: only you and the team can see this page." %}</span></p>
+{% include "catalog/_page.html" %}
+{% endblock %}

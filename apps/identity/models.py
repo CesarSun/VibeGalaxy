@@ -64,6 +64,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     date_joined = models.DateTimeField(default=timezone.now)
+    # Version of the terms and privacy policy the person accepted, and when (E-F4.7, D-091).
+    terms_version = models.DateField(null=True, blank=True)
+    terms_accepted_at = models.DateTimeField(null=True, blank=True)
 
     objects: ClassVar[UserManager] = UserManager()
 
@@ -117,3 +120,63 @@ class BetaInvite(models.Model):
     @property
     def is_usable(self) -> bool:
         return self.used_at is None and self.expires_at > timezone.now()
+
+
+FEEDBACK_TEXT_MAX = 1000
+
+
+class Feedback(models.Model):
+    """An opinion sent with the "Feedback" button (E-F4.7, D-091). Read by the team, never public."""
+
+    class Mood(models.TextChoices):
+        BAD = "bad", "Bad"
+        OK = "ok", "OK"
+        GREAT = "great", "Great"
+
+    class Status(models.TextChoices):
+        NEW = "new", "New"
+        READ = "read", "Read"
+
+    mood = models.CharField(max_length=5, choices=Mood.choices)
+    text = models.TextField(max_length=FEEDBACK_TEXT_MAX, blank=True)
+    path = models.CharField(max_length=300, blank=True)  # the page it was sent from, no query string
+    language = models.CharField(max_length=10, default="en")
+    user = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    email = models.EmailField(max_length=254, blank=True)  # optional, for people not signed in
+    status = models.CharField(max_length=4, choices=Status.choices, default=Status.NEW)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes: ClassVar[list[models.Index]] = [models.Index(fields=["status", "-created_at"])]
+
+    def __str__(self) -> str:
+        return f"Feedback {self.pk}"
+
+
+class InviteRequest(models.Model):
+    """Someone without an invite asks for one (E-F4.7, D-091). The team accepts (an invite goes
+    out by e-mail) or refuses; refused e-mails are erased 90 days after the answer."""
+
+    class Status(models.TextChoices):
+        WAITING = "waiting", "Waiting"
+        ACCEPTED = "accepted", "Accepted"
+        REFUSED = "refused", "Refused"
+
+    email = models.EmailField(max_length=254)
+    plans = models.CharField(max_length=200, blank=True)  # what the person means to publish
+    language = models.CharField(max_length=10, default="en")
+    status = models.CharField(max_length=8, choices=Status.choices, default=Status.WAITING)
+    created_at = models.DateTimeField(auto_now_add=True)
+    decided_at = models.DateTimeField(null=True, blank=True)
+    decided_by = models.ForeignKey(User, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    invite = models.ForeignKey(BetaInvite, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+
+    class Meta:
+        indexes: ClassVar[list[models.Index]] = [models.Index(fields=["status", "created_at"])]
+
+    def __str__(self) -> str:
+        return f"Invite request {self.pk}"
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)

@@ -1,5 +1,6 @@
 {% load i18n %}
 {% if rows %}
+<div class="scroll-x" role="region" tabindex="0" aria-label="{% translate "Activity log" %}">
 <table>
   <thead><tr>{% if selectable %}<th></th>{% endif %}<th>{% translate "When" %}</th><th>{% translate "Action" %}</th><th>{% translate "Target" %}</th><th>{% translate "Details" %}</th><th>{% translate "By" %}</th></tr></thead>
   <tbody>
@@ -15,6 +16,7 @@
   {% endfor %}
   </tbody>
 </table>
+</div>
 {% else %}
 <p class="muted">{% translate "Nothing recorded yet." %}</p>
 {% endif %}

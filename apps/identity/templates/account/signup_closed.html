@@ -1,0 +1,10 @@
+{% extends "allauth/layouts/base.html" %}
+{% load i18n %}
+{% comment %}Signing up needs an invite (D-066); without one, people can ask for it here (D-091).{% endcomment %}
+{% block head_title %}{% translate "Join the beta" %}{% endblock head_title %}
+{% block content %}
+<div class="flex flex-col gap-5">
+  <h1 class="m-0">{% translate "Join the beta" %}</h1>
+  {% include "identity/_request_invite_form.html" with values=None errors=None sent=False %}
+</div>
+{% endblock content %}

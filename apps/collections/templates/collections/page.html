@@ -1,0 +1,34 @@
+{% extends "ui/base.html" %}
+{% load i18n ui %}
+{% block title %}{{ text.title }} · {% translate "Collections" %} · VibeGalaxy{% endblock %}
+{% block tab %}colecoes{% endblock %}
+{% block main %}
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'collections:index' %}">{% translate "Collections" %}</a></li><li aria-current="page">{{ text.title }}</li></ol></nav>
+<div class="flex flex-col gap-6">
+  <section class="vg-coll">
+    <div class="vg-coll__art">{% include "ui/components/_mosaic.html" with works=card.items|slice:":3" %}</div>
+    <div class="flex flex-col gap-3 min-w-0">
+      <span class="vg-eyebrow">{% translate "Collection by the team" %}</span>
+      <h1 class="m-0">{{ text.title }}</h1>
+      {% if text.description %}<div class="vg-read">{{ text.description|linebreaks }}</div>{% endif %}
+      <p class="vg-muted text-sm m-0">{% blocktranslate count counter=card.count trimmed %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %} · <span data-vg-followers="{{ collection.slug }}">{% blocktranslate count counter=card.followers trimmed %}{{ counter }} follower{% plural %}{{ counter }} followers{% endblocktranslate %}</span> · {% blocktranslate with day=collection.updated_at|date:"SHORT_DATE_FORMAT" %}updated on {{ day }}{% endblocktranslate %}</p>
+      <div class="flex flex-wrap gap-3">
+        {% include "collections/_follow.html" with slug=collection.slug %}
+        <span id="share-url" hidden>{{ share_url }}</span>
+        <button class="vg-btn vg-btn--secondary" type="button" data-copy="share-url" data-copied="{% translate "Link copied" %}" hidden>{% icon "link" "sm" %}<span>{% translate "Copy the link" %}</span></button>
+        <a class="vg-btn vg-btn--text" href="{% url 'collections:edit' collection.slug %}" data-vg-team hidden>{% icon "pencil" "sm" %}{% translate "Edit" %}</a>
+      </div>
+    </div>
+  </section>
+
+  {% if formats|length > 2 %}<nav class="vg-filters" aria-label="{% translate "What it is" %}">{% for key, label in formats %}<a class="vg-chip{% if key == chosen %} is-on{% endif %}" href="{% if key %}?format={{ key }}{% else %}?{% endif %}"{% if key == chosen %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>{% endif %}
+  <ol class="vg-plist">{% for row, item in rows %}{% playlist_row forloop.counter item row.note %}{% empty %}<li class="vg-muted">{% translate "Nothing of this kind here." %}</li>{% endfor %}</ol>
+
+  {% if others %}
+  <section class="flex flex-col gap-4 mt-6" aria-labelledby="others-title">
+    <h2 id="others-title" class="m-0">{% translate "Other collections by the team" %}</h2>
+    <div class="vg-grid">{% for c in others %}{% collection_card c %}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "ui/base.html" %}
+{% load i18n ui %}
+{% comment %}Public page (cache rule). Says nothing about what was here.{% endcomment %}
+{% block title %}{% translate "Page taken down" %} · VibeGalaxy{% endblock %}
+{% block main %}
+<div class="vg-state">{% icon "layers" %}{% if paused %}<h1 class="m-0">{% translate "This page is offline for now" %}</h1><p class="m-0">{% translate "Our team is checking a warning about it." %}</p>{% else %}<h1 class="m-0">{% translate "This page was taken down" %}</h1><p class="m-0">{% translate "It is no longer on VibeGalaxy." %}</p>{% endif %}<a class="vg-btn vg-btn--secondary" href="{% url 'catalog:explore' %}">{% translate "Explore other creations" %}</a></div>
+{% endblock %}

@@ -5,6 +5,8 @@ from __future__ import annotations
 import pytest
 from django.test import Client
 
+pytestmark = pytest.mark.django_db  # the entrance (Explore) reads the catalog
+
 
 @pytest.mark.parametrize(
     ("accept_language", "location"),
@@ -23,22 +25,22 @@ def test_root_never_redirects_to_pseudo_locale(client: Client) -> None:
 
 
 @pytest.mark.parametrize(
-    ("prefix", "html_lang", "heading", "plural"),
+    ("prefix", "html_lang", "heading", "empty"),
     [
-        ("/en/", "en", "Hello from VibeGalaxy", "This test page lists 3 creations."),
-        ("/pt-br/", "pt-BR", "Olá do VibeGalaxy", "Esta página de teste lista 3 criações."),
-        ("/es/", "es", "Hola desde VibeGalaxy", "Esta página de prueba muestra 3 creaciones."),
+        ("/en/", "en", "Explore", "No creations here yet"),
+        ("/pt-br/", "pt-BR", "Explorar", "Ainda não há criações por aqui"),
+        ("/es/", "es", "Explorar", "Todavía no hay creaciones aquí"),
     ],
 )
-def test_hello_in_each_language(
-    client: Client, prefix: str, html_lang: str, heading: str, plural: str
+def test_entrance_in_each_language(
+    client: Client, prefix: str, html_lang: str, heading: str, empty: str
 ) -> None:
     response = client.get(prefix)
     html = response.content.decode()
     assert response.status_code == 200
     assert f'<html lang="{html_lang}"' in html
-    assert f"<h1>{heading}</h1>" in html
-    assert plural in html
+    assert f'<h1 class="m-0">{heading}</h1>' in html
+    assert empty in html
     assert f'<link rel="canonical" href="http://testserver{prefix}">' in html
 
 
@@ -58,10 +60,11 @@ def test_beta_pages_are_not_indexed(client: Client) -> None:
 
 
 def test_pseudo_locale_expands_text_and_keeps_placeholders(client: Client) -> None:
-    html = client.get("/en-xa/").content.decode()
-    assert "<h1>[Ĥéļļö ƒŕöɱ ṼîƀéĜàļàẋý ~~~~~~~]</h1>" in html
-    assert "[Ţĥîš ţéšţ þàĝé ļîšţš 3 çŕéàţîöñš." in html
-    assert "%(counter)s" not in html
+    html = client.get("/en-xa/?q=nada").content.decode()
+    heading = html.split('<h1 class="m-0">', 1)[1].split("</h1>", 1)[0]
+    assert heading.startswith("[")  # expanded pseudo text
+    assert "“nada”" in heading  # the placeholder was filled, not translated
+    assert "%(q)s" not in html
 
 
 def test_unknown_language_prefix_is_404(client: Client) -> None:

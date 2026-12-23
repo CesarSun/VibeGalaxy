@@ -1,0 +1,4 @@
+{% load i18n %}<section class="vg-fcol__box" aria-labelledby="side-{{ group.title|slugify }}">
+  <h2 id="side-{{ group.title|slugify }}">{{ group.title }}</h2>
+  <ul class="vg-fcol__list">{% for o in group.options %}<li><a class="vg-opt{% if o.on %} is-on{% endif %}" href="{{ o.url }}"{% if o.on %} aria-current="true"{% endif %}>{{ o.label }}</a></li>{% endfor %}</ul>
+</section>

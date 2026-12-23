@@ -1,0 +1,24 @@
+{% load i18n ui %}{% comment %}"Ask for an invite" (E-F4.7, D-091): the request page and the closed signup page.{% endcomment %}
+<div class="vg-alert vg-alert--warning">{% icon "info" %}<span><b>{% translate "VibeGalaxy is in closed beta" %}</b><br>{% translate "You can already explore everything. To publish and recommend, ask for an invite." %}</span></div>
+{% if sent %}
+<p class="vg-alert vg-alert--success" role="status">{% icon "circle-check" %}<span>{% translate "Request received. If the team accepts it, the invite arrives by e-mail." %}</span></p>
+<p><a class="underline" href="{% url 'catalog:explore' %}">{% translate "Keep exploring" %}</a></p>
+{% else %}
+{% if errors.form %}<p class="vg-alert vg-alert--error" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
+<form method="post" action="{% url 'identity:request_invite' %}" class="vg-form" novalidate>
+  {% csrf_token %}
+  <div class="vg-field">
+    <label for="ri-email">{% translate "Your e-mail" %}</label>
+    <input class="vg-input" id="ri-email" name="email" type="email" maxlength="254" autocomplete="email" required value="{{ values.email }}" aria-describedby="ri-email-h"{% if errors.email %} aria-invalid="true"{% endif %}>
+    <p class="{% if errors.email %}vg-error{% else %}vg-help{% endif %} m-0" id="ri-email-h">{% if errors.email %}{{ errors.email }}{% else %}{% translate "Used only for the invite. If the request is refused, it is erased within 90 days." %}{% endif %}</p>
+  </div>
+  <div class="vg-field">
+    <label for="ri-plans">{% translate "What do you plan to publish?" %} <small class="vg-help">({% translate "optional" %})</small></label>
+    <input class="vg-input" id="ri-plans" name="plans" type="text" maxlength="{{ plans_max|default:200 }}" value="{{ values.plans }}" placeholder="{% translate "app, spreadsheet, game, book…" %}" aria-describedby="ri-plans-h"{% if errors.plans %} aria-invalid="true"{% endif %}>
+    {% if errors.plans %}<p class="vg-error m-0" id="ri-plans-h">{{ errors.plans }}</p>{% else %}<p class="vg-help m-0" id="ri-plans-h">{% translate "Helps the team choose the first invites." %}</p>{% endif %}
+  </div>
+  <div hidden><label for="ri-website">Website</label><input id="ri-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div><button class="vg-btn vg-btn--primary vg-btn--block-m" type="submit" data-busy>{% translate "Ask for an invite" %}</button></div>
+  <p class="vg-help m-0">{% translate "Already have an invite? Open the link in the e-mail you received." %} <a class="underline" href="{% url 'account_login' %}">{% translate "Sign in" %}</a></p>
+</form>
+{% endif %}

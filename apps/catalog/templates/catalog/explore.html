@@ -1,0 +1,101 @@
+{% extends "ui/base.html" %}
+{% load i18n ui %}
+{% block title %}{% if query.q %}{% blocktranslate with q=query.q %}“{{ q }}” on VibeGalaxy{% endblocktranslate %}{% else %}{% translate "Explore apps, spreadsheets, games and books" %} · VibeGalaxy{% endif %}{% endblock %}
+{% block main %}
+{% if count_search %}<div hidden data-vg-event="search" data-vg-q="{{ query.q }}" data-vg-n="{{ found.total }}" data-vg-url="{% url 'discovery:beacon' %}"></div>{% endif %}
+<div class="flex flex-col gap-6">
+  <header class="flex flex-col gap-2">
+    {% if query.q %}<h1 class="m-0">{% blocktranslate with q=query.q %}Results for “{{ q }}”{% endblocktranslate %}</h1>
+    {% else %}<h1 class="m-0">{% translate "Explore" %}</h1><p class="vg-muted m-0">{% translate "Apps, spreadsheets, games and books made by independent creators." %}</p>{% endif %}
+  </header>
+  <form class="vg-search vg-only-m" role="search" action="{% url 'catalog:explore' %}">
+    {% icon "search" %}<label class="vg-sr" for="page-search">{% translate "Search" %}</label>
+    <input class="vg-input" id="page-search" name="q" type="search" value="{{ query.q }}" placeholder="{% translate "Search apps, spreadsheets, games, books…" %}">
+  </form>
+
+  {% if query.q %}
+  <nav class="vg-tabs" aria-label="{% translate "Results" %}">
+    <a href="{{ items_url }}"{% if query.tab == "items" %} aria-current="page"{% endif %}>{% translate "Creations" %} <span class="vg-count">{{ found.total }}</span></a>
+    <a href="{{ people_url }}"{% if query.tab == "people" %} aria-current="page"{% endif %}>{% translate "People" %} <span class="vg-count">{{ people|length }}</span></a>
+  </nav>
+  {% if guided and query.tab == "items" %}
+  <section aria-labelledby="guided-title" class="flex flex-col gap-3">
+    <h2 id="guided-title" class="m-0">{% translate "Maybe you are looking for" %}</h2>
+    <div class="vg-guided">{% for g in guided %}<a href="{{ g.url }}"><b>{{ g.label }}</b>{% if g.hint %}<small>{{ g.hint }}</small>{% endif %}</a>{% endfor %}</div>
+  </section>
+  {% endif %}
+  {% endif %}
+
+  {% if query.tab == "people" and query.q %}
+    {% if people %}<div class="vg-grid">{% for cr in people %}{% creator_card cr %}{% endfor %}</div>
+    {% else %}<div class="vg-state">{% icon "users" %}<h2 class="m-0">{% translate "Nobody with this name" %}</h2><p class="m-0">{% translate "Try part of the name or the @address." %}</p></div>{% endif %}
+  {% else %}
+  <div class="vg-explore-bar">
+    <nav class="vg-filters" aria-label="{% translate "What it is" %}">
+      {% for f in formats %}<a class="vg-chip{% if f.on %} is-on{% endif %}" href="{{ f.url }}"{% if f.on %} aria-current="true"{% endif %}>{{ f.label }}</a>{% endfor %}
+    </nav>
+    <span class="flex gap-2 items-center">
+      <a class="vg-btn vg-btn--secondary vg-btn--sm vg-only-m" href="#filters">{% icon "settings" "sm" %}{% translate "Filters" %}{% if active_filters %} <span class="vg-count">{{ active_filters }}</span>{% endif %}</a>
+      <details class="vg-lang">
+        <summary class="vg-btn vg-btn--secondary vg-btn--sm">{% blocktranslate with order=sort_label %}Order: {{ order }}{% endblocktranslate %}{% icon "chevron-down" "sm" %}</summary>
+        <ul>{% for o in sort_links %}<li><a href="{{ o.url }}"{% if o.on %} aria-current="true"{% endif %}>{{ o.label }}</a></li>{% endfor %}</ul>
+      </details>
+    </span>
+  </div>
+
+  <div class="vg-explore">
+  <aside class="vg-fcol" id="filters" aria-label="{% translate "Filters" %}">
+    <div class="vg-fcol__head"><b>{% translate "Filters" %}</b><a class="vg-btn vg-btn--secondary vg-btn--sm" href="#main">{% translate "Close" %}</a></div>
+    {% with group=side.0 %}{% include "catalog/_side_group.html" %}{% endwith %}
+    {% if need_links %}
+    <section class="vg-fcol__box" aria-labelledby="side-needs">
+      <h2 id="side-needs">{% translate "What do you need?" %}</h2>
+      <ul class="vg-fcol__list">{% for n in need_links|slice:needs_shown %}<li><a class="vg-fcol__need{% if n.on %} is-on{% endif %}" href="{{ n.url }}"{% if n.on %} aria-current="true"{% endif %}>{{ n.label }}</a></li>{% endfor %}</ul>
+      {% if need_links|length > needs_shown %}<details class="vg-fcol__more"><summary>{% translate "See all" %}</summary><ul class="vg-fcol__list">{% for n in need_links %}{% if forloop.counter > needs_shown %}<li><a class="vg-fcol__need{% if n.on %} is-on{% endif %}" href="{{ n.url }}"{% if n.on %} aria-current="true"{% endif %}>{{ n.label }}</a></li>{% endif %}{% endfor %}</ul></details>{% endif %}
+    </section>
+    {% endif %}
+    {% if most_recommended %}
+    <section class="vg-fcol__box" aria-labelledby="side-top">
+      <h2 id="side-top">{% translate "Most recommended" %}</h2>
+      <ol class="vg-rank">{% for c, n in most_recommended %}<li><a href="{{ c.url }}"><span class="vg-rank__n" aria-hidden="true">{{ forloop.counter }}</span><span class="vg-rank__art vg-cover">{% cover c plain=True %}</span><span class="vg-rank__text"><b>{{ c.name }}</b><small>{% blocktranslate count counter=n trimmed %}{{ counter }} recommendation{% plural %}{{ counter }} recommendations{% endblocktranslate %}</small></span></a></li>{% endfor %}</ol>
+    </section>
+    {% endif %}
+    {% with group=side.1 %}{% include "catalog/_side_group.html" %}{% endwith %}
+    {% with group=side.2 %}{% include "catalog/_side_group.html" %}{% endwith %}
+    {% if query.filtered %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ clear_url }}">{% translate "Clear filters" %}</a>{% endif %}
+  </aside>
+  <div class="vg-explore__main">
+
+  {% if top %}<div class="vg-feature-sm">{% translate "Highlight" as eyebrow %}{% feature_card top eyebrow %}</div>{% endif %}
+
+  {% if most_recommended and not query.filtered and not query.q %}
+  <section aria-labelledby="top-m" class="vg-only-m flex-col gap-3">
+    <h2 id="top-m" class="m-0">{% translate "Most recommended" %}</h2>
+    <div class="vg-shelf">{% for c, n in most_recommended %}{% product_card c %}{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  {% for shelf in shelves %}
+  <section aria-labelledby="shelf-{{ shelf.key }}" class="flex flex-col gap-3">
+    <div class="flex flex-col gap-1"><h2 id="shelf-{{ shelf.key }}" class="m-0">{{ shelf.title }}</h2><p class="vg-help m-0">{{ shelf.why }}</p></div>
+    <div class="vg-shelf">{% for c in shelf.cards %}{% product_card c %}{% endfor %}</div>
+  </section>
+  {% endfor %}
+
+  {% if found.cards %}
+  <section aria-labelledby="grid-title" class="flex flex-col gap-4">
+    <h2 id="grid-title" class="m-0">{% if query.q or query.filtered %}{% blocktranslate count n=found.total trimmed %}{{ n }} creation{% plural %}{{ n }} creations{% endblocktranslate %}{% elif shelves %}{% translate "All creations" %}{% else %}{% translate "Newest on VibeGalaxy" %}{% endif %}</h2>
+    <div class="vg-grid">{% for c in found.cards %}{% product_card c %}{% endfor %}</div>
+    {% if next_url or prev_url %}<nav class="flex flex-wrap gap-3 justify-center" aria-label="{% translate "Pages" %}">{% if prev_url %}<a class="vg-btn vg-btn--secondary" href="{{ prev_url }}">{% translate "Previous" %}</a>{% endif %}{% if next_url %}<a class="vg-btn vg-btn--secondary" href="{{ next_url }}">{% translate "Show more" %}</a>{% endif %}</nav>{% endif %}
+  </section>
+  {% elif not top %}
+  <div class="vg-state">{% icon "compass" %}
+    {% if query.q or query.filtered %}<h2 class="m-0">{% translate "Nothing found" %}</h2><p class="m-0">{% translate "Try other words or fewer filters." %}</p>{% if query.filtered %}<a class="vg-btn vg-btn--secondary" href="{{ clear_url }}">{% translate "Clear filters" %}</a>{% endif %}
+    {% else %}<h2 class="m-0">{% translate "No creations here yet" %}</h2><p class="m-0">{% translate "Made something? Be one of the first to show it." %}</p><a class="vg-btn vg-btn--primary" href="{% url 'catalog:start' %}">{% translate "Publish your creation" %}</a>{% endif %}
+  </div>
+  {% endif %}
+  </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+{% block bo_title %}{% translate "Searches with no results" %}{% endblock %}
+{% block bo_content %}
+<h1>{% translate "Searches with no results" %}</h1>
+<p class="muted">{% blocktranslate trimmed with n=days %}What people looked for in the last {{ n }} days and did not find. A word people use for a category can be added to it in Categories; the rest shows what is missing on the site.{% endblocktranslate %}</p>
+<p><a href="{% url 'catalog:categories' %}">{% translate "Open Categories" %}</a></p>
+{% if rows %}
+<table>
+  <thead><tr><th scope="col">{% translate "Search" %}</th><th scope="col">{% translate "People" %}</th><th scope="col">{% translate "Last time" %}</th></tr></thead>
+  <tbody>{% for row in rows %}<tr><td>{{ row.term }}</td><td>{{ row.people }}</td><td>{{ row.last|date:"SHORT_DATE_FORMAT" }}</td></tr>{% endfor %}</tbody>
+</table>
+{% else %}<p class="muted">{% translate "None so far." %}</p>{% endif %}
+{% endblock %}

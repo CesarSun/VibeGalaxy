@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate %}You are now the owner of {{ team }}{% endblocktranslate %}{% endautoescape %}

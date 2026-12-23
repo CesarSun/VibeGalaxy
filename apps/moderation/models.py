@@ -55,6 +55,7 @@ class ModerationCase(TimeStamped):
         DUPLICATE = "duplicate", _("Duplicate")
         INCOMPLETE = "incomplete", _("Missing or wrong information")
         OTHER_RULE = "other_rule", _("Other rule of conduct")
+        CREATOR_REQUEST = "creator_request", _("Asked by the person who made it")
 
     target_type = models.CharField(max_length=40)
     target_id = models.BigIntegerField()
@@ -78,7 +79,8 @@ class ModerationCase(TimeStamped):
         constraints = (
             models.UniqueConstraint(
                 fields=["target_type", "target_id", "kind"],
-                condition=models.Q(status__in=OPEN_STATUSES),
+                # Appeals are already limited to one per case by `appeal_of`.
+                condition=models.Q(status__in=OPEN_STATUSES) & ~models.Q(kind="dispute"),
                 name="moderation_one_open_case_per_target",
             ),
             models.CheckConstraint(
@@ -121,3 +123,23 @@ class Report(TimeStamped):
 
     def __str__(self) -> str:
         return f"{self.kind} on case #{self.case_id}"
+
+
+class BlockedEntry(TimeStamped):
+    """Words and sites the team flags on every case (RF-MOD-02). A warning for the reviewer:
+    nothing is refused automatically."""
+
+    class Kind(models.TextChoices):
+        TERM = "term", _("Word or phrase")
+        SITE = "site", _("Site")
+
+    kind = models.CharField(max_length=4, choices=Kind.choices)
+    value = models.CharField(max_length=100)
+    note = models.CharField(max_length=200, blank=True)
+    created_by_id = models.BigIntegerField(null=True, blank=True)
+
+    class Meta:
+        constraints = (models.UniqueConstraint(fields=["kind", "value"], name="moderation_blocked_unique"),)
+
+    def __str__(self) -> str:
+        return f"{self.kind}: {self.value}"

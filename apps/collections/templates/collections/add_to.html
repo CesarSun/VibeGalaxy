@@ -1,0 +1,14 @@
+{% extends "backoffice/base.html" %}
+{% load i18n ui %}
+{% block bo_title %}{% translate "Add to a collection" %}{% endblock %}
+{% block bo_content %}
+<h1>{% blocktranslate with name=product.name %}Add “{{ name }}” to a collection{% endblocktranslate %}</h1>
+<p><a href="{% url 'catalog:product' product.slug %}">{% translate "Back to the page" %}</a></p>
+{% if rows %}<ul class="vg-rows">{% for r in rows %}
+  <li class="vg-row"><span class="min-w-0"><b>{{ r.text.title }}</b><small>{{ r.collection.get_status_display }}</small></span>
+    {% if r.has %}<span class="vg-badge">{% translate "already there" %}</span>{% else %}
+    <form method="post" class="flex flex-wrap gap-2 items-center">{% csrf_token %}<input type="hidden" name="collection" value="{{ r.collection.pk }}"><label class="vg-sr" for="n-{{ r.collection.pk }}">{% translate "Why it is here" %}</label><input class="vg-input vg-input--sm" id="n-{{ r.collection.pk }}" name="note" maxlength="{{ note_max }}" placeholder="{% translate "Why it is here (optional)" %}"><button class="vg-btn vg-btn--primary vg-btn--sm" type="submit">{% translate "Add" %}<span class="vg-sr"> {{ r.text.title }}</span></button></form>{% endif %}
+  </li>{% endfor %}</ul>
+{% else %}<p class="muted">{% translate "No collection yet." %}</p>{% endif %}
+<p><a href="{% url 'collections:manage' %}">{% translate "Create a collection" %}</a></p>
+{% endblock %}

@@ -10,38 +10,90 @@
 <link rel="stylesheet" href="{% static 'core/app.css' %}">
 <script src="{% static 'core/ui.js' %}" defer></script>
 </head>
-<body class="has-tabbar">
+<body class="has-tabbar" data-vg-state="{% url 'discovery:state' %}">
 <a class="vg-btn vg-btn--primary vg-skip" href="#main">{% translate "Skip to content" %}</a>
 {% comment %}Public pages: no session, user, csrf_token or messages here (cache rule, docs/04-arquitetura.md §6).{% endcomment %}
+{% beta_version as legal_version %}
+<div class="vg-beta" data-vg-beta="{{ legal_version }}" hidden>
+  <p class="m-0">{% translate "Closed beta: we are still fine-tuning." %} <a href="{% url 'identity:feedback' %}" data-vg-feedback>{% translate "Give feedback" %}</a></p>
+  <button class="vg-btn vg-btn--text vg-btn--icon vg-btn--sm" type="button" data-vg-beta-close aria-label="{% translate "Close the beta notice" %}">{% icon "x" "sm" %}</button>
+</div>
 <header class="vg-header">
   <div class="vg-header__in">
-    <a class="vg-logo" href="{% url 'core:hello' %}"><i aria-hidden="true"></i>VibeGalaxy</a>
+    <a class="vg-logo" href="{% url 'catalog:explore' %}"><i aria-hidden="true"></i>VibeGalaxy</a>
     <nav class="vg-nav" aria-label="{% translate "Main" %}">
       {% block nav %}
-      <a href="{% url 'core:hello' %}"{% if nav == "explorar" %} aria-current="page"{% endif %}><span class="vg-dot vg-dot--explorar"></span>{% translate "Explore" %}</a>
-      <a href="#"><span class="vg-dot vg-dot--colecoes"></span>{% translate "Collections" %}</a>
+      <a href="{% url 'catalog:explore' %}"{% if nav == "explorar" %} aria-current="page"{% endif %}><span class="vg-dot vg-dot--explorar"></span>{% translate "Explore" %}</a>
+      <a href="{% url 'collections:index' %}"{% if nav == "colecoes" %} aria-current="page"{% endif %}><span class="vg-dot vg-dot--colecoes"></span>{% translate "Collections" %}</a>
       <a href="{% url 'creators:directory' %}"{% if nav == "criadores" %} aria-current="page"{% endif %}><span class="vg-dot vg-dot--criadores"></span>{% translate "Creators" %}</a>
+      <a href="{% url 'identity:account' %}"{% block profile_current %}{% if nav == "perfil" %} aria-current="page"{% endif %}{% endblock %}><span class="vg-dot vg-dot--perfil"></span>{% translate "Profile" %}</a>
       {% endblock %}
     </nav>
-    <form class="vg-search vg-hide-m" role="search" action="#">
+    <form class="vg-search vg-hide-m" role="search" action="{% url 'catalog:explore' %}">
       {% icon "search" %}
       <label class="vg-sr" for="site-search">{% translate "Search" %}</label>
-      <input class="vg-input" id="site-search" name="q" type="search" placeholder="{% translate "Search apps, spreadsheets, games, books…" %}">
+      <input class="vg-input" id="site-search" name="q" type="search" value="{{ query.q|default:'' }}" placeholder="{% translate "Search apps, spreadsheets, games, books…" %}">
     </form>
+    {% language_links as site_languages %}
+    <details class="vg-lang">
+      <summary class="vg-btn vg-btn--secondary vg-btn--icon" aria-label="{% translate "Language" %}" title="{% translate "Language" %}">{% icon "globe" %}</summary>
+      <ul>{% for language in site_languages %}<li><a href="{{ language.url }}" hreflang="{{ language.tag }}" lang="{{ language.tag }}"{% if language.current %} aria-current="true"{% endif %}>{{ language.name }}</a></li>{% endfor %}</ul>
+    </details>
     {% block header_end %}
     <button class="vg-btn vg-btn--secondary vg-btn--icon" type="button" data-theme-toggle aria-label="{% translate "Switch light or dark theme" %}">{% icon "moon" %}</button>
-    <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'account_login' %}">{% translate "Sign in" %}</a>
+    <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'account_login' %}" data-vg-signin>{% translate "Sign in" %}</a>
     {% endblock %}
   </div>
 </header>
 <main id="main" class="vg-page">{% block main %}{% endblock %}</main>
+{% block footer %}
+{% contact_email as site_email %}
+<footer class="vg-footer">
+  <div class="vg-footer__in">
+    <div class="vg-footer__brand">
+      <b>VibeGalaxy</b>
+      <p class="m-0">{% translate "Apps, spreadsheets, games and books by independent creators." %}</p>
+      <p class="m-0">{% translate "Beta version" %} · {% for language in site_languages %}{% if language.current %}{{ language.name }}{% endif %}{% endfor %}</p>
+    </div>
+    <nav aria-labelledby="foot-about"><h2 id="foot-about">{% translate "About" %}</h2><ul>
+      <li><a href="{% url 'core:about' %}">{% translate "How it works" %}</a></li>
+      <li><a href="{% url 'core:rules' %}">{% translate "Publishing rules" %}</a></li>
+      <li><a href="{% url 'identity:feedback' %}" data-vg-feedback>{% translate "Give feedback" %}</a></li>
+    </ul></nav>
+    <nav aria-labelledby="foot-legal"><h2 id="foot-legal">{% translate "Legal" %}</h2><ul>
+      <li><a href="{% url 'core:terms' %}">{% translate "Terms of use" %}</a></li>
+      <li><a href="{% url 'core:privacy' %}">{% translate "Privacy" %}</a></li>
+      <li><a href="{% url 'core:copyright' %}">{% translate "Copyright" %}</a></li>
+    </ul></nav>
+    <nav aria-labelledby="foot-help"><h2 id="foot-help">{% translate "Help" %}</h2><ul>
+      <li><a href="{% url 'identity:feedback' %}" data-vg-feedback>{% translate "Report a problem" %}</a></li>
+      <li><a href="{% url 'core:copyright' %}">{% translate "Ask for removal" %}</a></li>
+      <li>{% if site_email %}<a href="mailto:{{ site_email }}">{% translate "Contact" %}</a>{% else %}<a href="{% url 'identity:feedback' %}">{% translate "Contact" %}</a>{% endif %}</li>
+    </ul></nav>
+  </div>
+</footer>
+{% endblock %}
+{% block feedback %}
+<a class="vg-fab" href="{% url 'identity:feedback' %}" data-vg-feedback>{% icon "message-circle" %}<span>{% translate "Feedback" %}</span></a>
+<dialog class="vg-modal" id="vg-feedback" aria-labelledby="vg-feedback-title">
+  <form class="vg-modal__body" method="post" action="{% url 'identity:feedback' %}" data-vg-feedback-form data-mood-missing="{% translate "Choose how it is going." %}" novalidate>
+    <h2 id="vg-feedback-title" class="m-0">{% translate "Give feedback" %}</h2>
+    <div class="flex flex-col gap-4" data-vg-feedback-fields>{% include "ui/components/_feedback_fields.html" with p="fbd" signed_in=False %}</div>
+    <p class="m-0" role="status" data-vg-feedback-msg></p>
+    <div class="vg-modal__actions">
+      <button class="vg-btn vg-btn--secondary" type="button" data-dialog-close>{% translate "Close" %}</button>
+      <button class="vg-btn vg-btn--primary" type="submit" data-vg-feedback-send>{% translate "Send" %}</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
 {% block tabbar %}
 <nav class="vg-tabbar" aria-label="{% translate "Main" %}">
-  <a href="{% url 'core:hello' %}"{% if nav == "explorar" %} aria-current="page"{% endif %}>{% icon "compass" "lg" %}{% translate "Explore" %}</a>
-  <a href="#">{% icon "layers" "lg" %}{% translate "Collections" %}</a>
+  <a href="{% url 'catalog:explore' %}"{% if nav == "explorar" %} aria-current="page"{% endif %}>{% icon "compass" "lg" %}{% translate "Explore" %}</a>
+  <a href="{% url 'collections:index' %}"{% if nav == "colecoes" %} aria-current="page"{% endif %}>{% icon "layers" "lg" %}{% translate "Collections" %}</a>
   <a href="{% url 'creators:directory' %}"{% if nav == "criadores" %} aria-current="page"{% endif %}>{% icon "users" "lg" %}{% translate "Creators" %}</a>
-  <a href="#">{% icon "search" "lg" %}{% translate "Search" %}</a>
-  <a href="{% url 'account_login' %}">{% icon "user" "lg" %}{% translate "Profile" %}</a>
+  <a href="{% url 'catalog:explore' %}#page-search">{% icon "search" "lg" %}{% translate "Search" %}</a>
+  <a href="{% url 'identity:account' %}"{% block profile_current_m %}{% if nav == "perfil" %} aria-current="page"{% endif %}{% endblock %}>{% icon "user" "lg" %}{% translate "Profile" %}</a>
 </nav>
 {% endblock %}
 {% block toasts %}{% endblock %}

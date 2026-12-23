@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% if appeal %}{% blocktranslate %}Answer to your contest about {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate %}{{ name }} was taken down{% endblocktranslate %}{% endif %}{% endautoescape %}

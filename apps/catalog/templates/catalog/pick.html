@@ -1,0 +1,21 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Which project do you want to publish?" %} · VibeGalaxy{% endblock %}
+{% block tab %}perfil{% endblock %}
+{% block page %}
+<div class="vg-narrow">
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'catalog:mine' %}">{% translate "Your creations" %}</a></li><li><a href="{% url 'catalog:start' %}">{% translate "Publish" %}</a></li><li aria-current="page">{% translate "Choose the project" %}</li></ol></nav>
+<h1 class="mt-0 mb-2">{% translate "Which project do you want to publish?" %}</h1>
+<p class="vg-muted mt-0 mb-5">{% blocktranslate count n=rows|length %}github.com/{{ owner }} · {{ n }} public project{% plural %}github.com/{{ owner }} · {{ n }} public projects{% endblocktranslate %}. {% translate "One at a time: the others can come later." %}</p>
+<ul class="vg-picks">
+  {% for row in rows %}
+  <li class="vg-panel">
+    <div class="vg-picks__text"><b>{{ row.item.name }}</b>{% if row.item.description %}<p>{{ row.item.description }}</p>{% endif %}{% if row.item.pushed_at %}<span class="vg-help">{% blocktranslate with day=row.item.pushed_at|date:"SHORT_DATE_FORMAT" %}changed on {{ day }}{% endblocktranslate %}</span>{% endif %}</div>
+    {% if row.slug %}<a href="{% url 'catalog:product' row.slug %}">{% translate "Already on VibeGalaxy" %}</a>
+    {% else %}<form method="post" action="{% url 'catalog:start' %}">{% csrf_token %}<input type="hidden" name="link" value="{{ row.item.url }}"><input type="hidden" name="mine" value="{{ values.mine }}"><input type="hidden" name="money" value="{{ values.money }}"><input type="hidden" name="sales_url" value="{{ values.sales_url }}"><input type="hidden" name="profile" value="{{ values.profile }}"><button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit" data-busy>{% translate "Choose" %}<span class="vg-sr"> {{ row.item.name }}</span></button></form>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+<p class="vg-help mt-5">{% translate "Didn't find it? Private projects don't show up here." %} <a href="{% url 'catalog:start' %}">{% translate "Paste another link" %}</a></p>
+</div>
+{% endblock %}

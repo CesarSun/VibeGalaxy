@@ -133,3 +133,20 @@ Acima de ~100 mil MAU ou com exigência de SLA: banco com réplica/HA, 2+ instâ
 
 ### 9.5 Custos fora da infraestrutura (estimar antes do lançamento — tendem a superar a infra)
 Advogado e contador (consulta inicial; políticas em 3 idiomas); representante UE/UK se o GDPR art. 27 se aplicar ⚖; marca (INPI e, se desejado, internacional) e domínios; API de reputação de URL com uso comercial; serviço de tradução automática interna para a moderação (custo por volume + DPA); contador mensal após o CNPJ; **IOF (~3,5%) + spread** sobre faturas em dólar pagas com cartão brasileiro.
+
+## 10. Serviços externos que o dono configura
+
+### 10.1 "Conectar com o GitHub" (D-086)
+App do GitHub do próprio VibeGalaxy, gratuito, sem chave privada e sem dependência nova. Sem as três configurações abaixo, a opção não aparece no site.
+
+1. No GitHub: foto → **Settings** → **Developer settings** → **GitHub Apps** → **New GitHub App**.
+2. **GitHub App name:** VibeGalaxy (se o nome estiver ocupado, "VibeGalaxy Beta"). **Homepage URL:** o endereço do site (local: `http://127.0.0.1:8000`).
+3. **Callback URL:** `http://127.0.0.1:8000/github/callback/`. Quando o site for ao ar, acrescentar `https://<endereço do site>/github/callback/` (botão "Add Callback URL").
+4. Marcar **Expire user authorization tokens** e **Request user authorization (OAuth) during installation**.
+5. **Webhook:** desmarcar **Active**.
+6. **Permissions:** não mudar nada (fica só "Metadata: Read-only", obrigatório).
+7. **Where can this GitHub App be installed?** → **Any account**. Criar.
+8. Na página do App: copiar o **Client ID**; clicar em **Generate a new client secret** e copiar; o nome curto está no endereço público do App (`github.com/apps/<nome>`).
+9. No `.env`: `VG_GITHUB_APP_SLUG=<nome>`, `VG_GITHUB_APP_CLIENT_ID=<Client ID>`, `VG_GITHUB_APP_CLIENT_SECRET=<segredo>`. Reiniciar o site. O segredo nunca vai para o Git.
+
+O site usa o acesso devolvido pelo GitHub uma única vez (lista os projetos em que o App foi instalado e o papel da pessoa em cada um) e não o guarda.

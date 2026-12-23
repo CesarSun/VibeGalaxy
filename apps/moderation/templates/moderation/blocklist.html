@@ -1,0 +1,33 @@
+{% extends "backoffice/base.html" %}
+{% load i18n ui %}
+{% block bo_title %}{% translate "Blocked words and sites" %}{% endblock %}
+{% block bo_content %}
+<h1>{% translate "Blocked words and sites" %}</h1>
+<p class="muted">{% translate "Every case that mentions one of them shows a warning to the reviewer. Nothing is refused automatically." %}</p>
+<div class="split">
+  <section>
+  {% for group in groups %}
+    <h2>{{ group.label }}</h2>
+    {% if group.rows %}<ul class="vg-rows">
+    {% for entry in group.rows %}
+      <li class="vg-row"><span class="min-w-0"><b>{{ entry.value }}</b>{% if entry.note %}<small>{{ entry.note }}</small>{% endif %}</span>
+        <form class="inline" method="post" action="{% url 'moderation:unblock' entry.pk %}">{% csrf_token %}<button class="vg-btn vg-btn--text vg-btn--sm" type="submit">{% translate "Remove" %}<span class="vg-sr"> {{ entry.value }}</span></button></form>
+      </li>
+    {% endfor %}
+    </ul>{% else %}<p class="muted">{% translate "Nothing on the list." %}</p>{% endif %}
+  {% endfor %}
+  </section>
+  <section>
+    <form method="post" class="panel vg-form" novalidate>{% csrf_token %}
+      <h2 class="m-0">{% translate "Add to the list" %}</h2>
+      {% if error %}<p class="vg-alert vg-alert--error m-0" role="alert">{% icon "triangle-alert" %}<span>{{ error }}</span></p>{% endif %}
+      <fieldset><legend class="vg-label">{% translate "What is it?" %}</legend>
+        <div class="vg-options" role="radiogroup" aria-label="{% translate "What is it?" %}">{% for key, label in kinds %}<label class="vg-option"><input type="radio" name="kind" value="{{ key }}"{% if key == kind %} checked{% endif %}><span><b>{{ label }}</b></span></label>{% endfor %}</div>
+      </fieldset>
+      <div class="vg-field"><label for="f-value">{% translate "Word, phrase or site" %}</label><input class="vg-input" id="f-value" name="value" value="{{ value }}" maxlength="{{ value_max }}" required aria-describedby="h-value"{% if error %} aria-invalid="true"{% endif %}><p class="vg-help m-0" id="h-value">{% translate "For a site, only the address: golpe.example also covers its subdomains." %}</p></div>
+      <div class="vg-field"><label for="f-note">{% translate "Note for the team (optional)" %}</label><input class="vg-input" id="f-note" name="note" value="{{ note }}" maxlength="200"></div>
+      <div><button class="vg-btn vg-btn--primary" type="submit">{% translate "Add" %}</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

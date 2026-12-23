@@ -3,21 +3,45 @@
 {% block title %}{% translate "Creators" %} · VibeGalaxy{% endblock %}
 {% block tab %}criadores{% endblock %}
 {% block main %}
-<h1 class="mt-0 mb-2">{% translate "Creators" %}</h1>
-<p class="vg-muted mt-0">{% translate "People and small studios, with everything they made, wherever it is." %}</p>
-<nav class="flex flex-wrap gap-2 my-6" aria-label="{% translate "Filter by classification" %}">
-  {% for key, label in filters %}<a class="vg-chip" href="?f={{ key }}"{% if key == filter %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
-</nav>
+<div class="flex flex-col gap-6">
+<header class="flex flex-col gap-2">
+  <h1 class="m-0">{% translate "Creators" %}</h1>
+  <p class="vg-muted m-0">{% translate "People and small studios, with everything they made, wherever it is." %}</p>
+</header>
+
+{% if top %}
+<section class="vg-star" aria-labelledby="star-title">
+  <div class="vg-star__who">
+    <span class="vg-eyebrow">{% translate "Featured creator" %}</span>
+    <div class="vg-card__who">
+      <span class="vg-avatar vg-avatar--sz96 vg-avatar--h{{ top.name|hue }}" aria-hidden="true">{% if top.photo %}<img src="{{ top.photo }}" alt="" width="96" height="96">{% else %}{{ top.name|initials }}{% endif %}</span>
+      <div class="min-w-0"><h2 id="star-title" class="m-0">{{ top.name }}</h2><span class="vg-card__meta">{{ top.classification|creator_class }}{% if top.count %} · {% blocktranslate count counter=top.count trimmed %}{{ counter }} work{% plural %}{{ counter }} works{% endblocktranslate %}{% endif %}</span></div>
+    </div>
+    {% if top.note %}<p class="m-0">{{ top.note|truncatechars:160 }}</p>{% endif %}
+    <a class="vg-btn vg-btn--primary" href="{{ top.url }}">{% translate "See profile" %}<span class="vg-sr"> {{ top.name }}</span></a>
+  </div>
+  {% if top.works %}<div class="vg-star__works">{% for c in top.works %}{% product_card c %}{% endfor %}</div>{% endif %}
+</section>
+{% endif %}
+
+<div class="vg-explore-bar">
+  <nav class="vg-filters" aria-label="{% translate "What they make" %}">
+    {% for m in makes_links %}<a class="vg-chip{% if m.on %} is-on{% endif %}" href="{{ m.url }}"{% if m.on %} aria-current="true"{% endif %}>{{ m.label }}</a>{% endfor %}
+  </nav>
+  <a class="vg-opt{% if independent.on %} is-on{% endif %}" href="{{ independent.url }}"{% if independent.on %} aria-current="true"{% endif %}>{% translate "Only independent creators" %}</a>
+</div>
+
 {% if cards %}
-<div class="vg-grid">{% for cr in cards %}{% creator_card cr %}{% endfor %}</div>
-{% if page.has_other_pages %}
-<nav class="flex justify-center items-center gap-4 mt-8" aria-label="{% translate "Pages" %}">
-  {% if page.has_previous %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="?f={{ filter }}&page={{ page.previous_page_number }}">{% translate "Previous" %}</a>{% endif %}
+<div class="vg-grid">{% for cr in cards %}{% creator_card cr minis=True %}{% endfor %}</div>
+{% if prev_url or next_url %}
+<nav class="flex justify-center items-center gap-4" aria-label="{% translate "Pages" %}">
+  {% if prev_url %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ prev_url }}">{% translate "Previous" %}</a>{% endif %}
   <span class="vg-help">{% blocktranslate with n=page.number total=page.paginator.num_pages %}Page {{ n }} of {{ total }}{% endblocktranslate %}</span>
-  {% if page.has_next %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="?f={{ filter }}&page={{ page.next_page_number }}">{% translate "Next" %}</a>{% endif %}
+  {% if next_url %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ next_url }}">{% translate "Next" %}</a>{% endif %}
 </nav>
 {% endif %}
 {% else %}
 <div class="vg-state">{% icon "users" %}<p class="m-0">{% translate "No creators here yet." %}</p></div>
 {% endif %}
+</div>
 {% endblock %}

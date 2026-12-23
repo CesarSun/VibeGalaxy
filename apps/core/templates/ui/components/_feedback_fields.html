@@ -1,0 +1,21 @@
+{% load i18n %}{% comment %}Fields of the "Feedback" form (E-F4.7): the corner dialog and the page without JavaScript. Pass `p` (id prefix), `values`, `signed_in`.{% endcomment %}
+<fieldset class="vg-faces">
+  <legend>{% translate "How is it going with VibeGalaxy?" %}</legend>
+  <label><input type="radio" name="mood" value="bad" required{% if values.mood == "bad" %} checked{% endif %}><span aria-hidden="true">😕</span><b>{% translate "Not good" %}</b></label>
+  <label><input type="radio" name="mood" value="ok"{% if values.mood == "ok" %} checked{% endif %}><span aria-hidden="true">🙂</span><b>{% translate "OK" %}</b></label>
+  <label><input type="radio" name="mood" value="great"{% if values.mood == "great" %} checked{% endif %}><span aria-hidden="true">😍</span><b>{% translate "Loved it" %}</b></label>
+</fieldset>
+<div class="vg-field">
+  <label for="{{ p }}-text">{% translate "Tell us what happened" %} <small class="vg-help">({% translate "optional" %})</small></label>
+  <textarea class="vg-input" id="{{ p }}-text" name="text" rows="4" maxlength="1000" aria-describedby="{{ p }}-text-h">{{ values.text }}</textarea>
+  <p class="vg-help m-0" id="{{ p }}-text-h">{% translate "Up to 1,000 characters." %}</p>
+</div>
+{% if not signed_in %}
+<div class="vg-field" data-vg-guest>
+  <label for="{{ p }}-email">{% translate "Your e-mail, if you want an answer" %} <small class="vg-help">({% translate "optional" %})</small></label>
+  <input class="vg-input" id="{{ p }}-email" name="email" type="email" maxlength="254" autocomplete="email" value="{{ values.email }}">
+</div>
+{% endif %}
+<div hidden><label for="{{ p }}-website">Website</label><input id="{{ p }}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="path" value="{{ values.path }}" data-vg-path>
+<p class="vg-help m-0">{% translate "Sent along: the page you are on" %}{% if values.path %} (<span data-vg-path-label>{{ values.path }}</span>){% else %} (<span data-vg-path-label></span>){% endif %}. {% translate "Nothing else." %}</p>

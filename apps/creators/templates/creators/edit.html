@@ -3,18 +3,18 @@
 {% block title %}{% translate "Edit profile" %} · VibeGalaxy{% endblock %}
 {% block tab %}perfil{% endblock %}
 {% block page %}
-<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'identity:account' %}">{% translate "My account" %}</a></li><li aria-current="page">{% translate "Edit profile" %}</li></ol></nav>
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'identity:account' %}">{% translate "Profile" %}</a></li>{% if team %}<li><a href="{% url 'creators:team' team.pk %}">{{ team.display_name }}</a></li>{% endif %}<li aria-current="page">{% translate "Edit profile" %}</li></ol></nav>
 <div class="vg-aside">
   <div>
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <h1 class="m-0">{% translate "Edit profile" %}</h1>
+      <h1 class="m-0">{% if team %}{% translate "Edit the team's profile" %}{% else %}{% translate "Edit profile" %}{% endif %}</h1>
       {% if public_url %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ public_url }}">{% icon "arrow-up-right" "sm" %}{% translate "See it as others do" %}</a>{% endif %}
     </div>
     {% if errors.form %}<p class="vg-alert vg-alert--error" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
     <form method="post" enctype="multipart/form-data" class="vg-form" novalidate data-vg-preview>
       {% csrf_token %}
       <fieldset>
-        <legend>{% translate "About you" %}</legend>
+        <legend>{% if team %}{% translate "About the team" %}{% else %}{% translate "About you" %}{% endif %}</legend>
         <div class="flex items-center gap-4">
           <span class="vg-avatar vg-avatar--sz56 vg-avatar--h{{ values.display_name|hue }}" aria-hidden="true"><img data-preview-photo{% if profile.avatar %} src="{{ profile.avatar.url }}"{% else %} hidden{% endif %} alt="" width="56" height="56"><span data-preview="initials"{% if profile.avatar %} hidden{% endif %}>{{ values.display_name|initials }}</span></span>
           <div class="vg-field min-w-0">
@@ -32,7 +32,7 @@
         <div class="vg-field">
           <label for="f-handle">{% translate "Profile address" %}</label>
           <div class="vg-prefix"><span aria-hidden="true">{{ address_prefix }}@</span>
-            <input class="vg-input" id="f-handle" name="handle" value="{{ values.handle }}" maxlength="{{ handle_max }}" autocomplete="off" autocapitalize="none" spellcheck="false" required data-preview-source="handle" data-handle-check="{% url 'creators:handle_check' %}" aria-describedby="m-handle"{% if errors.handle %} aria-invalid="true"{% endif %}></div>
+            <input class="vg-input" id="f-handle" name="handle" value="{{ values.handle }}" maxlength="{{ handle_max }}" autocomplete="off" autocapitalize="none" spellcheck="false" required data-preview-source="handle" data-handle-check="{{ check_url }}" aria-describedby="m-handle"{% if errors.handle %} aria-invalid="true"{% endif %}></div>
           <p class="{% if errors.handle %}vg-error{% else %}vg-help{% endif %}" id="m-handle" aria-live="polite" data-handle-msg data-ok-text="{% translate "✓ Available" %}">{% if errors.handle %}{{ errors.handle }}{% else %}{% translate "If you change it, the old address keeps leading to your profile." %}{% endif %}</p>
         </div>
         <div class="vg-field">
@@ -49,22 +49,24 @@
       <fieldset>
         <legend>{% translate "Links" %}</legend>
         <p class="vg-help m-0">{% blocktranslate with n=links_max %}Your site and where your work is (Amazon, itch.io, Gumroad, GitHub…). Up to {{ n }}.{% endblocktranslate %}</p>
-        {% for url in link_rows %}
+        {% for row in link_rows %}
         <div class="vg-field">
           <label class="vg-sr" for="f-link{{ forloop.counter }}">{% blocktranslate with n=forloop.counter %}Link {{ n }}{% endblocktranslate %}</label>
-          <input class="vg-input" id="f-link{{ forloop.counter }}" name="links" type="url" inputmode="url" value="{{ url }}" placeholder="https://" autocomplete="off"{% if errors.links %} aria-invalid="true" aria-describedby="e-links"{% endif %}>
+          <input class="vg-input" id="f-link{{ forloop.counter }}" name="links" type="url" inputmode="url" value="{{ row.url }}" placeholder="https://" autocomplete="off"{% if errors.links %} aria-invalid="true" aria-describedby="e-links"{% endif %}>
+          {% if row.site %}<p class="flex flex-wrap items-center gap-3 m-0">{% if row.site.verified_at %}<span class="vg-badge vg-badge--success">{% icon "circle-check" "sm" %}{% blocktranslate with day=row.site.verified_at|date:"SHORT_DATE_FORMAT" %}site verified on {{ day }}{% endblocktranslate %}</span><a class="vg-btn vg-btn--text vg-btn--sm" href="{{ row.site_url }}">{% translate "Remove badge" %}<span class="vg-sr"> {{ row.url }}</span></a>{% else %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ row.site_url }}">{% icon "shield-check" "sm" %}{% translate "Verify" %}<span class="vg-sr"> {{ row.url }}</span></a>{% endif %}</p>{% endif %}
         </div>
         {% endfor %}
+        <p class="vg-help m-0">{% translate "A site of your own can get a “verified site” badge: save the link and click on Verify. Amazon, itch.io, GitHub and the like don't have it, because the address belongs to the platform." %}</p>
         {% if errors.links %}<p class="vg-error" id="e-links">{% icon "circle-alert" "sm" %}{{ errors.links }}</p>{% endif %}
       </fieldset>
       <fieldset>
-        <legend>{% translate "How do you work?" %}</legend>
+        <legend>{% if team %}{% translate "What kind of team is it?" %}{% else %}{% translate "How do you work?" %}{% endif %}</legend>
         {% if locked %}
           <p class="vg-alert" role="note">{% icon "info" %}<span>{% blocktranslate with c=profile.get_classification_display %}Moderation corrected your classification to “{{ c }}”. If you disagree, contest it below.{% endblocktranslate %}</span></p>
         {% else %}
           <p class="vg-help m-0">{% translate "Shown on your profile and used by the “Independent” filter. Moderation may review it, and you can contest a correction." %}</p>
         {% endif %}
-        <div class="vg-options" role="radiogroup" aria-label="{% translate "How do you work?" %}">
+        <div class="vg-options" role="radiogroup" aria-label="{% if team %}{% translate "What kind of team is it?" %}{% else %}{% translate "How do you work?" %}{% endif %}">
           {% for c in classes %}
           <label class="vg-option"><input type="radio" name="classification" value="{{ c.value }}"{% if c.checked %} checked{% endif %}{% if locked %} disabled{% endif %} data-preview-source="classification" data-label="{{ c.label }}"><span><b>{{ c.label }}</b><small>{{ c.help }}</small></span></label>
           {% endfor %}
@@ -74,8 +76,21 @@
       <div><button class="vg-btn vg-btn--primary" type="submit">{% translate "Save" %}</button></div>
     </form>
 
+    {% if works|length > 1 %}
+    <form method="post" id="featured" class="vg-panel vg-form mt-6">{% csrf_token %}<input type="hidden" name="action" value="featured">
+      <fieldset><legend class="vg-label">{% translate "Featured creation" %}</legend>
+        <p class="vg-help m-0">{% translate "It appears large on the top of your profile." %}</p>
+        <div class="vg-options" role="radiogroup" aria-label="{% translate "Featured creation" %}">
+          <label class="vg-option"><input type="radio" name="featured" value=""{% if not profile.featured_work_id %} checked{% endif %}><span><b>{% translate "The newest one" %}</b><small>{% translate "Changes by itself when you publish another" %}</small></span></label>
+          {% for w in works %}<label class="vg-option"><input type="radio" name="featured" value="{{ w.id }}"{% if w.id == profile.featured_work_id %} checked{% endif %}><span><b>{{ w.name }}</b>{% if w.tagline %}<small>{{ w.tagline }}</small>{% endif %}</span></label>{% endfor %}
+        </div>
+      </fieldset>
+      <div><button class="vg-btn vg-btn--secondary" type="submit">{% translate "Save featured creation" %}</button></div>
+    </form>
+    {% endif %}
+
     {% if contest == "can_contest" %}
-    <form method="post" action="{% url 'creators:contest' %}" class="vg-panel vg-form mt-6">
+    <form method="post" action="{{ contest_url }}" class="vg-panel vg-form mt-6">
       {% csrf_token %}
       <h2 class="m-0">{% translate "Contest the correction" %}</h2>
       <div class="vg-field">

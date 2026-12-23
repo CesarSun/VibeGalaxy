@@ -1,0 +1,23 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui seo %}
+{% comment %}Account settings (D-090): one card per subject, opened by the gear on the Profile tab.{% endcomment %}
+{% block tab %}perfil{% endblock %}
+{% block title %}{% translate "Account settings" %} · VibeGalaxy{% endblock %}
+{% block page %}
+{% url 'mfa_index' as mfa_url %}
+<div class="mx-auto w-full max-w-2xl flex flex-col gap-4">
+  <p class="m-0"><a href="{% url 'identity:account' %}">← {% translate "Back to the profile" %}</a></p>
+  <h1 class="m-0">{% translate "Account settings" %}</h1>
+  <ul class="vg-settings">
+    <li><span class="vg-settings__icon">{% icon "mail" %}</span><span class="min-w-0"><b>{% translate "E-mail" %}</b><small>{{ user.email }}</small></span><a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'account_email' %}">{% translate "Change" %}<span class="vg-sr"> {% translate "E-mail" %}</span></a></li>
+    <li><span class="vg-settings__icon">{% icon "lock" %}</span><span class="min-w-0"><b>{% translate "Password" %}</b><small>{% translate "Use one you don't use anywhere else." %}</small></span><a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'account_change_password' %}">{% translate "Change" %}<span class="vg-sr"> {% translate "Password" %}</span></a></li>
+    {% if mfa_url %}<li><span class="vg-settings__icon">{% icon "shield-check" %}</span><span class="min-w-0"><b>{% translate "Two-factor authentication" %}</b><small>{% if has_mfa %}{% translate "On" %}{% elif is_privileged %}{% translate "Required for your role" %}{% else %}{% translate "Off" %}{% endif %}</small></span><a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ mfa_url }}">{% translate "Manage" %}</a></li>{% endif %}
+    <li><span class="vg-settings__icon">{% icon "monitor-smartphone" %}</span><span class="min-w-0"><b>{% translate "Signed-in devices" %}</b><small>{% if not sessions %}{% translate "No open session" %}{% else %}{% blocktranslate count counter=sessions trimmed %}{{ counter }} open session{% plural %}{{ counter }} open sessions{% endblocktranslate %}{% endif %}</small></span><a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'usersessions_list' %}">{% translate "See" %}<span class="vg-sr"> {% translate "Signed-in devices" %}</span></a></li>
+    {% language_links as site_languages %}
+    <li><span class="vg-settings__icon">{% icon "globe" %}</span><span class="min-w-0"><b>{% translate "Language" %}</b><small>{% for language in site_languages %}{% if language.current %}{{ language.name }}{% endif %}{% endfor %}</small></span><span class="flex flex-wrap gap-2">{% for language in site_languages %}{% if not language.current %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ language.url }}" hreflang="{{ language.tag }}" lang="{{ language.tag }}">{{ language.name }}</a>{% endif %}{% endfor %}</span></li>
+    <li><span class="vg-settings__icon">{% icon "download" %}</span><span class="min-w-0"><b>{% translate "Download my data" %}</b><small>{% translate "A file with everything that is yours here." %}</small></span><a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'identity:export' %}">{% translate "Download" %}</a></li>
+    <li><span class="vg-settings__icon">{% icon "log-out" %}</span><span class="min-w-0"><b>{% translate "Sign out" %}</b><small>{% translate "Only on this device." %}</small></span><a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'account_logout' %}">{% translate "Sign out" %}</a></li>
+    <li class="is-danger"><span class="vg-settings__icon">{% icon "trash-2" %}</span><span class="min-w-0"><b>{% translate "Delete my account" %}</b><small>{% translate "Erases your data. It asks for your password." %}</small></span><a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'identity:delete' %}">{% translate "Delete" %}<span class="vg-sr"> {% translate "my account" %}</span></a></li>
+  </ul>
+</div>
+{% endblock %}

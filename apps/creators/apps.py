@@ -9,7 +9,8 @@ class CreatorsConfig(AppConfig):
     label = "creators"
 
     def ready(self) -> None:
-        from apps.creators import backoffice, services, signals  # noqa: F401
+        from apps.creators import backoffice, emails, services, signals  # noqa: F401
 
         services.install()
         backoffice.install()
+        emails.install()

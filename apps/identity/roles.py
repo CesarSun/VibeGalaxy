@@ -54,13 +54,36 @@ def has_capability(user: Any, capability: str) -> bool:
     return any(capability in ROLE_CAPABILITIES[role] for role in role_names(user))
 
 
+def _new_feedback() -> int:
+    from apps.identity.models import Feedback
+
+    return int(Feedback.objects.filter(status=Feedback.Status.NEW).count())
+
+
+def _waiting_requests() -> int:
+    from apps.identity.models import InviteRequest
+
+    return int(InviteRequest.objects.filter(status=InviteRequest.Status.WAITING).count())
+
+
 def install() -> None:
     """Called from IdentityConfig.ready()."""
     backoffice.install_checker(has_capability)
     for section in (
         backoffice.Section("overview", _("Overview"), 10, "backoffice", "backoffice:overview"),
         backoffice.Section("invites", _("Invites"), 20, "manage_invites", "backoffice:invites"),
+        backoffice.Section(
+            "invite_requests",
+            _("Invite requests"),
+            21,
+            "manage_invites",
+            "backoffice:invite_requests",
+            pending=_waiting_requests,
+        ),
         backoffice.Section("accounts", _("Accounts"), 30, "view_accounts", "backoffice:accounts"),
+        backoffice.Section(
+            "feedback", _("Feedback"), 32, "backoffice", "backoffice:feedback", pending=_new_feedback
+        ),
         backoffice.Section("team", _("Team and roles"), 40, "backoffice", "backoffice:team"),
         backoffice.Section("flags", _("Feature switches"), 45, "manage_flags", "backoffice:flags"),
         backoffice.Section("audit", _("Activity log"), 50, "view_audit", "backoffice:audit"),

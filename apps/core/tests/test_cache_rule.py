@@ -24,6 +24,7 @@ def _assert_cacheable(response: HttpResponseBase) -> None:
     assert f"s-maxage={CDN_MAX_AGE}" in cache_control
 
 
+@pytest.mark.django_db  # the entrance (Explore) reads the catalog
 @pytest.mark.parametrize("prefix", ["/en/", "/pt-br/", "/es/"])
 def test_anonymous_public_page_is_cacheable(client: Client, prefix: str) -> None:
     _assert_cacheable(client.get(prefix))

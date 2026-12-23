@@ -45,6 +45,9 @@ VibeGalaxy/
 ```
 O código da aplicação fica em `apps/` (13 módulos), `config/` (configuração), `tests/` e `scripts/`; o portão de implementação foi autorizado em 2026-12-19 (D-067).
 
+## Painel do dono
+Dois cliques em `Painel.bat`: abrir e fechar o site, atualizar o banco, conferir tudo, salvar versão, juntar na principal, enviar para o GitHub (sempre pergunta antes), ver o esboço mais recente e trocar a senha da conta local. Código em `scripts/painel.py`, só com a biblioteca padrão.
+
 ## Desenvolvimento local (F3.1)
 Requisitos: Python 3.12. Tudo fica no ambiente virtual `.venv` da pasta do projeto.
 

@@ -1,0 +1,58 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Editing" %}: {{ text.title }} · VibeGalaxy{% endblock %}
+{% block tab %}colecoes{% endblock %}
+{% block page %}
+<div class="flex flex-col gap-6">
+  <div class="vg-editbar" role="region" aria-label="{% translate "Editing the collection" %}">
+    <b>{% translate "Editing the collection" %}</b><span class="vg-badge">{{ collection.get_status_display }}</span>{% if collection.is_featured %}<span class="vg-badge">{% translate "featured" %}</span>{% endif %}
+    <form method="post" class="flex flex-wrap gap-2">{% csrf_token %}
+      {% if collection.status == "published" %}
+        <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'collections:page' collection.slug %}">{% translate "See it as others do" %}</a>
+        {% if collection.is_featured %}<button class="vg-btn vg-btn--secondary vg-btn--sm" name="action" value="unfeature">{% translate "Stop featuring" %}</button>{% else %}<button class="vg-btn vg-btn--secondary vg-btn--sm" name="action" value="feature">{% translate "Feature in the Collections tab" %}</button>{% endif %}
+        <button class="vg-btn vg-btn--secondary vg-btn--sm" name="action" value="hidden">{% translate "Take off the site" %}</button>
+      {% else %}
+        <button class="vg-btn vg-btn--primary vg-btn--sm" name="action" value="published">{% translate "Publish" %}</button>
+      {% endif %}
+      <a class="vg-btn vg-btn--text vg-btn--sm" href="{% url 'collections:manage' %}">{% translate "All collections" %}</a>
+    </form>
+  </div>
+
+  <form method="post" class="vg-form flex flex-col gap-3" novalidate>{% csrf_token %}<input type="hidden" name="action" value="text">
+    <div class="vg-field"><label for="f-title">{% translate "Title" %}</label><input class="vg-input" id="f-title" name="title" value="{{ text.title }}" maxlength="{{ title_max }}" required></div>
+    <div class="vg-field"><label for="f-description">{% translate "Why this collection exists" %}</label><textarea class="vg-input" id="f-description" name="description" rows="3" maxlength="{{ description_max }}">{{ text.description }}</textarea></div>
+    <div><button class="vg-btn vg-btn--secondary" type="submit">{% translate "Save title and text" %}</button></div>
+  </form>
+
+  <section class="flex flex-col gap-3" aria-labelledby="add-title">
+    <h2 id="add-title" class="m-0">{% translate "Add a creation" %}</h2>
+    <form class="vg-search vg-search--wide" role="search" method="get">{% icon "search" %}<label class="vg-sr" for="f-q">{% translate "Name of the creation" %}</label><input class="vg-input" id="f-q" name="q" type="search" value="{{ words }}" placeholder="{% translate "Name of the creation" %}"></form>
+    {% if words %}{% if found %}<ul class="vg-rows">{% for p in found %}
+      <li class="vg-row"><span class="min-w-0"><b>{{ p.name }}</b><small>{{ p.get_format_display }}{% if p.creator %} · {{ p.creator.display_name }}{% endif %}</small></span>
+        <form method="post" class="flex flex-wrap gap-2 items-center">{% csrf_token %}<input type="hidden" name="action" value="add"><input type="hidden" name="product" value="{{ p.pk }}"><label class="vg-sr" for="n-{{ p.pk }}">{% translate "Why it is here" %}</label><input class="vg-input vg-input--sm" id="n-{{ p.pk }}" name="note" maxlength="{{ note_max }}" placeholder="{% translate "Why it is here (optional)" %}"><button class="vg-btn vg-btn--primary vg-btn--sm" type="submit">{% translate "Add" %}<span class="vg-sr"> {{ p.name }}</span></button></form></li>
+    {% endfor %}</ul>{% else %}<p class="vg-muted m-0">{% translate "No live creation with this name." %}</p>{% endif %}{% endif %}
+  </section>
+
+  <section class="flex flex-col gap-3" aria-labelledby="items-title">
+    <h2 id="items-title" class="m-0">{% translate "Creations in the collection" %} <span class="vg-count">{{ rows|length }}</span></h2>
+    <p class="vg-help m-0">{% blocktranslate with n=covers %}Cover: {{ n }} of 4 marked. Without marks, the first ones make the cover.{% endblocktranslate %}</p>
+    {% if rows %}<ol class="vg-edit-list">{% for r in rows %}
+      <li id="item-{{ r.item.pk }}" class="vg-row">
+        <span class="vg-plist__n">{{ forloop.counter }}</span>
+        <form method="post" class="vg-edit-item">{% csrf_token %}<input type="hidden" name="action" value="item"><input type="hidden" name="item" value="{{ r.item.pk }}">
+          <b>{% if r.live %}<a href="{% url 'catalog:product' r.slug %}">{{ r.name }}</a>{% else %}{{ r.name }} <span class="vg-badge">{% translate "not on the site" %}</span>{% endif %}</b>
+          <label class="vg-sr" for="note-{{ r.item.pk }}">{% blocktranslate with name=r.name %}Why {{ name }} is here{% endblocktranslate %}</label>
+          <input class="vg-input vg-input--sm" id="note-{{ r.item.pk }}" name="note" value="{{ r.item.note }}" maxlength="{{ note_max }}" placeholder="{% translate "Why it is here" %}">
+          <label class="vg-check"><input type="checkbox" name="cover" value="1"{% if r.item.is_cover %} checked{% endif %}> {% translate "In the cover" %}</label>
+          <button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit">{% translate "Save" %}<span class="vg-sr"> {{ r.name }}</span></button>
+        </form>
+        <form method="post" class="flex gap-1">{% csrf_token %}<input type="hidden" name="item" value="{{ r.item.pk }}">
+          <button class="vg-btn vg-btn--secondary vg-btn--sm" name="action" value="up"{% if forloop.first %} disabled{% endif %} aria-label="{% blocktranslate with name=r.name %}Move {{ name }} up{% endblocktranslate %}">↑</button>
+          <button class="vg-btn vg-btn--secondary vg-btn--sm" name="action" value="down"{% if forloop.last %} disabled{% endif %} aria-label="{% blocktranslate with name=r.name %}Move {{ name }} down{% endblocktranslate %}">↓</button>
+          <button class="vg-btn vg-btn--text vg-btn--sm" name="action" value="remove">{% translate "Take out" %}<span class="vg-sr"> {{ r.name }}</span></button>
+        </form>
+      </li>
+    {% endfor %}</ol>{% else %}<p class="vg-muted m-0">{% translate "Empty. Search above for the first creation." %}</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

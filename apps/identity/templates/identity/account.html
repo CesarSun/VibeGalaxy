@@ -1,27 +1,111 @@
-{% extends "allauth/layouts/manage.html" %}
-{% load i18n ui creators %}
-{% block head_title %}{% translate "My account" %}{% endblock head_title %}
-{% block content %}
-<h1>{% translate "My account" %}</h1>
-<p>{% blocktranslate with email=user.email trimmed %}Signed in as {{ email }}.{% endblocktranslate %}</p>
+{% extends "ui/app_base.html" %}
+{% load i18n ui creators space %}
+{% comment %}Profile tab: the "Panel" of D-047, adjusted in D-090. Settings live in identity/settings.html.{% endcomment %}
+{% block tab %}perfil{% endblock %}
+{% block title %}{% translate "Profile" %} · VibeGalaxy{% endblock %}
+{% block page %}
+{% profile_of user as me %}{% my_space user as space %}
 {% url 'mfa_activate_totp' as mfa_setup_url %}
+<h1 class="vg-sr">{% translate "Profile" %}</h1>
+<div class="flex flex-col gap-8">
 {% if is_privileged and not has_mfa and mfa_setup_url %}
-<p role="alert">{% translate "Your role requires two-factor authentication." %} <a href="{{ mfa_setup_url }}">{% translate "Set it up now" %}</a></p>
+<div class="vg-alert vg-alert--error" role="alert">{% icon "triangle-alert" %}<span>{% translate "Your role requires two-factor authentication." %} <a href="{{ mfa_setup_url }}">{% translate "Set it up now" %}</a></span></div>
 {% endif %}
-{% profile_of user as my_profile %}
-<h2>{% translate "Your public profile" %}</h2>
-{% if my_profile|profile_complete %}
-<p><a href="{% url 'creators:profile' my_profile.handle %}">@{{ my_profile.handle }}</a> · {{ my_profile.display_name }}</p>
-<div class="flex flex-wrap gap-3">
-  <a class="vg-btn vg-btn--secondary" href="{% url 'creators:edit' %}">{% translate "Edit profile" %}</a>
-  <a class="vg-btn vg-btn--text" href="{% url 'creators:profile' my_profile.handle %}">{% translate "See it as others do" %}</a>
+{% if needs_terms %}
+<div class="vg-alert vg-alert--warning" role="status">{% icon "info" %}
+  <div class="flex flex-col gap-2">
+    <span>{% if user.terms_version %}{% blocktranslate with day=terms_day|date:"SHORT_DATE_FORMAT" %}The terms of use and the privacy policy changed on {{ day }}. See what changed and accept them.{% endblocktranslate %}{% else %}{% translate "Please read and accept the terms of use and the privacy policy of the beta." %}{% endif %}</span>
+    <form method="post" action="{% url 'identity:accept_terms' %}" class="flex flex-wrap items-center gap-3">{% csrf_token %}
+      <a class="underline text-inherit" href="{% url 'core:terms' %}#changes">{% translate "Read what changed" %}</a>
+      <a class="underline text-inherit" href="{% url 'core:privacy' %}">{% translate "Privacy policy" %}</a>
+      <button class="vg-btn vg-btn--primary vg-btn--sm" type="submit">{% translate "I accept" %}</button>
+    </form>
+  </div>
 </div>
-{% else %}
-<div class="vg-alert" role="note">{% icon "info" %}<span>{% translate "Complete your profile: choose a name and an address to appear in Creators." %} <a href="{% url 'creators:welcome' %}">{% translate "Complete" %}</a></span></div>
 {% endif %}
-<h2>{% translate "Your data" %}</h2>
-<div class="flex flex-wrap gap-3">
-  <a class="vg-btn vg-btn--secondary" href="{% url 'identity:export' %}">{% icon "arrow-up-right" %}{% translate "Download my data" %}</a>
-  <a class="vg-btn vg-btn--text" href="{% url 'identity:delete' %}">{% translate "Delete my account" %}</a>
+
+<section class="vg-me" aria-label="{% translate "Your public profile" %}">
+  {% if me|profile_complete %}
+  <span class="vg-avatar vg-avatar--sz96 vg-avatar--h{{ me.display_name|hue }}" aria-hidden="true">{% if me.avatar %}<img src="{{ me.avatar.url }}" alt="" width="96" height="96">{% else %}{{ me.display_name|initials }}{% endif %}</span>
+  <div class="vg-me__text">
+    <p class="vg-me__name">{{ me.display_name }}</p>
+    <p class="vg-muted m-0">@{{ me.handle }} · {{ me.get_classification_display }}</p>
+    {% if me.bio %}<p class="m-0">{{ me.bio|truncatechars:140 }}</p>{% endif %}
+    <div class="flex flex-wrap gap-2 mt-2">
+      <a class="vg-btn vg-btn--primary vg-btn--sm" href="{% url 'catalog:start' %}">{% icon "plus" "sm" %}{% translate "Publish a creation" %}</a>
+      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'creators:edit' %}">{% icon "pencil" "sm" %}{% translate "Edit profile" %}</a>
+      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'creators:profile' me.handle %}">{% translate "See it as others do" %}</a>
+    </div>
+  </div>
+  {% else %}
+  <span class="vg-avatar vg-avatar--sz96 vg-avatar--h{{ user.email|hue }}" aria-hidden="true">{{ user.email|initials }}</span>
+  <div class="vg-me__text">
+    <p class="vg-me__name">{% translate "Welcome!" %}</p>
+    <p class="m-0">{% translate "Choose a name and an address to appear in Creators and publish." %}</p>
+    <div class="flex flex-wrap gap-2 mt-2">
+      <a class="vg-btn vg-btn--primary vg-btn--sm" href="{% url 'creators:welcome' %}">{% translate "Complete your profile" %}</a>
+      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'catalog:start' %}">{% icon "plus" "sm" %}{% translate "Publish a creation" %}</a>
+    </div>
+  </div>
+  {% endif %}
+  <a class="vg-btn vg-btn--secondary vg-btn--sm vg-me__gear" href="{% url 'identity:settings' %}">{% icon "settings" "sm" %}{% translate "Settings" %}</a>
+</section>
+
+{% invites_for user as my_invites %}
+{% for invite in my_invites %}
+<div class="vg-panel vg-form">
+  <p class="m-0"><b>{{ invite.profile.display_name }}</b> (<a class="underline" href="{% url 'creators:profile' invite.profile.handle %}">@{{ invite.profile.handle }}</a>) {% if invite.role == "admin" %}{% translate "invited you to help run the team: invite people, edit and publish." %}{% else %}{% translate "invited you to show up on the team's page." %}{% endif %}</p>
+  <form method="post" action="{% url 'creators:team_answer' invite.pk %}" class="flex flex-wrap gap-3">{% csrf_token %}<button class="vg-btn vg-btn--primary vg-btn--sm" type="submit" name="answer" value="accept">{% translate "Accept" %}</button><button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit" name="answer" value="decline">{% translate "Decline" %}</button></form>
 </div>
-{% endblock content %}
+{% endfor %}
+
+{% if space.tasks %}
+<section aria-labelledby="todo-title">
+  <div class="vg-section-head"><h2 id="todo-title">{% translate "What to do now" %}</h2><small>{% translate "Each card goes away when it is done." %}</small></div>
+  <ul class="vg-todo">{% for task in space.tasks %}
+    <li{% if task.done %} class="is-done"{% endif %}>{% if task.done %}<b>{% icon "circle-check" "sm" %} {{ task.title }}</b><small>{% translate "Done." %}</small>{% else %}<a href="{{ task.url }}"><b>{{ task.title }}</b></a><small>{{ task.text }}</small>{% if task.steps %}<span class="vg-progress" aria-hidden="true">{% for s in task.steps %}<i{% if s %} class="on"{% endif %}></i>{% endfor %}</span>{% endif %}{% endif %}</li>
+  {% endfor %}</ul>
+</section>
+{% endif %}
+
+<section aria-labelledby="saved-title">
+  <div class="vg-section-head"><h2 id="saved-title">{% translate "Saved" %} <span class="vg-count">{{ space.saved_total }}</span></h2><small>{% translate "Only you see what you saved." %}</small></div>
+  {% if space.saved %}<div class="vg-grid">{% for c in space.saved %}{% product_card c %}{% endfor %}</div>
+  {% else %}<a class="vg-empty-card" href="{% url 'catalog:explore' %}">{% icon "heart" %}<span><b>{% translate "Nothing saved yet" %}</b><small>{% translate "Tap the heart on a creation to keep it here." %}</small></span></a>{% endif %}
+</section>
+
+<section aria-labelledby="works-title">
+  <div class="vg-section-head"><h2 id="works-title">{% translate "My creations" %} <span class="vg-count">{{ space.works_total }}</span></h2>{% if space.works_total %}<a href="{% url 'catalog:mine' %}">{% translate "See all" %}</a>{% endif %}</div>
+  <div class="vg-grid">
+    {% for c in space.works %}<div class="vg-work">{% product_card c %}<span class="vg-badge{% if c.tone %} vg-badge--{{ c.tone }}{% endif %}">{{ c.status }}</span></div>{% endfor %}
+    <a class="vg-empty-card vg-empty-card--tall" href="{% url 'catalog:start' %}">{% icon "plus" %}<span><b>{% translate "Publish" %}</b><small>{% translate "Paste the link of what you made." %}</small></span></a>
+  </div>
+</section>
+
+<div class="vg-space-2">
+<section aria-labelledby="following-title">
+  <div class="vg-section-head"><h2 id="following-title">{% translate "Collections I follow" %} <span class="vg-count">{{ space.following|length }}</span></h2></div>
+  {% if space.following %}<div class="vg-grid vg-grid--compact">{% for c in space.following %}{% collection_card c %}{% endfor %}</div>
+  {% else %}<a class="vg-empty-card" href="{% url 'collections:index' %}">{% icon "layers" %}<span><b>{% translate "You don't follow any collection yet." %}</b><small>{% translate "See the collections" %}</small></span></a>{% endif %}
+</section>
+<section aria-labelledby="myrec-title">
+  <div class="vg-section-head"><h2 id="myrec-title">{% translate "My recommendations" %} <span class="vg-count">{{ space.recommendations|length }}</span></h2></div>
+  {% if space.recommendations %}<ul class="vg-rows">{% for rec, item in space.recommendations %}
+    <li class="vg-row"><span class="min-w-0"><b>{% if item %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{% translate "Creation no longer on the site" %}{% endif %}</b><small>“{{ rec.text|truncatechars:90 }}”</small></span>{% if rec.status == "pending" %}<span class="vg-badge vg-badge--warning">{% translate "waiting for the team" %}</span>{% elif rec.status == "hidden" %}<span class="vg-badge">{% translate "hidden by the team" %}</span>{% endif %}</li>
+  {% endfor %}</ul>
+  {% else %}<a class="vg-empty-card" href="{% url 'catalog:explore' %}">{% icon "thumbs-up" %}<span><b>{% translate "No recommendations yet" %}</b><small>{% translate "When you recommend a creation, it appears here." %}</small></span></a>{% endif %}
+</section>
+</div>
+
+{% teams_of user as my_teams %}{% may_create_team user as may_create %}
+{% if my_teams or may_create %}
+<section aria-labelledby="teams">
+  <div class="vg-section-head"><h2 id="teams">{% translate "Teams" %}</h2></div>
+  <div class="vg-team-row">
+    {% for m in my_teams %}<a class="vg-team-chip" href="{% url 'creators:team' m.profile_id %}"><span class="vg-avatar vg-avatar--sz32 vg-avatar--h{{ m.profile.display_name|hue }}" aria-hidden="true">{% if m.profile.avatar %}<img src="{{ m.profile.avatar.url }}" alt="" width="32" height="32">{% else %}{{ m.profile.display_name|initials }}{% endif %}</span><span class="min-w-0"><b>{{ m.profile.display_name }}</b><small>{{ m.get_role_display }}</small></span></a>{% endfor %}
+    {% if may_create %}<a class="vg-team-chip vg-team-chip--new" href="{% url 'creators:team_new' %}">{% icon "users" "sm" %}<span>{% translate "Create a team" %}</span></a>{% endif %}
+  </div>
+</section>
+{% endif %}
+</div>
+{% endblock %}

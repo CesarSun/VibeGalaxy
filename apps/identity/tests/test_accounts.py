@@ -66,7 +66,8 @@ def test_signup_with_invite_verifies_email_by_code(client: Client) -> None:
     signup = url("account_signup", "pt-br")
     assert client.get(f"{signup}?invite={invite.code}").status_code == 200
     response = client.post(
-        signup, {"email": "nova@example.test", "password1": PASSWORD, "password2": PASSWORD}
+        signup,
+        {"email": "nova@example.test", "password1": PASSWORD, "password2": PASSWORD, "accept": "on"},
     )
     assert response.status_code == 302
 
@@ -108,7 +109,8 @@ def test_unusable_invite_keeps_signup_closed(client: Client, state: str) -> None
 def test_open_signup_when_invites_are_switched_off(client: Client, settings: Any) -> None:
     settings.SIGNUP_INVITE_ONLY = False
     response = client.post(
-        url("account_signup"), {"email": "free@example.test", "password1": PASSWORD, "password2": PASSWORD}
+        url("account_signup"),
+        {"email": "free@example.test", "password1": PASSWORD, "password2": PASSWORD, "accept": "on"},
     )
     assert response.status_code == 302
     assert User.objects.filter(email="free@example.test").exists()

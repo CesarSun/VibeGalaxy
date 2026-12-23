@@ -1,0 +1,53 @@
+{% load i18n seo ui %}
+{% comment %}"App store" layout (D-049). Shared by the public page and the preview.{% endcomment %}
+{% modality official=official fix_url=fix_url|default:"" remove_url=remove_url|default:"" %}
+<section class="vg-hero mt-5">
+  <div class="vg-cover{% if card.format == "book" %} vg-cover--book{% endif %}">{% cover card %}</div>
+  <div class="vg-hero__body">
+    <h1>{{ card.name }}</h1>
+    {% if text.tagline %}<p class="vg-hero__line" lang="{{ text.language|bcp47 }}">{{ text.tagline }}</p>{% endif %}
+    <p class="vg-prof__meta m-0">{% if creator %}{% if creator_url %}<a href="{{ creator_url }}">{{ creator.display_name }}</a> ({{ creator.classification|creator_class }}){% if verified %} <span class="vg-badge vg-badge--success" title="{% translate "This person proved that the creation is theirs." %}">{% icon "circle-check" "sm" %}{% translate "Verified" %}</span>{% endif %} · {% elif creator.display_name != product.name %}{{ creator.display_name }} · {% endif %}{% endif %}{{ product.get_format_display }} · {{ product.get_stage_display }}</p>
+    <div class="flex flex-wrap gap-3">
+      <a class="vg-btn vg-btn--primary vg-btn--block-m" href="{{ main.url }}" rel="nofollow ugc noopener" target="_blank">{% blocktranslate with to=main.to %}Open on {{ to }}{% endblocktranslate %}{% icon "arrow-up-right" "sm" %}<span class="vg-sr"> ({% translate "opens in a new tab" %})</span></a>
+      {% if sales %}<a class="vg-btn vg-btn--secondary vg-btn--block-m" href="{{ sales.url }}" rel="nofollow ugc noopener" target="_blank">{% icon "shopping-bag" "sm" %}{% blocktranslate with to=sales.to %}Buy or support on {{ to }}{% endblocktranslate %}<span class="vg-sr"> ({% translate "opens in a new tab" %})</span></a>{% endif %}
+    </div>
+    {% if public %}
+    <div class="flex flex-wrap gap-2">
+      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'engagement:save' card.slug %}" data-vg-toggle="save" data-vg-key="{{ card.slug }}" data-on="{% translate "Saved" context "save button, after a click" %}" data-off="{% translate "Save" %}">{% icon "heart" "sm" %}<span data-label>{% translate "Save" %}</span></a>
+      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'engagement:recommend' card.slug %}" data-vg-recommend="recommend">{% icon "thumbs-up" "sm" %}{% translate "I recommend it" %}</a>
+      <a class="vg-btn vg-btn--text vg-btn--sm" href="{% url 'collections:add_to' card.slug %}" data-vg-team hidden>{% icon "plus" "sm" %}{% translate "Add to a collection" %}</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% if public %}
+<form id="recommend" class="vg-panel vg-recbox mt-5" action="{% url 'engagement:recommend' card.slug %}" method="post" hidden data-vg-recform data-vg-key="{{ card.slug }}">
+  <div class="vg-field"><label for="rec-text">{% translate "Why do you recommend it?" %}</label>
+  <textarea class="vg-input" id="rec-text" name="text" rows="3" maxlength="280" aria-describedby="rec-help"></textarea>
+  <p class="vg-help m-0" id="rec-help">{% translate "One or two sentences, up to 280 letters. New accounts wait for the team before it appears." %}</p></div>
+  <div class="flex flex-wrap gap-3"><button class="vg-btn vg-btn--primary" type="submit">{% translate "Publish the recommendation" %}</button><button class="vg-btn vg-btn--text" type="button" data-vg-cancel>{% translate "Cancel" %}</button></div>
+  <p class="m-0" role="status" data-vg-msg></p>
+</form>
+{% endif %}
+<section class="mt-10"><h2>{% translate "What it is and who it is for" %}</h2><div class="vg-read" lang="{{ text.language|bcp47 }}">{{ text.description|linebreaks }}</div></section>
+<section class="mt-10"><h2>{% translate "Before you click" %}</h2>{% trust_sheet trust %}</section>
+{% if public %}
+<section class="mt-10" id="recommendations" aria-labelledby="rec-title"><h2 id="rec-title">{% translate "Who recommends it" %}{% if recommend_total %} <span class="vg-count">{{ recommend_total }}</span>{% endif %}</h2>
+{% if recommendations %}<div class="vg-posts">{% for post in recommendations %}{% include "engagement/_post.html" %}{% endfor %}</div>
+{% else %}<p class="vg-muted m-0">{% translate "Nobody recommended it yet." %} <a href="{% url 'engagement:recommend' card.slug %}" data-vg-recommend="recommend">{% translate "Be the first" %}</a></p>{% endif %}
+</section>
+{% endif %}
+{% if helps or attributes or languages or extras %}
+<section class="mt-10"><h2>{% translate "Details" %}</h2>
+  <dl class="vg-facts">{% if helps %}<div><dt>{% if product.format == "game" %}{% translate "Genre" %}{% else %}{% translate "Helps with" %}{% endif %}</dt><dd>{{ helps }}</dd></div>{% endif %}{% for a in attributes %}<div><dt>{{ a.label }}</dt><dd>{{ a.value }}</dd></div>{% endfor %}{% if languages %}<div><dt>{% translate "Languages" %}</dt><dd>{{ languages }}</dd></div>{% endif %}{% if extras %}<div><dt>{% translate "Other official links" %}</dt><dd>{% for link in extras %}<a href="{{ link.url }}" rel="nofollow ugc noopener" target="_blank">{{ link.to }}<span class="vg-sr"> ({% translate "opens in a new tab" %})</span></a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}</dl></section>
+{% endif %}
+{% if github %}
+<section class="mt-10"><h2>{% translate "Project on GitHub" %}</h2>
+  <dl class="vg-facts">{% if github.license %}<div><dt>{% translate "License" %}</dt><dd>{{ github.license }}</dd></div>{% endif %}{% if github.stars %}<div><dt>{% translate "Stars" %}</dt><dd>{{ github.stars }}</dd></div>{% endif %}{% if github.version %}<div><dt>{% translate "Version" %}</dt><dd>{{ github.version }}</dd></div>{% endif %}{% if github.changed_at %}<div><dt>{% translate "Last change" %}</dt><dd>{{ github.changed_at|date:"SHORT_DATE_FORMAT" }}</dd></div>{% endif %}</dl>
+  <p class="vg-help mt-3 mb-0">{% blocktranslate with owner=github.owner day=github.checked_at|date:"SHORT_DATE_FORMAT" %}Made by {{ owner }} on GitHub · checked on {{ day }}{% endblocktranslate %} · <a href="{{ github.url }}" rel="nofollow ugc noopener" target="_blank">{% translate "See on GitHub" %}<span class="vg-sr"> ({% translate "opens in a new tab" %})</span></a></p>
+</section>
+{% endif %}
+{% if more %}<section class="mt-10"><h2>{% translate "More from the same creator" %}</h2><div class="vg-grid">{% for work in more %}{% product_card work %}{% endfor %}</div></section>{% endif %}
+{% if in_collections %}<section class="mt-10" aria-labelledby="in-coll-title"><h2 id="in-coll-title">{% translate "In the collections" %}</h2><div class="vg-grid">{% for c in in_collections %}{% collection_card c %}{% endfor %}</div></section>{% endif %}
+{% if related %}<section class="mt-10" aria-labelledby="related-title"><h2 id="related-title">{{ related.title }}</h2><div class="vg-shelf">{% for c in related.cards %}{% product_card c %}{% endfor %}</div></section>{% endif %}
+{% if official and ask_url %}<p class="vg-help mt-10"><a href="{{ ask_url }}">{% translate "Something wrong with this page?" %}</a></p>{% endif %}

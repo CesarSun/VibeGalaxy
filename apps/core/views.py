@@ -7,8 +7,9 @@ from django.shortcuts import render
 from django.urls import reverse
 from django.utils import translation
 from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET
 
-from apps.core import backoffice, design_demo
+from apps.core import backoffice, design_demo, legal
 from apps.core.http import public_page
 
 _PUBLIC_CODES = {code for code, _name in settings.PUBLIC_LANGUAGES}
@@ -21,13 +22,16 @@ def root_redirect(request: HttpRequest) -> HttpResponseBase:
     if language not in _PUBLIC_CODES:
         language = settings.LANGUAGE_CODE
     with translation.override(language):
-        return HttpResponseRedirect(reverse("core:hello"))
+        return HttpResponseRedirect(reverse("catalog:explore"))
 
 
 @public_page
-def hello(request: HttpRequest) -> HttpResponse:
-    """Technical proof page for E-F3.2 (i18n, hreflang, cache rule). Not the product UI."""
-    return render(request, "core/hello.html", {"creations": 3, "nav": "explorar"})
+@require_GET
+def legal_page(request: HttpRequest, key: str) -> HttpResponse:
+    """Terms, privacy, rules, copyright and how it works (E-F4.7, D-091): summary, index, full text."""
+    document = legal.read(key, translation.get_language() or settings.LANGUAGE_CODE)
+    context = {"document": document, "versioned": key in legal.VERSIONED}
+    return render(request, "core/legal.html", context)
 
 
 DESIGN_TABS = [

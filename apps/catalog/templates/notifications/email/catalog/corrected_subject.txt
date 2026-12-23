@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate %}We corrected the page of {{ name }}{% endblocktranslate %}{% endautoescape %}

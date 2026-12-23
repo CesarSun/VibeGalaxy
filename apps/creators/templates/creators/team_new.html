@@ -1,0 +1,27 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Create a team" %} · VibeGalaxy{% endblock %}
+{% block tab %}perfil{% endblock %}
+{% block page %}
+<div class="vg-narrow">
+<nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'identity:account' %}">{% translate "Profile" %}</a></li><li aria-current="page">{% translate "Create a team" %}</li></ol></nav>
+<h1 class="mt-0 mb-2">{% translate "Create a team" %}</h1>
+<p class="vg-muted mt-0 mb-6">{% translate "The team has its own page, with who is in it and what you made together. When publishing, you choose who the creation belongs to: you or the team. Each person creates one team." %}</p>
+{% if errors.form %}<p class="vg-alert vg-alert--error mb-5" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
+<form method="post" class="vg-form" novalidate>
+  {% csrf_token %}
+  <div class="vg-field">
+    <label for="f-name">{% translate "Name of the team" %}</label>
+    <input class="vg-input" id="f-name" name="display_name" value="{{ values.display_name }}" maxlength="{{ name_max }}" autocomplete="off" required{% if errors.display_name %} aria-invalid="true" aria-describedby="e-name"{% endif %}>
+    {% if errors.display_name %}<p class="vg-error" id="e-name">{% icon "circle-alert" "sm" %}{{ errors.display_name }}</p>{% endif %}
+  </div>
+  <div class="vg-field">
+    <label for="f-handle">{% translate "Address of the team" %}</label>
+    <div class="vg-prefix"><span aria-hidden="true">{{ address_prefix }}@</span>
+      <input class="vg-input" id="f-handle" name="handle" value="{{ values.handle }}" maxlength="{{ handle_max }}" autocomplete="off" autocapitalize="none" spellcheck="false" required data-handle-check="{% url 'creators:team_new_check' %}" aria-describedby="m-handle"{% if errors.handle %} aria-invalid="true"{% endif %}></div>
+    <p class="{% if errors.handle %}vg-error{% else %}vg-help{% endif %} m-0" id="m-handle" aria-live="polite" data-handle-msg data-ok-text="{% translate "✓ Available" %}">{% if errors.handle %}{{ errors.handle }}{% else %}{% translate "Use 3 to 30 characters: lowercase letters, numbers and _." %}{% endif %}</p>
+  </div>
+  <div><button class="vg-btn vg-btn--primary vg-btn--block-m" type="submit">{% translate "Create team" %}</button></div>
+</form>
+</div>
+{% endblock %}

@@ -87,8 +87,10 @@ def test_eager_task_runs_after_commit_only(
     assert calls == []
 
 
-def test_queued_task_is_executed_by_a_worker(settings: Any) -> None:
+def test_queued_task_is_executed_by_a_worker(settings: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     settings.TASKS_EAGER = False
+    # The worker also starts scheduled tasks that were due minutes ago: not here, whatever the time.
+    monkeypatch.setattr(app.periodic_registry, "periodic_tasks", {})
     connector = InMemoryConnector()
     with app.replace_connector(connector):
         enqueue(ping, note="queue")
@@ -99,4 +101,4 @@ def test_queued_task_is_executed_by_a_worker(settings: Any) -> None:
 
 def test_periodic_cleanups_are_registered() -> None:
     names = {periodic.task.name for periodic in app.periodic_registry.periodic_tasks.values()}
-    assert {"notifications.purge_sent", "moderation.erase_old_contacts"} <= names
+    assert {"notifications.purge_sent", "moderation.erase_old_contacts", "catalog.refresh_sources"} <= names

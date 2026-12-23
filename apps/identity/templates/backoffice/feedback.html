@@ -1,0 +1,32 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+{% block bo_title %}{% translate "Feedback" %}{% endblock %}
+{% block bo_content %}
+<h1>{% translate "Feedback" %}</h1>
+<p class="muted">{% translate "Opinions sent with the Feedback button on every page. Only the team sees them." %}</p>
+<nav class="chips" aria-label="{% translate "Status" %}">
+  <a href="?status=new"{% if status == "new" %} class="on"{% endif %}>{% translate "New" %} ({{ counts.new }})</a>
+  <a href="?status=read"{% if status == "read" %} class="on"{% endif %}>{% translate "Read" %} ({{ counts.read }})</a>
+  <a href="?status=all"{% if status == "all" %} class="on"{% endif %}>{% translate "All" %} ({{ counts.all }})</a>
+</nav>
+<nav class="chips" aria-label="{% translate "How it is going" %}" style="margin-top:8px">
+  <a href="?status={{ status }}"{% if not mood %} class="on"{% endif %}>{% translate "Every mood" %}</a>
+  {% for value, face, label, total in moods %}<a href="?status={{ status }}&amp;mood={{ value }}"{% if mood == value %} class="on"{% endif %}><span aria-hidden="true">{{ face }}</span> {{ label }} ({{ total }})</a>{% endfor %}
+</nav>
+<div class="list">
+{% for item, face in rows %}
+  <div class="item">
+    <strong>{{ face }}</strong>
+    <small class="muted"> · {{ item.created_at|date:"d/m/Y H:i" }} · {{ item.language }}{% if item.path %} · <a href="{{ item.path }}">{{ item.path }}</a>{% endif %}</small><br>
+    {% if item.text %}<p style="margin:6px 0;white-space:pre-line">{{ item.text }}</p>{% else %}<p class="muted" style="margin:6px 0">{% translate "No text." %}</p>{% endif %}
+    <small class="muted">{% if item.user_id %}{% translate "Account" %} #{{ item.user_id }}{% elif item.email %}{{ item.email }}{% else %}{% translate "Visitor without e-mail" %}{% endif %}</small>
+    <form method="post" action="{% url 'backoffice:feedback_mark' item.pk %}" class="inline" style="margin-left:8px">{% csrf_token %}
+      <input type="hidden" name="back" value="{{ status }}">
+      {% if item.status == "new" %}<input type="hidden" name="read" value="1"><button class="ghost" type="submit">{% translate "Mark as read" %}</button>{% else %}<button class="ghost" type="submit">{% translate "Mark as new" %}</button>{% endif %}
+    </form>
+  </div>
+{% empty %}
+  <p class="muted">{% translate "No opinions here." %}</p>
+{% endfor %}
+</div>
+{% endblock %}

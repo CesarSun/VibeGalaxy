@@ -1,0 +1,7 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% blocktranslate trimmed %}People warned us that the link of “{{ name }}” may be dangerous, so the page is offline until our team checks it. You don't need to do anything now.{% endblocktranslate %}
+
+{% translate "If the link is fine, the page comes back. Either way, we'll tell you by e-mail. Details:" %}
+{{ url }}
+{% endautoescape %}
