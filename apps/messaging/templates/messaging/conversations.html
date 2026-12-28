@@ -1,0 +1,41 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% if talk %}{{ other }} · {% endif %}{% translate "Conversations" %} · VibeGalaxy{% endblock %}
+{% block page %}
+<div class="vg-section-head mb-4"><h1 class="m-0">{% translate "Conversations" %}</h1><small>{% translate "Only the two sides read a conversation. The team sees a message only if someone reports it." %}</small></div>
+{% if not rows %}
+<div class="vg-state">{% icon "message-circle" %}<p class="m-0">{% translate "No conversations yet. They start with “Talk to the maker”, on a creator's profile or creation." %}</p></div>
+{% else %}
+<div class="vg-talks{% if talk %} is-open{% endif %}">
+  <nav class="vg-talks__list" aria-label="{% translate "Your conversations" %}"><ul>
+    {% for row in rows %}<li><a href="{% url 'messaging:conversation' row.talk.pk %}"{% if talk and row.talk.pk == talk.pk %} aria-current="page"{% endif %}>
+      <b>{{ row.other }}{% if row.new %} <span class="vg-badge vg-badge--primary">{% translate "New" %}</span>{% endif %}</b>
+      <small>{{ row.talk.get_topic_display }}{% if row.talk.product %} · {{ row.talk.product.name }}{% endif %}{% if row.as_team and row.talk.profile.kind == "team" %} · {{ row.talk.profile.display_name }}{% endif %}</small>
+      <small>{{ row.talk.last_message_at|date:"SHORT_DATETIME_FORMAT" }}</small>
+    </a></li>{% endfor %}
+  </ul></nav>
+  <section class="vg-talks__thread" aria-labelledby="talk-title">
+  {% if talk %}
+    <a class="vg-btn vg-btn--text vg-btn--sm vg-talks__back" href="{% url 'messaging:conversations' %}">{% icon "chevron-left" "sm" %}{% translate "All conversations" %}</a>
+    <h2 id="talk-title" class="m-0">{{ other }}</h2>
+    <p class="vg-muted m-0">{{ talk.get_topic_display }}{% if talk.product %} · <a href="{% url 'catalog:product' talk.product.slug %}">{{ talk.product.name }}</a>{% endif %}</p>
+    <ol class="vg-bubbles">
+      {% for m in talk_messages %}<li class="vg-bubble{% if m.author_id == user.pk %} is-mine{% endif %}"{% if forloop.last %} id="last"{% endif %}>
+        <p class="m-0">{{ m.text|linebreaksbr }}</p>
+        <small>{% if m.author_id == user.pk %}{% translate "You" %}{% elif m.author_id == talk.starter_id %}{{ other }}{% else %}{{ talk.profile.display_name }}{% endif %} · {{ m.created_at|date:"SHORT_DATETIME_FORMAT" }}{% if m.author_id != user.pk %}{% if m.reported_at %} · {% translate "reported" %}{% else %}
+          <form method="post" action="{% url 'messaging:report' talk.pk m.pk %}" class="inline">{% csrf_token %}<button class="vg-link-btn" type="submit">{% translate "Report spam" %}</button></form>{% endif %}{% endif %}</small>
+      </li>{% endfor %}
+    </ol>
+    {% if error %}<p class="vg-alert vg-alert--error m-0" role="alert">{% icon "triangle-alert" %}<span>{{ error }}</span></p>{% endif %}
+    <form method="post" class="vg-talks__reply">{% csrf_token %}
+      <label class="vg-sr" for="talk-text">{% translate "Your answer" %}</label>
+      <textarea class="vg-input" id="talk-text" name="text" rows="3" minlength="10" maxlength="1000" required placeholder="{% translate "Write your answer…" %}">{{ text }}</textarea>
+      <button class="vg-btn vg-btn--primary" type="submit">{% translate "Send" %}</button>
+    </form>
+  {% else %}
+    <p class="vg-muted m-0">{% translate "Choose a conversation on the list." %}</p>
+  {% endif %}
+  </section>
+</div>
+{% endif %}
+{% endblock %}

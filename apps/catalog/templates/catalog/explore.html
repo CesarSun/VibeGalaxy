@@ -8,9 +8,9 @@
     {% if query.q %}<h1 class="m-0">{% blocktranslate with q=query.q %}Results for “{{ q }}”{% endblocktranslate %}</h1>
     {% else %}<h1 class="m-0">{% translate "Explore" %}</h1><p class="vg-muted m-0">{% translate "Apps, spreadsheets, games and books made by independent creators." %}</p>{% endif %}
   </header>
-  <form class="vg-search vg-only-m" role="search" action="{% url 'catalog:explore' %}">
+  <form class="vg-search vg-only-m vg-only-t" role="search" action="{% url 'catalog:explore' %}">
     {% icon "search" %}<label class="vg-sr" for="page-search">{% translate "Search" %}</label>
-    <input class="vg-input" id="page-search" name="q" type="search" value="{{ query.q }}" placeholder="{% translate "Search apps, spreadsheets, games, books…" %}">
+    <input class="vg-input" id="page-search" name="q" type="search" autocomplete="off" value="{{ query.q }}" placeholder="{% translate "Search apps, spreadsheets, games, books…" %}">
   </form>
 
   {% if query.q %}

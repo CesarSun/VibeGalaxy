@@ -58,6 +58,7 @@ PUBLIC = [
     "/pt-br/accounts/feedback/",
     "/pt-br/accounts/signup/?invite={invite}",
     "/pt-br/accounts/request-invite/",
+    "/pt-br/messages/spam/expired/",
 ]
 SIGNED_IN = [
     "/pt-br/accounts/",
@@ -98,6 +99,8 @@ SIGNED_IN = [
     "/pt-br/collections/{collection}/follow/",
     "/pt-br/manage/collections/add/a11y-live/",
     "/pt-br/manage/feedback/",
+    "/pt-br/accounts/conversations/",
+    "/pt-br/accounts/conversations/{talk}/",
     "/pt-br/manage/invites/requests/",
     "/pt-br/manage/numbers/beta/",
 ]
@@ -122,6 +125,7 @@ GUEST = [
     "/pt-br/accounts/teams/new/",
     "/pt-br/products/a11y-live/recommend/",
     "/pt-br/products/a11y-live/save/",
+    "/pt-br/@a11y_tester/contact/?from=a11y-live",
 ]  # someone with an invitation and no team
 VIEWS: list[tuple[Literal["light", "dark"], int]] = [("light", 1280), ("dark", 1280), ("light", 390)]
 Server = tuple[str, str, dict[str, int | str]]  # address, session, ids of the creations
@@ -315,6 +319,12 @@ def server(django_db_setup: None, django_db_blocker: Any) -> Iterator[Server]:
         guests, ids = _team(user), _creations(user)
         ids["team"] = CreatorProfile.objects.get(kind="team").pk
         ids["collection"] = _shared(user, guests)
+        from apps.messaging import services as messaging
+
+        mine = CreatorProfile.objects.get(personal_user=user)
+        talk = messaging.start(guests[0], mine, "question", "Oi! Funciona sem internet?")
+        messaging.reply(user, talk, "Funciona sim, sincroniza depois.")
+        ids["talk"] = talk.pk
         from apps.identity.models import BetaInvite, Feedback, InviteRequest
 
         Feedback.objects.create(mood="bad", text="A busca é lenta", path="/pt-br/")

@@ -7,7 +7,7 @@
   <section>
     <div class="list">
     {% for row in rows %}
-      <a class="item{% if selected.pk == row.case.pk %} on{% endif %}" href="?id={{ row.case.pk }}"{% if selected.pk == row.case.pk %} aria-current="true"{% endif %}><strong>{{ row.about.title }}</strong><br><small>{{ row.case.get_kind_display }} · {% blocktranslate with age=row.case.created_at|timesince %}{{ age }} ago{% endblocktranslate %}</small></a>
+      <a class="item{% if selected.pk == row.case.pk %} on{% endif %}" href="?id={{ row.case.pk }}"{% if selected.pk == row.case.pk %} aria-current="true"{% endif %}><strong>{{ row.about.title }}</strong><br><small>{{ row.case.get_kind_display }} · {% with age=row.case.created_at|timesince %}{% if age|slice:":2" == "0 " %}{% translate "just now" %}{% else %}{% blocktranslate %}{{ age }} ago{% endblocktranslate %}{% endif %}{% endwith %}</small></a>
     {% empty %}<p class="muted">{% translate "Nothing waiting. All done!" %}</p>{% endfor %}
     </div>
   </section>
@@ -36,12 +36,12 @@
     </form>
     <form method="post" action="{% url 'moderation:decide' selected.pk %}" class="panel">
       {% csrf_token %}<input type="hidden" name="decision" value="reject">
-      <h3 style="margin-top:0">{% if selected.kind == "dispute" %}{% translate "Keep the decision" %}{% else %}{% translate "Refuse" %}{% endif %}</h3>
+      <h3 style="margin-top:0">{% if about.reject_label %}{{ about.reject_label }}{% elif selected.kind == "dispute" %}{% translate "Keep the decision" %}{% else %}{% translate "Refuse" %}{% endif %}</h3>
       <label for="q-reason">{% translate "Reason" %}</label>
       <select id="q-reason" name="reason"><option value="">{% translate "Choose…" %}</option>{% for v, label in reasons %}<option value="{{ v }}">{{ label }}</option>{% endfor %}</select>
-      <label for="q-note">{% if request_case %}{% translate "Explain the decision (the person will read this)" %}{% else %}{% translate "What needs to change (the person will read this)" %}{% endif %}</label>
+      <label for="q-note">{% if selected.kind == "message" %}{% translate "Note for the team (optional; the person is not told)" %}{% elif request_case %}{% translate "Explain the decision (the person will read this)" %}{% else %}{% translate "What needs to change (the person will read this)" %}{% endif %}</label>
       <textarea id="q-note" name="note" rows="3" maxlength="1000"></textarea>
-      <button class="ghost" type="submit">{% if selected.kind == "dispute" %}{% translate "Keep the decision" %}{% else %}{% translate "Refuse" %}{% endif %}</button>
+      <button class="ghost" type="submit">{% if about.reject_label %}{{ about.reject_label }}{% elif selected.kind == "dispute" %}{% translate "Keep the decision" %}{% else %}{% translate "Refuse" %}{% endif %}</button>
     </form>
   {% elif rows %}<p class="muted">{% translate "Choose a case on the list." %}</p>{% endif %}
   </section>

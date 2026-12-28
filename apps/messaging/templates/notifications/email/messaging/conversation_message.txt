@@ -1,0 +1,12 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% if new %}{% if product_name %}{% blocktranslate %}{{ name }} started a conversation with you on VibeGalaxy about “{{ product_name }}”.{% endblocktranslate %}{% else %}{% blocktranslate %}{{ name }} started a conversation with you on VibeGalaxy.{% endblocktranslate %}{% endif %}{% else %}{% blocktranslate %}{{ name }} answered your conversation on VibeGalaxy.{% endblocktranslate %}{% endif %}
+
+{% translate "Read and answer here:" %}
+{{ url }}
+
+{% translate "We don't put the message in the e-mail: the conversation stays on VibeGalaxy, where nobody sees anyone's e-mail." %}
+{% if stop_url %}
+{% translate "Don't want conversations anymore? Turn them off here:" %}
+{{ stop_url }}{% endif %}
+{% endautoescape %}

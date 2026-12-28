@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}[{{ topic }}] {% if product_name %}{% blocktranslate %}{{ name }} wrote about “{{ product_name }}”{% endblocktranslate %}{% else %}{% blocktranslate %}{{ name }} wrote to you{% endblocktranslate %}{% endif %}{% endautoescape %}

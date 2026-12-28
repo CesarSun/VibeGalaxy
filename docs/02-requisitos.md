@@ -67,7 +67,7 @@
 | RF-COM-05 | Direito de resposta | Criador responde publicamente após reivindicar (RF-CLM-01); até lá, pedido de correção/remoção (RF-PUB-05) | C | B | M |
 | RF-COM-06 | Denúncias | De projetos (N), avaliações, comentários e perfis (C); ocultação provisória só por regra ponderada (nível e histórico de quem denuncia), nunca por contagem bruta | N / C | M | A |
 | RF-COM-07 | Reputação | Do criador (separada da nota dos produtos) e do usuário (contribuições aceitas) | C | M | M |
-| RF-COM-08 | Fora do MVP | Mensagens privadas, chat, fóruns | — | — | — |
+| RF-COM-08 | Contato com criadores (D-092) | **Parte 1:** "Falar com quem fez" no perfil e na criação; mensagem com assunto repassada por e-mail sem mostrar endereços ("Responder" vai direto ao remetente); interruptor por forma de contato; "Isto é spam" leva à fila. **Parte 2:** conversas dentro do VibeGalaxy, só as duas pessoas leem, a equipe vê só o que for denunciado. Fóruns continuam fora do MVP | N | M | M |
 
 ## 5A. Coleções, recomendações e perfil (COL) — vindos da F2 (proposta no E-F1.4, 2026-12-18)
 Origem: D-045, D-046, D-048, D-050, D-052. Modelos em `04a-esquema-logico.md`.

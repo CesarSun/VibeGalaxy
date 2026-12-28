@@ -4,4 +4,3 @@
 <ul class="vg-checklist">
   {% for t in tasks.rows %}<li{% if t.done %} class="is-done"{% endif %}>{% if t.done %}{% icon "circle-check" "sm" _("done") %}{{ t.label }}{% else %}{% icon "circle-alert" "sm" _("missing") %}<a href="{{ t.url }}">{{ t.label }}</a>{% endif %}</li>{% endfor %}
 </ul>
-{% if tasks.badge %}<p class="vg-help m-0">{% icon "shield-check" "sm" %} <a href="{{ tasks.badge }}">{% translate "Optional: earn the Verified badge" %}</a> · {% translate "your creation is reviewed first" %}</p>{% endif %}

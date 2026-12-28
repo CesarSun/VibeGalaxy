@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
 import re
 from collections.abc import Mapping
 from typing import Any
@@ -33,6 +34,52 @@ def beta_version() -> str:
     from apps.core import legal
 
     return legal.VERSION.isoformat()
+
+
+_SEAL_IDS = itertools.count(1)
+_SEAL_SIZES = {
+    "sm": (3.6, 4.4, False),
+    "md": (3.2, 4.0, False),
+    "lg": (2.6, 3.4, True),
+    "xl": (2.4, 3.2, True),
+}
+
+
+@register.simple_tag
+def seal(size: str = "sm", label: str = "") -> SafeString:
+    """The Verified seal (D-093): a planet with a check, crossed by an orbit. Ids are unique per use,
+    so the gradient survives when another copy sits in a hidden part of the page."""
+    if size not in _SEAL_SIZES:
+        raise template.TemplateSyntaxError(f"bad seal size {size!r}")
+    orbit, check, sparkle = _SEAL_SIZES[size]
+    n = next(_SEAL_IDS)
+    a11y = format_html('role="img" aria-label="{}"', label) if label else SafeString('aria-hidden="true"')
+    star = (
+        SafeString(
+            '<path d="M40.5 2.5l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#FFD000"/>'
+        )
+        if sparkle
+        else ""
+    )
+    ring = 'cx="24" cy="24" rx="22" ry="7.5" fill="none" stroke="#FFD000" stroke-width="{}"'
+    return format_html(
+        '<svg class="vg-seal vg-seal--{size}" viewBox="0 0 48 48" focusable="false" {a11y}>'
+        '<defs><linearGradient id="vg-sg{n}" x1="9" y1="9" x2="39" y2="39" gradientUnits="userSpaceOnUse">'
+        '<stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#0A5CFF"/></linearGradient>'
+        '<clipPath id="vg-sf{n}"><rect x="-12" y="24" width="72" height="36"/></clipPath></defs>'
+        '<g transform="rotate(-24 24 24)"><ellipse {back}/>'
+        '<circle cx="24" cy="24" r="14.5" fill="url(#vg-sg{n})"/>'
+        '<ellipse {front} clip-path="url(#vg-sf{n})"/></g>'
+        '<path d="M17.4 24.6l4.7 4.7 9.2-10.4" fill="none" stroke="#fff" stroke-width="{check}" '
+        'stroke-linecap="round" stroke-linejoin="round"/>{star}</svg>',
+        size=size,
+        a11y=a11y,
+        n=n,
+        back=SafeString(ring.format(orbit)),
+        front=SafeString(ring.format(orbit)),
+        check=check,
+        star=star,
+    )
 
 
 @register.simple_tag
@@ -122,7 +169,7 @@ def heat(data: Any) -> dict[str, Any]:
 
 @register.inclusion_tag("ui/components/product_card.html")
 def product_card(item: Any) -> dict[str, Any]:
-    """COMP-22. `item`: url, name, tagline, format, author, price, heat, sponsored, cover_url."""
+    """COMP-22. `item`: url, name, tagline, format, author, price, heat, sponsored, cover_url, verified."""
     return {"item": item}
 
 
@@ -160,9 +207,17 @@ def creator_card(creator: Any, minis: bool = False) -> dict[str, Any]:
 
 
 @register.inclusion_tag("ui/components/modality.html")
-def modality(official: bool, claim_url: str = "", fix_url: str = "", remove_url: str = "") -> dict[str, Any]:
-    """COMP-27. Right under the breadcrumb on the item page."""
-    return {"official": official, "claim_url": claim_url, "fix_url": fix_url, "remove_url": remove_url}
+def modality(
+    official: bool, claim_url: str = "", fix_url: str = "", remove_url: str = "", verified: bool = False
+) -> dict[str, Any]:
+    """COMP-27. Right under the breadcrumb on the item page. "Link proven" only with the badge (D-093)."""
+    return {
+        "official": official,
+        "claim_url": claim_url,
+        "fix_url": fix_url,
+        "remove_url": remove_url,
+        "verified": verified,
+    }
 
 
 TRUST_FIELDS = [

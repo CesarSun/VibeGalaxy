@@ -1,0 +1,19 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Report a message as spam" %} · VibeGalaxy{% endblock %}
+{% block page %}
+<div class="vg-narrow flex flex-col gap-4">
+  <h1 class="m-0">{% translate "Report a message as spam" %}</h1>
+  {% if not message %}
+  <p class="vg-alert vg-alert--error m-0" role="alert">{% icon "triangle-alert" %}<span>{% translate "This link expired or the message no longer exists." %}</span></p>
+  {% elif done %}
+  <p class="vg-alert vg-alert--success m-0" role="status">{% icon "circle-check" %}<span>{% translate "Thank you. The team will look at it; you don't need to do anything else." %}</span></p>
+  {% else %}
+  <p class="m-0">{% translate "The team will read this message and may block its sender from writing to anyone on VibeGalaxy. The sender is not told who reported it." %}</p>
+  <blockquote class="vg-quote m-0">{{ message.text|linebreaksbr }}</blockquote>
+  <form method="post" class="flex flex-wrap gap-3">{% csrf_token %}
+    <button class="vg-btn vg-btn--primary" type="submit">{% translate "It is spam" %}</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

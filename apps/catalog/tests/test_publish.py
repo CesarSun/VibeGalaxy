@@ -404,8 +404,9 @@ def test_the_badge_is_optional(ana: User, moderator: User, web: Web) -> None:
     assert not services.has_badge(plain)
     assert services.has_badge(proven)
     page = Client()
-    assert "Verified" not in html_of(page.get(url("catalog:product", plain.slug)))
-    assert "Verified" in html_of(page.get(url("catalog:product", proven.slug)))
+    badge = "This person proved that the creation is theirs."  # the seal beside the creator's name
+    assert badge not in html_of(page.get(url("catalog:product", plain.slug)))
+    assert badge in html_of(page.get(url("catalog:product", proven.slug)))
 
 
 def test_whole_path_through_the_screens(

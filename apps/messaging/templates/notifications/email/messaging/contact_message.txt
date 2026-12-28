@@ -1,0 +1,19 @@
+{% load i18n %}{% autoescape off %}{% translate "Hello!" %}
+
+{% if team %}{% blocktranslate %}{{ name }} wrote to {{ profile_name }} on VibeGalaxy:{% endblocktranslate %}{% else %}{% blocktranslate %}{{ name }} wrote to you on VibeGalaxy:{% endblocktranslate %}{% endif %}
+{% if product_name %}{% blocktranslate %}About: {{ topic }} · “{{ product_name }}”{% endblocktranslate %}{% else %}{% blocktranslate %}About: {{ topic }}{% endblocktranslate %}{% endif %}
+
+----------
+{{ text }}
+----------
+
+{% translate "To answer, just reply to this e-mail: it goes straight to them, and from then on you both see each other's address. If you don't reply, they never see yours." %}
+{% if sender_url %}
+{% translate "Their profile:" %} {{ sender_url }}{% endif %}
+
+{% translate "Is this spam? Tell the team:" %}
+{{ spam_url }}
+
+{% translate "Don't want messages anymore? Turn them off here:" %}
+{{ stop_url }}
+{% endautoescape %}

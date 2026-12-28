@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeGalaxy · Contato com criadores: esboço em blocos</title>
+<style>
+:root{--bg:#EDEDEF;--page:#FAFAFA;--b1:#E2E2E6;--b2:#D2D2D8;--b3:#BEBEC6;--tx:#3F3F46;--mu:#71717A;--ink:#18181B;--warn:#B42318;--fut:#F4F4F6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ctrl{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ddd;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ctrl h1{font-size:14px;margin:0 8px 0 0;color:var(--ink)}
+.ctrl .g{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctrl .g>span{font-size:12px;color:var(--mu)}
+.ctrl button{border:1px solid #ccc;background:#fff;border-radius:7px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--tx)}
+.ctrl button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.info{max-width:1280px;margin:14px auto 0;padding:0 16px;color:var(--mu);font-size:13px}
+.info b{color:var(--ink)}
+.stage{padding:16px;display:flex;justify-content:center}
+.frame{position:relative;background:var(--page);width:1280px;max-width:100%;border-radius:12px;box-shadow:0 1px 3px rgb(0 0 0/.08),0 12px 40px -18px rgb(0 0 0/.25);overflow:hidden}
+.frame.m{width:390px}
+.top{display:flex;align-items:center;gap:14px;height:60px;padding:0 28px;border-bottom:1px solid #e6e6e9;background:#fff}
+.logo{width:110px;height:22px;border-radius:5px;background:var(--b3);flex:none}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs span{padding:8px 14px;border-radius:8px;color:var(--mu);font-weight:500;white-space:nowrap}
+.tabs span.on{color:var(--ink);background:var(--b1)}
+.tabs span.adm{border:1px dashed var(--b3)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;text-align:center}
+.srch{flex:1;max-width:300px;margin-left:auto;height:36px;border-radius:10px;background:var(--b1);display:flex;align-items:center;padding:0 12px;color:var(--mu);font-size:13px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--b3);flex:none;position:relative}
+.av .badge{position:absolute;top:-4px;right:-8px;margin:0}
+.m .top{padding:0 16px;height:54px}.m .tabs{display:none}.m .srch{max-width:none;margin-left:12px}
+.admbar{display:flex;align-items:center;gap:14px;padding:7px 28px;background:var(--ink);color:#fff;font-size:12.5px}
+.admbar span{opacity:.75}.admbar b{font-weight:600}.admbar i{font-style:normal;padding:3px 10px;border:1px solid #fff5;border-radius:7px}
+.m .admbar{padding:7px 16px;flex-wrap:wrap;gap:8px}
+.pg{padding:24px 28px 40px;display:flex;flex-direction:column;gap:20px}
+.m .pg{padding:16px 16px 28px;gap:16px}
+.b{background:var(--b1);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.b>strong{color:var(--ink);font-size:13px;font-weight:600}
+.b>em{font-style:normal;color:var(--mu);font-size:12px;margin-top:2px}
+.b.d{background:var(--b2)}.b.c{align-items:center;text-align:center}.b.t{justify-content:flex-start}
+.b.w{background:#FBE9E7;border:1px solid #F3C1B9}.b.w>strong{color:var(--warn)}
+.b.f{background:var(--fut);border:1px dashed var(--b3)}.b.f>strong{color:var(--mu)}
+.b.k{background:var(--ink)}.b.k>strong{color:#fff}.b.k>em{color:#ddd}
+.st{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.st span{font-weight:650;color:var(--ink);font-size:15px}.st em{font-style:normal;color:var(--mu);font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{padding:6px 13px;border-radius:99px;background:var(--b1);font-size:12.5px;color:var(--tx)}
+.chips span.on{background:var(--ink);color:#fff}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.split{display:grid;gap:18px}
+.m .g3,.m .g4{grid-template-columns:repeat(2,1fr)}
+.m .split{grid-template-columns:1fr!important}
+.m .hide-m{display:none!important}
+.col{display:flex;flex-direction:column;gap:8px}
+.rowf{display:flex;gap:8px;flex-wrap:wrap}
+.lbl{font-size:11.5px;color:var(--mu);margin-top:2px}
+.cv{aspect-ratio:16/10;background:var(--b2);border-radius:9px}
+.l1,.l2{height:9px;border-radius:4px;background:var(--b3)}.l1{width:70%}.l2{width:45%;background:var(--b2)}
+.card{display:flex;flex-direction:column;gap:6px;position:relative}
+.more{position:absolute;top:6px;right:6px;background:#fff;border:1px solid var(--b3);border-radius:7px;padding:1px 8px;font-size:13px;color:var(--ink)}
+.side{display:flex;flex-direction:column;gap:4px}
+.side span{padding:8px 12px;border-radius:8px;color:var(--tx);font-size:13px;display:flex;justify-content:space-between}
+.side span.on{background:var(--ink);color:#fff}
+.side span.f{color:var(--mu);border:1px dashed var(--b3)}
+.side small{font-size:11px;opacity:.8}
+.scrim{position:absolute;inset:0;background:rgb(24 24 27/.45);z-index:6;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{background:#fff;border-radius:14px;width:520px;max-width:100%;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px -20px #000a}
+.radio{display:flex;flex-direction:column;gap:6px}
+.radio span{padding:8px 12px;border:1px solid var(--b2);border-radius:9px;font-size:13px}
+.radio span.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.note{max-width:1280px;margin:0 auto 30px;padding:0 16px;font-size:13px;color:var(--mu)}
+.note ul{margin:6px 0 0;padding-left:18px}
+@media (max-width:700px){.ctrl{gap:8px}}
+.pv{border:2px dashed var(--b3);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.pv>small{color:var(--mu);font-size:11.5px}
+.avbig{width:72px;height:72px;border-radius:50%;background:var(--b3);flex:none}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:6px;border-radius:9px;background:var(--b2)}.steps i.on{background:var(--ink)}
+.pen{font-size:11px;color:var(--mu);border:1px dashed var(--b3);border-radius:6px;padding:1px 6px;margin-left:6px}
+.code{font:12.5px ui-monospace,Consolas,monospace;background:var(--ink);color:#fff;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
+.m .srch{min-width:0}
+
+.show-m{display:none!important}.m .show-m{display:flex!important}
+.m .tabs.keep{display:none}
+.tag{display:inline-block;align-self:flex-start;font-size:11px;border:1px solid var(--b3);border-radius:99px;padding:0 7px;color:var(--mu);background:#fff}
+.tag.k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.mini i{aspect-ratio:1;background:var(--b2);border-radius:6px}
+.person{display:flex;align-items:center;gap:10px}.person i{width:38px;height:38px;border-radius:50%;background:var(--b3);flex:none}
+.flist{display:flex;flex-direction:column;gap:6px;font-size:12.5px}.flist label{display:flex;gap:8px;align-items:center}.flist label:before{content:"";width:13px;height:13px;border:1.5px solid var(--b3);border-radius:4px;flex:none}
+.flist label.on:before{background:var(--ink);border-color:var(--ink)}
+.fbox{border:1px solid var(--b1);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.fbox>b{font-size:12px;color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+.rank{display:flex;gap:8px;align-items:center;font-size:12.5px}.rank b{width:16px;color:var(--ink)}.rank i{width:34px;height:22px;border-radius:5px;background:var(--b2);flex:none}
+.todo{border:1.5px dashed var(--b3);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.todo strong{color:var(--ink);font-size:13px}.todo em{font-style:normal;font-size:12px;color:var(--mu)}
+.todo.done{opacity:.45}
+.setrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--b1);border-radius:10px;background:#fff}
+.setrow i{width:30px;height:30px;border-radius:8px;background:var(--b1);flex:none}.setrow div{flex:1}.setrow strong{display:block;color:var(--ink);font-size:13px}.setrow em{font-style:normal;font-size:12px;color:var(--mu)}
+.setrow.w strong{color:var(--warn)}
+.sheet{border-radius:16px 16px 0 0;border:1px solid var(--b2);background:#fff;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 -8px 30px -12px #0005}
+.tabs span.me{display:flex;align-items:center;gap:6px}.tabs span.me:before{content:"";width:18px;height:18px;border-radius:50%;background:var(--b3)}
+.mbar{display:none}.m .mbar{display:flex;justify-content:space-around;border-top:1px solid #e6e6e9;background:#fff;padding:8px 0;font-size:11px;color:var(--mu)}
+.mbar span.on{color:var(--ink);font-weight:600}
+
+.foot{border-top:1px solid #e6e6e9;background:#fff;padding:22px 28px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:18px;font-size:12.5px;color:var(--mu)}
+.foot b{display:block;color:var(--ink);margin-bottom:6px;font-size:12px}
+.foot span{display:block;padding:2px 0}
+.m .foot{grid-template-columns:1fr 1fr;padding:18px 16px}
+.beta{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 12px;background:var(--ink);color:#fff;font-size:12px}
+.beta i{font-style:normal;border:1px solid #fff6;border-radius:6px;padding:1px 8px}
+.doc{display:grid;grid-template-columns:220px 1fr;gap:28px}.m .doc{grid-template-columns:1fr}
+.toc{display:flex;flex-direction:column;gap:4px;font-size:12.5px}.toc span{padding:6px 10px;border-radius:7px}.toc span.on{background:var(--b1);color:var(--ink);font-weight:600}
+.para{display:flex;flex-direction:column;gap:6px}.para i{height:8px;border-radius:4px;background:var(--b2)}.para i:nth-child(3n){width:70%}
+.sum{border-left:4px solid var(--ink);background:#fff;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.sum b{color:var(--ink)}
+.fab{position:absolute;right:20px;bottom:20px;z-index:5;background:var(--ink);color:#fff;border-radius:99px;padding:10px 16px;font-size:13px;box-shadow:0 8px 24px -8px #0008}
+.faces{display:flex;gap:8px}.faces span{flex:1;text-align:center;padding:10px;border:1px solid var(--b2);border-radius:10px;font-size:18px}.faces span.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.m .kpi{grid-template-columns:1fr 1fr}
+.kpi div{background:#fff;border:1px solid var(--b1);border-radius:10px;padding:12px}.kpi b{display:block;font-size:22px;color:var(--ink)}.kpi small{color:var(--mu);font-size:12px}
+.bar{height:8px;border-radius:99px;background:var(--b1);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.crit{display:flex;flex-direction:column;gap:10px}.crit>div{display:grid;grid-template-columns:1fr 160px 70px;gap:12px;align-items:center;font-size:13px}.m .crit>div{grid-template-columns:1fr 90px}
+.crit em{font-style:normal;color:var(--mu);font-size:12px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px}.chk:before{content:"";width:16px;height:16px;border:1.5px solid var(--b3);border-radius:4px;flex:none;margin-top:1px}
+.chk.on:before{background:var(--ink);border-color:var(--ink)}
+.cov{display:grid;grid-template-columns:1fr 60px 120px;gap:10px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--b1)}
+</style>
+<style>
+.msg{border:1px solid var(--b1);border-radius:10px;background:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.msg b{color:var(--ink)}.msg em{font-style:normal;color:var(--mu);font-size:12px}
+.mail{border:1px solid var(--b2);border-radius:10px;background:#fff;font-size:13px;overflow:hidden}
+.mail>div{padding:8px 12px;border-bottom:1px solid var(--b1)}.mail>div:last-child{border:0}
+.mail small{color:var(--mu)}
+.thread{display:grid;grid-template-columns:260px 1fr;gap:0;border:1px solid var(--b1);border-radius:10px;overflow:hidden;background:#fff;min-height:320px}
+.thread .list{border-right:1px solid var(--b1);display:flex;flex-direction:column}
+.thread .list span{padding:10px 12px;border-bottom:1px solid var(--b1);font-size:12.5px}.thread .list span.on{background:var(--b1)}
+.bub{max-width:70%;padding:8px 12px;border-radius:12px;background:var(--b1);font-size:12.5px}.bub.me{align-self:flex-end;background:var(--ink);color:#fff}
+.m .thread{grid-template-columns:1fr}.m .thread .list{display:none}
+.links{display:flex;gap:8px;flex-wrap:wrap}.links span{padding:6px 12px;border:1px solid var(--b2);border-radius:99px;font-size:12.5px;background:#fff}
+.sw{display:inline-block;width:34px;height:20px;border-radius:99px;background:var(--ink);position:relative;flex:none}.sw:after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.sw.off{background:var(--b3)}.sw.off:after{right:auto;left:3px}
+</style>
+</head>
+<body>
+<div class="ctrl">
+  <h1>Contato com criadores (esboço em blocos)</h1>
+  <div class="g"><span>Tela</span><span id="cTab"></span></div>
+  <div class="g"><span>Disposição</span><span id="cLay"></span></div>
+  <div class="g"><span>Ver em</span><button data-v="d" aria-pressed="true">Desktop</button><button data-v="m" aria-pressed="false">Celular</button></div>
+</div>
+<p class="info" id="info"></p>
+<div class="stage"><div class="frame" id="frame"></div></div>
+<div class="note">
+  <b style="color:var(--ink)">Como ler:</b> blocos cinza = áreas da tela (o visual será o já aprovado). Tracejado = entra depois. Preto = botão principal. A disposição 1 de cada tela é a recomendada.
+  <ul>
+    <li><b>O problema:</b> o VibeGalaxy nunca mostra o e-mail de ninguém. Quem gosta de uma criação precisa de um jeito de falar com quem fez, sem expor ninguém e sem virar porta de spam.</li>
+    <li><b>Atenção:</b> mensagens privadas e chat estão hoje <b>fora do MVP</b> (RF-COM-08 e TELA-05). A opção “Conversas no VibeGalaxy” reabriria essa decisão; as outras não.</li>
+    <li><b>Como a recomendada funciona:</b> a pessoa escreve no VibeGalaxy; o criador recebe por e-mail, sem que ela veja o endereço dele. Quando o criador clica em “Responder” no e-mail dele, a resposta vai direto para quem escreveu, e só aí os dois passam a ver o e-mail um do outro. Ou seja: o criador decide se quer continuar a conversa.</li>
+    <li><b>Ligação com o App do GitHub:</b> quem se conectou ao GitHub pode, se quiser, mostrar no perfil o link do GitHub como contato público. Nunca puxamos o e-mail do GitHub sem a pessoa pedir.</li>
+    <li><b>Sem dependência nova e sem custo:</b> usa a fila de e-mails que o projeto já tem.</li>
+  </ul>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const B=(t,n,h,cls='')=>`<div class="b ${cls}" style="${h?'min-height:'+h+'px':''}"><strong>${t}</strong>${n?`<em>${n}</em>`:''}</div>`;
+const ST=(t,r='')=>`<div class="st"><span>${t}</span><em>${r}</em></div>`;
+const PERSON=(n,s)=>`<div class="person"><div class="avbig"></div><div class="col" style="gap:4px"><strong style="color:var(--ink);font-size:18px">${n}</strong><span class="lbl">${s}</span></div></div>`;
+
+const TABS={
+ onde:{name:'Onde fica o contato',lays:[
+  ['Botão “Falar com quem fez” no perfil e na criação','No perfil do criador e na página de cada criação aparece o botão “Falar com quem fez” (só se o criador deixou ligado). Na criação ele fica ao lado de “Abrir”, em tamanho menor, para não competir com o botão principal. Páginas da comunidade (publicadas por outra pessoa) mostram “É seu? Reivindique” no lugar.',()=>`
+   <div class="split" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div class="col" style="gap:12px">${ST('Perfil do criador','/@ana')}${PERSON('Ana Souza','Independente · 4 criações')}<div class="rowf">${B('Seguir','',0,'')}${B('✉ Falar com quem fez','',0,'k')}</div>${B('Criações','grade',140,'t')}</div>
+    <div class="col" style="gap:12px">${ST('Página da criação','Agenda Fácil')}<div class="cv"></div><div class="rowf">${B('Abrir','no site de quem fez',0,'k')}${B('✉ Falar com quem fez','',0,'')}${B('Salvar','',0,'')}</div>${B('Sobre','',90,'t')}</div>
+   </div>`],
+  ['Só no perfil','O botão aparece só no perfil do criador. A página da criação leva ao perfil (“Feito por Ana Souza”). Menos lugares, mas um clique a mais.',()=>`
+   ${ST('Perfil do criador','/@ana')}${PERSON('Ana Souza','Independente · 4 criações')}<div class="rowf">${B('Seguir','',0,'')}${B('✉ Falar com quem fez','',0,'k')}</div>${B('Criações','grade',160,'t')}`],
+  ['Só links públicos, sem formulário','Nenhum formulário: o criador escolhe mostrar no perfil os contatos que quiser (site, GitHub, redes, um e-mail público). O VibeGalaxy não passa nenhuma mensagem. É o mais simples, mas expõe o e-mail de quem escolher mostrar.',()=>`
+   ${ST('Perfil do criador','/@ana')}${PERSON('Ana Souza','Independente · 4 criações')}<div class="lbl">Contato</div><div class="links"><span>🌐 agenda.example</span><span>GitHub @ana</span><span>✉ ana@exemplo.com</span></div>${B('Criações','grade',140,'t')}`],
+ ]},
+ enviar:{name:'Escrever a mensagem',lays:[
+  ['Janela curta com assunto','Uma janela pequena: sobre o quê (Dúvida, Ideia ou sugestão, Parceria, Encontrei um problema), a mensagem (até 1.000 letras) e um aviso claro: “Ana recebe por e-mail. Se ela responder, verá seu e-mail.” Só quem tem conta pode mandar (o beta já exige convite). Limite de 5 mensagens por dia por pessoa e 1 por criador a cada 24 h.',()=>`
+   <div style="position:relative;min-height:440px">${B('Perfil de Ana Souza','',400,'t')}
+   <div class="scrim"><div class="dlg"><strong style="color:var(--ink)">Falar com Ana Souza</strong>
+   <div class="lbl">Sobre o quê?</div><div class="chips"><span class="on">Dúvida</span><span>Ideia ou sugestão</span><span>Parceria</span><span>Encontrei um problema</span></div>
+   ${B('Sua mensagem','até 1.000 letras',100,'t')}
+   <div class="sum" style="font-size:12.5px">Ana recebe por e-mail, sem ver o seu endereço. Se ela responder, a conversa continua no e-mail e ela verá o seu.</div>
+   <div class="rowf">${B('Enviar','',0,'k')}${B('Cancelar','',0,'')}</div></div></div></div>`],
+  ['Sem assunto','Só a caixa de texto e o aviso. Mais rápido de escrever, mas o criador não sabe de cara se é dúvida, parceria ou problema.',()=>`
+   <div style="position:relative;min-height:380px">${B('Perfil de Ana Souza','',340,'t')}
+   <div class="scrim"><div class="dlg"><strong style="color:var(--ink)">Falar com Ana Souza</strong>${B('Sua mensagem','até 1.000 letras',110,'t')}<div class="lbl">Ana recebe por e-mail. Se ela responder, verá o seu.</div><div class="rowf">${B('Enviar','',0,'k')}</div></div></div></div>`],
+ ]},
+ chega:{name:'Como chega ao criador',lays:[
+  ['E-mail com “Responder” direto','O criador recebe um e-mail do VibeGalaxy com o nome de quem escreveu (link para o perfil), o assunto, a criação de onde veio e a mensagem. “Responder” no próprio programa de e-mail vai direto para quem escreveu. No rodapé: “Isto é spam”, que avisa a equipe, e “Parar de receber mensagens”.',()=>`
+   ${ST('Caixa de entrada de Ana','no Gmail, Outlook…')}
+   <div class="mail"><div><small>De:</small> VibeGalaxy (em nome de @joao)</div><div><small>Responder para:</small> o e-mail de João (só usado se Ana responder)</div><div><small>Assunto:</small> [Dúvida] João escreveu sobre “Agenda Fácil”</div>
+   <div class="col" style="gap:8px">${B('Mensagem do João','',80,'t')}<div class="rowf">${B('Ver perfil de @joao','',0,'')}${B('Isto é spam','avisa a equipe',0,'')}${B('Parar de receber','',0,'')}</div></div></div>`],
+  ['Conversas dentro do VibeGalaxy','Uma caixa de mensagens no Perfil (“Conversas”), com aviso por e-mail quando chega algo novo. Ninguém vê o e-mail de ninguém, nunca. Mais completo, porém é bem mais trabalho, exige moderação de conversas privadas e reabre a decisão de deixar mensagens fora do MVP (RF-COM-08).',()=>`
+   ${ST('Perfil · Conversas','2 novas')}
+   <div class="thread"><div class="list"><span class="on"><b>@joao</b><br>Dúvida sobre Agenda Fácil</span><span><b>@maria</b><br>Parceria</span><span><b>@lucas</b><br>Encontrei um problema</span></div>
+   <div class="col" style="padding:14px;gap:10px"><div class="bub">Oi Ana, a Agenda Fácil funciona offline?</div><div class="bub me">Funciona sim! Só sincroniza quando volta a internet.</div><div style="flex:1"></div>${B('Escrever…','',44,'t')}</div></div>`],
+ ]},
+ config:{name:'Configurações do criador',lays:[
+  ['Ligar ou desligar + contatos públicos opcionais','Em Configurações → “Contato”: um interruptor “Receber mensagens pelo VibeGalaxy” (ligado por padrão para quem tem criações) e, abaixo, contatos públicos opcionais para mostrar no perfil: site, GitHub (preenchido sozinho para quem se conectou), redes e um e-mail público, se quiser. Equipes têm o mesmo bloco; a mensagem vai para quem cuida da equipe.',()=>`
+   ${ST('Configurações · Contato','')}
+   <div class="setrow"><i></i><div><strong>Receber mensagens pelo VibeGalaxy</strong><em>Chegam no seu e-mail, sem mostrar o endereço a quem escreve.</em></div><span class="sw"></span></div>
+   ${ST('Contatos públicos no perfil','opcional · aparecem para todos')}
+   <div class="grid g2">${B('Site','agenda.example',44,'t')}${B('GitHub','@ana · vem da conexão com o GitHub',44,'t')}${B('Redes (até 3 links)','',44,'t')}${B('E-mail público','deixe vazio para não mostrar',44,'t')}</div>`],
+  ['Só o interruptor','Apenas “Receber mensagens”, sem contatos públicos. Menos opções para o criador entender.',()=>`
+   ${ST('Configurações · Contato','')}<div class="setrow"><i></i><div><strong>Receber mensagens pelo VibeGalaxy</strong><em>Chegam no seu e-mail.</em></div><span class="sw"></span></div>`],
+ ]},
+ equipe:{name:'Proteção e Administração',lays:[
+  ['Avisos de spam na fila que já existe','Quando um criador clica em “Isto é spam”, o caso entra na fila de moderação que já existe (tipo “Mensagem”), com o texto e quem mandou. A equipe pode avisar, bloquear a pessoa de mandar mensagens ou suspender a conta. O VibeGalaxy guarda só o necessário: quem mandou, para quem, quando e o texto, apagado em 90 dias (entra na Política de privacidade).',()=>`
+   ${ST('Fila da equipe','Administração')}
+   <div class="msg"><b>Mensagem marcada como spam · @joao → @ana</b><em>há 2 h · 3 avisos de spam contra @joao nesta semana</em>${B('Texto da mensagem','',60,'t')}<div class="rowf">${B('Não é spam','',0,'')}${B('Avisar @joao','',0,'')}${B('Bloquear mensagens de @joao','',0,'k')}</div></div>`],
+  ['Sem fila própria','Os avisos de spam só contam: depois de 3 avisos, a pessoa perde a opção de mandar mensagens automaticamente, sem a equipe olhar.',()=>`
+   ${B('Bloqueio automático após 3 avisos de spam','sem trabalho da equipe; risco de injustiça',120,'d')}`],
+ ]},
+};
+const ORDER=Object.keys(TABS);
+const S={tab:'onde',lay:Object.fromEntries(ORDER.map(k=>[k,0])),view:'d'};
+function render(){
+  const T=TABS[S.tab],L=T.lays[S.lay[S.tab]];
+  $('cTab').innerHTML=ORDER.map(k=>`<button data-tab="${k}" aria-pressed="${k===S.tab}">${TABS[k].name}</button>`).join(' ');
+  $('cLay').innerHTML=T.lays.map((l,i)=>`<button data-lay="${i}" aria-pressed="${i===S.lay[S.tab]}">${i+1} · ${l[0]}</button>`).join(' ');
+  $('info').innerHTML=`<b>${T.name} · ${L[0]}</b> — ${L[1]}`;
+  const tabs=['Explorar','Coleções','Criadores','Perfil'].map(n=>`<span>${n}</span>`).join('');
+  const f=$('frame');
+  f.className='frame'+(S.view==='m'?' m':'');
+  f.innerHTML=`<div class="top"><div class="logo"></div><div class="tabs">${tabs}</div><div class="srch">Buscar apps, planilhas, jogos…</div></div><div class="pg">${L[2]()}</div>`;
+  document.querySelectorAll('.ctrl [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.ctrl [data-tab]');if(t){S.tab=t.dataset.tab;render();return}
+  const l=e.target.closest('[data-lay]');if(l){S.lay[S.tab]=+l.dataset.lay;render();return}
+  const v=e.target.closest('.ctrl [data-v]');if(v){S.view=v.dataset.v;render()}
+});
+render();
+</script>
+</body>
+</html>

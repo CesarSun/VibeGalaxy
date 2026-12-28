@@ -25,6 +25,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.catalog.urls")),
     path("", include("apps.collections.urls")),
     path("", include("apps.engagement.urls")),
+    path("", include("apps.messaging.urls")),
     path("accounts/", include("apps.identity.urls")),
     path("accounts/", include("allauth.urls")),
     path("manage/profiles/", include("apps.creators.backoffice_urls")),

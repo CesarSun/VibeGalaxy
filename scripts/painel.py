@@ -181,12 +181,29 @@ class Tasks:
         }
         if not all(values.values()) or any(re.search(r"\s", v) for v in values.values()):
             raise Failure("Preencha os três campos, sem espaços.")
+        self._keep_in_env(values)
+        self.log("Chaves do GitHub guardadas no .env. Feche e abra o site para valerem.")
+
+    def set_contact(self, name: str, email: str) -> None:
+        """Who answers for the site in the Terms and Privacy pages (kept in .env, outside Git)."""
+        name, email = " ".join(name.split()), email.strip()
+        if not name or "\n" in name or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            raise Failure("Escreva um nome e um e-mail válido.")
+        self._keep_in_env({"VG_OPERATOR_NAME": name, "VG_CONTACT_EMAIL": email})
+        self.log("Nome e e-mail dos Termos guardados. Feche e abra o site para valerem.")
+
+    def _keep_in_env(self, values: dict[str, str]) -> None:
         env = self.root / ".env"
         lines = env.read_text(encoding="utf-8").splitlines() if env.exists() else []
         kept = [line for line in lines if line.split("=", 1)[0].strip() not in values]
         kept += [f"{key}={value}" for key, value in values.items()]
         env.write_text("\n".join(kept) + "\n", encoding="utf-8")
-        self.log("Chaves do GitHub guardadas no .env. Feche e abra o site para valerem.")
+
+    def test_guide(self) -> Path:
+        guide = self.root / "docs" / "testes" / "roteiro.html"
+        if not guide.exists():
+            raise Failure("O roteiro de testes não foi encontrado.")
+        return guide
 
     def latest_sketch(self) -> Path:
         found = sorted(
@@ -336,9 +353,11 @@ class Panel:
             body,
             "Outros",
             (
+                ("Roteiro de testes", self._guide),
                 ("Ver o esboço mais recente", self._sketch),
                 ("Trocar minha senha do site", self._password),
                 ("Guardar chaves do GitHub", self._github_app),
+                ("Nome e e-mail dos Termos", self._contact),
             ),
         )
         ttk.Label(body, text="O que está acontecendo").pack(anchor="w", pady=(6, 4))
@@ -436,6 +455,12 @@ class Panel:
         except Failure as error:
             messagebox.showwarning("Esboço", str(error), parent=self.window)
 
+    def _guide(self) -> None:
+        try:
+            webbrowser.open(self.tasks.test_guide().as_uri())
+        except Failure as error:
+            messagebox.showwarning("Roteiro de testes", str(error), parent=self.window)
+
     def _password(self) -> None:
         title = "Trocar minha senha do site"
         email = simpledialog.askstring(
@@ -467,6 +492,20 @@ class Panel:
         if not secret:
             return
         self._do(title, lambda: self.tasks.set_github_app(slug, client_id, secret))
+
+    def _contact(self) -> None:
+        title = "Nome e e-mail dos Termos"
+        name = simpledialog.askstring(
+            title, "Quem responde pelo site (ex.: VibeGalaxy):", initialvalue="VibeGalaxy", parent=self.window
+        )
+        if not name:
+            return
+        email = simpledialog.askstring(
+            title, "E-mail de contato que aparece nas páginas:", parent=self.window
+        )
+        if not email:
+            return
+        self._do(title, lambda: self.tasks.set_contact(name, email))
 
     def _save(self) -> None:
         message = simpledialog.askstring(

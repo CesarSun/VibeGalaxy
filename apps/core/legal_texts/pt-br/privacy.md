@@ -15,6 +15,8 @@ O responsável pelos dados (controlador) é {operator}, pessoa física no Brasil
 - O que você faz no site: criações publicadas, recomendações, salvos, coleções que segue, avisos de problema e opiniões que enviar.
 - Segurança: registros técnicos com data, ação e conta, para investigar abusos.
 - Convites: o e-mail convidado e quem convidou.
+- Mensagens do “Falar com quem fez”: quem mandou, para quem, o assunto e o texto. Repassamos ao criador por e-mail sem mostrar o seu endereço; se ele responder, a conversa segue direto entre vocês, fora do VibeGalaxy.
+- Conversas no VibeGalaxy: as mensagens trocadas e até quando cada um leu. Só as duas pessoas leem; a equipe vê apenas uma mensagem denunciada.
 - Contagem de uso sem identificar você: visitas, cliques para fora e buscas, com um apelido que muda todo dia e cuja chave é apagada no fim do dia. Termos de busca têm e-mails e números longos apagados.
 
 Não pedimos dados sensíveis (saúde, religião, origem e outros) e nenhum pagamento passa pelo site.
@@ -35,6 +37,8 @@ Só com serviços que fazem o site funcionar (hospedagem e envio de e-mail), con
 ## Por quanto tempo
 - Conta e perfil: enquanto a conta existir.
 - Endereço IP nos registros técnicos: até 30 dias.
+- Mensagens do “Falar com quem fez”: 90 dias (ou até a equipe decidir um aviso de spam).
+- Conversas no VibeGalaxy: enquanto as contas existirem; ao apagar a conta, as conversas que você começou e as mensagens que escreveu saem.
 - Registros de segurança sem IP: o tempo necessário para investigar abusos e cumprir a lei.
 - Contagem de uso: dados brutos por até 13 meses; depois, só totais.
 - Ao apagar a conta, seus dados pessoais saem do site; o que precisa ficar por segurança ou por lei fica sem o seu nome.

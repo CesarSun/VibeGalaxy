@@ -110,6 +110,7 @@ Domínio: **Card de produto** (compacto, padrão, destaque, patrocinado), Linha 
 - **Card de produto:** capa (mídia autorizada ou **capa gerada**), nome, slogan (2 linhas máx.), criador + classificação, modalidade (Oficial/Comunidade/Editorial) quando relevante, 1–2 chips (estágio/preço); **logo só em página reivindicada**; **nota (n) só quando houver avaliações** (complementos); área clicável única; favoritar acessível por teclado; variante patrocinada com rótulo textual "Patrocinado" (não só cor).
 - **Carrosséis:** rolagem nativa com snap; nunca autoplay; "Ver tudo" leva a página com grade.
 - **Badges:** no máximo 2 por card; ordem de prioridade fixa; cada selo tem tooltip explicando o critério.
+- **Selo Verificado (D-093):** desenho próprio, planeta azul-violeta com visto branco atravessado por uma órbita amarela (`{% seal %}`); 18 px ao lado do nome em cards e listas, 24 px na faixa verde, 56 px no convite, 104 px na comemoração. Cores fixas, legíveis no tema claro e no escuro.
 - **Estados de interação:** padrão, hover, foco visível (anel 2 px `focus` com contraste ≥ 3:1), ativo, desabilitado, carregando.
 - **Carregamento:** skeleton com a forma final; spinner só em ações < 1 s; nada de tela inteira bloqueada.
 - **Vazio:** ilustração pequena da metáfora + explicação + ação ("Nenhum produto aqui ainda — explore Em alta").

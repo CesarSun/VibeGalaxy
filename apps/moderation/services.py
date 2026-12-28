@@ -72,6 +72,7 @@ class Presentation:
     confirm: str = ""  # something a person must verify before approving
     approve_label: str = ""  # what the main button does, when it is not "Approve"
     approve_reason: str = Case.Reason.MEETS_RULES
+    reject_label: str = ""  # what "Refuse" does, when it is not refusing
     edit_url: str = ""  # where the team corrects the target before answering
 
 
@@ -342,6 +343,7 @@ QUEUE_KINDS = (
     Case.Kind.CORRECTION,
     Case.Kind.REMOVAL,
     Case.Kind.RECOMMENDATION,
+    Case.Kind.MESSAGE,
 )
 REQUEST_KINDS = (Case.Kind.CORRECTION, Case.Kind.REMOVAL)
 

@@ -138,3 +138,25 @@ def test_keeps_the_github_app_keys_in_env(tasks: Tasks) -> None:
         "VG_GITHUB_APP_CLIENT_ID=Iv1.abc",
         "VG_GITHUB_APP_CLIENT_SECRET=s3cret",
     ]
+
+
+def test_keeps_the_contact_of_the_terms_in_env(tasks: Tasks) -> None:
+    env = tasks.root / ".env"
+    env.write_text("VG_CONTACT_EMAIL=\n", encoding="utf-8")
+    with pytest.raises(Failure):
+        tasks.set_contact("VibeGalaxy", "not-an-address")
+    tasks.set_contact("  Vibe   Galaxy ", "contato@example.com")
+    assert env.read_text(encoding="utf-8").splitlines() == [
+        "VG_OPERATOR_NAME=Vibe Galaxy",
+        "VG_CONTACT_EMAIL=contato@example.com",
+    ]
+
+
+def test_opens_the_test_guide(tasks: Tasks) -> None:
+    with pytest.raises(Failure):
+        tasks.test_guide()
+    guide = tasks.root / "docs" / "testes" / "roteiro.html"
+    guide.parent.mkdir(parents=True)
+    guide.write_text("<!DOCTYPE html>", encoding="utf-8")
+    assert tasks.test_guide() == guide
+    assert (Path(__file__).resolve().parents[1] / "docs" / "testes" / "roteiro.html").exists()

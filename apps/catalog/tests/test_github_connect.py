@@ -165,9 +165,59 @@ def test_round_trip_through_github(ana: User, github: GitHub) -> None:
     ][0]
     github.repos = [repo("Ana/Gastos")]
     back = client.get(reverse("github_callback"), {"code": "c", "state": state})
-    assert back["Location"] == url("catalog:next", product.pk)
+    assert back["Location"] == url("catalog:proof", product.pk)  # the celebration (D-093)
     product.refresh_from_db()
     assert product.proof_status == Product.ProofStatus.VERIFIED
     assert (
         client.get(reverse("github_callback"), {"code": "c", "state": state}).status_code == 404
     )  # used once
+    won = client.get(url("catalog:proof", product.pk)).content.decode()
+    assert "Verified! This creation is yours." in won
+    assert "ana/gastos" in won
+    assert url("catalog:next", product.pk) in won
+    assert "vg-seal--xl" in won
+
+
+def _state(response: Any) -> str:
+    return str(parse_qs(urlsplit(response["Location"]).query)["state"][0])
+
+
+def test_first_time_goes_straight_to_the_installation(ana: User, github: GitHub) -> None:
+    """Not installed yet: no error on the way, GitHub's installation opens; only once (D-093)."""
+    product, _ = services.start(ana, "https://github.com/Ana/Gastos", mine=True)
+    client = client_for(ana)
+    page = client.get(url("catalog:proof", product.pk)).content.decode()
+    assert "Install the app on the project" not in page  # one button
+    assert "What you will see on GitHub" in page
+    state = _state(client.post(url("catalog:proof_github", product.pk)))
+    hop = client.get(reverse("github_callback"), {"code": "c", "state": state})
+    assert hop["Location"].startswith("https://github.com/apps/vibegalaxy-test/installations/new")
+    again = client.get(reverse("github_callback"), {"code": "c", "state": _state(hop)})
+    assert again["Location"] == url("catalog:proof", product.pk)  # chose another project: explain
+    page = client.get(url("catalog:proof", product.pk)).content.decode()
+    assert "Choose the project on GitHub again" in page
+    state = _state(client.post(url("catalog:proof_github", product.pk)))
+    hop = client.get(reverse("github_callback"), {"code": "c", "state": state})
+    github.repos = [repo("Ana/Gastos")]
+    done = client.get(reverse("github_callback"), {"code": "c", "state": _state(hop)})
+    assert done["Location"] == url("catalog:proof", product.pk)
+    assert services.has_badge(Product.objects.get(pk=product.pk))
+
+
+def test_the_badge_box_on_the_draft_and_the_cards(ana: User, github: GitHub) -> None:
+    product, _ = services.start(ana, "https://github.com/Ana/Gastos", mine=True)
+    client = client_for(ana)
+    draft = url("catalog:draft", product.pk)
+    page = client.get(draft).content.decode()
+    assert "Earn the badge" in page
+    assert url("catalog:proof", product.pk) in page
+    assert "With GitHub it takes a few clicks." in page
+    assert "Earn the badge" in client.get(url("catalog:detail", product.pk)).content.decode()
+    assert client.get(f"{draft}?badge=later")["Location"] == draft
+    assert "Earn the badge" not in client.get(draft).content.decode()  # "Not now"
+    assert "Earn the badge" in client.get(url("catalog:detail", product.pk)).content.decode()  # still invited
+    assert services.card(product)["verified"] is False
+    github.repos = [repo("Ana/Gastos")]
+    proven = services.prove_with_github(product, "ana/gastos", github_connect.access("c", "x"), actor=ana)
+    assert services.card(proven)["verified"] is True
+    assert "Everyone will see that this creation is yours." in client.get(draft).content.decode()

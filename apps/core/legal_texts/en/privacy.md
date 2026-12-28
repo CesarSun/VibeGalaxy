@@ -15,6 +15,8 @@ The person responsible for the data (controller) is {operator}, an individual in
 - What you do on the site: published creations, recommendations, saves, collections you follow, problem reports and feedback you send.
 - Security: technical records with date, action and account, to investigate abuse.
 - Invites: the invited e-mail and who sent the invite.
+- “Talk to the maker” messages: who sent them, to whom, the topic and the text. We pass them to the creator by e-mail without showing your address; if they answer, the conversation goes straight between you, outside VibeGalaxy.
+- Conversations on VibeGalaxy: the messages exchanged and up to when each side read. Only the two sides read them; the team sees only a reported message.
 - Usage counts that do not identify you: visits, outbound clicks and searches, with a nickname that changes every day and whose key is deleted at the end of the day. Search terms have e-mails and long numbers removed.
 
 We do not ask for sensitive data (health, religion, origin and others) and no payment goes through the site.
@@ -35,6 +37,8 @@ Only with services that make the site work (hosting and e-mail delivery), hired 
 ## How long we keep it
 - Account and profile: while the account exists.
 - IP address in technical records: up to 30 days.
+- “Talk to the maker” messages: 90 days (or until the team decides a spam report).
+- Conversations on VibeGalaxy: while the accounts exist; when you delete your account, the conversations you started and the messages you wrote go away.
 - Security records without IP: as long as needed to investigate abuse and comply with the law.
 - Usage counts: raw data for up to 13 months; after that, only totals.
 - When you delete your account, your personal data leaves the site; whatever must stay for safety or by law stays without your name.

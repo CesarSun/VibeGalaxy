@@ -22,6 +22,7 @@ class ModerationCase(TimeStamped):
         DISPUTE = "dispute", _("Appeal")
         COLLECTION = "collection", _("Collection")
         RECOMMENDATION = "recommendation", _("Recommendation")
+        MESSAGE = "message", _("Message reported as spam")
 
     class Priority(models.IntegerChoices):
         SECURITY = 1, _("Security")

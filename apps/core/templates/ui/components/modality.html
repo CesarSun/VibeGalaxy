@@ -1,6 +1,6 @@
 {% load i18n ui %}
 {% if official %}
-<p class="vg-verified">{% icon "shield-check" "sm" %}{% translate "Official page · published by the creator, link proven" %}</p>
+<p class="vg-verified">{% icon "shield-check" "sm" %}{% if verified %}{% translate "Official page · published by the creator, link proven" %}{% else %}{% translate "Official page · published by the creator" %}{% endif %}</p>
 {% else %}
 <div class="vg-claim">
   {% icon "users" %}

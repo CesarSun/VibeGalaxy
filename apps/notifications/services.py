@@ -66,8 +66,12 @@ def render(row: EmailOutbox) -> EmailMultiAlternatives:
             html: str | None = render_to_string(f"{base}_message.html", context)
         except TemplateDoesNotExist:
             html = None
+    reply_to = context.get("reply_to")  # a builder may let the answer go straight to someone
     message = EmailMultiAlternatives(
-        subject=settings.ACCOUNT_EMAIL_SUBJECT_PREFIX + subject, body=body, to=[row.to_address]
+        subject=settings.ACCOUNT_EMAIL_SUBJECT_PREFIX + subject,
+        body=body,
+        to=[row.to_address],
+        reply_to=[reply_to] if reply_to else None,
     )
     if html:
         message.attach_alternative(html, "text/html")

@@ -115,6 +115,19 @@ msgstr[0] "%(n)s criação no ar"
 msgstr[1] "%(n)s criações no ar"
 msgstr[2] "%(n)s criações no ar"
 
+#: apps/identity/templates/identity/account.html
+#, python-format
+msgid "%(n)s new"
+msgid_plural "%(n)s new"
+msgstr[0] "%(n)s nova"
+msgstr[1] "%(n)s novas"
+msgstr[2] "%(n)s novas"
+
+#: apps/messaging/templates/notifications/email/messaging/conversation_message.txt
+#, python-format
+msgid "%(name)s answered your conversation on VibeGalaxy."
+msgstr "%(name)s respondeu a sua conversa no VibeGalaxy."
+
 #: apps/catalog/templates/notifications/email/catalog/back_online_subject.txt
 #, python-format
 msgid "%(name)s is back online"
@@ -135,10 +148,58 @@ msgstr "%(name)s está fora do ar enquanto conferimos um aviso"
 msgid "%(name)s needs changes"
 msgstr "%(name)s precisa de ajustes"
 
+#: apps/messaging/templates/messaging/_fields.html
+#, python-format
+msgid ""
+"%(name)s receives it by e-mail, without seeing your address. If they answer, the conversation "
+"goes on by e-mail and they will see yours."
+msgstr ""
+"%(name)s recebe por e-mail, sem ver o seu endereço. Se responder, a conversa continua por e-mail "
+"e vocês passam a ver o endereço um do outro."
+
+#: apps/messaging/templates/messaging/_fields.html
+#, python-format
+msgid ""
+"%(name)s receives it by e-mail, without seeing your address. If they answer, you both see each "
+"other's address."
+msgstr ""
+"%(name)s recebe por e-mail, sem ver o seu endereço. Se responder, vocês passam a ver o endereço "
+"um do outro."
+
+#: apps/messaging/templates/notifications/email/messaging/conversation_message.txt
+#, python-format
+msgid "%(name)s started a conversation with you on VibeGalaxy about “%(product_name)s”."
+msgstr "%(name)s começou uma conversa com você no VibeGalaxy sobre “%(product_name)s”."
+
+#: apps/messaging/templates/notifications/email/messaging/conversation_message.txt
+#, python-format
+msgid "%(name)s started a conversation with you on VibeGalaxy."
+msgstr "%(name)s começou uma conversa com você no VibeGalaxy."
+
 #: apps/catalog/templates/notifications/email/catalog/removed_subject.txt
 #, python-format
 msgid "%(name)s was taken down"
 msgstr "A página de %(name)s saiu do ar"
+
+#: apps/messaging/templates/notifications/email/messaging/contact_subject.txt
+#, python-format
+msgid "%(name)s wrote about “%(product_name)s”"
+msgstr "%(name)s escreveu sobre “%(product_name)s”"
+
+#: apps/messaging/templates/notifications/email/messaging/contact_message.txt
+#, python-format
+msgid "%(name)s wrote to %(profile_name)s on VibeGalaxy:"
+msgstr "%(name)s escreveu para %(profile_name)s no VibeGalaxy:"
+
+#: apps/messaging/templates/notifications/email/messaging/contact_subject.txt
+#, python-format
+msgid "%(name)s wrote to you"
+msgstr "%(name)s escreveu para você"
+
+#: apps/messaging/templates/notifications/email/messaging/contact_message.txt
+#, python-format
+msgid "%(name)s wrote to you on VibeGalaxy:"
+msgstr "%(name)s escreveu para você no VibeGalaxy:"
 
 #: apps/creators/templates/notifications/email/creators/team_invite_subject.txt
 #, python-format
@@ -150,13 +211,25 @@ msgstr "%(team)s convidou você para a equipe"
 msgid "+%(n)s this week"
 msgstr "+%(n)s na semana"
 
+#: apps/catalog/templates/catalog/proof.html
+msgid "1. “Install VibeGalaxy”"
+msgstr "1. “Install VibeGalaxy”"
+
 #: apps/creators/views.py
 msgid "2 to 10 people, not controlled by a large business group."
 msgstr "De 2 a 10 pessoas, sem controle de um grupo empresarial grande."
 
+#: apps/catalog/templates/catalog/proof.html
+msgid "2. Choose the project"
+msgstr "2. Escolha o projeto"
+
 #: apps/creators/templates/creators/welcome.html
 msgid "3 to 30 characters: lowercase letters, numbers and _."
 msgstr "De 3 a 30 caracteres: letras minúsculas, números e _."
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "3. Install"
+msgstr "3. Install"
 
 #: apps/creators/templates/creators/team.html
 msgid "@address of the person"
@@ -166,7 +239,7 @@ msgstr "@endereço da pessoa"
 msgid "@address, name or account #"
 msgstr "@endereço, nome ou nº da conta"
 
-#: apps/catalog/views.py apps/engagement/services.py
+#: apps/catalog/views.py apps/engagement/services.py apps/messaging/services.py
 msgid "A VibeGalaxy user"
 msgstr "Uma pessoa do VibeGalaxy"
 
@@ -243,7 +316,7 @@ msgstr "Uma equipe tem até 20 pessoas, contando os convites em aberto."
 msgid "A weekend project can become income too."
 msgstr "Projeto de fim de semana também pode virar renda."
 
-#: apps/core/templates/ui/base.html
+#: apps/core/templates/ui/base.html apps/messaging/services.py
 msgid "About"
 msgstr "Sobre"
 
@@ -254,6 +327,21 @@ msgstr "Sobre a equipe"
 #: apps/creators/templates/creators/edit.html
 msgid "About you"
 msgstr "Sobre você"
+
+#: apps/messaging/templates/messaging/contact.html
+#, python-format
+msgid "About “%(name)s”."
+msgstr "Sobre “%(name)s”."
+
+#: apps/messaging/templates/notifications/email/messaging/contact_message.txt
+#, python-format
+msgid "About: %(topic)s"
+msgstr "Assunto: %(topic)s"
+
+#: apps/messaging/templates/notifications/email/messaging/contact_message.txt
+#, python-format
+msgid "About: %(topic)s · “%(product_name)s”"
+msgstr "Assunto: %(topic)s · “%(product_name)s”"
 
 #: apps/moderation/services.py
 msgid "Above 200 cases, new creations wait outside the queue, in order of arrival."
@@ -449,6 +537,10 @@ msgstr "Todos"
 msgid "All collections"
 msgstr "Todas as coleções"
 
+#: apps/messaging/templates/messaging/conversations.html
+msgid "All conversations"
+msgstr "Todas as conversas"
+
 #: apps/catalog/templates/catalog/explore.html
 msgid "All creations"
 msgstr "Todas as criações"
@@ -462,6 +554,19 @@ msgstr "Tudo pronto!"
 msgid "Almost there: %(done)s of %(total)s"
 msgstr "Falta pouco: %(done)s de %(total)s"
 
+#: apps/catalog/templates/catalog/proof.html
+msgid ""
+"Already did it once? GitHub only asks you to authorize, or not even that. We only read the names "
+"of the projects you choose and your role in them. Nothing is changed on GitHub and the access is "
+"not kept."
+msgstr ""
+"Já fez isso uma vez? O GitHub só pede para autorizar, ou nem isso. Só lemos o nome dos projetos "
+"que você escolher e o seu papel neles. Nada muda no GitHub e o acesso não fica guardado."
+
+#: apps/identity/templates/account/signup.html
+msgid "Already have an account?"
+msgstr "Já tem uma conta?"
+
 #: apps/identity/templates/identity/_request_invite_form.html
 msgid "Already have an invite? Open the link in the e-mail you received."
 msgstr "Já tem convite? Abra o link do e-mail que você recebeu."
@@ -469,10 +574,6 @@ msgstr "Já tem convite? Abra o link do e-mail que você recebeu."
 #: apps/catalog/templates/catalog/pick.html
 msgid "Already on VibeGalaxy"
 msgstr "Já está no VibeGalaxy"
-
-#: apps/catalog/templates/catalog/proof.html
-msgid "Already proven. Nothing else to do here."
-msgstr "Já está provado. Não falta mais nada aqui."
 
 #: apps/catalog/templates/catalog/_needs.html
 msgid "Also"
@@ -573,6 +674,7 @@ msgstr "Chega com o catálogo."
 msgid "Ask a person to check"
 msgstr "Pedir que uma pessoa confira"
 
+#: apps/identity/templates/account/login.html
 #: apps/identity/templates/identity/_request_invite_form.html
 msgid "Ask for an invite"
 msgstr "Pedir convite"
@@ -631,7 +733,7 @@ msgstr "Voltar à página"
 msgid "Back to the page you were on"
 msgstr "Voltar à página em que você estava"
 
-#: apps/identity/templates/identity/settings.html
+#: apps/identity/templates/identity/settings.html apps/messaging/templates/messaging/contact.html
 msgid "Back to the profile"
 msgstr "Voltar ao perfil"
 
@@ -666,6 +768,10 @@ msgstr "Beta: hospedagem definida (D-005)"
 #: apps/discovery/beta.py
 msgid "Beta: terms reviewed by a lawyer"
 msgstr "Beta: termos revisados por advogado"
+
+#: apps/messaging/services.py
+msgid "Block messages from this account"
+msgstr "Bloquear mensagens desta conta"
 
 #: apps/moderation/backoffice.py apps/moderation/templates/moderation/blocklist.html
 msgid "Blocked words and sites"
@@ -716,12 +822,17 @@ msgstr "Comprar ou apoiar: %(to)s"
 msgid "By"
 msgstr "Por"
 
+#: apps/messaging/templates/messaging/_fields.html
+msgid "By e-mail"
+msgstr "Por e-mail"
+
 #: apps/collections/templates/collections/index.html
 #: apps/core/templates/ui/components/collection_card.html
 msgid "By the team"
 msgstr "Da equipe"
 
 #: apps/catalog/templates/catalog/_page.html apps/creators/templates/creators/team.html
+#: apps/messaging/templates/messaging/contact.html
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -806,6 +917,10 @@ msgstr "Escolha um caso na lista."
 msgid "Choose a category to change it."
 msgstr "Escolha uma categoria para mudar."
 
+#: apps/messaging/templates/messaging/conversations.html
+msgid "Choose a conversation on the list."
+msgstr "Escolha uma conversa na lista."
+
 #: apps/catalog/templates/catalog/mine.html
 msgid "Choose a creation to see where it is and what to do."
 msgstr "Escolha uma criação para ver em que ponto está e o que fazer."
@@ -837,6 +952,14 @@ msgstr "Escolha uma das opções."
 #: apps/catalog/templates/catalog/pick.html
 msgid "Choose the project"
 msgstr "Escolher o projeto"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Choose the project on GitHub again"
+msgstr "Escolher o projeto no GitHub de novo"
+
+#: apps/messaging/services.py
+msgid "Choose what the message is about."
+msgstr "Escolha o assunto da mensagem."
 
 #: apps/catalog/templates/catalog/_needs.html apps/moderation/templates/moderation/queue.html
 msgid "Choose…"
@@ -882,7 +1005,12 @@ msgstr "Tudo limpo. Preencha do seu jeito."
 msgid "Click on the button below. A person will look for the code during the review."
 msgstr "Clique no botão abaixo. Uma pessoa vai procurar o código durante a análise."
 
+#: apps/catalog/templates/catalog/proof.html
+msgid "Click the green button. You come back here with the badge."
+msgstr "Clique no botão verde. Você volta para cá com o selo."
+
 #: apps/catalog/templates/catalog/explore.html apps/core/templates/ui/base.html
+#: apps/messaging/templates/messaging/_dialog.html
 msgid "Close"
 msgstr "Fechar"
 
@@ -972,9 +1100,13 @@ msgstr "Conectado com o GitHub"
 msgid "Connected. A person confirms the site during the review."
 msgstr "Conectado. Uma pessoa confirma o site durante a revisão."
 
-#: apps/core/templates/ui/base.html
+#: apps/core/templates/ui/base.html apps/creators/templates/creators/edit.html
 msgid "Contact"
 msgstr "Contato"
+
+#: apps/creators/views.py
+msgid "Contact saved."
+msgstr "Contato salvo."
 
 #: apps/catalog/services.py apps/core/templatetags/ui.py
 msgid "Contains macros or scripts"
@@ -1012,9 +1144,13 @@ msgstr "Classificação contestada"
 msgid "Continue"
 msgstr "Continuar"
 
-#: apps/catalog/templates/catalog/mine.html
+#: apps/catalog/templates/catalog/mine.html apps/catalog/templates/catalog/proof.html
 msgid "Continue the draft"
 msgstr "Continuar o rascunho"
+
+#: apps/identity/templates/identity/account.html apps/messaging/templates/messaging/conversations.html
+msgid "Conversations"
+msgstr "Conversas"
 
 #: apps/catalog/templates/catalog/_proof_way.html apps/catalog/templates/catalog/request.html
 #: apps/creators/templates/creators/site.html
@@ -1277,6 +1413,14 @@ msgstr "Contém macros ou scripts?"
 msgid "Does not apply"
 msgstr "Não se aplica"
 
+#: apps/messaging/templates/notifications/email/messaging/conversation_message.txt
+msgid "Don't want conversations anymore? Turn them off here:"
+msgstr "Não quer mais receber conversas? Desligue aqui:"
+
+#: apps/messaging/templates/notifications/email/messaging/contact_message.txt
+msgid "Don't want messages anymore? Turn them off here:"
+msgstr "Não quer mais receber mensagens? Desligue aqui:"
+
 #: apps/identity/templates/identity/account.html
 msgid "Done."
 msgstr "Feito."
@@ -1346,9 +1490,13 @@ msgstr "E-mail ou nº de uma conta existente"
 msgid "Each card goes away when it is done."
 msgstr "Cada cartão some quando estiver feito."
 
-#: apps/catalog/templates/catalog/proof.html
+#: apps/catalog/templates/catalog/_badge_offer.html apps/catalog/templates/catalog/proof.html
 msgid "Earn the Verified badge"
 msgstr "Ganhe o selo Verificado"
+
+#: apps/catalog/templates/catalog/_badge_offer.html
+msgid "Earn the badge"
+msgstr "Ganhar o selo"
 
 #: apps/collections/templates/collections/page.html apps/moderation/models.py
 msgid "Edit"
@@ -1416,6 +1564,10 @@ msgstr "Todo caso que citar um deles mostra um aviso para quem revisa. Nada é r
 #: apps/identity/templates/backoffice/feedback.html
 msgid "Every mood"
 msgstr "Todas as carinhas"
+
+#: apps/catalog/templates/catalog/_badge_offer.html
+msgid "Everyone will see that this creation is yours."
+msgstr "Todos vão ver que esta criação é sua."
 
 #: apps/identity/templates/backoffice/audit.html
 msgid "Everything"
@@ -1648,8 +1800,9 @@ msgstr ""
 "prova simples."
 
 #: apps/catalog/templates/catalog/proof.html
-msgid "GitHub asks if you authorize VibeGalaxy."
-msgstr "O GitHub pergunta se você autoriza o VibeGalaxy."
+#, python-format
+msgid "GitHub confirmed that you run <b>%(project)s</b>."
+msgstr "O GitHub confirmou que você administra <b>%(project)s</b>."
 
 #: apps/catalog/templates/catalog/proof.html
 #, python-format
@@ -1731,6 +1884,8 @@ msgstr "Bom histórico"
 #: apps/creators/templates/notifications/email/creators/team_invite_message.txt
 #: apps/identity/templates/account/email/base_message.txt
 #: apps/identity/templates/notifications/email/identity/invite_message.txt
+#: apps/messaging/templates/notifications/email/messaging/contact_message.txt
+#: apps/messaging/templates/notifications/email/messaging/conversation_message.txt
 #: apps/notifications/templates/notifications/email/notifications/test_message.txt
 msgid "Hello!"
 msgstr "Olá!"
@@ -1750,6 +1905,10 @@ msgstr "Ajuda a"
 #: apps/identity/templates/account/email/login_code_message.txt
 msgid "Here is your code to sign in to VibeGalaxy. Type it on the sign-in page you have open:"
 msgstr "Aqui está seu código para entrar no VibeGalaxy. Digite-o na página de login que está aberta:"
+
+#: apps/messaging/templates/messaging/_fields.html
+msgid "Here on VibeGalaxy"
+msgstr "Aqui no VibeGalaxy"
 
 #: apps/catalog/models.py apps/collections/models.py apps/engagement/models.py
 msgid "Hidden"
@@ -1794,6 +1953,10 @@ msgstr "Como podemos conferir que é seu?"
 #: apps/creators/templates/creators/welcome.html
 msgid "How do you want to appear?"
 msgstr "Como você quer aparecer?"
+
+#: apps/messaging/templates/messaging/_fields.html
+msgid "How do you want to talk?"
+msgstr "Como você quer conversar?"
 
 #: apps/creators/templates/creators/edit.html
 msgid "How do you work?"
@@ -1865,6 +2028,14 @@ msgstr "Fui eu (ou minha equipe)"
 msgid "I don't know"
 msgstr "Não sei"
 
+#: apps/catalog/templates/catalog/proof.html
+msgid "I don't use GitHub: prove it another way"
+msgstr "Não uso o GitHub: provar de outro jeito"
+
+#: apps/messaging/models.py
+msgid "I found a problem"
+msgstr "Encontrei um problema"
+
 #: apps/identity/forms.py
 #, python-brace-format
 msgid "I have read and accept the {terms} and the {privacy}."
@@ -1897,6 +2068,10 @@ msgstr "Entendi, excluir minha conta"
 #: apps/catalog/models.py
 msgid "Idea"
 msgstr "Ideia"
+
+#: apps/messaging/models.py
+msgid "Idea or suggestion"
+msgstr "Ideia ou sugestão"
 
 #: apps/catalog/templates/catalog/ask.html
 msgid "If it is about your own work, a page that shows it is yours helps us decide faster."
@@ -2016,10 +2191,6 @@ msgstr "Equipe indie"
 msgid "Indie teams"
 msgstr "Equipes indie"
 
-#: apps/catalog/templates/catalog/proof.html
-msgid "Install the app on the project"
-msgstr "Instalar o app no projeto"
-
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Interface language"
 msgstr "Idioma da interface"
@@ -2074,6 +2245,10 @@ msgstr "Convites"
 msgid "Invites used"
 msgstr "Convites usados"
 
+#: apps/messaging/templates/notifications/email/messaging/contact_message.txt
+msgid "Is this spam? Tell the team:"
+msgstr "É spam? Avise a equipe:"
+
 #: apps/creators/templates/creators/edit.html
 msgid "It appears large on the top of your profile."
 msgstr "Ela aparece grande no topo do seu perfil."
@@ -2102,6 +2277,14 @@ msgstr "Já está na lista."
 msgid "It is no longer on VibeGalaxy."
 msgstr "Ela não está mais no VibeGalaxy."
 
+#: apps/messaging/services.py
+msgid "It is not spam"
+msgstr "Não é spam"
+
+#: apps/messaging/templates/messaging/spam.html
+msgid "It is spam"
+msgstr "É spam"
+
 #: apps/catalog/backoffice.py
 msgid "It is the featured creator now."
 msgstr "Agora é o criador em destaque."
@@ -2117,6 +2300,14 @@ msgid ""
 msgstr ""
 "Mostra para todos que a criação é sua, e ela é revisada primeiro. Se preferir, envie sem o selo: "
 "uma pessoa confere na revisão do mesmo jeito."
+
+#: apps/catalog/templates/catalog/_badge_offer.html
+msgid "It shows everyone that this creation is yours, and your creation is reviewed first."
+msgstr "Mostra para todos que esta criação é sua, e ela é revisada primeiro."
+
+#: apps/catalog/templates/catalog/_badge_offer.html
+msgid "It shows everyone that this creation is yours. With GitHub it takes a few clicks."
+msgstr "Mostra para todos que esta criação é sua. Com o GitHub são poucos cliques."
 
 #: apps/creators/templates/creators/site.html
 msgid "It shows that the site is really yours. You can leave and come back: the code stays the same."
@@ -2384,6 +2575,14 @@ msgstr ""
 "Muitas criações estão esperando agora. A sua entra na revisão assim que abrir espaço, por ordem "
 "de chegada. Avisamos o resultado por e-mail."
 
+#: apps/messaging/services.py
+msgid "Many messages in a short time. Wait a little and try again."
+msgstr "Muitas mensagens em pouco tempo. Espere um pouco e tente de novo."
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Mark Only select repositories."
+msgstr "Marque Only select repositories."
+
 #: apps/catalog/requests.py
 msgid "Mark as corrected"
 msgstr "Marcar como corrigida"
@@ -2415,6 +2614,19 @@ msgstr "Membro: aparece na equipe, não edita"
 #: apps/moderation/models.py
 msgid "Merge"
 msgstr "Unificar"
+
+#: apps/messaging/services.py
+msgid "Message"
+msgstr "Mensagem"
+
+#: apps/moderation/models.py
+msgid "Message reported as spam"
+msgstr "Mensagem marcada como spam"
+
+#: apps/messaging/services.py
+#, python-format
+msgid "Message reported as spam: %(who)s → @%(to)s"
+msgstr "Mensagem marcada como spam: %(who)s → @%(to)s"
 
 #: apps/moderation/templates/moderation/queue.html
 msgid "Message to the person (optional)"
@@ -2526,6 +2738,7 @@ msgid "Needs to be installed"
 msgstr "Precisa instalar"
 
 #: apps/identity/templates/backoffice/accounts.html apps/identity/templates/backoffice/feedback.html
+#: apps/messaging/templates/messaging/conversations.html
 msgid "New"
 msgstr "Novas"
 
@@ -2549,6 +2762,11 @@ msgstr "Nova coleção"
 msgid "New invite"
 msgstr "Novo convite"
 
+#: apps/messaging/templates/notifications/email/messaging/conversation_subject.txt
+#, python-format
+msgid "New message from %(name)s"
+msgstr "Nova mensagem de %(name)s"
+
 #: apps/catalog/explore_views.py
 msgid "Newest"
 msgstr "Mais novas"
@@ -2568,6 +2786,10 @@ msgstr "Não"
 #: apps/identity/backoffice_views.py
 msgid "No account found with this e-mail or number."
 msgstr "Nenhuma conta com esse e-mail ou número."
+
+#: apps/identity/templates/account/login.html
+msgid "No account yet? During the beta, you join by invitation."
+msgstr "Ainda não tem conta? No beta, a entrada é por convite."
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "No accounts found."
@@ -2589,6 +2811,12 @@ msgstr "Nenhuma coleção ainda."
 #: apps/collections/templates/collections/index.html
 msgid "No collections yet"
 msgstr "Ainda não há coleções"
+
+#: apps/messaging/templates/messaging/conversations.html
+msgid "No conversations yet. They start with “Talk to the maker”, on a creator's profile or creation."
+msgstr ""
+"Nenhuma conversa ainda. Elas começam pelo “Falar com quem fez”, no perfil ou na criação de um "
+"criador."
 
 #: apps/catalog/templates/catalog/explore.html
 msgid "No creations here yet"
@@ -2690,6 +2918,10 @@ msgstr "Ainda sem classificação"
 msgid "Not good"
 msgstr "Não gostei"
 
+#: apps/catalog/templates/catalog/_badge_offer.html
+msgid "Not now"
+msgstr "Agora não"
+
 #: apps/catalog/models.py
 msgid "Not proven yet"
 msgstr "Ainda sem prova"
@@ -2710,6 +2942,10 @@ msgstr "Ainda não, mas quero"
 #: apps/moderation/templates/moderation/blocklist.html
 msgid "Note for the team (optional)"
 msgstr "Nota para a equipe (opcional)"
+
+#: apps/moderation/templates/moderation/queue.html
+msgid "Note for the team (optional; the person is not told)"
+msgstr "Nota para a equipe (opcional; a pessoa não é avisada)"
 
 #: apps/catalog/views.py
 msgid "Noted. A person will check it during the review."
@@ -2789,6 +3025,10 @@ msgstr "Oferecer para novas criações"
 #: apps/catalog/models.py
 msgid "Official page"
 msgstr "Página oficial"
+
+#: apps/core/templates/ui/components/modality.html
+msgid "Official page · published by the creator"
+msgstr "Página oficial · publicada por quem fez"
 
 #: apps/core/templates/ui/components/modality.html
 msgid "Official page · published by the creator, link proven"
@@ -2896,6 +3136,10 @@ msgstr "Só quem é dono da equipe pode fazer isso."
 msgid "Only the team can do this."
 msgstr "Só a equipe pode fazer isso."
 
+#: apps/messaging/templates/messaging/conversations.html
+msgid "Only the two sides read a conversation. The team sees a message only if someone reports it."
+msgstr "Só as duas pessoas leem a conversa. A equipe só vê uma mensagem se alguém denunciar."
+
 #: apps/catalog/templates/catalog/mine.html
 msgid "Only you and the team see this answer."
 msgstr "Só você e a equipe veem esta resposta."
@@ -2958,10 +3202,6 @@ msgstr "Opiniões enviadas pelo botão Opinião de todas as páginas. Só a equi
 #: apps/discovery/beta.py
 msgid "Opinions this week"
 msgstr "Opiniões na semana"
-
-#: apps/catalog/templates/catalog/_tasks.html
-msgid "Optional: earn the Verified badge"
-msgstr "Opcional: ganhe o selo Verificado"
 
 #: apps/catalog/templates/catalog/explore.html
 #, python-format
@@ -3043,6 +3283,10 @@ msgstr "Pago"
 msgid "Paid or supported"
 msgstr "Pago ou com apoio"
 
+#: apps/messaging/models.py
+msgid "Partnership"
+msgstr "Parceria"
+
 #: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/identity/settings.html
 msgid "Password"
 msgstr "Senha"
@@ -3116,6 +3360,14 @@ msgstr "Pessoas que voltaram em 2 semanas seguidas"
 msgid "People with a role"
 msgstr "Pessoas com papel"
 
+#: apps/creators/templates/creators/edit.html
+msgid ""
+"People with an account can write through “Talk to the maker”. Choose the ways you accept; with "
+"both off, the button disappears."
+msgstr ""
+"Quem tem conta pode escrever pelo “Falar com quem fez”. Escolha as formas que você aceita; com as"
+" duas desligadas, o botão some."
+
 #: apps/identity/templates/backoffice/invite_requests.html
 #, python-format
 msgid ""
@@ -3141,6 +3393,10 @@ msgstr "Pessoal"
 #: apps/creators/templates/creators/edit.html
 msgid "Photo"
 msgstr "Foto"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Pick the project of this creation. We only read its name and your role in it."
+msgstr "Escolha o projeto desta criação. Só lemos o nome dele e o seu papel."
 
 #: apps/catalog/explore_views.py
 msgid "Platform"
@@ -3214,14 +3470,6 @@ msgstr "Prova"
 #: apps/catalog/models.py
 msgid "Proven"
 msgstr "Provado"
-
-#: apps/catalog/views.py
-msgid "Proven with GitHub! This creation is yours."
-msgstr "Comprovado com o GitHub! Esta criação é sua."
-
-#: apps/catalog/views.py
-msgid "Proven! This creation is yours."
-msgstr "Provado! Esta criação é sua."
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Public profile"
@@ -3306,6 +3554,10 @@ msgstr "Colocar a página de volta"
 msgid "Quarantine"
 msgstr "Quarentena"
 
+#: apps/messaging/models.py
+msgid "Question"
+msgstr "Dúvida"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Reactivate account"
 msgstr "Reativar conta"
@@ -3313,6 +3565,10 @@ msgstr "Reativar conta"
 #: apps/identity/templates/backoffice/feedback.html
 msgid "Read"
 msgstr "Lidas"
+
+#: apps/messaging/templates/notifications/email/messaging/conversation_message.txt
+msgid "Read and answer here:"
+msgstr "Leia e responda aqui:"
 
 #: apps/identity/templates/identity/account.html
 msgid "Read what changed"
@@ -3340,6 +3596,14 @@ msgstr "Motivo:"
 #: apps/identity/templates/backoffice/accounts.html
 msgid "Reason…"
 msgstr "Motivo…"
+
+#: apps/creators/templates/creators/edit.html
+msgid "Receive conversations on VibeGalaxy"
+msgstr "Receber conversas no VibeGalaxy"
+
+#: apps/creators/templates/creators/edit.html
+msgid "Receive messages by e-mail"
+msgstr "Receber mensagens por e-mail"
 
 #: apps/discovery/services.py
 msgid "Recently arrived"
@@ -3391,6 +3655,10 @@ msgstr "Recusados"
 #: apps/moderation/backoffice.py
 msgid "Refused. The person will see the reason."
 msgstr "Recusada. A pessoa verá o motivo."
+
+#: apps/messaging/services.py
+msgid "Refusing blocks this account from sending messages. Nobody is told."
+msgstr "Recusar impede esta conta de mandar mensagens. Ninguém é avisado."
 
 #: apps/moderation/models.py
 msgid "Reject"
@@ -3469,9 +3737,17 @@ msgstr "Pessoa removida da equipe."
 msgid "Report"
 msgstr "Denúncia"
 
+#: apps/messaging/templates/messaging/spam.html
+msgid "Report a message as spam"
+msgstr "Marcar mensagem como spam"
+
 #: apps/core/templates/ui/base.html
 msgid "Report a problem"
 msgstr "Avisar um problema"
+
+#: apps/messaging/templates/messaging/conversations.html
+msgid "Report spam"
+msgstr "Denunciar spam"
 
 #: apps/catalog/requests.py
 msgid "Request"
@@ -3569,6 +3845,10 @@ msgstr "Salve uma criação"
 #: apps/catalog/templates/catalog/draft.html
 msgid "Save and continue"
 msgstr "Salvar e continuar"
+
+#: apps/creators/templates/creators/edit.html
+msgid "Save contact"
+msgstr "Salvar contato"
 
 #: apps/catalog/templates/catalog/fix.html
 msgid "Save corrections"
@@ -3738,6 +4018,8 @@ msgid "Select"
 msgstr "Selecionar"
 
 #: apps/core/templates/ui/base.html apps/identity/templates/identity/feedback.html
+#: apps/messaging/templates/messaging/_dialog.html apps/messaging/templates/messaging/contact.html
+#: apps/messaging/templates/messaging/conversations.html
 msgid "Send"
 msgstr "Enviar"
 
@@ -3757,6 +4039,10 @@ msgstr "Enviar para revisão"
 #: apps/creators/templates/creators/team.html
 msgid "Send invitation"
 msgstr "Enviar convite"
+
+#: apps/identity/templates/account/login.html
+msgid "Send me a sign-in code"
+msgstr "Envie-me um código de entrada"
 
 #: apps/catalog/templates/catalog/ask.html
 msgid "Send request"
@@ -3781,6 +4067,15 @@ msgstr "Enviada por"
 #: apps/catalog/views.py
 msgid "Sent for review. We'll tell you by e-mail."
 msgstr "Enviada para revisão. Avisamos você por e-mail."
+
+#: apps/messaging/views.py
+#, python-format
+msgid "Sent. %(name)s will receive it by e-mail."
+msgstr "Enviada. %(name)s vai receber por e-mail."
+
+#: apps/messaging/views.py
+msgid "Sent. The conversation is in Profile → Conversations."
+msgstr "Enviada. A conversa está em Perfil → Conversas."
 
 #: apps/catalog/templates/catalog/categories.html
 msgid "Separated by commas. They help the search understand phrases like “I want to organize my bills”."
@@ -3835,14 +4130,31 @@ msgstr ""
 "Aparece no seu perfil e no filtro “Independentes”. A moderação pode revisar, e você pode "
 "contestar uma correção."
 
+#: apps/identity/templates/account/login.html
+msgid "Sign In"
+msgstr "Entrar"
+
+#: apps/identity/templates/account/signup.html
+msgid "Sign Up"
+msgstr "Criar conta"
+
 #: apps/core/templates/ui/app_base.html apps/core/templates/ui/base.html
+#: apps/identity/templates/account/signup.html
 #: apps/identity/templates/identity/_request_invite_form.html
 msgid "Sign in"
 msgstr "Entrar"
 
+#: apps/identity/templates/account/login.html
+msgid "Sign in with a passkey"
+msgstr "Entrar com uma chave de segurança"
+
 #: apps/identity/templates/allauth/layouts/base.html apps/identity/templates/identity/settings.html
 msgid "Sign out"
 msgstr "Sair"
+
+#: apps/identity/templates/account/signup.html
+msgid "Sign up using a passkey"
+msgstr "Criar conta com uma chave de segurança"
 
 #: apps/identity/flags.py
 msgid "Sign-up only with an invite"
@@ -3851,6 +4163,10 @@ msgstr "Cadastro só com convite"
 #: apps/identity/templates/identity/settings.html
 msgid "Signed-in devices"
 msgstr "Aparelhos conectados"
+
+#: apps/identity/templates/account/signup.html
+msgid "Signup"
+msgstr "Criar conta"
 
 #: apps/identity/templates/backoffice/invites.html
 msgid "Signup link"
@@ -3919,6 +4235,10 @@ msgstr "Spam"
 #: apps/identity/backoffice_views.py
 msgid "Spam or misleading promotion"
 msgstr "Spam ou propaganda enganosa"
+
+#: apps/messaging/services.py
+msgid "Spam reports against this account in 7 days"
+msgstr "Avisos de spam contra esta conta em 7 dias"
 
 #: apps/core/templates/ui/components/product_card.html
 msgid "Sponsored"
@@ -4044,6 +4364,15 @@ msgstr "Tirada do site."
 msgid "Taken out."
 msgstr "Tirada."
 
+#: apps/messaging/templates/messaging/_dialog.html apps/messaging/templates/messaging/contact.html
+#, python-format
+msgid "Talk to %(name)s"
+msgstr "Falar com %(name)s"
+
+#: apps/catalog/templates/catalog/_page.html apps/creators/templates/creators/profile.html
+msgid "Talk to the maker"
+msgstr "Falar com quem fez"
+
 #: apps/identity/templates/identity/account.html
 msgid "Tap the heart on a creation to keep it here."
 msgstr "Toque no coração de uma criação para guardá-la aqui."
@@ -4121,6 +4450,14 @@ msgstr "Obrigado! A equipe lê todas as opiniões."
 msgid "Thank you! Your recommendation is on the page."
 msgstr "Obrigado! Sua recomendação está na página."
 
+#: apps/messaging/templates/messaging/spam.html
+msgid "Thank you. The team will look at it; you don't need to do anything else."
+msgstr "Obrigado. A equipe vai olhar; você não precisa fazer mais nada."
+
+#: apps/messaging/views.py
+msgid "Thank you. The team will look at this message."
+msgstr "Obrigado. A equipe vai olhar esta mensagem."
+
 #: apps/identity/views.py
 msgid "Thank you. You accepted the new terms."
 msgstr "Obrigado. Você aceitou os novos termos."
@@ -4129,6 +4466,10 @@ msgstr "Obrigado. Você aceitou os novos termos."
 msgid "The VibeGalaxy team"
 msgstr "Equipe VibeGalaxy"
 
+#: apps/catalog/templates/catalog/proof.html
+msgid "The badge shows next to the name, on the page and on the cards."
+msgstr "O selo aparece ao lado do nome, na página e nos cards."
+
 #: apps/identity/templates/account/email/login_code_message.txt
 msgid "The code works once and expires in 10 minutes."
 msgstr "O código vale uma vez só e expira em 10 minutos."
@@ -4136,6 +4477,10 @@ msgstr "O código vale uma vez só e expira em 10 minutos."
 #: apps/collections/views.py
 msgid "The collection is full."
 msgstr "A coleção está cheia."
+
+#: apps/messaging/templates/messaging/_fields.html
+msgid "The conversation stays in Profile → Conversations. Nobody sees anyone's e-mail."
+msgstr "A conversa fica em Perfil → Conversas. Ninguém vê o e-mail de ninguém."
 
 #: apps/collections/views.py
 msgid "The cover already has 4 creations. Take one out first."
@@ -4160,10 +4505,6 @@ msgstr "O essencial"
 #: apps/creators/templates/creators/profile.html
 msgid "The featured creation above is the only one so far."
 msgstr "A criação em destaque acima é a única até agora."
-
-#: apps/catalog/templates/catalog/proof.html
-msgid "The first time, install the VibeGalaxy app and choose this project."
-msgstr "Na primeira vez, instale o app do VibeGalaxy e escolha este projeto."
 
 #: apps/collections/templates/collections/index.html
 msgid "The latest recommendations."
@@ -4198,6 +4539,15 @@ msgid ""
 msgstr ""
 "O link continua no perfil, sem o selo. As criações já publicadas não mudam; as próximas deste "
 "site pedem a prova de novo."
+
+#: apps/messaging/services.py
+msgid "The message has words or sites that are not allowed on VibeGalaxy."
+msgstr "A mensagem tem palavras ou sites que não são permitidos no VibeGalaxy."
+
+#: apps/messaging/services.py
+#, python-format
+msgid "The message is too long (at most %(n)s letters)."
+msgstr "A mensagem está longa demais (até %(n)s letras)."
 
 #: apps/creators/templates/creators/edit.html
 msgid "The newest one"
@@ -4323,6 +4673,14 @@ msgstr "A equipe removeu sua recomendação desta criação."
 msgid "The team was closed."
 msgstr "A equipe foi encerrada."
 
+#: apps/messaging/templates/messaging/spam.html
+msgid ""
+"The team will read this message and may block its sender from writing to anyone on VibeGalaxy. "
+"The sender is not told who reported it."
+msgstr ""
+"A equipe vai ler esta mensagem e pode impedir quem mandou de escrever para qualquer pessoa no "
+"VibeGalaxy. Quem mandou não fica sabendo quem avisou."
+
 #: apps/identity/templates/identity/account.html
 #, python-format
 msgid "The terms of use and the privacy policy changed on %(day)s. See what changed and accept them."
@@ -4336,6 +4694,10 @@ msgstr ""
 "O card largo no topo do Explorar. Sem escolha, mostra a criação mais recente de um criador "
 "independente."
 
+#: apps/messaging/templates/notifications/email/messaging/contact_message.txt
+msgid "Their profile:"
+msgstr "Perfil da pessoa:"
+
 #: apps/identity/backoffice_views.py
 msgid "There can be at most two super admins."
 msgstr "Pode haver no máximo dois super administradores."
@@ -4347,6 +4709,10 @@ msgstr "Não há nada para contestar."
 #: apps/identity/backoffice_views.py
 msgid "There must always be at least one super admin."
 msgstr "Sempre precisa existir pelo menos um super administrador."
+
+#: apps/creators/templates/creators/edit.html
+msgid "They stay in Profile → Conversations, with an e-mail notice. Nobody sees anyone's e-mail."
+msgstr "Ficam em Perfil → Conversas, com aviso por e-mail. Ninguém vê o e-mail de ninguém."
 
 #: apps/identity/backoffice_views.py
 msgid "This account has a role. Remove its roles first (Team and roles)."
@@ -4388,6 +4754,10 @@ msgstr "Este caso já foi decidido ou retirado."
 msgid "This change is not allowed."
 msgstr "Esta alteração não é permitida."
 
+#: apps/messaging/services.py
+msgid "This conversation is not available."
+msgstr "Esta conversa não está disponível."
+
 #: apps/catalog/views.py
 msgid "This creation can't be changed right now. Reload the page to see where it is."
 msgstr "Esta criação não pode ser alterada agora. Recarregue a página para ver em que ponto está."
@@ -4407,6 +4777,10 @@ msgstr "Esta criação não está no site."
 #: apps/catalog/views.py
 msgid "This creation was taken down and can't be suggested again. Whoever made it can still publish it."
 msgstr "Esta criação saiu do ar e não pode ser indicada de novo. Quem criou ainda pode publicar."
+
+#: apps/messaging/services.py
+msgid "This creator is not receiving messages."
+msgstr "Este criador não está recebendo mensagens."
 
 #: apps/catalog/templates/notifications/email/catalog/removed_message.txt
 msgid "This decision is final. The details are here:"
@@ -4441,6 +4815,10 @@ msgstr "Este convite não está mais aberto."
 msgid "This is a test message from %(site_name)s. If it arrived, e-mail delivery works."
 msgstr "Esta é uma mensagem de teste do %(site_name)s. Se ela chegou, o envio de e-mails funciona."
 
+#: apps/messaging/services.py
+msgid "This is your own profile."
+msgstr "Este é o seu próprio perfil."
+
 #: apps/creators/templates/creators/profile.html
 msgid "This is your profile. Your first creation will appear here."
 msgstr "Este é o seu perfil. Sua primeira criação vai aparecer aqui."
@@ -4456,6 +4834,10 @@ msgstr ""
 #: apps/creators/templates/creators/profile.html
 msgid "This is your team's profile. Its first creation will appear here."
 msgstr "Este é o perfil da sua equipe. A primeira criação dela vai aparecer aqui."
+
+#: apps/messaging/templates/messaging/spam.html
+msgid "This link expired or the message no longer exists."
+msgstr "Este link expirou ou a mensagem não existe mais."
 
 #: apps/catalog/views.py
 msgid ""
@@ -4544,6 +4926,14 @@ msgstr "Título"
 msgid "To another address"
 msgstr "Para outro endereço"
 
+#: apps/messaging/templates/notifications/email/messaging/contact_message.txt
+msgid ""
+"To answer, just reply to this e-mail: it goes straight to them, and from then on you both see "
+"each other's address. If you don't reply, they never see yours."
+msgstr ""
+"Para responder, é só responder este e-mail: vai direto para a pessoa, e a partir daí vocês dois "
+"veem o endereço um do outro. Se você não responder, ela nunca vê o seu."
+
 #: apps/catalog/templates/catalog/draft.html
 msgid "To its page on GitHub"
 msgstr "Para a página do GitHub"
@@ -4617,6 +5007,7 @@ msgid "Type"
 msgstr "Tipo"
 
 #: apps/core/templates/ui/components/_feedback_fields.html
+#: apps/messaging/templates/messaging/_fields.html
 msgid "Up to 1,000 characters."
 msgstr "Até 1.000 letras."
 
@@ -4676,7 +5067,9 @@ msgstr "Usando o padrão."
 msgid "Valid for"
 msgstr "Validade"
 
-#: apps/catalog/templates/catalog/_page.html apps/creators/models.py
+#: apps/catalog/templates/catalog/_page.html apps/core/templates/ui/components/feature_card.html
+#: apps/core/templates/ui/components/playlist_row.html
+#: apps/core/templates/ui/components/product_card.html apps/creators/models.py
 msgid "Verified"
 msgstr "Verificado"
 
@@ -4687,6 +5080,14 @@ msgstr "Selo Verificado"
 #: apps/creators/templates/creators/site.html
 msgid "Verified site"
 msgstr "Site verificado"
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "Verified! This creation is yours."
+msgstr "Verificado! Esta criação é sua."
+
+#: apps/catalog/templates/catalog/_badge_offer.html
+msgid "Verified."
+msgstr "Verificado."
 
 #: apps/creators/templates/creators/edit.html
 msgid "Verify"
@@ -4800,6 +5201,14 @@ msgstr ""
 "Não achamos o arquivo vibegalaxy.txt com o código no repositório. Confira o nome do arquivo, se "
 "ele está no ramo principal e se o repositório é público."
 
+#: apps/messaging/templates/notifications/email/messaging/conversation_message.txt
+msgid ""
+"We don't put the message in the e-mail: the conversation stays on VibeGalaxy, where nobody sees "
+"anyone's e-mail."
+msgstr ""
+"Não colocamos a mensagem no e-mail: a conversa fica no VibeGalaxy, onde ninguém vê o e-mail de "
+"ninguém."
+
 #: apps/catalog/templates/catalog/draft.html
 #, python-format
 msgid "We filled in %(n)s field with public data from GitHub."
@@ -4815,14 +5224,6 @@ msgid ""
 msgstr ""
 "Não encontramos projeto público neste perfil do GitHub. Projetos privados não aparecem aqui. Você"
 " também pode colar o link do site."
-
-#: apps/catalog/templates/catalog/proof.html
-msgid ""
-"We only read the names of the projects you choose and your role in them. Nothing is changed on "
-"GitHub and the access is not kept."
-msgstr ""
-"Só lemos o nome dos projetos que você escolher e o seu papel neles. Nada muda no GitHub e o "
-"acesso não fica guardado."
 
 #: apps/catalog/views.py apps/creators/views.py
 msgid ""
@@ -4873,6 +5274,10 @@ msgstr "O que aconteceu?"
 #: apps/catalog/templates/catalog/ask.html
 msgid "What happens next"
 msgstr "O que acontece depois"
+
+#: apps/messaging/templates/messaging/_fields.html
+msgid "What is it about?"
+msgstr "Sobre o quê?"
 
 #: apps/catalog/templates/catalog/draft.html apps/moderation/templates/moderation/blocklist.html
 msgid "What is it?"
@@ -4954,6 +5359,10 @@ msgstr "O que fazer agora"
 #, python-format
 msgid "What you make and for whom, in up to %(n)s characters."
 msgstr "O que você faz e para quem, em até %(n)s caracteres."
+
+#: apps/catalog/templates/catalog/proof.html
+msgid "What you will see on GitHub (only the first time)"
+msgstr "O que vai aparecer no GitHub (só na primeira vez)"
 
 #: apps/identity/templates/backoffice/_audit_rows.html
 msgid "When"
@@ -5097,6 +5506,11 @@ msgstr "Funciona em"
 msgid "Works without internet"
 msgstr "Funciona sem internet"
 
+#: apps/messaging/services.py
+#, python-format
+msgid "Write a little more (at least %(n)s letters)."
+msgstr "Escreva um pouco mais (pelo menos %(n)s letras)."
+
 #: apps/catalog/views.py
 msgid "Write a little more."
 msgstr "Escreva um pouco mais."
@@ -5117,6 +5531,10 @@ msgstr "Escreva só o endereço do site, como golpe.example."
 msgid "Write what the person needs to change."
 msgstr "Escreva o que a pessoa precisa mudar."
 
+#: apps/messaging/templates/messaging/conversations.html
+msgid "Write your answer…"
+msgstr "Escreva sua resposta…"
+
 #: apps/catalog/requests.py
 msgid "Wrong information"
 msgstr "Informação errada"
@@ -5124,6 +5542,10 @@ msgstr "Informação errada"
 #: apps/catalog/models.py
 msgid "Yes"
 msgstr "Sim"
+
+#: apps/messaging/templates/messaging/conversations.html
+msgid "You"
+msgstr "Você"
 
 #: apps/catalog/views.py
 msgid "You already asked for this. We'll answer by e-mail."
@@ -5144,6 +5566,10 @@ msgstr "Você já tem 20 rascunhos. Termine ou apague um antes."
 #: apps/creators/views.py
 msgid "You already have a team. Each person creates one."
 msgstr "Você já tem uma equipe. Cada pessoa cria uma."
+
+#: apps/messaging/services.py
+msgid "You already wrote to this creator today. Wait for the answer, or try again tomorrow."
+msgstr "Você já escreveu para este criador hoje. Espere a resposta ou tente de novo amanhã."
 
 #: apps/creators/team_views.py
 msgid "You are in the team now."
@@ -5190,10 +5616,6 @@ msgstr "Você não pode fazer isso com a própria conta."
 msgid "You cannot edit this profile."
 msgstr "Você não pode editar este perfil."
 
-#: apps/catalog/templates/catalog/proof.html
-msgid "You come back here with the badge."
-msgstr "Você volta para cá com o selo."
-
 #: apps/identity/templates/identity/account.html
 msgid "You don't follow any collection yet."
 msgstr "Você ainda não segue nenhuma coleção."
@@ -5211,9 +5633,17 @@ msgstr "Você segue esta coleção."
 msgid "You follow “%(name)s”"
 msgstr "Você segue “%(name)s”"
 
+#: apps/creators/templates/creators/edit.html
+msgid "You get it by e-mail, and they don't see your address unless you answer."
+msgstr "Você recebe por e-mail, e a pessoa só vê o seu endereço se você responder."
+
 #: apps/creators/team_views.py
 msgid "You left the team."
 msgstr "Você saiu da equipe."
+
+#: apps/messaging/services.py
+msgid "You reached today's limit of messages. Try again tomorrow."
+msgstr "Você chegou ao limite de mensagens de hoje. Tente de novo amanhã."
 
 #: apps/catalog/templates/catalog/ask.html
 msgid "You receive the answer by e-mail, with the reason."
@@ -5255,9 +5685,17 @@ msgstr ""
 msgid "Your VibeGalaxy sign-in code"
 msgstr "Seu código para entrar no VibeGalaxy"
 
+#: apps/messaging/services.py
+msgid "Your account can no longer send messages. Write to the team if you think this is a mistake."
+msgstr "Sua conta não pode mais mandar mensagens. Escreva para a equipe se achar que é um engano."
+
 #: apps/identity/templates/identity/deleted.html
 msgid "Your account was deleted and you are signed out."
 msgstr "Sua conta foi excluída e você saiu do site."
+
+#: apps/messaging/templates/messaging/conversations.html
+msgid "Your answer"
+msgstr "Sua resposta"
 
 #: apps/catalog/templates/catalog/mine.html
 msgid "Your contest is being reviewed. We'll tell you the result by e-mail."
@@ -5274,6 +5712,10 @@ msgstr "Sua contestação está com a moderação. Você vai receber o resultado
 #: apps/catalog/templates/catalog/mine.html
 msgid "Your contest was reviewed and the decision was kept. You can still change it and send it again."
 msgstr "Sua contestação foi analisada e a decisão foi mantida. Você ainda pode ajustar e reenviar."
+
+#: apps/messaging/templates/messaging/conversations.html
+msgid "Your conversations"
+msgstr "Suas conversas"
 
 #: apps/catalog/templates/catalog/draft.html apps/catalog/templates/catalog/mine.html
 #: apps/catalog/templates/catalog/pick.html apps/catalog/templates/catalog/proof.html
@@ -5308,6 +5750,10 @@ msgstr ""
 #: apps/identity/templates/notifications/email/identity/invite_subject.txt
 msgid "Your invite to the VibeGalaxy beta"
 msgstr "Seu convite para o beta do VibeGalaxy"
+
+#: apps/messaging/templates/messaging/_fields.html
+msgid "Your message"
+msgstr "Sua mensagem"
 
 #: apps/creators/templates/creators/edit.html apps/creators/templates/creators/welcome.html
 msgid "Your name"
@@ -5368,6 +5814,11 @@ msgstr "Seu papel exige verificação em duas etapas. Configure para continuar."
 #, python-format
 msgid "Your site and where your work is (Amazon, itch.io, Gumroad, GitHub…). Up to %(n)s."
 msgstr "Seu site e onde estão seus trabalhos (Amazon, itch.io, Gumroad, GitHub…). Até %(n)s."
+
+#: apps/messaging/templates/notifications/email/messaging/conversation_subject.txt
+#, python-format
+msgid "[%(topic)s] %(name)s started a conversation with you"
+msgstr "[%(topic)s] %(name)s começou uma conversa com você"
 
 #: apps/catalog/templates/catalog/proof.html
 msgid "a person checks it"
@@ -5515,6 +5966,10 @@ msgstr "convida, edita e publica"
 msgid "joined"
 msgstr "entrou em"
 
+#: apps/moderation/templates/moderation/queue.html
+msgid "just now"
+msgstr "agora mesmo"
+
 #: apps/core/templates/backoffice/base.html
 msgid "later"
 msgstr "depois"
@@ -5538,6 +5993,10 @@ msgstr "minha conta"
 #: apps/core/templates/ui/components/queue_item.html apps/moderation/templates/moderation/queue.html
 msgid "needs a look"
 msgstr "precisa de atenção"
+
+#: apps/core/templates/ui/base.html
+msgid "new conversations"
+msgstr "conversas novas"
 
 #: apps/discovery/templates/discovery/beta.html
 msgid "no"
@@ -5603,6 +6062,10 @@ msgstr "recomenda"
 #, python-format
 msgid "recommends %(name)s"
 msgstr "recomenda %(name)s"
+
+#: apps/messaging/templates/messaging/conversations.html
+msgid "reported"
+msgstr "denunciada"
 
 #: apps/creators/templates/creators/backoffice/profiles.html
 msgid "reviewed"
@@ -5686,10 +6149,6 @@ msgstr "sim ou não"
 #: apps/creators/templates/creators/team.html
 msgid "you"
 msgstr "você"
-
-#: apps/catalog/templates/catalog/_tasks.html
-msgid "your creation is reviewed first"
-msgstr "sua criação é revisada primeiro"
 
 #: apps/catalog/templates/notifications/email/catalog/needs_changes_message.txt
 #, python-format

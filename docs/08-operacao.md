@@ -137,16 +137,16 @@ Advogado e contador (consulta inicial; políticas em 3 idiomas); representante U
 ## 10. Serviços externos que o dono configura
 
 ### 10.1 "Conectar com o GitHub" (D-086)
-App do GitHub do próprio VibeGalaxy, gratuito, sem chave privada e sem dependência nova. Sem as três configurações abaixo, a opção não aparece no site.
+App do GitHub do próprio VibeGalaxy, gratuito, sem dependência nova. O site não usa chave privada, mas o GitHub exige que o App tenha uma para poder ser instalado (passo 8). Sem as três configurações abaixo, a opção não aparece no site.
 
 1. No GitHub: foto → **Settings** → **Developer settings** → **GitHub Apps** → **New GitHub App**.
 2. **GitHub App name:** VibeGalaxy (se o nome estiver ocupado, "VibeGalaxy Beta"). **Homepage URL:** o endereço do site (local: `http://127.0.0.1:8000`).
-3. **Callback URL:** `http://127.0.0.1:8000/github/callback/`. Quando o site for ao ar, acrescentar `https://<endereço do site>/github/callback/` (botão "Add Callback URL").
+3. **Redirect URI** (antigo "Callback URL"): `http://127.0.0.1:8000/github/callback/`. Quando o site for ao ar, acrescentar `https://<endereço do site>/github/callback/` (botão "Add redirect URI").
 4. Marcar **Expire user authorization tokens** e **Request user authorization (OAuth) during installation**.
 5. **Webhook:** desmarcar **Active**.
-6. **Permissions:** não mudar nada (fica só "Metadata: Read-only", obrigatório).
+6. **Permissions → Repository permissions → Metadata:** escolher **Read-only** e nada mais. O GitHub não marca mais sozinho; sem ela a instalação mostra "No repositories" e o site não vê o projeto. Se o App já foi criado sem ela: App settings → Permissions & events → Metadata: Read-only → Save changes, e reinstalar.
 7. **Where can this GitHub App be installed?** → **Any account**. Criar.
-8. Na página do App: copiar o **Client ID**; clicar em **Generate a new client secret** e copiar; o nome curto está no endereço público do App (`github.com/apps/<nome>`).
+8. Na página do App: clicar em **Generate a private key** (exigência do GitHub para instalar; baixa um arquivo `.pem` que o site não usa: guardar numa pasta pessoal fora do projeto, nunca no Git; se perder, gerar outra). Copiar o **Client ID**; clicar em **Generate a new client secret** e copiar; o nome curto está no endereço público do App (`github.com/apps/<nome>`).
 9. No painel, botão **Guardar chaves do GitHub** (grava no `.env`: `VG_GITHUB_APP_SLUG`, `VG_GITHUB_APP_CLIENT_ID`, `VG_GITHUB_APP_CLIENT_SECRET`). Fechar e abrir o site. O segredo nunca vai para o Git.
 
 O site usa o acesso devolvido pelo GitHub uma única vez (lista os projetos em que o App foi instalado e o papel da pessoa em cada um) e não o guarda.

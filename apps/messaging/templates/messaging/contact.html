@@ -1,0 +1,22 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% blocktranslate with name=profile.display_name %}Talk to {{ name }}{% endblocktranslate %} · VibeGalaxy{% endblock %}
+{% block page %}
+<div class="vg-narrow flex flex-col gap-5">
+  <h1 class="m-0">{% blocktranslate with name=profile.display_name %}Talk to {{ name }}{% endblocktranslate %}</h1>
+  {% if product %}<p class="vg-muted m-0">{% blocktranslate with name=product.name %}About “{{ name }}”.{% endblocktranslate %}</p>{% endif %}
+  {% if sent %}
+  <p class="vg-alert vg-alert--success m-0" role="status">{% icon "circle-check" %}<span>{{ sent }}</span></p>
+  <a class="vg-btn vg-btn--secondary self-start" href="{% url 'creators:profile' profile.handle %}">{% translate "Back to the profile" %}</a>
+  {% elif refused %}
+  <p class="vg-alert vg-alert--error m-0" role="alert">{% icon "triangle-alert" %}<span>{{ refused }}</span></p>
+  <a class="vg-btn vg-btn--secondary self-start" href="{% url 'creators:profile' profile.handle %}">{% translate "Back to the profile" %}</a>
+  {% else %}
+  {% if error %}<p class="vg-alert vg-alert--error m-0" role="alert">{% icon "triangle-alert" %}<span>{{ error }}</span></p>{% endif %}
+  <form method="post" class="flex flex-col gap-4">{% csrf_token %}
+    {% include "messaging/_fields.html" with p="ct" name=profile.display_name %}
+    <div class="flex flex-wrap gap-3"><button class="vg-btn vg-btn--primary" type="submit">{% translate "Send" %}</button><a class="vg-btn vg-btn--text" href="{% url 'creators:profile' profile.handle %}">{% translate "Cancel" %}</a></div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

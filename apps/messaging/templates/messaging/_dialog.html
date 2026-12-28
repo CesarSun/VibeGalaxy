@@ -1,0 +1,12 @@
+{% load i18n ui %}{% comment %}"Talk to the maker" dialog on cached public pages (D-092). Same for everyone: the page script opens it only for signed-in people and sends it with the token of their cookie.{% endcomment %}
+<dialog class="vg-modal" id="vg-contact" aria-labelledby="vg-contact-title">
+  <form class="vg-modal__body" method="post" action="{{ contact.url }}" data-vg-contact-form novalidate>
+    <h2 id="vg-contact-title" class="m-0">{% blocktranslate with name=contact.name %}Talk to {{ name }}{% endblocktranslate %}</h2>
+    <div class="flex flex-col gap-4" data-vg-contact-fields>{% include "messaging/_fields.html" with p="ctd" name=contact.name ways=contact.channels topics=contact.topics %}</div>
+    <p class="m-0" role="status" data-vg-contact-msg></p>
+    <div class="vg-modal__actions">
+      <button class="vg-btn vg-btn--secondary" type="button" data-dialog-close>{% translate "Close" %}</button>
+      <button class="vg-btn vg-btn--primary" type="submit" data-vg-contact-send>{% translate "Send" %}</button>
+    </div>
+  </form>
+</dialog>

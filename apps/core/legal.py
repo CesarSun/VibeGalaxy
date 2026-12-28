@@ -19,11 +19,11 @@ FOLDER = Path(__file__).with_name("legal_texts")
 DOCUMENTS = ("terms", "privacy", "rules", "copyright", "about")
 VERSIONED = ("terms", "privacy", "rules", "copyright")  # "about" is a plain page, no version
 # Bump on a change people must accept again (terms or privacy); kept on the account (D-091).
-VERSION = date(2026, 12, 22)
+VERSION = date(2026, 12, 23)
 CHANGES = {
-    "pt-br": "Primeira versão, para o beta fechado.",
-    "en": "First version, for the closed beta.",
-    "es": "Primera versión, para la beta cerrada.",
+    "pt-br": "Privacidade: entram as mensagens e conversas do “Falar com quem fez”.",
+    "en": "Privacy: “Talk to the maker” messages and conversations added.",
+    "es": "Privacidad: se añaden los mensajes y conversaciones de “Hablar con quien lo hizo”.",
 }
 PENDING = {"pt-br": "(a preencher)", "en": "(to be filled in)", "es": "(por completar)"}
 

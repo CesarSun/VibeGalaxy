@@ -252,6 +252,15 @@ def edit(request: HttpRequest, pk: int | None = None) -> HttpResponseBase:
         else:
             messages.success(request, _("Featured creation saved."))
         return redirect(target("edit", pk) + "#featured")
+    if request.method == "POST" and request.POST.get("action") == "contact":
+        by_email, on_site = request.POST.get("by_email") == "on", request.POST.get("on_site") == "on"
+        try:
+            services.set_contact(profile, by_email=by_email, on_site=on_site, actor=user)
+        except services.ProfileRefused as error:
+            messages.error(request, error_text(error))
+        else:
+            messages.success(request, _("Contact saved."))
+        return redirect(target("edit", pk) + "#contact")
     if request.method == "POST":
         values = {
             "display_name": request.POST.get("display_name", ""),

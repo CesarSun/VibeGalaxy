@@ -175,6 +175,10 @@
       if (signIn) signIn.hidden = true;  // the Profile tab is the way in
       document.querySelectorAll("[data-vg-guest]").forEach((el) => { el.hidden = true; });
       toggles.forEach((t) => paint(t, (t.dataset.vgToggle === "save" ? me.saved : me.following).includes(t.dataset.vgKey)));
+      if (me.unread_talks) document.querySelectorAll("[data-vg-unread]").forEach((el) => {
+        el.querySelector(".vg-count").textContent = me.unread_talks > 9 ? "9+" : String(me.unread_talks);
+        el.hidden = false;
+      });
       if (me.team) document.querySelectorAll("[data-vg-team]").forEach((el) => { el.hidden = false; });
       if (recForm && me.recommendation) recForm.querySelector("textarea").value = me.recommendation.text;
     }).catch(() => {});
@@ -186,6 +190,10 @@
       const { ok, data } = await send(t.href);
       if (!ok) return;
       document.querySelectorAll(`[data-vg-toggle="${t.dataset.vgToggle}"][data-vg-key="${t.dataset.vgKey}"]`).forEach((el) => paint(el, data.on));
+      if (typeof data.followers === "number") document.querySelectorAll(`[data-vg-followers="${t.dataset.vgKey}"]`).forEach((el) => {
+        const n = data.followers;  // the cached page showed the old number
+        el.textContent = (n === 0 ? el.dataset.zero : n === 1 ? el.dataset.one : el.dataset.other).replace(/\d+/, String(n));
+      });
     } catch (e) { window.location.href = t.href; }
   }));
   toggles.forEach((t) => t.addEventListener("keydown", (event) => {
@@ -207,15 +215,29 @@
         const { data } = await send(recForm.action, new FormData(recForm));
         message.textContent = data.message;
         message.className = data.ok ? "m-0 vg-help" : "m-0 vg-error";
+        if (data.ok) {  // done: the form closes and the thanks stays beside the button
+          recForm.hidden = true;
+          const done = recForm.parentElement.querySelector("[data-vg-recdone]") || document.createElement("p");
+          done.dataset.vgRecdone = "";
+          done.setAttribute("role", "status");
+          done.className = "m-0 vg-help";
+          done.textContent = data.message;
+          recForm.before(done);
+        }
       } catch (e) { window.location.href = recForm.action; }
     });
   }
 
   // Public pages stay identical for everyone; what only the owner sees is fetched afterwards.
+  // "See it as others do" adds ?as=visitor: the owner then sees exactly what a visitor sees.
+  const asVisitor = new URLSearchParams(location.search).get("as") === "visitor";
   document.querySelectorAll("[data-owner-state]").forEach(async (el) => {
+    if (asVisitor) return;
     try {
       const response = await fetch(el.dataset.ownerState, { credentials: "same-origin" });
-      if ((await response.json()).owner) el.hidden = false;
+      if (!(await response.json()).owner) return;
+      el.hidden = false;
+      document.querySelectorAll("[data-vg-contact]").forEach((b) => { b.hidden = true; });  // no talking to yourself
     } catch (e) {}
   });
   // Beta notice (E-F4.7): closed once, it comes back only when the legal texts change.
@@ -270,6 +292,35 @@
         if (ok) { fields.hidden = true; sendBtn.hidden = true; }
       } catch (e) {
         window.location.href = `${fbForm.action}?from=${encodeURIComponent(location.pathname)}`;
+      } finally { sendBtn.disabled = false; }
+    });
+  }
+  // "Talk to the maker" (D-092): signed in, the dialog opens on the page; otherwise the link
+  // leads to sign in and to a page with the same form.
+  const ctDialog = document.getElementById("vg-contact");
+  const ctForm = ctDialog?.querySelector("[data-vg-contact-form]");
+  if (ctDialog && ctForm && typeof ctDialog.showModal === "function") {
+    const fields = ctForm.querySelector("[data-vg-contact-fields]");
+    const msg = ctForm.querySelector("[data-vg-contact-msg]");
+    const sendBtn = ctForm.querySelector("[data-vg-contact-send]");
+    document.addEventListener("click", (event) => {
+      const opener = event.target.closest("[data-vg-contact]");
+      if (!opener || !me.signed_in || !token()) return;
+      event.preventDefault();
+      if (!fields.hidden) { msg.textContent = ""; msg.className = "m-0"; }
+      ctDialog.showModal();
+    });
+    ctForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      sendBtn.disabled = true;
+      try {
+        const { ok, data } = await send(ctForm.action, new FormData(ctForm));
+        msg.textContent = data.message;
+        msg.className = ok ? "m-0 vg-help" : "m-0 vg-error";
+        if (ok && data.url) { window.location.href = data.url; return; }  // the new conversation
+        if (ok) { fields.hidden = true; sendBtn.hidden = true; ctForm.reset(); }
+      } catch (e) {
+        window.location.href = ctForm.action;
       } finally { sendBtn.disabled = false; }
     });
   }

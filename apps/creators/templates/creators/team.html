@@ -12,7 +12,7 @@
 <div class="flex flex-wrap gap-3 mb-6">
   {% if manages %}<a class="vg-btn vg-btn--primary" href="{% url 'catalog:start' %}?as={{ team.pk }}">{% icon "plus" %}{% translate "Publish as the team" %}</a>
   <a class="vg-btn vg-btn--secondary" href="{% url 'creators:team_edit' team.pk %}">{% translate "Edit the team's profile" %}</a>{% endif %}
-  {% if public_url %}<a class="vg-btn vg-btn--text" href="{{ public_url }}">{% translate "See it as others do" %}</a>{% endif %}
+  {% if public_url %}<a class="vg-btn vg-btn--text" href="{{ public_url }}?as=visitor">{% translate "See it as others do" %}</a>{% endif %}
 </div>
 
 <h2 class="mb-3">{% translate "Who is in the team" %} ({{ people|length }})</h2>

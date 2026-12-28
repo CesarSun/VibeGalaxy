@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro de testes do VibeGalaxy</title>
+<style>
+:root{--ink:#0e1116;--mu:#4e6188;--b1:#e3e8f2;--ok:#1a7f37;--warn:#9a6700;--bg:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+h1{margin:0 0 6px;font-size:28px}h2{margin:0;font-size:19px}
+.lead{color:var(--mu);margin:0 0 18px}
+.box{background:#fff;border:1px solid var(--b1);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.how{border-left:4px solid #0a5cff}
+details.part{background:#fff;border:1px solid var(--b1);border-radius:14px;margin:0 0 12px}
+details.part>summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;gap:12px;align-items:center}
+details.part>summary::-webkit-details-marker{display:none}
+details.part>summary::before{content:"▸";color:var(--mu)}details.part[open]>summary::before{content:"▾"}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:#0a5cff;color:#fff;display:grid;place-content:center;font-weight:700}
+.meta{margin-left:auto;color:var(--mu);font-size:13px;white-space:nowrap}
+.done .n{background:var(--ok)}
+ol.steps{margin:0;padding:0 18px 16px;list-style:none;display:flex;flex-direction:column;gap:10px}
+ol.steps li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:10px 12px;border:1px solid var(--b1);border-radius:10px}
+ol.steps input{width:18px;height:18px;margin-top:3px}
+ol.steps li.on{background:#effaf1;border-color:#b7e1c1}
+.id{font-weight:700;color:var(--mu);margin-right:4px}
+.exp{display:block;color:var(--ok);font-size:14px;margin-top:4px}.exp::before{content:"Deveria: "}
+.tip{display:block;color:var(--warn);font-size:14px;margin-top:4px}
+b.btn{background:#fff6cc;border:1px solid #e0c34d;border-radius:6px;padding:0 5px;font-weight:600;white-space:nowrap}
+code{background:#eef1f8;border-radius:5px;padding:1px 5px;font-size:13.5px}
+.bar{height:8px;background:var(--b1);border-radius:99px;overflow:hidden;margin:8px 0 0}.bar span{display:block;height:100%;background:var(--ok);width:0}
+button.reset{margin-top:10px;border:1px solid var(--b1);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--mu)}
+</style>
+</head>
+<body>
+<main>
+<h1>Roteiro de testes</h1>
+<p class="lead">Oito partes curtas, de 10 a 25 minutos cada. Faça uma por vez, no seu ritmo. As caixinhas ficam marcadas mesmo se você fechar esta página.</p>
+
+<div class="box how">
+  <h2>Como me avisar do que estranhar</h2>
+  <p>Mande um print e o número do passo, por exemplo: <b>“3.4 — o botão não apareceu”</b>. Vale tudo: erro, texto confuso, botão difícil de achar, demora, algo feio. Se der certo, não precisa avisar nada: só marque a caixinha.</p>
+  <p style="margin:0">Os <b class="btn">botões destacados assim</b> são os nomes exatos que aparecem na tela.</p>
+  <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  <small id="count" style="color:var(--mu)"></small><br>
+  <button class="reset" type="button" id="reset">Desmarcar tudo e recomeçar</button>
+</div>
+
+<details class="part" open><summary><span class="n">0</span><h2>Preparar</h2><span class="meta">5 min</span></summary>
+<ol class="steps">
+<li><input type="checkbox"><span><span class="id">0.1</span>No painel, grupo <b>Site</b>, clique em <b class="btn">Fechar o site</b>, espere o topo mostrar “Site fechado” e clique em <b class="btn">Abrir o site</b>.<span class="exp">o navegador abre o VibeGalaxy na página inicial.</span></span></li>
+<li><input type="checkbox"><span><span class="id">0.2</span>Se a vitrine estiver vazia, no grupo <b>Site</b> clique em <b class="btn">Criar exemplos</b>.<span class="exp">aparecem criações de exemplo (Excalidraw, LocalSend, Godot…).</span></span></li>
+<li><input type="checkbox"><span><span class="id">0.3</span>Abra também uma <b>janela anônima</b> do navegador (<code>Ctrl + Shift + N</code>) e cole nela o endereço <code>http://127.0.0.1:8000/pt-br/</code>.<span class="exp">o mesmo site, mas sem a sua conta. É assim que um visitante vê.</span><span class="tip">Nas partes seguintes: “sua conta” = janela normal; “visitante” ou “segunda conta” = janela anônima.</span></span></li>
+</ol></details>
+
+<details class="part"><summary><span class="n">1</span><h2>Primeira visita, como visitante</h2><span class="meta">15 min · janela anônima</span></summary>
+<ol class="steps">
+<li><input type="checkbox"><span><span class="id">1.1</span>Na página inicial, role até o fim, devagar.<span class="exp">vitrines com criações, tudo legível, nada quebrado ou sobreposto.</span></span></li>
+<li><input type="checkbox"><span><span class="id">1.2</span>Clique em <b class="btn">Explorar</b>. Nos botões do alto, escolha um tipo (por exemplo, Jogos) e depois volte para Todas. Na coluna da esquerda, marque um filtro (por exemplo, Windows) e desmarque.<span class="exp">a lista muda conforme o filtro e volta ao limpar.</span></span></li>
+<li><input type="checkbox"><span><span class="id">1.3</span>Na busca do topo (<b class="btn">Buscar apps, planilhas, jogos, livros…</b>), digite <code>desenho</code> e aperte Enter.<span class="exp">aparece o Excalidraw ou algo parecido. Teste também uma palavra sem resultado.</span></span></li>
+<li><input type="checkbox"><span><span class="id">1.4</span>Abra uma criação qualquer. Leia a página inteira e clique no botão principal de abrir.<span class="exp">fica claro o que é, de quem é e para onde o botão leva (abre o site de quem fez).</span></span></li>
+<li><input type="checkbox"><span><span class="id">1.5</span>Na mesma página, clique no coração (salvar) e em <b class="btn">Recomendo</b>.<span class="exp">o site pede para entrar, sem erro.</span></span></li>
+<li><input type="checkbox"><span><span class="id">1.6</span>Clique em <b class="btn">Criadores</b> e depois em <b class="btn">Coleções</b>. Abra um perfil e uma coleção.<span class="exp">páginas carregam, com as criações de cada um.</span></span></li>
+<li><input type="checkbox"><span><span class="id">1.7</span>No topo, troque o tema no botão da lua e o idioma no botão do globo (teste English e Español, depois volte ao Português).<span class="exp">cores e textos mudam; nada fica ilegível no tema escuro.</span></span></li>
+<li><input type="checkbox"><span><span class="id">1.8</span>No rodapé, abra <b class="btn">Como funciona</b>, <b class="btn">Termos de uso</b> e <b class="btn">Privacidade</b>.<span class="exp">textos em português claro, sem palavras em inglês perdidas.</span></span></li>
+<li><input type="checkbox"><span><span class="id">1.9</span>Estreite a janela até ficar com a largura de um celular (arraste a borda) e navegue um pouco.<span class="exp">aparece a barra de abas embaixo; nada sai da tela.</span></span></li>
+<li><input type="checkbox"><span><span class="id">1.10</span>Clique em <b class="btn">Entrar</b> e procure como pedir um convite. Peça um com um e-mail inventado.<span class="exp">mensagem de que o pedido foi recebido.</span></span></li>
+</ol></details>
+
+<details class="part"><summary><span class="n">2</span><h2>Criar uma segunda conta</h2><span class="meta">15 min · as duas janelas</span></summary>
+<ol class="steps">
+<li><input type="checkbox"><span><span class="id">2.1</span><b>Sua conta:</b> no topo, clique em <b class="btn">Administração</b> e depois em <b class="btn">Convites</b>. Crie um convite (<b class="btn">Criar convite</b>) com um e-mail inventado, por exemplo <code>teste2@exemplo.com</code>.<span class="exp">o convite aparece na lista com um link.</span></span></li>
+<li><input type="checkbox"><span><span class="id">2.2</span>Copie o link do convite e cole na <b>janela anônima</b>. Crie a conta com esse e-mail e uma senha.<span class="exp">o site pede um código de confirmação.</span></span></li>
+<li><input type="checkbox"><span><span class="id">2.3</span>O código não chega em e-mail de verdade: ele aparece no painel, na caixa <b>O que está acontecendo</b>. Procure as linhas do e-mail mais recente, copie o código e cole no site.<span class="exp">a conta é confirmada.</span><span class="tip">Se a caixa estiver cheia, role até o fim dela.</span></span></li>
+<li><input type="checkbox"><span><span class="id">2.4</span>Aceite os Termos e a Privacidade quando o site pedir.<span class="exp">aparece a tela <b class="btn">Boas-vindas!</b></span></span></li>
+<li><input type="checkbox"><span><span class="id">2.5</span>Preencha nome público e endereço (o <code>@</code>) e coloque uma foto qualquer.<span class="exp">o perfil fica pronto; a foto aparece redonda e nítida.</span></span></li>
+<li><input type="checkbox"><span><span class="id">2.6</span>Clique em <b class="btn">Perfil</b> e depois em <b class="btn">Ver como os outros veem</b>.<span class="exp">o perfil público aparece em <code>/@endereço</code>.</span></span></li>
+</ol></details>
+
+<details class="part"><summary><span class="n">3</span><h2>Publicar uma criação do zero</h2><span class="meta">25 min · as duas janelas</span></summary>
+<ol class="steps">
+<li><input type="checkbox"><span><span class="id">3.1</span><b>Sua conta:</b> no painel, grupo <b>Ir para</b>, clique em <b class="btn">Suas criações</b> e abra o rascunho <b>VibeGalaxy</b>.<span class="exp">no topo, a faixa verde “Verificado”.</span></span></li>
+<li><input type="checkbox"><span><span class="id">3.2</span>Clique em <b class="btn">Salvar e continuar</b> e preencha o que faltar (O que é, Para que serve, Frase de uma linha, Descrição) até a lista “Falta pouco” ficar completa.<span class="exp">o site leva você de campo em campo, e o campo aparece inteiro, sem ficar atrás do cabeçalho; no fim aparece <b class="btn">Enviar para revisão</b>.</span></span></li>
+<li><input type="checkbox"><span><span class="id">3.3</span>Clique em <b class="btn">Ver como vai ficar</b> antes de enviar.<span class="exp">uma prévia igual à página pública, com o selo ao lado do nome e a frase “Página oficial · publicada pelo criador, vínculo comprovado”.</span></span></li>
+<li><input type="checkbox"><span><span class="id">3.4</span>Clique em <b class="btn">Enviar para revisão</b>.<span class="exp">a criação passa para “Em revisão” em Suas criações.</span></span></li>
+<li><input type="checkbox"><span><span class="id">3.5</span><b>Segunda conta:</b> clique em <b class="btn">Perfil</b> → <b class="btn">Publicar uma criação</b>. Cole <code>https://github.com/tldraw/tldraw</code> e, em “Foi você que fez isso aqui?”, tente escolher <b class="btn">Não, mas merece ser descoberto</b>.<span class="exp">a opção fica bloqueada, com o aviso de que indicar criações de outras pessoas exige uma conta de nível Padrão. É o certo para uma conta nova.</span></span></li>
+<li><input type="checkbox"><span><span class="id">3.6</span>Troque o link por <code>https://exemplo.com.br</code>, escolha <b class="btn">Fui eu (ou minha equipe)</b> e clique em <b class="btn">Criar rascunho</b>.<span class="exp">abre o rascunho com o quadro amarelo <b class="btn">Ganhar o selo</b> no alto.</span></span></li>
+<li><input type="checkbox"><span><span class="id">3.7</span>Clique em <b class="btn">Agora não</b>.<span class="exp">o quadro some do rascunho. Ele continua em Suas criações enquanto a criação for rascunho.</span></span></li>
+<li><input type="checkbox"><span><span class="id">3.8</span>Preencha o rascunho (nome <b>Planilha de Teste</b>, O que é: Planilha ou arquivo, frase e descrição curtas) usando <b class="btn">Salvar e continuar</b>.<span class="exp">no fim aparece <b class="btn">Enviar para revisão</b>.</span></span></li>
+<li><input type="checkbox"><span><span class="id">3.9</span>Clique em <b class="btn">Ver como vai ficar</b>.<span class="exp">a prévia diz só “Página oficial · publicada por quem fez”, <b>sem</b> “vínculo comprovado” (não houve prova).</span></span></li>
+<li><input type="checkbox"><span><span class="id">3.10</span>Clique em <b class="btn">Enviar para revisão</b>.<span class="exp">a Planilha de Teste aparece em Suas criações como “Em revisão”.</span></span></li>
+</ol></details>
+
+<details class="part"><summary><span class="n">4</span><h2>Revisar como equipe</h2><span class="meta">20 min · as duas janelas</span></summary>
+<ol class="steps">
+<li><input type="checkbox"><span><span class="id">4.1</span><b>Sua conta:</b> no painel, grupo <b>Ir para</b>, clique em <b class="btn">Fila da equipe</b>.<span class="exp">na “Fila de moderação” estão a <b>Planilha de Teste</b> e o <b>VibeGalaxy</b> (se você fez o 3.1 a 3.4). O VibeGalaxy, verificado, vem primeiro.</span></span></li>
+<li><input type="checkbox"><span><span class="id">4.2</span>Clique na <b>Planilha de Teste</b>. Leia o resumo e clique em <b class="btn">Ver a página completa</b> (abre em outra aba).<span class="exp">dá para entender o que é, quem enviou e para onde leva, sem abrir mais nada.</span></span></li>
+<li><input type="checkbox"><span><span class="id">4.3</span>Volte à fila. Na parte <b class="btn">Recusar</b>, escolha um <b>Motivo</b>, escreva em “O que precisa mudar (a pessoa vai ler isto)” algo como <code>Coloque uma imagem de capa.</code> e clique em <b class="btn">Recusar</b>.<span class="exp">a Planilha sai da fila.</span></span></li>
+<li><input type="checkbox"><span><span class="id">4.4</span><b>Segunda conta:</b> em <b class="btn">Perfil</b> → <b class="btn">Suas criações</b>, clique em <b class="btn">Precisam de ajuste (1)</b> e abra a Planilha.<span class="exp">aparece o seu texto (“Coloque uma imagem de capa.”) e um caminho claro para corrigir.</span></span></li>
+<li><input type="checkbox"><span><span class="id">4.5</span>Corrija (pode só trocar a frase de uma linha) e envie para revisão de novo.<span class="exp">a Planilha volta para “Em revisão”.</span></span></li>
+<li><input type="checkbox"><span><span class="id">4.6</span><b>Sua conta:</b> recarregue a <b class="btn">Fila da equipe</b>, abra a Planilha e clique em <b class="btn">Aprovar</b>.<span class="exp">ela sai da fila.</span></span></li>
+<li><input type="checkbox"><span><span class="id">4.7</span>Clique em <b class="btn">Explorar</b> e procure <code>Planilha de Teste</code>. Abra a página.<span class="exp">o card aparece <b>sem</b> o selo; a página diz “Página oficial · publicada por quem fez”.</span></span></li>
+<li><input type="checkbox"><span><span class="id">4.8</span>Volte à fila, abra o <b>VibeGalaxy</b> e clique em <b class="btn">Aprovar</b>. Depois procure o VibeGalaxy no Explorar.<span class="exp">o card aparece <b>com</b> o selo (planeta com visto) ao lado do nome; a página diz “vínculo comprovado”.</span></span></li>
+<li><input type="checkbox"><span><span class="id">4.9</span><b>Página da comunidade (opcional):</b> com a sua conta, publique <code>https://github.com/tldraw/tldraw</code> escolhendo <b class="btn">Não, mas merece ser descoberto</b>, complete, envie e aprove na fila.<span class="exp">a página fica no ar com o aviso “Página da comunidade”, que diz que ela não é administrada pelo criador, e o link “Sou o criador”.</span><span class="tip">A sua conta pode indicar criações de outras pessoas; a conta de teste, nova, não pode.</span></span></li>
+</ol></details>
+
+<details class="part"><summary><span class="n">5</span><h2>Descobrir e guardar</h2><span class="meta">15 min · segunda conta</span></summary>
+<ol class="steps">
+<li><input type="checkbox"><span><span class="id">5.1</span>Em três criações diferentes, clique no coração.<span class="exp">o coração fica marcado; em <b class="btn">Perfil</b> → <b class="btn">Salvos</b> aparecem as três.</span></span></li>
+<li><input type="checkbox"><span><span class="id">5.2</span>Na página de uma criação de outra pessoa (por exemplo, Excalidraw), clique em <b class="btn">Recomendo</b>, escreva por que recomenda e clique em <b class="btn">Publicar a recomendação</b>.<span class="exp">aviso “Sua recomendação está esperando a equipe.”; ela aparece em <b class="btn">Minhas recomendações</b> no Perfil. Na <b>sua conta</b>, a recomendação aparece na <b class="btn">Fila da equipe</b> para aprovar.</span></span></li>
+<li><input type="checkbox"><span><span class="id">5.3</span><b>Sua conta:</b> em <b class="btn">Coleções</b>, crie uma coleção (<b class="btn">Nova coleção</b>) e coloque duas criações nela.<span class="exp">a coleção aparece em Coleções.</span><span class="tip">No beta, só a equipe cria coleções; a conta de teste não vê esse botão.</span></span></li>
+<li><input type="checkbox"><span><span class="id">5.4</span>Abra uma coleção de outra pessoa e clique em <b class="btn">Seguir</b>.<span class="exp">ela aparece em <b class="btn">Coleções que sigo</b> no Perfil.</span></span></li>
+<li><input type="checkbox"><span><span class="id">5.5</span>Em <b class="btn">Criadores</b>, use o filtro de independentes.<span class="exp">a lista mostra só criadores independentes.</span></span></li>
+</ol></details>
+
+<details class="part"><summary><span class="n">6</span><h2>Contato e conversas</h2><span class="meta">20 min · as duas janelas</span></summary>
+<ol class="steps">
+<li><input type="checkbox"><span><span class="id">6.1</span><b>Segunda conta:</b> abra o seu perfil público (o da sua conta principal) e clique em <b class="btn">Falar com quem fez</b>.<span class="exp">abre uma janela no centro da tela perguntando o assunto e “Como você quer conversar?”, com <b class="btn">Aqui no VibeGalaxy</b> já marcado.</span></span></li>
+<li><input type="checkbox"><span><span class="id">6.2</span>Escolha um assunto, escreva uma mensagem e envie.<span class="exp">você vai para a tela de Conversas, com a sua mensagem num balão.</span></span></li>
+<li><input type="checkbox"><span><span class="id">6.3</span><b>Sua conta:</b> recarregue qualquer página (<code>F5</code>).<span class="exp">aparece a bolinha amarela com o número na aba <b class="btn">Perfil</b>.</span></span></li>
+<li><input type="checkbox"><span><span class="id">6.4</span>Vá em <b class="btn">Perfil</b> → <b class="btn">Conversas</b>, abra a conversa e responda.<span class="exp">a bolinha some; a resposta aparece no balão. No painel, em <b>O que está acontecendo</b>, aparece o e-mail de aviso, sem o texto da mensagem.</span></span></li>
+<li><input type="checkbox"><span><span class="id">6.5</span><b>Segunda conta:</b> recarregue a página.<span class="exp">a bolinha aparece agora para ela.</span></span></li>
+<li><input type="checkbox"><span><span class="id">6.6</span><b>Sua conta:</b> na conversa, clique em <b class="btn">Denunciar spam</b> numa mensagem da segunda conta. Depois abra <b class="btn">Fila da equipe</b> no painel.<span class="exp">a mensagem denunciada está na fila, com a opção de bloquear quem mandou.</span></span></li>
+<li><input type="checkbox"><span><span class="id">6.7</span><b>Segunda conta:</b> abra o perfil de um criador de exemplo (por exemplo, Excalidraw), clique em <b class="btn">Falar com quem fez</b> e escolha <b class="btn">Por e-mail</b>.<span class="exp">o e-mail aparece no painel, em <b>O que está acontecendo</b>, com o “responder para” de quem escreveu.</span><span class="tip">O site deixa falar com cada criador só uma vez a cada 24 horas; por isso aqui é outro criador.</span></span></li>
+<li><input type="checkbox"><span><span class="id">6.8</span><b>Sua conta:</b> <b class="btn">Perfil</b> → <b class="btn">Editar perfil</b> → parte <b>Contato</b>. Desligue <b class="btn">Receber conversas no VibeGalaxy</b> e <b class="btn">Receber mensagens por e-mail</b> e salve.<span class="exp">na segunda conta, o botão <b class="btn">Falar com quem fez</b> some do seu perfil. Ligue de novo no fim.</span></span></li>
+</ol></details>
+
+<details class="part"><summary><span class="n">7</span><h2>Conta, equipe e privacidade</h2><span class="meta">20 min · as duas janelas</span></summary>
+<ol class="steps">
+<li><input type="checkbox"><span><span class="id">7.1</span><b>Sua conta:</b> <b class="btn">Perfil</b> → <b class="btn">Criar uma equipe</b>. Dê um nome e convide a segunda conta.<span class="exp"><b>Segunda conta:</b> o convite aparece no Perfil com <b class="btn">Aceitar</b> e <b class="btn">Recusar</b>. Aceite.</span></span></li>
+<li><input type="checkbox"><span><span class="id">7.2</span>Abra a página pública da equipe.<span class="exp">as duas pessoas aparecem como membros.</span></span></li>
+<li><input type="checkbox"><span><span class="id">7.3</span>No canto da tela, clique em <b class="btn">Opinião</b> e mande uma opinião.<span class="exp">mensagem de agradecimento. <b>Sua conta:</b> a opinião aparece em <b class="btn">Administração</b>.</span></span></li>
+<li><input type="checkbox"><span><span class="id">7.4</span><b>Segunda conta:</b> <b class="btn">Perfil</b> → <b class="btn">Configurações</b> → <b class="btn">Baixar meus dados</b>.<span class="exp">baixa um arquivo com os dados da conta (mensagens, coleções, recomendações).</span></span></li>
+<li><input type="checkbox"><span><span class="id">7.5</span><b>Segunda conta, por último:</b> em <b class="btn">Configurações</b>, use <b class="btn">Excluir minha conta</b>.<span class="exp">a conta some; a conversa da parte 6 sai da sua lista de Conversas; as coleções dela somem.</span><span class="tip">Faça este passo só no fim de tudo: ele apaga a segunda conta.</span></span></li>
+</ol></details>
+
+<p class="lead" style="margin-top:20px">Terminou tudo? Me avise. Se quiser, clique em <b class="btn">Tirar exemplos</b> no painel para limpar as criações de exemplo.</p>
+</main>
+<script>
+const KEY="vg-roteiro-v1", boxes=[...document.querySelectorAll("ol.steps input")];
+const saved=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));
+const idOf=b=>b.parentElement.querySelector(".id").textContent;
+function paint(){
+  let n=0;
+  boxes.forEach(b=>{b.closest("li").classList.toggle("on",b.checked);if(b.checked)n++;});
+  document.querySelectorAll("details.part").forEach(d=>{const all=[...d.querySelectorAll("input")];d.classList.toggle("done",all.length&&all.every(b=>b.checked));});
+  document.getElementById("bar").style.width=(100*n/boxes.length)+"%";
+  document.getElementById("count").textContent=`${n} de ${boxes.length} passos feitos`;
+}
+boxes.forEach(b=>{b.checked=saved.has(idOf(b));b.setAttribute("aria-label","Feito: passo "+idOf(b));b.addEventListener("change",()=>{b.checked?saved.add(idOf(b)):saved.delete(idOf(b));localStorage.setItem(KEY,JSON.stringify([...saved]));paint();});});
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Desmarcar todos os passos?")){saved.clear();localStorage.removeItem(KEY);boxes.forEach(b=>b.checked=false);paint();}});
+paint();
+</script>
+</body>
+</html>

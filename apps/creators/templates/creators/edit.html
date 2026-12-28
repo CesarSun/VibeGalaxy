@@ -8,7 +8,7 @@
   <div>
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
       <h1 class="m-0">{% if team %}{% translate "Edit the team's profile" %}{% else %}{% translate "Edit profile" %}{% endif %}</h1>
-      {% if public_url %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ public_url }}">{% icon "arrow-up-right" "sm" %}{% translate "See it as others do" %}</a>{% endif %}
+      {% if public_url %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ public_url }}?as=visitor">{% icon "arrow-up-right" "sm" %}{% translate "See it as others do" %}</a>{% endif %}
     </div>
     {% if errors.form %}<p class="vg-alert vg-alert--error" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
     <form method="post" enctype="multipart/form-data" class="vg-form" novalidate data-vg-preview>
@@ -88,6 +88,17 @@
       <div><button class="vg-btn vg-btn--secondary" type="submit">{% translate "Save featured creation" %}</button></div>
     </form>
     {% endif %}
+
+    <form method="post" id="contact" class="vg-panel vg-form mt-6">{% csrf_token %}<input type="hidden" name="action" value="contact">
+      <fieldset><legend class="vg-label">{% translate "Contact" %}</legend>
+        <p class="vg-help m-0" id="h-contact">{% translate "People with an account can write through “Talk to the maker”. Choose the ways you accept; with both off, the button disappears." %}</p>
+        <label class="vg-check"><input type="checkbox" name="on_site"{% if profile.contact_on_site %} checked{% endif %} aria-describedby="h-contact">{% translate "Receive conversations on VibeGalaxy" %}</label>
+        <p class="vg-help m-0">{% translate "They stay in Profile → Conversations, with an e-mail notice. Nobody sees anyone's e-mail." %}</p>
+        <label class="vg-check"><input type="checkbox" name="by_email"{% if profile.contact_by_email %} checked{% endif %}>{% translate "Receive messages by e-mail" %}</label>
+        <p class="vg-help m-0">{% translate "You get it by e-mail, and they don't see your address unless you answer." %}</p>
+      </fieldset>
+      <div><button class="vg-btn vg-btn--secondary" type="submit">{% translate "Save contact" %}</button></div>
+    </form>
 
     {% if contest == "can_contest" %}
     <form method="post" action="{{ contest_url }}" class="vg-panel vg-form mt-6">

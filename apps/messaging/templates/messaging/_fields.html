@@ -1,0 +1,24 @@
+{% load i18n ui %}{% comment %}Fields of "Talk to the maker" (D-092): the dialog and the page without JavaScript. Pass `p` (id prefix), `values`, `topics`, `name`, `ways` (the creator's channels).{% endcomment %}
+<fieldset class="vg-topics">
+  <legend>{% translate "What is it about?" %}</legend>
+  {% for value, label in topics %}<label><input type="radio" name="topic" value="{{ value }}" required{% if values.topic == value %} checked{% endif %}>{{ label }}</label>{% endfor %}
+</fieldset>
+<div class="vg-field">
+  <label for="{{ p }}-text">{% translate "Your message" %}</label>
+  <textarea class="vg-input" id="{{ p }}-text" name="text" rows="5" minlength="10" maxlength="1000" required aria-describedby="{{ p }}-text-h">{{ values.text }}</textarea>
+  <p class="vg-help m-0" id="{{ p }}-text-h">{% translate "Up to 1,000 characters." %}</p>
+</div>
+<input type="hidden" name="from" value="{{ values.from }}" data-vg-contact-from>
+{% if ways|length > 1 %}
+<fieldset class="vg-field">
+  <legend class="vg-label">{% translate "How do you want to talk?" %}</legend>
+  <div class="vg-options">
+    <label class="vg-option"><input type="radio" name="channel" value="site"{% if values.channel != "email" %} checked{% endif %}><span><b>{% translate "Here on VibeGalaxy" %}</b><small>{% translate "The conversation stays in Profile → Conversations. Nobody sees anyone's e-mail." %}</small></span></label>
+    <label class="vg-option"><input type="radio" name="channel" value="email"{% if values.channel == "email" %} checked{% endif %}><span><b>{% translate "By e-mail" %}</b><small>{% blocktranslate %}{{ name }} receives it by e-mail, without seeing your address. If they answer, you both see each other's address.{% endblocktranslate %}</small></span></label>
+  </div>
+</fieldset>
+{% elif ways.0 == "site" %}<input type="hidden" name="channel" value="site">
+<p class="vg-alert m-0">{% icon "lock" %}<span>{% translate "The conversation stays in Profile → Conversations. Nobody sees anyone's e-mail." %}</span></p>
+{% else %}<input type="hidden" name="channel" value="email">
+<p class="vg-alert m-0">{% icon "lock" %}<span>{% blocktranslate %}{{ name }} receives it by e-mail, without seeing your address. If they answer, the conversation goes on by e-mail and they will see yours.{% endblocktranslate %}</span></p>
+{% endif %}

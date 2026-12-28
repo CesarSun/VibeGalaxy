@@ -129,6 +129,7 @@ def card(product: Product) -> dict[str, Any]:
         "cover_url": cover_url(product),
         "slug": product.slug or "",
         "id": product.pk,
+        "verified": has_badge(product),
     }
 
 

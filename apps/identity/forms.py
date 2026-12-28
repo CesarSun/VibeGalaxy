@@ -39,6 +39,12 @@ class SignupForm(AllauthSignupForm):
             terms=_link("core:terms", gettext("Terms of use")),
             privacy=_link("core:privacy", gettext("Privacy policy")),
         )
+        # The terms box goes just before the button.
+        self.order_fields([*(name for name in self.fields if name != "accept"), "accept"])
+        if signup_invite_only() and not self.is_bound:
+            invite = services.find_usable_invite(invite_code(context.request))
+            if invite is not None:
+                self.fields["email"].initial = invite.email
 
     def clean_email(self) -> str:
         email = str(super().clean_email())

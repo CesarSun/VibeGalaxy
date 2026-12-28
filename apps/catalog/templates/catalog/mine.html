@@ -39,6 +39,7 @@
       {% elif contest == "contested" %}
         <p class="vg-alert m-0" role="status">{% icon "clock" %}<span>{% if removal %}{% translate "Your contest is being reviewed. We'll tell you the result by e-mail." %}{% else %}{% translate "Your contest is being reviewed. You can change the creation after the answer." %}{% endif %}</span></p>
       {% elif tasks %}
+        {% if offer %}{% include "catalog/_badge_offer.html" %}{% endif %}
         {% include "catalog/_tasks.html" %}
         <div class="flex flex-wrap gap-3"><a class="vg-btn {% if tasks.ready and not case %}vg-btn--secondary{% else %}vg-btn--primary{% endif %}" href="{% if case or tasks.ready %}{% url 'catalog:draft' selected.pk %}{% else %}{% url 'catalog:next' selected.pk %}{% endif %}">{% if case %}{% translate "Change and send again" %}{% else %}{% translate "Continue the draft" %}{% endif %}</a>
         {% if tasks.ready and not case %}<form method="post" action="{% url 'catalog:submit' selected.pk %}">{% csrf_token %}<button class="vg-btn vg-btn--primary" type="submit">{% translate "Send for review" %}</button></form>{% endif %}</div>

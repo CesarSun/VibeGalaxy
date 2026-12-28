@@ -1,0 +1,10 @@
+{% load i18n ui %}{% comment %}The Verified badge box (D-093). Pass `offer` from views._offer.{% endcomment %}
+{% if offer.won %}
+<p class="vg-offer vg-offer--won m-0" role="status">{% seal "md" %}<span><b>{% translate "Verified." %}</b> {% translate "Everyone will see that this creation is yours." %}</span></p>
+{% elif offer.url %}
+<section class="vg-offer" aria-labelledby="offer-title">
+  {% seal "lg" %}
+  <div class="vg-offer__text"><b id="offer-title">{% translate "Earn the Verified badge" %}</b><span class="vg-muted">{% if offer.github %}{% translate "It shows everyone that this creation is yours. With GitHub it takes a few clicks." %}{% else %}{% translate "It shows everyone that this creation is yours, and your creation is reviewed first." %}{% endif %}</span></div>
+  <div class="vg-offer__acts"><a class="vg-btn vg-btn--primary vg-btn--block-m" href="{{ offer.url }}">{% translate "Earn the badge" %}</a>{% if offer.later %}<a class="vg-btn vg-btn--secondary vg-btn--block-m" href="{{ offer.later }}">{% translate "Not now" %}</a>{% endif %}</div>
+</section>
+{% endif %}

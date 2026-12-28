@@ -68,6 +68,7 @@ PROJECT_APPS = [
     "apps.claims",
     "apps.collections",
     "apps.engagement",
+    "apps.messaging",
     "apps.moderation",
     "apps.events",
     "apps.discovery",
@@ -179,7 +180,7 @@ LOCALE_PATHS = [BASE_DIR / "locale"]
 SITE_INDEXABLE = os.environ.get("VG_SITE_INDEXABLE", "0") == "1"
 USE_I18N = True
 USE_TZ = True
-TIME_ZONE = "UTC"
+TIME_ZONE = "America/Sao_Paulo"  # how dates are shown; the database keeps UTC (USE_TZ)
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
@@ -215,6 +216,8 @@ ACCOUNT_UNIQUE_EMAIL = True
 ACCOUNT_PREVENT_ENUMERATION = True
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+ACCOUNT_USER_DISPLAY = "apps.identity.adapters.user_display"  # e-mail on screen, not "User 64"
+ACCOUNT_EMAIL_VERIFICATION_SUPPORTS_RESEND = 2  # up to 2 new codes per sign-up; a code lasts 15 minutes
 ACCOUNT_LOGIN_BY_CODE_ENABLED = True
 ACCOUNT_LOGIN_BY_CODE_TIMEOUT = 10 * 60  # single use, <= 15 min
 ACCOUNT_LOGOUT_ON_PASSWORD_CHANGE = False

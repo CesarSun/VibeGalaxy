@@ -285,6 +285,15 @@ def set_featured_work(profile: CreatorProfile, work_id: int | None, *, actor: Us
     profile.save(update_fields=["featured_work_id", "updated_at"])
 
 
+def set_contact(profile: CreatorProfile, *, by_email: bool, on_site: bool, actor: User) -> None:
+    """How people may write through "Talk to the maker" (D-092): one switch per way."""
+    if not can_edit(actor, profile):
+        raise ProfileRefused("forbidden")
+    profile.contact_by_email = by_email
+    profile.contact_on_site = on_site
+    profile.save(update_fields=["contact_by_email", "contact_on_site", "updated_at"])
+
+
 def featured_and_rest(
     profile: CreatorProfile, works: list[dict[str, Any]]
 ) -> tuple[dict[str, Any] | None, list[Any]]:

@@ -15,6 +15,8 @@ El responsable de los datos es {operator}, persona física en Brasil que mantien
 - Lo que haces en el sitio: creaciones publicadas, recomendaciones, guardados, colecciones que sigues, avisos de problemas y opiniones que envíes.
 - Seguridad: registros técnicos con fecha, acción y cuenta, para investigar abusos.
 - Invitaciones: el correo invitado y quién invitó.
+- Mensajes de “Hablar con quien lo hizo”: quién los envió, a quién, el asunto y el texto. Los pasamos al creador por correo sin mostrar tu dirección; si responde, la conversación sigue directamente entre ustedes, fuera de VibeGalaxy.
+- Conversaciones en VibeGalaxy: los mensajes intercambiados y hasta cuándo leyó cada parte. Solo las dos partes los leen; el equipo ve solo un mensaje denunciado.
 - Recuentos de uso que no te identifican: visitas, clics hacia fuera y búsquedas, con un apodo que cambia cada día y cuya clave se borra al final del día. A los términos de búsqueda se les quitan correos y números largos.
 
 No pedimos datos sensibles (salud, religión, origen y otros) y ningún pago pasa por el sitio.
@@ -35,6 +37,8 @@ Solo con servicios que hacen funcionar el sitio (alojamiento y envío de correo)
 ## Durante cuánto tiempo
 - Cuenta y perfil: mientras exista la cuenta.
 - Dirección IP en los registros técnicos: hasta 30 días.
+- Mensajes de “Hablar con quien lo hizo”: 90 días (o hasta que el equipo decida un aviso de spam).
+- Conversaciones en VibeGalaxy: mientras existan las cuentas; al borrar tu cuenta, se van las conversaciones que empezaste y los mensajes que escribiste.
 - Registros de seguridad sin IP: el tiempo necesario para investigar abusos y cumplir la ley.
 - Recuentos de uso: datos brutos hasta 13 meses; después, solo totales.
 - Al borrar la cuenta, tus datos personales salen del sitio; lo que deba quedar por seguridad o por ley queda sin tu nombre.

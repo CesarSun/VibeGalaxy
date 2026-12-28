@@ -26,13 +26,13 @@
       <a href="{% url 'catalog:explore' %}"{% if nav == "explorar" %} aria-current="page"{% endif %}><span class="vg-dot vg-dot--explorar"></span>{% translate "Explore" %}</a>
       <a href="{% url 'collections:index' %}"{% if nav == "colecoes" %} aria-current="page"{% endif %}><span class="vg-dot vg-dot--colecoes"></span>{% translate "Collections" %}</a>
       <a href="{% url 'creators:directory' %}"{% if nav == "criadores" %} aria-current="page"{% endif %}><span class="vg-dot vg-dot--criadores"></span>{% translate "Creators" %}</a>
-      <a href="{% url 'identity:account' %}"{% block profile_current %}{% if nav == "perfil" %} aria-current="page"{% endif %}{% endblock %}><span class="vg-dot vg-dot--perfil"></span>{% translate "Profile" %}</a>
+      <a href="{% url 'identity:account' %}"{% block profile_current %}{% if nav == "perfil" %} aria-current="page"{% endif %}{% endblock %}><span class="vg-dot vg-dot--perfil"></span>{% translate "Profile" %}<span class="vg-unread" data-vg-unread hidden><span class="vg-count" aria-hidden="true"></span><span class="vg-sr">{% translate "new conversations" %}</span></span></a>
       {% endblock %}
     </nav>
     <form class="vg-search vg-hide-m" role="search" action="{% url 'catalog:explore' %}">
       {% icon "search" %}
       <label class="vg-sr" for="site-search">{% translate "Search" %}</label>
-      <input class="vg-input" id="site-search" name="q" type="search" value="{{ query.q|default:'' }}" placeholder="{% translate "Search apps, spreadsheets, games, books…" %}">
+      <input class="vg-input" id="site-search" name="q" type="search" autocomplete="off" value="{{ query.q|default:'' }}" placeholder="{% translate "Search apps, spreadsheets, games, books…" %}">
     </form>
     {% language_links as site_languages %}
     <details class="vg-lang">
@@ -93,7 +93,7 @@
   <a href="{% url 'collections:index' %}"{% if nav == "colecoes" %} aria-current="page"{% endif %}>{% icon "layers" "lg" %}{% translate "Collections" %}</a>
   <a href="{% url 'creators:directory' %}"{% if nav == "criadores" %} aria-current="page"{% endif %}>{% icon "users" "lg" %}{% translate "Creators" %}</a>
   <a href="{% url 'catalog:explore' %}#page-search">{% icon "search" "lg" %}{% translate "Search" %}</a>
-  <a href="{% url 'identity:account' %}"{% block profile_current_m %}{% if nav == "perfil" %} aria-current="page"{% endif %}{% endblock %}>{% icon "user" "lg" %}{% translate "Profile" %}</a>
+  <a href="{% url 'identity:account' %}"{% block profile_current_m %}{% if nav == "perfil" %} aria-current="page"{% endif %}{% endblock %}><span class="vg-tab-icon">{% icon "user" "lg" %}<span class="vg-unread" data-vg-unread hidden><span class="vg-count" aria-hidden="true"></span><span class="vg-sr">{% translate "new conversations" %}</span></span></span>{% translate "Profile" %}</a>
 </nav>
 {% endblock %}
 {% block toasts %}{% endblock %}

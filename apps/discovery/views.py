@@ -27,6 +27,7 @@ from apps.collections import services as collections
 from apps.engagement import services as engagement
 from apps.events import services as events
 from apps.identity.models import User
+from apps.messaging import services as messaging
 
 TO = {"main": "primary", "sales": "sales"}
 
@@ -87,7 +88,8 @@ def _list(value: str) -> list[str]:
 @require_GET
 def state(request: HttpRequest) -> JsonResponse:
     """What only this person sees on a cached public page: saved, followed, own recommendation,
-    team buttons. Asked by the page script after the page opens (docs/04-arquitetura.md §6)."""
+    team buttons, conversations with news. Asked by the page script after the page opens
+    (docs/04-arquitetura.md §6)."""
     user = request.user
     if not isinstance(user, User) or not user.is_authenticated:
         return JsonResponse({"signed_in": False})
@@ -96,6 +98,7 @@ def state(request: HttpRequest) -> JsonResponse:
         "saved": engagement.saved_slugs(user, _list(request.GET.get("save", ""))),
         "following": collections.followed_slugs(user, _list(request.GET.get("follow", ""))),
         "team": collections.can_edit(user),
+        "unread_talks": messaging.unread_count(user),
     }
     slug = request.GET.get("recommend", "")[:90]
     product = catalog.public().filter(slug=slug).first() if slug else None

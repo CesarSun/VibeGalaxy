@@ -16,6 +16,7 @@ from apps.catalog.models import Product
 from apps.collections import services as collections
 from apps.creators import services as creators
 from apps.engagement import services as engagement
+from apps.messaging import services as messaging
 
 register = template.Library()
 SHOWN = 8
@@ -82,4 +83,5 @@ def my_space(user: Any) -> dict[str, Any]:
         "following": collections.followed(user),
         "recommendations": engagement.own(user),
         "tasks": _tasks(user, len(saved), works_total),
+        "unread_talks": messaging.unread_count(user),
     }

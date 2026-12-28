@@ -64,6 +64,8 @@ class CreatorProfile(TimeStamped):
     featured_work_id = models.BigIntegerField(null=True, blank=True)  # chosen creation on top (RF-ID-07)
     featured_at = models.DateTimeField(null=True, blank=True)  # creator of the Creators tab (D-090)
     featured_note = models.CharField(max_length=160, blank=True)  # the team's sentence about them
+    contact_by_email = models.BooleanField(default=True)  # "Talk to the maker" by e-mail (D-092)
+    contact_on_site = models.BooleanField(default=True)  # conversations on VibeGalaxy (D-092)
     location = models.CharField(max_length=LOCATION_MAX, blank=True)  # city or country, free text
     links = models.JSONField(default=list, blank=True)  # [{kind, url}], validated in services
     classification = models.CharField(

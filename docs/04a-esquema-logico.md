@@ -156,8 +156,13 @@ Restrições e índices:
 
 Complementos (fora do beta): `Vote`, `Review`, `Comment`, `CommentRevision`.
 
+### 3.7a messaging (D-092)
+**ContactMessage** — `sender` (`CASCADE`) · `profile` (CreatorProfile, `CASCADE`) · `product` (`SET_NULL`, de onde veio) · `topic` (`question | idea | partnership | problem`) · `text` (10 a 1.000) · `created_at` · `reported_at`. Repassada por e-mail (`Reply-To` = remetente) ao dono ou aos donos e administradores da equipe; apagada em 90 dias, salvo caso aberto (`messaging.clean_up`). Limites: 5 por dia por conta, 1 por criador a cada 24 h; palavras bloqueadas recusam. "Isto é spam" abre caso `message`; recusar cria **MessagingBlock** (`user` único), que impede novas mensagens. `CreatorProfile.contact_by_email` liga ou desliga.
+
+**Conversation** (Parte 2) — `profile` (`CASCADE`) · `starter` (`CASCADE`) · `product` (`SET_NULL`) · `topic` · `created_at` · `last_message_at`. **ConversationMessage** — `conversation` (`CASCADE`) · `author` (`CASCADE`) · `text` (10 a 1.000) · `created_at` · `reported_at`. **ConversationRead** — `conversation` · `user` · `read_at`, `UNIQUE(conversation, user)`. Lado do criador = dono pessoal, ou dono e administradores da equipe. Aviso por e-mail sem o texto, só quando a pessoa já tinha lido tudo antes; até 30 respostas por hora; começar conta no mesmo limite diário das mensagens por e-mail. Denúncia abre caso `message` só com a mensagem denunciada. Guardadas enquanto as contas existirem. `CreatorProfile.contact_on_site` liga ou desliga.
+
 ### 3.8 moderation
-**ModerationCase** — `target_type` · `target_id` (bigint) · `kind` (`publication | revision | claim | report | correction | removal | dispute | collection | recommendation`) · `priority` (`security=1 | rights=2 | spam=3 | other=4`) · `status` (§4.3) · `due_at` (prazo, RF-PUB-05) · `assigned_to_id` · `checks` (JSONB, RF-MOD-02) · `decision` (`approve | reject | hide | quarantine | remove | merge`) · `decision_reason` (enum com textos nos 3 idiomas) · `decision_note` · `decided_by_id` · `decided_at` · `appeal_of` (FK self; recurso = novo caso apontando para o original, no máximo 1).
+**ModerationCase** — `target_type` · `target_id` (bigint) · `kind` (`publication | revision | claim | report | correction | removal | dispute | collection | recommendation | message`) · `priority` (`security=1 | rights=2 | spam=3 | other=4`) · `status` (§4.3) · `due_at` (prazo, RF-PUB-05) · `assigned_to_id` · `checks` (JSONB, RF-MOD-02) · `decision` (`approve | reject | hide | quarantine | remove | merge`) · `decision_reason` (enum com textos nos 3 idiomas) · `decision_note` · `decided_by_id` · `decided_at` · `appeal_of` (FK self; recurso = novo caso apontando para o original, no máximo 1).
 - **Agrupamento:** único parcial `(target_type, target_id, kind) WHERE status IN ('open','in_progress','waiting')`. Nova denúncia sobre o mesmo alvo entra no caso aberto.
 - Índice `(status, priority, created_at)` (Caixa de entrada, D-050).
 

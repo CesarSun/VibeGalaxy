@@ -34,7 +34,8 @@
     <div class="flex flex-wrap gap-2 mt-2">
       <a class="vg-btn vg-btn--primary vg-btn--sm" href="{% url 'catalog:start' %}">{% icon "plus" "sm" %}{% translate "Publish a creation" %}</a>
       <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'creators:edit' %}">{% icon "pencil" "sm" %}{% translate "Edit profile" %}</a>
-      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'creators:profile' me.handle %}">{% translate "See it as others do" %}</a>
+      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'creators:profile' me.handle %}?as=visitor">{% translate "See it as others do" %}</a>
+      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'messaging:conversations' %}">{% icon "message-circle" "sm" %}{% translate "Conversations" %}{% if space.unread_talks %} <span class="vg-count">{% blocktranslate count n=space.unread_talks %}{{ n }} new{% plural %}{{ n }} new{% endblocktranslate %}</span>{% endif %}</a>
     </div>
   </div>
   {% else %}
@@ -45,6 +46,7 @@
     <div class="flex flex-wrap gap-2 mt-2">
       <a class="vg-btn vg-btn--primary vg-btn--sm" href="{% url 'creators:welcome' %}">{% translate "Complete your profile" %}</a>
       <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'catalog:start' %}">{% icon "plus" "sm" %}{% translate "Publish a creation" %}</a>
+      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'messaging:conversations' %}">{% icon "message-circle" "sm" %}{% translate "Conversations" %}{% if space.unread_talks %} <span class="vg-count">{% blocktranslate count n=space.unread_talks %}{{ n }} new{% plural %}{{ n }} new{% endblocktranslate %}</span>{% endif %}</a>
     </div>
   </div>
   {% endif %}

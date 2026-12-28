@@ -83,6 +83,30 @@ def test_signup_with_invite_verifies_email_by_code(client: Client) -> None:
     assert AuditLog.objects.filter(action="invite.used", target_id=str(invite.pk)).exists()
 
 
+def test_signup_shows_the_invited_email_and_can_resend_the_code(client: Client, settings: Any) -> None:
+    """A code lasts 15 minutes: the confirmation page offers a new one, up to 2 times (2026-12-28)."""
+    settings.ACCOUNT_RATE_LIMITS = False  # in real use, a new code is allowed every 3 minutes
+    invite = BetaInvite.objects.create(email="nova@example.test")
+    signup = url("account_signup")
+    page = client.get(f"{signup}?invite={invite.code}").content.decode()
+    assert 'value="nova@example.test"' in page
+    assert page.index('name="password2"') < page.index('name="accept"')  # terms box just before the button
+    response = client.post(
+        signup,
+        {"email": "nova@example.test", "password1": PASSWORD, "password2": PASSWORD, "accept": "on"},
+    )
+    confirm = response["Location"]
+    first = last_code()
+    assert b"Request new code" in client.get(confirm).content
+    client.post(confirm, {"action": "resend"})
+    second = last_code()
+    assert len(mail.outbox) == 2
+    assert second != first
+    done = client.post(confirm, {"code": second}, follow=True).content.decode()
+    assert EmailAddress.objects.get(email="nova@example.test").verified
+    assert "User " not in done
+
+
 def test_signup_rejects_an_email_other_than_the_invited_one(client: Client) -> None:
     invite = BetaInvite.objects.create(email="nova@example.test")
     signup = url("account_signup")

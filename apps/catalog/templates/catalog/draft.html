@@ -8,6 +8,7 @@
   <h1 class="m-0">{{ product.name|default:_("Your draft") }}</h1>
   <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'catalog:preview' product.pk %}">{% icon "arrow-up-right" "sm" %}{% translate "See how it will look" %}</a>
 </div>
+{% if offer %}<div class="mb-5">{% include "catalog/_badge_offer.html" %}</div>{% endif %}
 {% if case %}<div class="mb-5">{% include "catalog/_reason.html" %}</div>{% endif %}
 {% if errors.form %}<p class="vg-alert vg-alert--error mb-5" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>
 {% elif errors %}<p class="vg-alert vg-alert--error mb-5" role="alert">{% icon "triangle-alert" %}<span>{% translate "Not saved yet: fix the field marked below." %}</span></p>{% endif %}

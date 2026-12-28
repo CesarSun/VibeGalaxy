@@ -123,3 +123,8 @@ def test_mosaic_adapts_to_number_of_works() -> None:
     assert "By the team" in one
     assert "1 item" in one
     assert "2 followers" in one
+
+
+def test_official_page_claims_a_proven_link_only_with_the_badge() -> None:
+    assert "link proven" not in render("{% modality True %}")
+    assert "link proven" in render("{% modality True verified=True %}")

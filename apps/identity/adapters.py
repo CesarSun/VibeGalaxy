@@ -65,3 +65,8 @@ _NO_QR_SVG = (
 class MFAAdapter(DefaultMFAAdapter):
     def build_totp_svg(self, url: str) -> str:
         return _NO_QR_SVG
+
+
+def user_display(user: Any) -> str:
+    """How allauth names the person in its messages ("Signed in as ..."): the e-mail, which only they see."""
+    return str(getattr(user, "email", "") or "")

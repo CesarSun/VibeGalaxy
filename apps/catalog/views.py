@@ -376,6 +376,28 @@ def _tasks(product: Product) -> dict[str, Any]:
     return {"rows": rows, "done": done, "total": len(rows), "ready": done == len(rows), "badge": badge}
 
 
+BADGE_LATER = "vg_badge_later"
+
+
+def _offer(
+    request: HttpRequest, product: Product, tasks: dict[str, Any] | None, *, later: bool
+) -> dict[str, Any]:
+    """The Verified badge box (D-093): an invitation while it can be earned, a green strip once won.
+    "Not now" hides it on the draft only; Your creations keeps inviting."""
+    if services.has_badge(product):
+        return {"won": True}
+    if not tasks or not tasks["badge"]:
+        return {}
+    if later and product.pk in request.session.get(BADGE_LATER, []):
+        return {}
+    draft = reverse("catalog:draft", args=[product.pk])
+    return {
+        "url": tasks["badge"],
+        "github": Product.ProofMethod.GITHUB in services.proof_methods(product),
+        "later": f"{draft}?badge=later" if later else "",
+    }
+
+
 def _leads(product: Product, current: str) -> list[dict[str, Any]]:
     """Where "Open" leads, when the project on GitHub also has a site."""
     rows: list[dict[str, Any]] = [dict(row) for row in sources.link_options(product)]
@@ -438,6 +460,9 @@ def draft(request: HttpRequest, pk: int) -> HttpResponseBase:
     user, product = _user(request), _mine(request, pk)
     if product.status not in services.EDITABLE or services.contest_state(product) == "contested":
         return redirect("catalog:detail", pk=product.pk)
+    if request.method == "GET" and request.GET.get("badge") == "later":
+        request.session[BADGE_LATER] = sorted({*request.session.get(BADGE_LATER, []), product.pk})[-200:]
+        return redirect("catalog:draft", pk=product.pk)
     values = _stored(product)
     errors: dict[str, str] = {}
     twin: Product | None = None
@@ -476,7 +501,8 @@ def draft(request: HttpRequest, pk: int) -> HttpResponseBase:
             "twin": twin,
             "case": case,
             "official": product.publication_mode == Product.Mode.OFFICIAL,
-            "tasks": _tasks(product),
+            "tasks": (tasks := _tasks(product)),
+            "offer": _offer(request, product, tasks, later=True),
             "leads": _leads(product, values.link),
             "github": product.source.data if product.source else None,
             "on_github": main_link is not None and links.github_repository(main_link) is not None,
@@ -523,7 +549,6 @@ def proof(request: HttpRequest, pk: int) -> HttpResponseBase:
         try:
             if chosen in (Product.ProofMethod.SITE_CODE, Product.ProofMethod.REPO_FILE):
                 services.check_proof(product, chosen, actor=user)
-                messages.success(request, _("Proven! This creation is yours."))
             else:
                 services.ask_proof_review(product, chosen, note, actor=user)
                 messages.success(request, _("Noted. A person will check it during the review."))
@@ -531,6 +556,8 @@ def proof(request: HttpRequest, pk: int) -> HttpResponseBase:
             errors["proof"] = error_text(error)
             product = _mine(request, pk)
         else:
+            if services.has_badge(_mine(request, pk)):
+                return redirect("catalog:proof", pk=product.pk)  # the celebration (D-093)
             return redirect("catalog:next", pk=product.pk)
     every = services.proof_methods(product)
     methods = [m for m in every if m != Product.ProofMethod.GITHUB]
@@ -539,6 +566,7 @@ def proof(request: HttpRequest, pk: int) -> HttpResponseBase:
         "catalog/proof.html",
         {
             "product": product,
+            "won": services.has_badge(product),
             "suggested": methods[0] if methods else "",
             "private": not methods,
             "prompts": _prompts(product),
@@ -620,14 +648,19 @@ def github_callback(request: HttpRequest) -> HttpResponseBase:
             request, ERRORS["github_unreachable" if error.code == "unreachable" else "github_denied"]
         )
     except services.PublishRefused as error:
+        if error.code == "github_not_installed" and not pending.get("installing"):
+            # First time: straight to the installation, no error on the way (D-093). Only once.
+            state = secrets.token_urlsafe(24)
+            request.session[GITHUB_SESSION] = pending | {"state": state, "installing": True}
+            return redirect(github_connect.install_url(state))
         messages.error(request, error_text(error))
         if error.code == "github_not_installed":
             request.session["vg_github_install"] = product.pk
     else:
         product.refresh_from_db()
-        if product.proof_status == Product.ProofStatus.VERIFIED:
-            messages.success(request, _("Proven with GitHub! This creation is yours."))
-            return redirect("catalog:next", pk=product.pk)
+        request.session.pop("vg_github_install", None)
+        if services.has_badge(product):
+            return redirect("catalog:proof", pk=product.pk)  # the celebration (D-093)
         messages.success(request, _("Connected. A person confirms the site during the review."))
         return redirect("catalog:next", pk=product.pk)
     return redirect(str(pending["back"]))
@@ -677,7 +710,8 @@ def detail(request: HttpRequest, pk: int) -> HttpResponse:
     decided = removed or product.status in (status.PUBLISHED, status.REJECTED, status.HIDDEN)
     context = _list_context(request, product)
     context |= {
-        "tasks": _tasks(product) if product.status in services.EDITABLE else None,
+        "tasks": (tasks := _tasks(product) if product.status in services.EDITABLE else None),
+        "offer": _offer(request, product, tasks, later=False),
         "steps": [
             {"label": _("Draft"), "done": sent, "now": not sent},
             {"label": _("Sent"), "done": sent, "now": False},

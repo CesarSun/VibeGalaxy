@@ -14,8 +14,10 @@ invitation is fetched after the page loads (data-owner-state).{% endcomment %}
     <p class="vg-prof__meta m-0">@{{ profile.handle }} · {{ profile.get_classification_display }}{% if profile.location %} · {{ profile.location }}{% endif %}{% if independent and profile.classification != "pending" %} · <span class="vg-badge vg-badge--primary">{% translate "Independent" context "creator badge" %}</span>{% endif %}</p>
     {% if profile.bio %}<p class="vg-prof__bio"{% if profile.bio_language %} lang="{{ profile.bio_language|bcp47 }}"{% endif %}>{{ profile.bio }}</p>{% endif %}
     {% if links %}<div class="flex items-center gap-2">{% icon "link" "sm" %}<ul class="vg-prof__links" aria-label="{% translate "Links" %}">{% for link in links %}<li><a href="{{ link.url }}" rel="nofollow ugc noopener" target="_blank">{{ link.label }}<span class="vg-sr"> ({% translate "opens in a new tab" %})</span></a>{% if link.verified %} <span class="vg-badge vg-badge--success" title="{% translate "This profile proved that the site is theirs." %}">{% icon "circle-check" "sm" %}{% translate "verified site" %}</span>{% endif %}</li>{% endfor %}</ul></div>{% endif %}
+    {% if contact %}<div class="flex flex-wrap gap-3 mt-2"><a class="vg-btn vg-btn--primary vg-btn--sm" href="{{ contact.url }}" data-vg-contact>{% icon "mail" "sm" %}{% translate "Talk to the maker" %}</a></div>{% endif %}
   </div>
 </section>
+{% if contact %}{% include "messaging/_dialog.html" %}{% endif %}
 {% if members %}
 <h2 class="mt-10 mb-4">{% translate "Who is in the team" %}</h2>
 <ul class="vg-people">{% for person in members %}<li><a href="{% url 'creators:profile' person.handle %}"><span class="vg-avatar vg-avatar--h{{ person.display_name|hue }}" aria-hidden="true">{% if person.avatar %}<img src="{{ person.avatar.url }}" alt="" width="36" height="36">{% else %}{{ person.display_name|initials }}{% endif %}</span><span class="min-w-0"><b>{{ person.display_name }}</b><small>@{{ person.handle }}</small></span></a></li>{% endfor %}</ul>
