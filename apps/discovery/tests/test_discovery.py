@@ -220,3 +220,20 @@ def test_site_map_when_open(ana: User, moderator: User, settings: object) -> Non
     people = Client().get("/sitemap-people.xml").content.decode()
     assert "/en/@analima/" in people
     assert catalog.public().count() == 1
+
+
+def test_the_creator_sees_visits_and_clicks_of_the_last_30_days(ana: User, moderator: User) -> None:
+    product = live(ana, moderator)
+    now = events.today()
+    ProductDailyStats.objects.create(
+        product_id=product.pk, day=now - timedelta(days=3), views=7, outbound_clicks=2
+    )
+    ProductDailyStats.objects.create(
+        product_id=product.pk, day=now - timedelta(days=40), views=99, outbound_clicks=9
+    )
+    events.view(product.pk, "visitor-a")
+    events.click(product.pk, "visitor-a", product.official_url)
+    assert catalog.numbers([product.pk]) == {product.pk: (8, 3)}  # 40 days ago is out
+    box = client_for(ana)
+    assert "8 visits · 3 clicks on Open" in html_of(box.get(url("catalog:mine")))
+    assert "8 visits · 3 clicks on Open" in html_of(box.get(url("catalog:detail", product.pk)))

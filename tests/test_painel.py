@@ -160,3 +160,17 @@ def test_opens_the_test_guide(tasks: Tasks) -> None:
     guide.write_text("<!DOCTYPE html>", encoding="utf-8")
     assert tasks.test_guide() == guide
     assert (Path(__file__).resolve().parents[1] / "docs" / "testes" / "roteiro.html").exists()
+
+
+def test_imports_a_catalog_batch_checking_first(tasks: Tasks, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Stands for manage.py: prints what it was asked, so the panel keeps the lines and the failure."""
+    monkeypatch.setattr("scripts.painel.is_open", lambda _port: True)  # database already on
+    (tasks.root / "manage.py").write_text(
+        "import sys; print('Prontas para publicar: 2' if '--check' in sys.argv else 'Publicadas: 2');"
+        "sys.exit('bad.csv' in sys.argv[2])",
+        encoding="utf-8",
+    )
+    assert tasks.import_catalog(Path("lote.csv"), check=True) == ["Prontas para publicar: 2"]
+    assert tasks.import_catalog(Path("lote.csv"), check=False) == ["Publicadas: 2"]
+    with pytest.raises(Failure, match="não foi importado"):
+        tasks.import_catalog(Path("bad.csv"), check=False)

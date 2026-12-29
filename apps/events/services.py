@@ -19,7 +19,7 @@ from datetime import date, timedelta
 
 from django.core.cache import cache
 from django.db import IntegrityError, transaction
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Sum
 from django.utils import timezone
 
 from apps.events.models import DaySecret, InteractionEvent, ProductDailyStats
@@ -138,6 +138,34 @@ def add_up(day: date) -> int:
         update_fields=["views", "outbound_clicks"],
     )
     return len(rows)
+
+
+def totals(product_ids: list[int], days: int = 30) -> dict[int, tuple[int, int]]:
+    """(views, outbound clicks) per creation in the last `days` days, today included: past days
+    from the daily totals, today from the raw events (the totals of today are not final yet)."""
+    if not product_ids:
+        return {}
+    now = today()
+    found: dict[int, list[int]] = {pk: [0, 0] for pk in product_ids}
+    past = (
+        ProductDailyStats.objects.filter(
+            product_id__in=product_ids, day__gte=now - timedelta(days=days - 1), day__lt=now
+        )
+        .values("product_id")
+        .annotate(views=Sum("views"), clicks=Sum("outbound_clicks"))
+    )
+    live = (
+        InteractionEvent.objects.filter(day=now, target_type="product", target_id__in=product_ids)
+        .values("target_id")
+        .annotate(views=Count("pk", filter=Q(type=Type.VIEW)), clicks=Count("pk", filter=Q(type=Type.CLICK)))
+    )
+    for row in past:
+        found[row["product_id"]][0] += row["views"] or 0
+        found[row["product_id"]][1] += row["clicks"] or 0
+    for today_row in live:
+        found[today_row["target_id"]][0] += today_row["views"]
+        found[today_row["target_id"]][1] += today_row["clicks"]
+    return {pk: (v, c) for pk, (v, c) in found.items()}
 
 
 def clean_up(now: date | None = None) -> None:

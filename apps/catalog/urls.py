@@ -1,6 +1,6 @@
 from django.urls import path
 
-from apps.catalog import backoffice, explore_views, request_views, views
+from apps.catalog import backoffice, explore_views, request_views, spot_views, views
 
 app_name = "catalog"
 
@@ -9,10 +9,17 @@ urlpatterns = [
     path("publish/", views.start, name="start"),
     path("products/<slug:slug>/", views.product, name="product"),
     path("products/<slug:slug>/request/", request_views.ask, name="ask"),
+    path("products/<slug:slug>/share.jpg", views.share_image, name="share_image"),
     path("requests/<str:token>/", request_views.follow, name="request"),
     path("manage/categories/", backoffice.categories, name="categories"),
     path("manage/categories/<int:pk>/move/", backoffice.move, name="category_move"),
     path("manage/featured/", backoffice.featured, name="featured"),
+    path("manage/top/", spot_views.board, name="spots"),
+    path("manage/top/new/", spot_views.edit, name="spot_new"),
+    path("manage/top/house/<int:house>/", spot_views.edit, name="spot_house"),
+    path("manage/top/<int:pk>/", spot_views.edit, name="spot"),
+    path("manage/top/<int:pk>/undo/", spot_views.undo, name="spot_undo"),
+    path("manage/top/<int:pk>/delete/", spot_views.delete, name="spot_delete"),
     path("manage/creations/<int:pk>/fix/", request_views.fix, name="fix"),
     path("accounts/creations/", views.mine, name="mine"),
     path("accounts/creations/<int:pk>/", views.detail, name="detail"),

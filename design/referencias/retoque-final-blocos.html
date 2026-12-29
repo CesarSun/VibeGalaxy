@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retoque final do beta (esboço em blocos)</title>
+<style>
+:root{--bg:#EDEDEF;--page:#FAFAFA;--b1:#E2E2E6;--b2:#D2D2D8;--b3:#BEBEC6;--tx:#3F3F46;--mu:#71717A;--ink:#18181B;--hi:#FFF4CC;--hib:#E9D27A;--new:#DCEBFF;--newb:#9CC2F5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ctrl{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ddd;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ctrl h1{font-size:14px;margin:0 8px 0 0;color:var(--ink)}
+.ctrl .g{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctrl .g>span{font-size:12px;color:var(--mu)}
+.ctrl button{border:1px solid #ccc;background:#fff;border-radius:7px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--tx)}
+.ctrl button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.info{max-width:1280px;margin:14px auto 0;padding:0 16px;color:var(--mu);font-size:13px}
+.info b{color:var(--ink)}
+.stage{padding:16px;display:flex;justify-content:center}
+.frame{position:relative;background:var(--page);width:1280px;max-width:100%;border-radius:12px;box-shadow:0 1px 3px rgb(0 0 0/.08),0 12px 40px -18px rgb(0 0 0/.25);overflow:hidden;min-height:600px}
+.frame.m{width:390px}
+.top{display:flex;align-items:center;gap:14px;height:60px;padding:0 28px;border-bottom:1px solid #e6e6e9;background:#fff}
+.logo{width:110px;height:22px;border-radius:5px;background:var(--b3);flex:none}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs span{padding:8px 14px;border-radius:8px;color:var(--mu);font-weight:500}
+.tabs span.on{color:var(--ink);background:var(--b1)}
+.srch{flex:1;max-width:300px;margin-left:auto;height:36px;border-radius:10px;background:var(--b1);display:flex;align-items:center;padding:0 12px;color:var(--mu);font-size:13px}
+.btn{display:inline-block;padding:7px 13px;border-radius:99px;border:1px solid var(--b3);background:#fff;color:var(--ink);font-weight:600;font-size:12.5px;white-space:nowrap}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.m .top{padding:0 16px;height:54px}.m .tabs,.m .srch{display:none}.m .top .btn{margin-left:auto}
+.pg{padding:22px 28px 36px;display:flex;flex-direction:column;gap:16px}
+.m .pg{padding:16px;gap:14px}
+.b{background:var(--b1);border-radius:10px;padding:12px 14px;min-width:0}
+.b strong{display:block;color:var(--ink);font-size:13px}.b em{font-style:normal;color:var(--mu);font-size:12px}
+.h1{font-size:22px;font-weight:650;color:var(--ink);margin:0}
+.live{font-size:12.5px;color:var(--mu);display:flex;align-items:center;gap:6px}
+.live i{width:7px;height:7px;border-radius:50%;background:#22A06B;display:inline-block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{padding:6px 13px;border-radius:99px;background:var(--b1);font-size:12.5px}.chips span.on{background:var(--ink);color:#fff}
+.welcome{background:var(--hi);border:2px solid var(--hib);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:relative}
+.welcome p{margin:0;flex:1;min-width:220px}.welcome .x{position:absolute;top:6px;right:10px;color:var(--mu)}
+.hero{display:grid;gap:14px}
+.car{position:relative;border-radius:14px;background:linear-gradient(120deg,#3b3b48,#6b6b7a);color:#fff;overflow:hidden;display:flex;min-height:200px}
+.car .cv{width:42%;background:rgb(255 255 255/.12);display:flex;align-items:center;justify-content:center;font-size:12px;color:#ddd}
+.car .tx{flex:1;padding:18px 52px 26px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.car small{letter-spacing:.06em;font-weight:700;font-size:11px;color:#FFD86B}
+.car h3{margin:0;font-size:20px}.car p{margin:0;font-size:13px;color:#e4e4e7}
+.car .arr{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgb(255 255 255/.85);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700}
+.car .l{left:10px}.car .r{right:10px}
+.car .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;align-items:center}
+.car .dots i{width:7px;height:7px;border-radius:50%;background:rgb(255 255 255/.5)}.car .dots i.on{width:20px;border-radius:4px;background:#fff}
+.car .pause{position:absolute;right:12px;bottom:8px;font-size:11px;background:rgb(0 0 0/.35);padding:3px 8px;border-radius:99px}
+.house{border-radius:12px;background:var(--new);border:1px solid var(--newb);padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.house small{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#245B9E}
+.house b{color:var(--ink);font-size:14px}.house span{font-size:12.5px}
+.house a{font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:underline}
+.side{display:grid;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.m .grid{grid-template-columns:repeat(2,1fr)}
+.cvb{aspect-ratio:16/10;background:var(--b2);border-radius:9px}
+.row{display:flex;gap:16px}.m .row{flex-direction:column}
+.filters{width:220px;flex:none}.m .filters{display:none}
+.main{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}
+.prod{display:grid;grid-template-columns:300px 1fr;gap:20px}.m .prod{grid-template-columns:1fr}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.newtag{outline:2px dashed #2F80ED;outline-offset:3px}
+.err{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:60px 20px}
+.err .ic{width:90px;height:90px;border-radius:50%;background:var(--b2)}
+.adm{display:grid;grid-template-columns:200px 1fr;gap:18px}.m .adm{grid-template-columns:1fr}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--b1);border-radius:10px;padding:10px}
+.item .t{width:56px;height:36px;border-radius:6px;background:var(--b2);flex:none}
+.item div{flex:1;min-width:0}.item small{display:block;color:var(--mu);font-size:12px}
+.share{position:absolute;left:746px;top:242px;width:250px;background:#fff;border:1px solid var(--b2);border-radius:12px;box-shadow:0 12px 30px -14px rgb(0 0 0/.35);padding:12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.m .share{position:static;width:auto}
+.wa{border:1px solid var(--b2);border-radius:10px;overflow:hidden;background:#fff;max-width:330px}
+.wa .im{height:110px;background:var(--b2)}.wa div{padding:8px 10px;font-size:12px}.wa b{display:block;font-size:13px;color:var(--ink)}
+.note{max-width:1280px;margin:0 auto 30px;padding:0 16px;color:var(--mu);font-size:13px}.note li{margin:3px 0}
+.m .car{flex-direction:column}.m .car .cv{width:100%;height:120px}.m .car .arr{display:none}.m .car .tx{padding:14px 16px 30px}.m .car h3{font-size:17px}
+.m .house{padding:10px 12px}.m .house span{font-size:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="ctrl">
+  <h1>Retoque final</h1>
+  <div class="g"><span>Tela</span>
+    <button data-tab="explore" aria-pressed="true">1 · Topo do Explorar</button>
+    <button data-tab="product" aria-pressed="false">2 · Compartilhar</button>
+    <button data-tab="error" aria-pressed="false">3 · Página de erro</button>
+    <button data-tab="admin" aria-pressed="false">4 · Administração</button>
+  </div>
+  <div class="g" id="opts"><span>Disposição do topo</span>
+    <button data-opt="a" aria-pressed="true">A · Destaque 60% + 2 recados (recomendada)</button>
+    <button data-opt="b" aria-pressed="false">B · Destaque 60% + 1 recado alto</button>
+    <button data-opt="c" aria-pressed="false">C · Destaque baixo na largura toda</button>
+  </div>
+  <div class="g"><span>Aparelho</span>
+    <button data-vw="d" aria-pressed="true">Computador</button>
+    <button data-vw="m" aria-pressed="false">Celular</button>
+  </div>
+</div>
+<p class="info" id="info"></p>
+<div class="stage"><div class="frame" id="frame">
+  <div class="top"><div class="logo"></div><div class="tabs"><span class="on">Explorar</span><span>Coleções</span><span>Criadores</span><span>Perfil</span></div><div class="srch">Buscar apps, planilhas, jogos, livros…</div><span class="btn">Entrar</span></div>
+
+  <div class="pg" data-screen="explore">
+    <div class="welcome newtag"><span class="x">×</span><p><b>Ache apps, planilhas, jogos e livros de criadores independentes.</b> Cada criação leva direto a quem fez.</p><span class="btn p">Procurar algo</span><span class="btn">Divulgar minha criação</span></div>
+    <div><p class="h1">Explorar</p><p class="live newtag" style="margin:4px 0 0;width:max-content"><i></i>Atualizado hoje · 3 novidades esta semana</p></div>
+    <div class="chips"><span class="on">Todas</span><span>App ou site</span><span>Planilha</span><span>Jogo</span><span>Livro</span><span style="margin-left:auto;background:#fff;border:1px solid var(--b2)">Ordenar: Mais novas ▾ <em style="font-style:normal;color:#2F80ED">(+ Mais recomendadas)</em></span></div>
+    <div class="row">
+      <div class="filters"><div class="b" style="height:340px"><strong>Filtros</strong><em>(sem mudança)</em></div></div>
+      <div class="main">
+        <div class="hero newtag" id="hero"></div>
+        <div class="b" style="background:none;padding:0"><strong>Descobertas da semana</strong><em>(sem mudança daqui para baixo)</em></div>
+        <div class="grid"><div class="cvb"></div><div class="cvb"></div><div class="cvb"></div><div class="cvb"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg" data-screen="product" hidden>
+    <div class="prod">
+      <div class="cvb" style="aspect-ratio:16/11"></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <p class="h1">Nome da criação</p><em style="font-style:normal;color:var(--mu)">Frase de uma linha</em>
+        <span class="btn p" style="width:max-content">Acessar: site.com ↗</span>
+        <div class="acts"><span class="btn">♡ Salvar</span><span class="btn">👍 Recomendo</span><span class="btn">✉ Falar com quem fez</span><span class="btn newtag">↗ Compartilhar</span></div>
+      </div>
+    </div>
+    <div class="share newtag"><b style="color:var(--ink)">Compartilhar</b><span>No celular: abre o compartilhar do próprio aparelho (WhatsApp, Instagram…).</span><span>No computador:</span><span class="btn" style="width:max-content">Copiar link</span><span class="btn" style="width:max-content">WhatsApp</span></div>
+    <div><b style="color:var(--ink)">Prévia ao colar o link (WhatsApp, redes)</b><div class="wa newtag" style="margin-top:8px"><div class="im"></div><div><b>Nome da criação · VibeGalaxy</b>Frase de uma linha da criação<br><span style="color:var(--mu)">vibegalaxy…</span></div></div></div>
+    <p class="b"><strong>O mesmo botão "Compartilhar"</strong><em>no perfil do criador e na página da coleção.</em></p>
+  </div>
+
+  <div class="pg" data-screen="error" hidden>
+    <div class="err"><div class="ic"></div><p class="h1">Esta página não existe (ou saiu do ar)</p><p style="margin:0;max-width:440px">Pode ter mudado de endereço. Procure de novo ou volte ao início.</p><div class="srch" style="margin:6px 0;max-width:360px;width:100%">Buscar apps, planilhas, jogos, livros…</div><div class="acts"><span class="btn p">Ir para o Explorar</span><span class="btn">Avisar um problema</span></div><em style="font-style:normal;color:var(--mu);font-size:12px">A de "Algo deu errado" é igual, com o texto "Algo deu errado do nosso lado. Tente de novo em instantes."</em></div>
+  </div>
+
+  <div class="pg" data-screen="admin" hidden>
+    <div class="adm">
+      <div class="b" style="height:320px"><strong>Administração</strong><em>… Destaque e descobertas …</em></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <p class="h1">Destaque e descobertas</p>
+        <div><b style="color:var(--ink)">Destaque rotativo (3 a 5)</b> <em style="font-style:normal;color:var(--mu);font-size:12px">arraste para mudar a ordem</em>
+          <div class="list newtag" style="margin-top:8px">
+            <div class="item"><span class="t"></span><div><b>Excalidraw</b><small>Criação · "Para rabiscar ideias antes de tudo" · até 04/01</small></div><span class="btn">Editar</span></div>
+            <div class="item"><span class="t"></span><div><b>Para tirar ideias do papel</b><small>Coleção · "Ferramentas para começar um projeto" · sem data de fim</small></div><span class="btn">Editar</span></div>
+            <div class="item"><span class="t"></span><div><b>Campanha: Semana das planilhas</b><small>Recado com imagem e link · 05/01 a 11/01</small></div><span class="btn">Editar</span></div>
+            <span class="btn" style="width:max-content">+ Adicionar ao destaque</span>
+          </div></div>
+        <div><b style="color:var(--ink)">Espaços da casa (2)</b> <em style="font-style:normal;color:var(--mu);font-size:12px">depois viram espaço patrocinado</em>
+          <div class="list newtag" style="margin-top:8px">
+            <div class="item"><div><b>Espaço 1 · Coleção da semana</b><small>Título, uma frase, link · de/até</small></div><span class="btn">Editar</span></div>
+            <div class="item"><div><b>Espaço 2 · Divulgue sua criação</b><small>Recado fixo enquanto não houver outro</small></div><span class="btn">Editar</span></div>
+          </div></div>
+        <div class="b"><strong>Já existente (sem mudança)</strong><em>Criador em destaque · Descobertas da semana</em></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+<div class="note">
+  <b>Legenda:</b> o que tem contorno azul tracejado é novo; o resto do site fica como está.
+  <ul>
+    <li>Destaque rotativo: troca a cada 7 segundos, com transição suave (sem piscar); para com o mouse em cima e tem botão de pausa; no celular, desliza com o dedo.</li>
+    <li>Se a equipe não montar nada, o destaque mostra o “Destaque” de hoje (como já funciona) e os espaços da casa mostram recados fixos.</li>
+    <li>Espaços da casa: só esses 2. Nada de anúncio no meio da lista de criações.</li>
+    <li>A faixa de boas-vindas só aparece para quem não entrou numa conta.</li>
+  </ul>
+</div>
+<script>
+const slide = `<div class="car"><div class="cv">imagem da criação</div><div class="tx"><small>ESCOLHA DA EQUIPE</small><h3>Excalidraw</h3><p>“Para rabiscar a ideia antes de abrir qualquer outro programa.”</p><span class="btn" style="width:max-content;margin-top:4px">Ver detalhes</span></div><span class="arr l">‹</span><span class="arr r">›</span><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><span class="pause">❚❚ pausar</span></div>`;
+const h1 = `<div class="house"><small>DA EQUIPE</small><b>Coleção da semana</b><span>Para tirar ideias do papel: 4 ferramentas abertas.</span><a>Ver coleção</a></div>`;
+const h2 = `<div class="house"><small>NOVO POR AQUI?</small><b>Divulgue sua criação</b><span>Página gratuita que leva até onde você vende.</span><a>Saiba como</a></div>`;
+const L = {
+  a: {info:"<b>A · Destaque 60% + 2 recados:</b> o destaque gira à esquerda; à direita, 2 cartões pequenos da casa (depois viram espaço patrocinado). Altura baixa, cerca de 200 px.",
+      html:`<div class="hero" style="grid-template-columns:3fr 2fr">${slide}<div class="side">${h1}${h2}</div></div>`},
+  b: {info:"<b>B · Destaque 60% + 1 recado alto:</b> mais calmo, só um espaço da casa.",
+      html:`<div class="hero" style="grid-template-columns:3fr 2fr">${slide}${h2}</div>`},
+  c: {info:"<b>C · Destaque baixo na largura toda:</b> os 2 recados vão para uma linha logo abaixo. Ocupa mais altura no total.",
+      html:`<div class="hero">${slide.replace('min-height:200px','')}<div class="hero" style="grid-template-columns:1fr 1fr">${h1}${h2}</div></div>`}
+};
+const frame=document.getElementById("frame"); let opt="a";
+function paint(){
+  document.getElementById("hero").innerHTML = L[opt].html;
+  if (frame.classList.contains("m")) document.querySelectorAll("#hero .hero").forEach(h=>h.style.gridTemplateColumns="1fr"), document.querySelectorAll("#hero .side").forEach(h=>h.style.gridTemplateColumns="1fr 1fr");
+  document.querySelectorAll("[data-opt]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.opt===opt));
+}
+const infos={product:"<b>2 · Compartilhar:</b> um botão a mais na página da criação, mais a prévia bonita ao colar o link.",error:"<b>3 · Página de erro:</b> com a cara do site e um caminho de volta, no lugar da página técnica de hoje.",admin:"<b>4 · Administração:</b> onde você monta o destaque rotativo e os 2 espaços da casa, com datas."};
+function tab(t){
+  document.querySelectorAll("[data-screen]").forEach(s=>s.hidden = s.dataset.screen!==t);
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.tab===t));
+  document.getElementById("opts").hidden = t!=="explore";
+  document.getElementById("info").innerHTML = t==="explore" ? L[opt].info : infos[t];
+}
+document.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{opt=b.dataset.opt;paint();tab("explore");});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.querySelectorAll("[data-vw]").forEach(b=>b.onclick=()=>{frame.classList.toggle("m",b.dataset.vw==="m");document.querySelectorAll("[data-vw]").forEach(x=>x.setAttribute("aria-pressed",x===b));paint();});
+paint(); tab("explore");
+</script>
+</body>
+</html>

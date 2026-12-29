@@ -15,7 +15,7 @@
   <div{% if selected %} class="vg-hide-m"{% endif %}>
     <nav class="flex flex-wrap gap-2 mb-4" aria-label="{% translate "Filter by status" %}">{% for f in filters %}<a class="vg-chip" href="{% url 'catalog:mine' %}?f={{ f.key }}"{% if f.key == filter %} aria-current="page"{% endif %}>{{ f.label }} ({{ f.count }})</a>{% endfor %}</nav>
     <ul class="vg-rows">
-      {% for p in products %}<li><a class="vg-row{% if selected.pk == p.pk %} is-on{% endif %}" href="{% url 'catalog:detail' p.pk %}{% if filter != "all" %}?f={{ filter }}{% endif %}"{% if selected.pk == p.pk %} aria-current="true"{% endif %}><span class="min-w-0"><b>{{ p.name|default:p.official_host }}</b><small>{% if p.format %}{{ p.get_format_display }} · {% endif %}{{ p.get_publication_mode_display }}</small></span><span class="vg-badge{% if p.status == "published" %} vg-badge--success{% elif p.status == "rejected" or p.status == "removed" %} vg-badge--warning{% elif p.status == "in_review" %} vg-badge--primary{% endif %}">{{ p.get_status_display }}</span></a></li>
+      {% for p in products %}<li><a class="vg-row{% if selected.pk == p.pk %} is-on{% endif %}" href="{% url 'catalog:detail' p.pk %}{% if filter != "all" %}?f={{ filter }}{% endif %}"{% if selected.pk == p.pk %} aria-current="true"{% endif %}><span class="min-w-0"><b>{{ p.name|default:p.official_host }}</b><small>{% if p.format %}{{ p.get_format_display }} · {% endif %}{{ p.get_publication_mode_display }}</small>{% if p.reach %}<small class="vg-reach">{% include "catalog/_reach.html" with reach=p.reach %}</small>{% endif %}</span><span class="vg-badge{% if p.status == "published" %} vg-badge--success{% elif p.status == "rejected" or p.status == "removed" %} vg-badge--warning{% elif p.status == "in_review" %} vg-badge--primary{% endif %}">{{ p.get_status_display }}</span></a></li>
       {% empty %}<li class="vg-help">{% translate "Nothing with this status." %}</li>{% endfor %}
     </ul>
   </div>
@@ -32,6 +32,7 @@
         <form method="post" action="{% url 'catalog:withdraw' selected.pk %}">{% csrf_token %}<button class="vg-btn vg-btn--text" type="submit">{% translate "Take it back to change something" %}</button></form></div>
       {% elif selected.status == "published" %}
         <p class="m-0">{% if official %}{% translate "It's live! Share the page with the people who might like it." %}{% else %}{% translate "It's live! Thank you for helping a good creation to be discovered." %}{% endif %}</p>
+        {% if reach %}<p class="vg-reach-box m-0">{% icon "flame" "sm" %}<span><b>{% translate "Last 30 days:" %}</b> {% include "catalog/_reach.html" %}</span></p>{% endif %}
         <div><a class="vg-btn vg-btn--primary" href="{% url 'catalog:product' selected.slug %}">{% translate "See the page" %}</a></div>
         <p class="vg-help m-0">{% translate "Changing a published page arrives soon." %}</p>
       {% elif selected.status == "hidden" %}

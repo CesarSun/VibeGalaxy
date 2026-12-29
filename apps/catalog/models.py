@@ -351,3 +351,61 @@ CONTENT_LANGUAGES = {
     "de": "Deutsch",
     "it": "Italiano",
 }
+
+
+SPOT_TITLE_MAX = 60
+SPOT_TEXT_MAX = 140
+SPOT_LABEL_MAX = 30
+SLIDES_MAX = 5
+HOUSES = 2
+
+
+class Spot(TimeStamped):
+    """Top of Explore (D-095): a slide of the rotating highlight or one of the two house spaces.
+
+    A slide either points to a live creation (cover and name come from it) or carries its own image,
+    title and link. Texts are per language ({"pt-br": "...", ...}); an empty one falls back to another.
+    """
+
+    class Place(models.TextChoices):
+        SLIDE = "slide", _("Rotating highlight")
+        HOUSE = "house", _("House space")
+
+    place = models.CharField(max_length=5, choices=Place.choices)
+    position = models.PositiveSmallIntegerField(default=0)
+    product = models.ForeignKey(Product, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    labels = models.JSONField(default=dict, blank=True)  # small line above the title
+    titles = models.JSONField(default=dict, blank=True)
+    texts = models.JSONField(default=dict, blank=True)  # the team's sentence
+    url = models.CharField(max_length=500, blank=True)  # a path of the site or an https address
+    image = models.FileField(upload_to="spots/", blank=True)
+    starts_on = models.DateField(null=True, blank=True)
+    ends_on = models.DateField(null=True, blank=True)
+    is_active = models.BooleanField(default=True)
+    updated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    class Meta:
+        ordering: ClassVar = ["place", "position", "pk"]
+
+    def __str__(self) -> str:
+        return f"Spot {self.pk} ({self.place})"
+
+
+class SpotVersion(models.Model):
+    """What a spot looked like before a change; "Undo" puts the newest one back."""
+
+    spot = models.ForeignKey(Spot, on_delete=models.CASCADE, related_name="versions")
+    data = models.JSONField(default=dict)
+    image = models.CharField(max_length=200, blank=True)
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering: ClassVar = ["-created_at", "-pk"]
+
+    def __str__(self) -> str:
+        return f"Spot version {self.pk}"

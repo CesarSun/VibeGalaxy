@@ -35,7 +35,7 @@ from apps.catalog.models import (
     Product,
     Tri,
 )
-from apps.core import backoffice
+from apps.core import backoffice, images
 from apps.core.http import public_page
 from apps.creators import services as creators
 from apps.identity.models import User
@@ -680,6 +680,9 @@ def _list_context(request: HttpRequest, selected: Product | None) -> dict[str, A
     def group(statuses: tuple[str, ...]) -> list[Product]:
         return [p for p in products if not statuses or p.status in statuses]
 
+    reach = services.numbers([p.pk for p in products if p.status == Product.Status.PUBLISHED])
+    for p in products:
+        p.reach = reach.get(p.pk)  # type: ignore[attr-defined]  # (views, clicks) in 30 days, if live
     return {
         "products": group(FILTERS[key][1]),
         "filter": key,
@@ -712,6 +715,9 @@ def detail(request: HttpRequest, pk: int) -> HttpResponse:
     context |= {
         "tasks": (tasks := _tasks(product) if product.status in services.EDITABLE else None),
         "offer": _offer(request, product, tasks, later=False),
+        "reach": services.numbers([product.pk]).get(product.pk)
+        if product.status == status.PUBLISHED
+        else None,
         "steps": [
             {"label": _("Draft"), "done": sent, "now": not sent},
             {"label": _("Sent"), "done": sent, "now": False},
@@ -821,7 +827,11 @@ def _page(product: Product) -> dict[str, Any]:
         macros_text = Tri(macros).label if macros in (Tri.YES, Tri.NO) else None
     else:
         macros_text = Tri.NOT_APPLICABLE.label
-    by = {"value": creator.display_name if creator and official else _("A VibeGalaxy user")}
+    team = not official and services.by_team(product)
+    if official and creator:
+        by = {"value": creator.display_name}
+    else:
+        by = {"value": _("VibeGalaxy team") if team else _("A VibeGalaxy user")}
     verified = services.has_badge(product)
     by["note"] = (
         _("not the creator") if not official else _("the creator, verified") if verified else _("the creator")
@@ -835,6 +845,7 @@ def _page(product: Product) -> dict[str, Any]:
         "card": services.card(product),
         "official": official,
         "verified": verified,
+        "team": team,
         "creator": creator,
         "creator_url": reverse("creators:profile", args=[creator.handle]) if creator and visible else "",
         "main": {"url": product.official_url, "to": _destination(main) if main else product.official_host},
@@ -890,7 +901,21 @@ def product(request: HttpRequest, slug: str) -> HttpResponseBase:
     titles = {"similar": _("Similar creations"), "category": _("More in the category")}
     page["related"] = {"title": titles[near.key], "cards": near.cards} if near else None
     page["public"] = True  # actions for visitors (save, recommend); not in the preview
+    page["share_image"] = reverse("catalog:share_image", args=[slug]) if services.cover_url(found) else ""
     return render(request, "catalog/product.html", page | links | services.page_extras(found))
+
+
+@public_page
+@require_GET
+def share_image(request: HttpRequest, slug: str) -> HttpResponse:
+    """The cover as JPEG for link previews (D-095); WebP is not read everywhere."""
+    found = services.for_cards(services.public()).filter(slug=slug).first()
+    media = next((m for m in found.media.all() if m.position == 0), None) if found else None
+    if media is None:
+        raise Http404
+    with media.file.open("rb") as stored:
+        picture = images.share_jpeg(stored.read())
+    return HttpResponse(picture, content_type="image/jpeg")
 
 
 @never_cache

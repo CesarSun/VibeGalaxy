@@ -1,0 +1,49 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "Top of Explore" %} · VibeGalaxy{% endblock %}
+{% block page %}
+<div class="flex flex-col gap-6">
+  <div class="vg-editbar" role="region" aria-label="{% translate "Top of Explore" %}">
+    <b>{% translate "Top of Explore" %}</b>
+    <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'catalog:explore' %}">{% translate "See Explore" %}</a>
+  </div>
+  <p class="vg-muted m-0">{% blocktranslate trimmed with n=slides_max %}The rotating highlight shows up to {{ n }} slides, changing every 7 seconds. Without any slide on air, it shows the automatic highlight. Each change can be undone.{% endblocktranslate %}</p>
+
+  <section class="flex flex-col gap-3" aria-labelledby="slides">
+    <h2 id="slides" class="m-0">{% translate "Rotating highlight" %} <span class="vg-count">{{ rows|length }}</span></h2>
+    {% if rows %}<ol class="vg-edit-list">{% for r in rows %}
+      <li class="vg-row{% if r.on_air %} is-on{% endif %}">
+        <span class="vg-plist__n">{{ forloop.counter }}</span>
+        <span class="min-w-0 flex-1"><b>{{ r.title|default:_("(no title)") }}</b><small>{{ r.kind }}{% if r.spot.starts_on or r.spot.ends_on %} · {% if r.spot.starts_on %}{{ r.spot.starts_on|date:"SHORT_DATE_FORMAT" }}{% endif %} – {% if r.spot.ends_on %}{{ r.spot.ends_on|date:"SHORT_DATE_FORMAT" }}{% endif %}{% endif %} · {% if r.on_air %}{% translate "on air" %}{% else %}{% translate "not on air" %}{% endif %}</small></span>
+        <form method="post" class="flex gap-1">{% csrf_token %}<input type="hidden" name="id" value="{{ r.spot.pk }}">
+          <button class="vg-btn vg-btn--secondary vg-btn--sm" name="to" value="up"{% if forloop.first %} disabled{% endif %} aria-label="{% blocktranslate with name=r.title %}Move {{ name }} up{% endblocktranslate %}">↑</button>
+          <button class="vg-btn vg-btn--secondary vg-btn--sm" name="to" value="down"{% if forloop.last %} disabled{% endif %} aria-label="{% blocktranslate with name=r.title %}Move {{ name }} down{% endblocktranslate %}">↓</button>
+        </form>
+        <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'catalog:spot' r.spot.pk %}">{% icon "pencil" "sm" %}{% translate "Edit" %}<span class="vg-sr"> {{ r.title }}</span></a>
+      </li>
+    {% endfor %}</ol>{% else %}<p class="vg-muted m-0">{% translate "No slide yet: Explore shows the automatic highlight." %}</p>{% endif %}
+
+    {% if full %}<p class="vg-help m-0">{% translate "The highlight already has 5 slides. Remove one to add another." %}</p>
+    {% else %}
+    <h3 class="m-0">{% translate "Add to the highlight" %}</h3>
+    <div class="flex flex-wrap gap-3 items-center">
+      <form class="vg-search vg-search--wide" role="search" method="get">{% icon "search" %}<label class="vg-sr" for="f-q">{% translate "Name of the creation" %}</label><input class="vg-input" id="f-q" name="q" type="search" value="{{ words }}" placeholder="{% translate "A creation of the site: type its name" %}"></form>
+      <a class="vg-btn vg-btn--secondary" href="{% url 'catalog:spot_new' %}">{% icon "plus" "sm" %}{% translate "Own message (image, title and link)" %}</a>
+    </div>
+    {% if words %}{% if found %}<ul class="vg-rows">{% for p in found %}
+      <li class="vg-row"><span class="min-w-0"><b>{{ p.name }}</b><small>{{ p.get_format_display }}{% if p.creator %} · {{ p.creator.display_name }}{% endif %}</small></span>
+        <a class="vg-btn vg-btn--primary vg-btn--sm" href="{% url 'catalog:spot_new' %}?product={{ p.pk }}">{% translate "Put in the highlight" %}<span class="vg-sr"> {{ p.name }}</span></a></li>
+    {% endfor %}</ul>{% else %}<p class="vg-muted m-0">{% translate "No live creation with this name." %}</p>{% endif %}{% endif %}
+    {% endif %}
+  </section>
+
+  <section class="flex flex-col gap-3" aria-labelledby="houses">
+    <h2 id="houses" class="m-0">{% translate "House spaces" %}</h2>
+    <p class="vg-help m-0">{% translate "The two small cards beside the highlight. Later they can become sponsored spaces, always marked as such." %}</p>
+    <ul class="vg-rows">{% for h in houses %}
+      <li class="vg-row"><span class="min-w-0"><b>{% blocktranslate with n=h.position %}Space {{ n }}{% endblocktranslate %}</b><small>{% if h.title %}{{ h.title }}{% else %}{% translate "Fixed message of the site" %}{% endif %}</small></span>
+        <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'catalog:spot_house' h.position %}">{% icon "pencil" "sm" %}{% translate "Edit" %}<span class="vg-sr"> {% blocktranslate with n=h.position %}Space {{ n }}{% endblocktranslate %}</span></a></li>
+    {% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

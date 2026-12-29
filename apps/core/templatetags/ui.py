@@ -208,7 +208,12 @@ def creator_card(creator: Any, minis: bool = False) -> dict[str, Any]:
 
 @register.inclusion_tag("ui/components/modality.html")
 def modality(
-    official: bool, claim_url: str = "", fix_url: str = "", remove_url: str = "", verified: bool = False
+    official: bool,
+    claim_url: str = "",
+    fix_url: str = "",
+    remove_url: str = "",
+    verified: bool = False,
+    team: bool = False,
 ) -> dict[str, Any]:
     """COMP-27. Right under the breadcrumb on the item page. "Link proven" only with the badge (D-093)."""
     return {
@@ -217,6 +222,7 @@ def modality(
         "fix_url": fix_url,
         "remove_url": remove_url,
         "verified": verified,
+        "team": team,
     }
 
 
@@ -263,3 +269,12 @@ def queue_item(entry: Any) -> dict[str, Any]:
     """COMP-31. `entry`: url, kind, title, sender, age, checks (list of {label, ok}), priority
     (low | medium | high)."""
     return {"q": entry}
+
+
+@register.inclusion_tag("ui/components/share.html", takes_context=True)
+def share_button(context: Any, title: str, size: str = "sm") -> dict[str, Any]:
+    """Share (D-095): the phone's own share sheet; on a computer, copy the link, WhatsApp or e-mail.
+    The address is this page's, without the query string."""
+    request = context["request"]
+    url = request.build_absolute_uri(request.path)
+    return {"url": url, "title": title, "message": f"{title} {url}", "size": size}

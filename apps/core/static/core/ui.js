@@ -253,6 +253,51 @@
     });
   }
 
+  // Share (D-095): on a phone, the phone's own share sheet; elsewhere, the small menu.
+  document.querySelectorAll("[data-vg-share]").forEach((box) => {
+    const copy = box.querySelector("[data-vg-share-copy]");
+    if (copy && navigator.clipboard) {
+      copy.hidden = false;
+      copy.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(box.dataset.url); } catch (e) { return; }
+        const label = copy.querySelector("span");
+        const before = label.textContent;
+        label.textContent = copy.dataset.copied;
+        setTimeout(() => { label.textContent = before; box.open = false; }, 1500);
+      });
+    }
+    box.querySelector("summary").addEventListener("click", (event) => {
+      if (!navigator.share || !window.matchMedia("(pointer: coarse)").matches) return;
+      event.preventDefault();
+      navigator.share({ title: box.dataset.title, url: box.dataset.url }).catch(() => {});
+    });
+  });
+  document.addEventListener("click", (event) => {
+    document.querySelectorAll("[data-vg-share][open]").forEach((box) => { if (!box.contains(event.target)) box.open = false; });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    document.querySelectorAll("[data-vg-share][open]").forEach((box) => { box.open = false; box.querySelector("summary").focus(); });
+  });
+
+  // Welcome strip on Explore (D-095): only for visitors (data-vg-guest); closed once, it stays closed.
+  const welcome = document.querySelector("[data-vg-welcome]");
+  if (welcome) {
+    const welcomeKey = "vg-welcome-closed";
+    try { if (localStorage.getItem(welcomeKey)) welcome.hidden = true; } catch (e) {}
+    welcome.querySelector("[data-vg-welcome-close]")?.addEventListener("click", () => {
+      welcome.hidden = true;
+      try { localStorage.setItem(welcomeKey, "1"); } catch (e) {}
+    });
+    welcome.querySelector("[data-vg-find]")?.addEventListener("click", (event) => {
+      const field = [...document.querySelectorAll('input[type="search"]')].find((el) => el.offsetParent !== null);
+      if (!field) return;
+      event.preventDefault();
+      field.focus();
+      field.scrollIntoView({ block: "center" });
+    });
+  }
+
   // "Feedback" button (E-F4.7): opens the dialog; without JavaScript the link opens the page.
   const fbDialog = document.getElementById("vg-feedback");
   const fbForm = fbDialog?.querySelector("[data-vg-feedback-form]");
@@ -324,4 +369,39 @@
       } finally { sendBtn.disabled = false; }
     });
   }
+  // Rotating highlight on Explore (D-095): every 7 s, stops on hover or focus, pause button, swipe by scrolling.
+  document.querySelectorAll("[data-vg-carousel]").forEach((box) => {
+    const track = box.querySelector("[data-vg-track]");
+    const slides = [...track.children];
+    const dots = [...box.querySelectorAll("[data-vg-dot]")];
+    const pauseBtn = box.querySelector("[data-vg-pause]");
+    if (slides.length < 2) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let index = 0, stopped = still, held = false, timer = 0;
+    const show = (i) => { index = (i + slides.length) % slides.length; track.scrollTo({ left: slides[index].offsetLeft, behavior: still ? "auto" : "smooth" }); };
+    const mark = () => {
+      dots.forEach((d, i) => d.setAttribute("aria-current", i === index ? "true" : "false"));
+      slides.forEach((s, i) => { s.inert = i !== index; });
+    };
+    const tick = () => { clearTimeout(timer); if (!stopped && !held && !document.hidden) timer = setTimeout(() => { show(index + 1); tick(); }, 7000); };
+    const paintPause = () => {
+      if (!pauseBtn) return;
+      pauseBtn.querySelector("span").textContent = stopped ? pauseBtn.dataset.play : pauseBtn.dataset.stop;
+      pauseBtn.querySelector("use")?.setAttribute("href", pauseBtn.querySelector("use").getAttribute("href").replace(/#(pause|play)$/, stopped ? "#play" : "#pause"));
+    };
+    track.addEventListener("scroll", () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== index && i >= 0 && i < slides.length) { index = i; mark(); }
+    }, { passive: true });
+    box.querySelector("[data-vg-prev]")?.addEventListener("click", () => { show(index - 1); tick(); });
+    box.querySelector("[data-vg-next]")?.addEventListener("click", () => { show(index + 1); tick(); });
+    dots.forEach((d, i) => d.addEventListener("click", () => { show(i); tick(); }));
+    pauseBtn?.addEventListener("click", () => { stopped = !stopped; paintPause(); tick(); });
+    box.addEventListener("mouseenter", () => { held = true; tick(); });
+    box.addEventListener("mouseleave", () => { held = false; tick(); });
+    box.addEventListener("focusin", () => { held = true; tick(); });
+    box.addEventListener("focusout", (e) => { if (!box.contains(e.relatedTarget)) { held = false; tick(); } });
+    document.addEventListener("visibilitychange", tick);
+    mark(); paintPause(); tick();
+  });
 })();

@@ -9,7 +9,7 @@ from django.shortcuts import render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET
 
-from apps.catalog import explore, services
+from apps.catalog import explore, services, spots
 from apps.catalog.models import PLATFORMS, Product
 from apps.core.http import public_page
 
@@ -62,13 +62,14 @@ def _side(query: explore.Query) -> list[dict[str, Any]]:
 def explore_page(request: HttpRequest) -> HttpResponse:
     query = explore.parse(request.GET)
     entrance = not (query.q or query.filtered or query.page > 1)
-    top = explore.featured() if entrance else None
-    found = explore.results(query, exclude=top.pk if top else None)
+    top = spots.top() if entrance else None
+    found = explore.results(query, exclude=top["automatic_id"] if top else None)
     people = explore.people(query)
     need_options = explore.need_options()
     sorts = [
         *([("relevance", _("Most relevant"))] if query.q else []),
         ("recent", _("Newest")),
+        ("recommended", _("Most recommended")),
         ("updated", _("Recently updated")),
     ]
     formats: list[dict[str, Any]] = [{"label": _("All"), "url": query.url(format=""), "on": not query.format}]
@@ -81,7 +82,9 @@ def explore_page(request: HttpRequest) -> HttpResponse:
         "query": query,
         "formats": formats,
         "browser": {"url": query.url(browser=not query.browser), "on": query.browser},
-        "top": services.card(top) if top else None,
+        "pulse": explore.pulse() if not query.q else {},
+        "welcome": entrance,
+        "top": top if top and (top["slides"] or top["houses"]) else None,
         "shelves": services.explore_shelves() if entrance else [],
         # Counted by the page itself: the HTML comes from the cache (docs/04-arquitetura.md §8.2).
         "count_search": bool(query.q) and query.page == 1 and query.tab == "items",

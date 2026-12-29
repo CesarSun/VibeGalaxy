@@ -1,0 +1,19 @@
+{% extends "ui/base.html" %}
+{% load i18n ui %}
+{% block title %}{% translate "This page does not exist" %} · VibeGalaxy{% endblock %}
+{% block head_meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block main %}
+<div class="vg-state vg-error-page">
+  {% icon "compass" "lg" %}
+  <h1 class="m-0">{% translate "This page does not exist (or went off the air)" %}</h1>
+  <p class="m-0">{% translate "It may have changed its address. Search again or go back to the start." %}</p>
+  <form class="vg-search vg-search--wide" role="search" action="{% url 'catalog:explore' %}">
+    {% icon "search" %}<label class="vg-sr" for="lost-search">{% translate "Search" %}</label>
+    <input class="vg-input" id="lost-search" name="q" type="search" autocomplete="off" placeholder="{% translate "Search apps, spreadsheets, games, books…" %}">
+  </form>
+  <div class="flex flex-wrap gap-3 justify-center">
+    <a class="vg-btn vg-btn--primary" href="{% url 'catalog:explore' %}">{% translate "Go to Explore" %}</a>
+    <a class="vg-btn vg-btn--secondary" href="{% url 'identity:feedback' %}" data-vg-feedback>{% translate "Report a problem" %}</a>
+  </div>
+</div>
+{% endblock %}

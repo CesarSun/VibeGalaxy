@@ -1,7 +1,8 @@
 {% extends "ui/base.html" %}
-{% load i18n ui %}
+{% load i18n seo ui %}
 {% block title %}{{ text.title }} · {% translate "Collections" %} · VibeGalaxy{% endblock %}
 {% block tab %}colecoes{% endblock %}
+{% block share_meta %}{% share_meta text.title text.description|truncatechars:200 %}{% endblock %}
 {% block main %}
 <nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'collections:index' %}">{% translate "Collections" %}</a></li><li aria-current="page">{{ text.title }}</li></ol></nav>
 <div class="flex flex-col gap-6">
@@ -14,8 +15,7 @@
       <p class="vg-muted text-sm m-0">{% blocktranslate count counter=card.count trimmed %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %} · <span data-vg-followers="{{ collection.slug }}" data-zero="{% blocktranslate count counter=0 trimmed %}{{ counter }} follower{% plural %}{{ counter }} followers{% endblocktranslate %}" data-one="{% blocktranslate count counter=1 trimmed %}{{ counter }} follower{% plural %}{{ counter }} followers{% endblocktranslate %}" data-other="{% blocktranslate count counter=2 trimmed %}{{ counter }} follower{% plural %}{{ counter }} followers{% endblocktranslate %}">{% blocktranslate count counter=card.followers trimmed %}{{ counter }} follower{% plural %}{{ counter }} followers{% endblocktranslate %}</span> · {% blocktranslate with day=collection.updated_at|date:"SHORT_DATE_FORMAT" %}updated on {{ day }}{% endblocktranslate %}</p>
       <div class="flex flex-wrap gap-3">
         {% include "collections/_follow.html" with slug=collection.slug %}
-        <span id="share-url" hidden>{{ share_url }}</span>
-        <button class="vg-btn vg-btn--secondary" type="button" data-copy="share-url" data-copied="{% translate "Link copied" %}" hidden>{% icon "link" "sm" %}<span>{% translate "Copy the link" %}</span></button>
+        {% share_button text.title "md" %}
         <a class="vg-btn vg-btn--text" href="{% url 'collections:edit' collection.slug %}" data-vg-team hidden>{% icon "pencil" "sm" %}{% translate "Edit" %}</a>
       </div>
     </div>

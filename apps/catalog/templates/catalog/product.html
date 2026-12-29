@@ -1,7 +1,8 @@
 {% extends "ui/base.html" %}
-{% load i18n %}
+{% load i18n seo %}
 {% comment %}Public page (cache rule): nothing here depends on who is looking.{% endcomment %}
 {% block title %}{{ card.name }} · VibeGalaxy{% endblock %}
+{% block share_meta %}{% share_meta card.name card.tagline share_image %}{% endblock %}
 {% block main %}
 <nav class="vg-crumbs mb-4" aria-label="{% translate "Breadcrumb" %}"><ol><li><a href="{% url 'catalog:explore' %}">{% translate "Explore" %}</a></li><li aria-current="page">{{ card.name }}</li></ol></nav>
 {% include "catalog/_page.html" %}

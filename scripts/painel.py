@@ -21,7 +21,7 @@ import tkinter as tk
 import webbrowser
 from collections.abc import Callable
 from pathlib import Path
-from tkinter import messagebox, scrolledtext, simpledialog, ttk
+from tkinter import filedialog, messagebox, scrolledtext, simpledialog, ttk
 
 ROOT = Path(__file__).resolve().parent.parent
 PYTHON = Path(sys.executable).with_name("python.exe" if os.name == "nt" else "python")
@@ -115,6 +115,24 @@ class Tasks:
         self.log("Tirando os exemplos…" if remove else "Criando os exemplos…")
         args = ("--remove",) if remove else ()
         self._python("manage.py", "vg_examples", *args, problem="Os exemplos não foram feitos.")
+
+    def import_catalog(self, path: Path, check: bool) -> list[str]:
+        """A batch of the initial catalog (D-095). `check` reads and reports, creating nothing."""
+        self.start_database()
+        self.log("Conferindo a planilha…" if check else "Publicando as páginas…")
+        args = ["manage.py", "vg_import_catalog", str(path), *(["--check"] if check else [])]
+        lines: list[str] = []
+
+        def keep(line: str) -> None:
+            lines.append(line)
+            self.log(line)
+
+        process = self._start([str(PYTHON), *args])
+        for line in process.stdout or ():
+            keep(line.rstrip())
+        if process.wait() != 0:
+            raise Failure("A planilha não foi lida." if check else "O lote não foi importado.")
+        return lines
 
     def open_site(self) -> None:
         if is_open(SITE_PORT):
@@ -358,6 +376,7 @@ class Panel:
                 ("Trocar minha senha do site", self._password),
                 ("Guardar chaves do GitHub", self._github_app),
                 ("Nome e e-mail dos Termos", self._contact),
+                ("Importar lote do catálogo", self._import_catalog),
             ),
         )
         ttk.Label(body, text="O que está acontecendo").pack(anchor="w", pady=(6, 4))
@@ -506,6 +525,38 @@ class Panel:
         if not email:
             return
         self._do(title, lambda: self.tasks.set_contact(name, email))
+
+    def _import_catalog(self) -> None:
+        title = "Importar lote do catálogo"
+        chosen = filedialog.askopenfilename(
+            title="Escolha a planilha do lote (.csv)",
+            initialdir=ROOT / "docs" / "catalogo",
+            filetypes=[("Planilha CSV", "*.csv")],
+            parent=self.window,
+        )
+        if not chosen:
+            return
+        path = Path(chosen)
+        found: list[str] = []
+
+        def check() -> None:
+            found[:] = self.tasks.import_catalog(path, check=True)
+
+        def confirm() -> None:
+            ready = next((line for line in found if line.startswith("Prontas")), "")
+            if ready.endswith(": 0"):
+                messagebox.showinfo(title, "Nada novo para publicar nesta planilha.", parent=self.window)
+                return
+            text = "\n".join(line for line in found if not line.startswith("  ")) + (
+                "\n\nPublicar agora as páginas prontas? Elas entram no site como páginas da comunidade."
+            )
+            if messagebox.askyesno(title, text, parent=self.window):
+                self._do(title, publish)
+
+        def publish() -> None:
+            self.tasks.import_catalog(path, check=False)
+
+        self._do("Conferir a planilha", check, after=confirm)
 
     def _save(self) -> None:
         message = simpledialog.askstring(

@@ -4,9 +4,20 @@
 {% block main %}
 {% if count_search %}<div hidden data-vg-event="search" data-vg-q="{{ query.q }}" data-vg-n="{{ found.total }}" data-vg-url="{% url 'discovery:beacon' %}"></div>{% endif %}
 <div class="flex flex-col gap-6">
+  {% if welcome %}
+  <section class="vg-welcome" aria-labelledby="welcome-title" data-vg-guest data-vg-welcome>
+    <p class="m-0" id="welcome-title"><b>{% translate "Find apps, spreadsheets, games and books by independent creators." %}</b> {% translate "Each creation leads straight to whoever made it." %}</p>
+    <span class="flex flex-wrap gap-2">
+      <a class="vg-btn vg-btn--primary vg-btn--sm" href="#grid-title" data-vg-find>{% icon "search" "sm" %}{% translate "Look for something" %}</a>
+      <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'catalog:start' %}">{% translate "Show my creation" %}</a>
+    </span>
+    <button class="vg-btn vg-btn--text vg-btn--icon vg-btn--sm vg-welcome__x" type="button" data-vg-welcome-close aria-label="{% translate "Close the welcome message" %}">{% icon "x" "sm" %}</button>
+  </section>
+  {% endif %}
   <header class="flex flex-col gap-2">
     {% if query.q %}<h1 class="m-0">{% blocktranslate with q=query.q %}Results for “{{ q }}”{% endblocktranslate %}</h1>
     {% else %}<h1 class="m-0">{% translate "Explore" %}</h1><p class="vg-muted m-0">{% translate "Apps, spreadsheets, games and books made by independent creators." %}</p>{% endif %}
+    {% if pulse %}<p class="vg-pulse m-0"><i aria-hidden="true"></i>{% if pulse.days == 0 %}{% translate "Updated today" %}{% elif pulse.days == 1 %}{% translate "Updated yesterday" %}{% else %}{% blocktranslate with day=pulse.last|date:"SHORT_DATE_FORMAT" %}Updated on {{ day }}{% endblocktranslate %}{% endif %}{% if pulse.week %} · {% blocktranslate count counter=pulse.week trimmed %}{{ counter }} new this week{% plural %}{{ counter }} new this week{% endblocktranslate %}{% endif %}</p>{% endif %}
   </header>
   <form class="vg-search vg-only-m vg-only-t" role="search" action="{% url 'catalog:explore' %}">
     {% icon "search" %}<label class="vg-sr" for="page-search">{% translate "Search" %}</label>
@@ -66,7 +77,7 @@
   </aside>
   <div class="vg-explore__main">
 
-  {% if top %}<div class="vg-feature-sm">{% translate "Highlight" as eyebrow %}{% feature_card top eyebrow %}</div>{% endif %}
+  {% if top %}{% include "catalog/_top.html" %}{% endif %}
 
   {% if most_recommended and not query.filtered and not query.q %}
   <section aria-labelledby="top-m" class="vg-only-m flex-col gap-3">
@@ -88,7 +99,7 @@
     <div class="vg-grid">{% for c in found.cards %}{% product_card c %}{% endfor %}</div>
     {% if next_url or prev_url %}<nav class="flex flex-wrap gap-3 justify-center" aria-label="{% translate "Pages" %}">{% if prev_url %}<a class="vg-btn vg-btn--secondary" href="{{ prev_url }}">{% translate "Previous" %}</a>{% endif %}{% if next_url %}<a class="vg-btn vg-btn--secondary" href="{{ next_url }}">{% translate "Show more" %}</a>{% endif %}</nav>{% endif %}
   </section>
-  {% elif not top %}
+  {% elif not top.slides %}
   <div class="vg-state">{% icon "compass" %}
     {% if query.q or query.filtered %}<h2 class="m-0">{% translate "Nothing found" %}</h2><p class="m-0">{% translate "Try other words or fewer filters." %}</p>{% if query.filtered %}<a class="vg-btn vg-btn--secondary" href="{{ clear_url }}">{% translate "Clear filters" %}</a>{% endif %}
     {% else %}<h2 class="m-0">{% translate "No creations here yet" %}</h2><p class="m-0">{% translate "Made something? Be one of the first to show it." %}</p><a class="vg-btn vg-btn--primary" href="{% url 'catalog:start' %}">{% translate "Publish your creation" %}</a>{% endif %}

@@ -6,7 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% block title %}VibeGalaxy{% endblock %}</title>
 {% block head_meta %}{% robots_meta %}{% alternate_links %}{% endblock %}
+{% block share_meta %}{% share_meta %}{% endblock %}
 <link rel="preload" href="{% static 'core/fonts/InterVariable.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{% static 'core/favicon.svg' %}" type="image/svg+xml">
+<link rel="icon" href="{% static 'core/favicon-48.png' %}" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="{% static 'core/apple-touch-icon.png' %}">
 <link rel="stylesheet" href="{% static 'core/app.css' %}">
 <script src="{% static 'core/ui.js' %}" defer></script>
 </head>

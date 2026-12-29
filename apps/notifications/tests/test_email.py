@@ -99,3 +99,11 @@ def test_sent_rows_are_purged_after_90_days() -> None:
     assert services.purge_sent() == 1
     assert not EmailOutbox.objects.filter(pk=old.pk).exists()
     assert EmailOutbox.objects.filter(pk=recent.pk).exists()
+
+
+def test_reserved_addresses_never_receive(django_capture_on_commit_callbacks: Capture) -> None:
+    """Team and example accounts use the reserved ".invalid" domain: nothing goes out."""
+    with django_capture_on_commit_callbacks(execute=True):
+        row = services.send_email("notifications/test", "curadoria@vibegalaxy.invalid", "en")
+    assert row.status == "failed"
+    assert mail.outbox == []

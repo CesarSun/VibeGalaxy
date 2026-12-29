@@ -8,10 +8,12 @@ from django import template
 from django.conf import settings
 from django.http import HttpRequest
 from django.template.context import Context
+from django.templatetags.static import static
 from django.urls import translate_url
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import SafeString
 from django.utils.translation import get_language
+from django.utils.translation import gettext as _
 
 register = template.Library()
 
@@ -67,3 +69,27 @@ def language_links(context: Context) -> list[LanguageLink]:
         LanguageLink(code, bcp47(code), name, translate_url(path, code), code == current)
         for code, name in settings.PUBLIC_LANGUAGES
     ]
+
+
+@register.simple_tag(takes_context=True)
+def share_meta(context: Context, title: str = "", text: str = "", image: str = "") -> SafeString:
+    """The preview when the link is pasted in WhatsApp or a social network (Open Graph, D-095).
+    `image` is a path of the site; without it, the site's own picture."""
+    request = _request(context)
+    title = title or "VibeGalaxy"
+    text = (text or str(_("Apps, spreadsheets, games and books made by independent creators."))).strip()
+    picture = request.build_absolute_uri(image or static("core/share.png"))
+    tags = [
+        ("name", "description", text),
+        ("property", "og:site_name", "VibeGalaxy"),
+        ("property", "og:type", "website"),
+        ("property", "og:title", title),
+        ("property", "og:description", text),
+        ("property", "og:url", request.build_absolute_uri(request.path)),
+        ("property", "og:image", picture),
+        ("property", "og:image:width", "1200"),
+        ("property", "og:image:height", "630"),
+        ("property", "og:locale", bcp47(get_language() or "en").replace("-", "_")),
+        ("name", "twitter:card", "summary_large_image"),
+    ]
+    return format_html_join("\n", '<meta {}="{}" content="{}">', tags)

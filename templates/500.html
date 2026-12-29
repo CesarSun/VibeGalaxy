@@ -1,0 +1,24 @@
+{% load i18n static %}<!doctype html>
+{% comment %}Shown when the server fails: no request, no database, no tags that need them.{% endcomment %}
+<html lang="{% get_current_language as LANGUAGE_CODE %}{{ LANGUAGE_CODE }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% translate "Something went wrong" %} · VibeGalaxy</title>
+<link rel="icon" href="{% static 'core/favicon.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+<main id="main" class="vg-page">
+  <div class="vg-state vg-error-page">
+    <h1 class="m-0">{% translate "Something went wrong on our side" %}</h1>
+    <p class="m-0">{% translate "Try again in a moment. If it keeps happening, tell us." %}</p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a class="vg-btn vg-btn--primary" href="/">{% translate "Go to Explore" %}</a>
+      <a class="vg-btn vg-btn--secondary" href="">{% translate "Try again" %}</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

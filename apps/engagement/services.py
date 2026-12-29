@@ -18,7 +18,7 @@ from datetime import timedelta
 from typing import Any
 
 from django.db import transaction
-from django.db.models import Count, QuerySet
+from django.db.models import Count, OuterRef, QuerySet, Subquery
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -190,6 +190,12 @@ def own(user: User) -> list[tuple[Recommendation, dict[str, Any] | None]]:
 def recommended_products() -> QuerySet[Recommendation, int]:
     """Ids of the live creations with at least one published recommendation (filter on Explore)."""
     return live().values_list("product_id", flat=True)
+
+
+def recommendation_count() -> Subquery:
+    """Published recommendations of the creation in the outer query; to order Explore by them."""
+    rows = live().filter(product_id=OuterRef("pk")).order_by().values("product_id").annotate(n=Count("pk"))
+    return Subquery(rows.values("n")[:1])
 
 
 def most_recommended(limit: int = 5) -> list[tuple[int, int]]:

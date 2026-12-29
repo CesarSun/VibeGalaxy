@@ -3,6 +3,7 @@
 {% block bo_title %}{% translate "Highlight and discoveries" %}{% endblock %}
 {% block bo_content %}
 <h1>{% translate "Highlight and discoveries" %}</h1>
+<p><a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'catalog:spots' %}">{% translate "Top of Explore" %}: {% translate "Rotating highlight" %} · {% translate "House spaces" %}</a></p>
 <p class="muted">{% translate "The wide card at the top of Explore. Without a choice, it shows the latest creation of an independent creator." %}</p>
 <p class="muted">{% blocktranslate trimmed with n=picked_count min=picked_min %}Discoveries of the week: chosen now {{ n }}. The showcase appears on Explore with {{ min }} or more; each choice stays for 7 days.{% endblocktranslate %}</p>
 {% if current %}<p>{% translate "Now" %}: <b>{{ current.name }}</b>{% if automatic %} <span class="vg-badge">{% translate "automatic" %}</span>{% endif %}</p>{% endif %}

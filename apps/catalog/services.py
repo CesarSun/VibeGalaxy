@@ -57,6 +57,7 @@ TARGET = "product"
 MAX_DRAFTS = 20
 MAX_EXTRA_LINKS = 3
 CHECKS_PER_HOUR = 30
+TEAM_EMAIL = "curadoria@vibegalaxy.invalid"  # publishes the initial catalog (D-095); never a person
 PROOF_FILE = "vibegalaxy.txt"
 VERIFIED_FIRST = timedelta(days=1)
 COVER_SIZE = (1280, 800)  # 16:10, like the cards
@@ -194,6 +195,13 @@ class _Works:
 
 
 # --- Start: a link and one question -----------------------------------------------------------------
+
+
+def by_team(product: Product) -> bool:
+    """A community page the team published (initial catalog): shown as "VibeGalaxy team"."""
+    if product.publication_mode != Mode.COMMUNITY or product.submitted_by_id is None:
+        return False
+    return User.objects.filter(pk=product.submitted_by_id, email=TEAM_EMAIL).exists()
 
 
 def can_suggest(user: User) -> bool:
@@ -1104,11 +1112,17 @@ def for_cards(products: QuerySet[Product]) -> QuerySet[Product]:
 
 RecommendedIds = Callable[[], Any]
 MostRecommended = Callable[[int], list[tuple[int, int]]]
-_recommended: list[tuple[RecommendedIds, MostRecommended]] = []
+RecommendationCount = Callable[[], Any]
+_recommended: list[tuple[RecommendedIds, MostRecommended, RecommendationCount]] = []
 
 
-def register_recommendations(ids: RecommendedIds, top: MostRecommended) -> None:
-    _recommended[:] = [(ids, top)]
+def register_recommendations(ids: RecommendedIds, top: MostRecommended, count: RecommendationCount) -> None:
+    _recommended[:] = [(ids, top, count)]
+
+
+def recommendation_count() -> Any | None:
+    """Expression with the recommendations of each creation (D-095 "Most recommended" order)."""
+    return _recommended[0][2]() if _recommended else None
 
 
 def recommended_ids() -> Any | None:
@@ -1123,6 +1137,23 @@ def most_recommended(limit: int = 5) -> list[tuple[dict[str, Any], int]]:
     counts = _recommended[0][1](limit)
     found = {p.pk: p for p in for_cards(public().filter(pk__in=[pk for pk, _n in counts]))}
     return [(card(found[pk]), n) for pk, n in counts if pk in found]
+
+
+# --- The creator's numbers (2026-12-28) -----------------------------------------------------------
+# `events` counts them and may not be imported here: `discovery` installs the function.
+
+Numbers = Callable[[list[int], int], dict[int, tuple[int, int]]]
+_numbers: list[Numbers] = []
+NUMBER_DAYS = 30
+
+
+def register_numbers(source: Numbers) -> None:
+    _numbers[:] = [source]
+
+
+def numbers(product_ids: list[int]) -> dict[int, tuple[int, int]]:
+    """(views, clicks on the main button) per creation in the last 30 days; empty if not installed."""
+    return _numbers[0](product_ids, NUMBER_DAYS) if _numbers and product_ids else {}
 
 
 # --- What other apps add to the public page of a creation (E-F4.8) --------------------------------

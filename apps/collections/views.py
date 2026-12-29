@@ -110,7 +110,6 @@ def page(request: HttpRequest, slug: str) -> HttpResponse:
             "formats": [("", _("All"))] + [(f, dict(Product.Format.choices).get(f, f)) for f in formats],
             "chosen": chosen,
             "others": services.cards(others),
-            "share_url": request.build_absolute_uri(reverse("collections:page", args=[slug])),
         },
     )
 

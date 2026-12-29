@@ -51,3 +51,15 @@ def to_webp(
     except Exception as error:  # decoders raise many types on broken files
         raise ImageRefused("invalid") from error
     return out.getvalue()
+
+
+SHARE_SIZE = (1200, 630)  # what WhatsApp and the social networks show (Open Graph)
+
+
+def share_jpeg(raw: bytes) -> bytes:
+    """A stored image (already clean) as the JPEG of a link preview (D-095)."""
+    with Image.open(BytesIO(raw), formats=_FORMATS) as source:
+        image = ImageOps.fit(source.convert("RGB"), SHARE_SIZE, Image.Resampling.LANCZOS)
+    out = BytesIO()
+    image.save(out, "JPEG", quality=85, optimize=True)
+    return out.getvalue()

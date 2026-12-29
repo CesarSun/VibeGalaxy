@@ -1,0 +1,40 @@
+{% load i18n ui %}{# Top of Explore (D-095): rotating highlight + two house spaces. Same HTML for everyone (cached); the pencils appear through /me/. #}
+<div class="vg-top">
+  <section class="vg-carousel" aria-roledescription="{% translate "carousel" %}" aria-label="{% translate "Highlights" %}" data-vg-carousel>
+    <div class="vg-carousel__track" data-vg-track>
+      {% for s in top.slides %}
+      <div class="vg-carousel__slide" role="group" aria-roledescription="{% translate "slide" %}" aria-label="{% blocktranslate with n=forloop.counter total=top.slides|length %}{{ n }} of {{ total }}{% endblocktranslate %}">
+        <a class="vg-carousel__link" href="{{ s.url }}"{% if s.external %} target="_blank" rel="noopener"{% endif %}>
+          <span class="vg-carousel__art vg-cover">{% if s.image_url %}<img src="{{ s.image_url }}" alt="" decoding="async"{% if not forloop.first %} loading="lazy"{% endif %}>{% elif s.card %}{% cover s.card plain=True %}{% endif %}</span>
+          <span class="vg-carousel__text">
+            <span class="vg-eyebrow">{{ s.label }}</span>
+            <b class="vg-carousel__title">{{ s.title }}{% if s.card.verified %} {% seal "sm" _("Verified") %}{% endif %}</b>
+            {% if s.text %}<span class="vg-carousel__desc">{{ s.text }}</span>{% endif %}
+            <span class="vg-btn vg-btn--secondary vg-btn--sm">{% if s.card %}{% translate "See details" %}{% else %}{% translate "See more" %}{% endif %}{% if s.external %}{% icon "external-link" "sm" %}{% endif %}</span>
+          </span>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% if top.slides|length > 1 %}
+    <button class="vg-carousel__arrow vg-carousel__arrow--prev" type="button" data-vg-prev aria-label="{% translate "Previous highlight" %}">{% icon "chevron-left" "sm" %}</button>
+    <button class="vg-carousel__arrow vg-carousel__arrow--next" type="button" data-vg-next aria-label="{% translate "Next highlight" %}">{% icon "chevron-right" "sm" %}</button>
+    <div class="vg-carousel__bar">
+      <span class="vg-carousel__dots">{% for s in top.slides %}<button type="button" data-vg-dot="{{ forloop.counter0 }}" aria-label="{% blocktranslate with n=forloop.counter %}Highlight {{ n }}{% endblocktranslate %}"{% if forloop.first %} aria-current="true"{% endif %}></button>{% endfor %}</span>
+      <button class="vg-carousel__pause" type="button" data-vg-pause data-play="{% translate "Play" %}" data-stop="{% translate "Pause" %}">{% icon "pause" "sm" %}<span>{% translate "Pause" %}</span></button>
+    </div>
+    {% endif %}
+    <a class="vg-btn vg-btn--secondary vg-btn--sm vg-top__edit" href="{% url 'catalog:spots' %}" data-vg-team hidden>{% icon "pencil" "sm" %}{% translate "Edit" %}<span class="vg-sr"> {% translate "the highlight" %}</span></a>
+  </section>
+  <div class="vg-houses">
+    {% for h in top.houses %}
+    <div class="vg-house">
+      <a class="vg-house__link" href="{{ h.url }}"{% if h.external %} target="_blank" rel="noopener"{% endif %}>
+        {% if h.image_url %}<img class="vg-house__img" src="{{ h.image_url }}" alt="" loading="lazy" decoding="async">{% endif %}
+        <span class="vg-house__text">{% if h.label %}<span class="vg-eyebrow">{{ h.label }}</span>{% endif %}<b>{{ h.title }}</b>{% if h.text %}<span>{{ h.text }}</span>{% endif %}<span class="vg-house__more">{{ h.link }}</span></span>
+      </a>
+      <a class="vg-btn vg-btn--secondary vg-btn--sm vg-top__edit" href="{% url 'catalog:spot_house' h.position %}" data-vg-team hidden>{% icon "pencil" "sm" %}<span class="vg-sr">{% translate "Edit" %} {% blocktranslate with n=h.position %}Space {{ n }}{% endblocktranslate %}</span></a>
+    </div>
+    {% endfor %}
+  </div>
+</div>

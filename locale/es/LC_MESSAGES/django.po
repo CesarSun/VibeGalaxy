@@ -33,6 +33,14 @@ msgstr "%(count)s registros eliminados. Un nuevo registro lo anota."
 msgid "%(count)s session(s) ended."
 msgstr "%(count)s sesión(es) cerrada(s)."
 
+#: apps/catalog/templates/catalog/_reach.html
+#, python-format
+msgid "%(counter)s click on Open"
+msgid_plural "%(counter)s clicks on Open"
+msgstr[0] "%(counter)s clic en Acceder"
+msgstr[1] "%(counter)s clics en Acceder"
+msgstr[2] "%(counter)s clics en Acceder"
+
 #: apps/collections/templates/collections/index.html apps/collections/templates/collections/page.html
 #: apps/core/templates/ui/components/collection_card.html
 #, python-format
@@ -52,6 +60,14 @@ msgstr[0] "%(counter)s ítem"
 msgstr[1] "%(counter)s de ítems"
 msgstr[2] "%(counter)s ítems"
 
+#: apps/catalog/templates/catalog/explore.html
+#, python-format
+msgid "%(counter)s new this week"
+msgid_plural "%(counter)s new this week"
+msgstr[0] "%(counter)s novedad esta semana"
+msgstr[1] "%(counter)s novedades esta semana"
+msgstr[2] "%(counter)s novedades esta semana"
+
 #: apps/identity/templates/identity/settings.html
 #, python-format
 msgid "%(counter)s open session"
@@ -67,6 +83,14 @@ msgid_plural "%(counter)s recommendations"
 msgstr[0] "%(counter)s recomendación"
 msgstr[1] "%(counter)s recomendaciones"
 msgstr[2] "%(counter)s recomendaciones"
+
+#: apps/catalog/templates/catalog/_reach.html
+#, python-format
+msgid "%(counter)s visit"
+msgid_plural "%(counter)s visits"
+msgstr[0] "%(counter)s visita"
+msgstr[1] "%(counter)s visitas"
+msgstr[2] "%(counter)s visitas"
 
 #: apps/creators/templates/creators/directory.html
 #, python-format
@@ -122,6 +146,11 @@ msgid_plural "%(n)s new"
 msgstr[0] "%(n)s nuevo"
 msgstr[1] "%(n)s nuevos"
 msgstr[2] "%(n)s nuevos"
+
+#: apps/catalog/templates/catalog/_top.html
+#, python-format
+msgid "%(n)s of %(total)s"
+msgstr "%(n)s de %(total)s"
 
 #: apps/messaging/templates/notifications/email/messaging/conversation_message.txt
 #, python-format
@@ -206,6 +235,22 @@ msgstr "%(name)s te escribió en VibeGalaxy:"
 msgid "%(team)s invited you to the team"
 msgstr "%(team)s te invitó al equipo"
 
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "(e.g. Team pick)"
+msgstr "(p. ej.: Elección del equipo)"
+
+#: apps/catalog/templates/catalog/spots.html
+msgid "(no title)"
+msgstr "(sin título)"
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "(optional)"
+msgstr "(opcional)"
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "(optional: without it, the cover of the creation)"
+msgstr "(opcional: sin ella, se usa la portada de la creación)"
+
 #: apps/discovery/beta.py
 #, python-format
 msgid "+%(n)s this week"
@@ -243,6 +288,10 @@ msgstr "@dirección, nombre o n.º de cuenta"
 msgid "A VibeGalaxy user"
 msgstr "Una persona de VibeGalaxy"
 
+#: apps/catalog/templates/catalog/spots.html
+msgid "A creation of the site: type its name"
+msgstr "Una creación del sitio: escribe su nombre"
+
 #: apps/catalog/templates/catalog/ask.html
 msgid "A few words are enough."
 msgstr "Unas pocas palabras bastan."
@@ -250,6 +299,14 @@ msgstr "Unas pocas palabras bastan."
 #: apps/identity/templates/identity/settings.html
 msgid "A file with everything that is yours here."
 msgstr "Un archivo con todo lo que es tuyo aquí."
+
+#: apps/catalog/spots.py
+msgid "A free page that leads to wherever you sell it."
+msgstr "Una página gratuita que lleva a donde la vendes."
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "A page of the site (copy the address from /) or an address starting with https://."
+msgstr "Una página del sitio (copia la dirección desde la /) o una dirección que empiece con https://."
 
 #: apps/catalog/templates/catalog/request.html
 #, python-format
@@ -471,6 +528,10 @@ msgstr ""
 msgid "Add to a collection"
 msgstr "Añadir a una colección"
 
+#: apps/catalog/templates/catalog/spots.html
+msgid "Add to the highlight"
+msgstr "Añadir al destacado"
+
 #: apps/moderation/templates/moderation/blocklist.html
 msgid "Add to the list"
 msgstr "Añadir a la lista"
@@ -544,6 +605,10 @@ msgstr "Todas las conversaciones"
 #: apps/catalog/templates/catalog/explore.html
 msgid "All creations"
 msgstr "Todas las creaciones"
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "All of the top"
+msgstr "Todo el inicio"
 
 #: apps/catalog/templates/catalog/_tasks.html
 msgid "All set!"
@@ -658,7 +723,7 @@ msgstr "Apps"
 msgid "Apps, spreadsheets, games and books by independent creators."
 msgstr "Apps, hojas de cálculo, juegos y libros de creadores independientes."
 
-#: apps/catalog/templates/catalog/explore.html
+#: apps/catalog/templates/catalog/explore.html apps/core/templatetags/seo.py
 msgid "Apps, spreadsheets, games and books made by independent creators."
 msgstr "Apps, hojas de cálculo, juegos y libros hechos por creadores independientes."
 
@@ -831,8 +896,8 @@ msgstr "Por correo"
 msgid "By the team"
 msgstr "Del equipo"
 
-#: apps/catalog/templates/catalog/_page.html apps/creators/templates/creators/team.html
-#: apps/messaging/templates/messaging/contact.html
+#: apps/catalog/templates/catalog/_page.html apps/catalog/templates/catalog/spot_edit.html
+#: apps/creators/templates/creators/team.html apps/messaging/templates/messaging/contact.html
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -1022,6 +1087,10 @@ msgstr "Cerrar el aviso de beta"
 msgid "Close the team"
 msgstr "Cerrar el equipo"
 
+#: apps/catalog/templates/catalog/explore.html
+msgid "Close the welcome message"
+msgstr "Cerrar el mensaje de bienvenida"
+
 #: apps/moderation/models.py
 msgid "Closed"
 msgstr "Cerrado"
@@ -1050,7 +1119,7 @@ msgstr "Colección"
 msgid "Collection by the team"
 msgstr "Colección del equipo"
 
-#: apps/collections/apps.py apps/collections/templates/collections/index.html
+#: apps/catalog/spots.py apps/collections/apps.py apps/collections/templates/collections/index.html
 #: apps/collections/templates/collections/manage.html apps/collections/templates/collections/page.html
 #: apps/core/templates/ui/base.html
 msgid "Collections"
@@ -1170,7 +1239,7 @@ msgstr "Copiar pedido para tu IA"
 msgid "Copy the line below."
 msgstr "Copia la línea de abajo."
 
-#: apps/collections/templates/collections/page.html
+#: apps/core/templates/ui/components/share.html
 msgid "Copy the link"
 msgstr "Copiar el enlace"
 
@@ -1255,6 +1324,10 @@ msgstr "Crear equipo"
 #: apps/identity/templates/notifications/email/identity/invite_message.txt
 msgid "Create your account with this link (use this same e-mail address):"
 msgstr "Crea tu cuenta con este enlace (usa este mismo correo):"
+
+#: apps/catalog/spot_views.py
+msgid "Creation"
+msgstr "Creación"
 
 #: apps/identity/templates/identity/account.html
 msgid "Creation no longer on the site"
@@ -1466,7 +1539,8 @@ msgstr "Borradores"
 msgid "Duplicate"
 msgstr "Duplicado"
 
-#: apps/identity/templates/backoffice/accounts.html apps/identity/templates/identity/settings.html
+#: apps/core/templates/ui/components/share.html apps/identity/templates/backoffice/accounts.html
+#: apps/identity/templates/identity/settings.html
 msgid "E-mail"
 msgstr "Correo"
 
@@ -1490,6 +1564,10 @@ msgstr "Correo o nº de una cuenta existente"
 msgid "Each card goes away when it is done."
 msgstr "Cada tarjeta desaparece cuando está hecha."
 
+#: apps/catalog/templates/catalog/explore.html
+msgid "Each creation leads straight to whoever made it."
+msgstr "Cada creación lleva directo a quien la hizo."
+
 #: apps/catalog/templates/catalog/_badge_offer.html apps/catalog/templates/catalog/proof.html
 msgid "Earn the Verified badge"
 msgstr "Gana el sello Verificado"
@@ -1498,6 +1576,7 @@ msgstr "Gana el sello Verificado"
 msgid "Earn the badge"
 msgstr "Ganar el sello"
 
+#: apps/catalog/templates/catalog/_top.html apps/catalog/templates/catalog/spots.html
 #: apps/collections/templates/collections/page.html apps/moderation/models.py
 msgid "Edit"
 msgstr "Edición"
@@ -1526,6 +1605,10 @@ msgstr "Editando la colección"
 #: apps/catalog/models.py
 msgid "Editorial page"
 msgstr "Página del equipo"
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Empty dates: it shows from now on, with no end."
+msgstr "Fechas vacías: aparece desde ahora, sin fecha de fin."
 
 #: apps/collections/templates/collections/edit.html
 msgid "Empty. Search above for the first creation."
@@ -1710,6 +1793,10 @@ msgstr "Filtros"
 msgid "Find an account"
 msgstr "Buscar una cuenta"
 
+#: apps/catalog/templates/catalog/explore.html
+msgid "Find apps, spreadsheets, games and books by independent creators."
+msgstr "Encuentra apps, hojas de cálculo, juegos y libros de creadores independientes."
+
 #: apps/creators/views.py
 msgid "First choose your own name and address. Then you can create a team."
 msgstr "Primero elige tu nombre y tu dirección. Después podrás crear un equipo."
@@ -1717,6 +1804,10 @@ msgstr "Primero elige tu nombre y tu dirección. Después podrás crear un equip
 #: apps/catalog/requests.py
 msgid "First decision"
 msgstr "Primera decisión"
+
+#: apps/catalog/templates/catalog/spots.html
+msgid "Fixed message of the site"
+msgstr "Mensaje fijo del sitio"
 
 #: apps/collections/templates/collections/_follow.html
 #: apps/collections/templates/collections/follow.html
@@ -1767,6 +1858,10 @@ msgstr "Gratis, con extras de pago"
 #: apps/creators/templates/creators/welcome.html
 msgid "Free:"
 msgstr "Libres:"
+
+#: apps/catalog/spots.py
+msgid "From the team"
+msgstr "Del equipo"
 
 #: apps/collections/views.py
 msgid "Gallery"
@@ -1859,6 +1954,10 @@ msgstr "Dar tu opinión"
 msgid "Give role"
 msgstr "Dar función"
 
+#: templates/404.html templates/500.html
+msgid "Go to Explore"
+msgstr "Ir a Explorar"
+
 #: apps/discovery/templates/discovery/beta.html
 #, python-format
 msgid "Goal: %(goal)s real creations in each category. %(n)s category still needs more."
@@ -1930,9 +2029,14 @@ msgstr "Ocultar"
 msgid "High priority"
 msgstr "Prioridad alta"
 
-#: apps/catalog/templates/catalog/explore.html
+#: apps/catalog/spots.py
 msgid "Highlight"
 msgstr "Destacado"
+
+#: apps/catalog/templates/catalog/_top.html
+#, python-format
+msgid "Highlight %(n)s"
+msgstr "Destacado %(n)s"
 
 #: apps/catalog/backoffice.py apps/catalog/templates/catalog/featured.html
 msgid "Highlight and discoveries"
@@ -1941,6 +2045,14 @@ msgstr "Destacado y descubrimientos"
 #: apps/catalog/backoffice.py
 msgid "Highlight removed."
 msgstr "Destacado quitado."
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Highlight slide"
+msgstr "Elemento del destacado"
+
+#: apps/catalog/templates/catalog/_top.html
+msgid "Highlights"
+msgstr "Destacados"
 
 #: apps/identity/templates/backoffice/accounts.html
 msgid "History of this account"
@@ -1953,6 +2065,19 @@ msgstr "Alojamiento definido (D-005)"
 #: apps/core/templatetags/ui.py
 msgid "Hot"
 msgstr "Caliente"
+
+#: apps/catalog/models.py
+msgid "House space"
+msgstr "Espacio de la casa"
+
+#: apps/catalog/templates/catalog/spot_edit.html
+#, python-format
+msgid "House space %(n)s"
+msgstr "Espacio de la casa %(n)s"
+
+#: apps/catalog/templates/catalog/featured.html apps/catalog/templates/catalog/spots.html
+msgid "House spaces"
+msgstr "Espacios de la casa"
 
 #: apps/catalog/templates/catalog/_proof_way.html
 msgid "How can we check that it is yours?"
@@ -2127,7 +2252,7 @@ msgstr ""
 "Si eres dueño de un equipo, pasa al administrador más antiguo. Sin administrador, el equipo se "
 "cierra y sus creaciones siguen como páginas de la comunidad."
 
-#: apps/catalog/templates/catalog/draft.html
+#: apps/catalog/templates/catalog/draft.html apps/catalog/templates/catalog/spot_edit.html
 msgid "Image"
 msgstr "Imagen"
 
@@ -2302,6 +2427,10 @@ msgstr "Ahora es la persona destacada."
 msgid "It is the highlight of Explore now."
 msgstr "Ahora es el destacado de Explorar."
 
+#: templates/404.html
+msgid "It may have changed its address. Search again or go back to the start."
+msgstr "Puede que haya cambiado de dirección. Busca de nuevo o vuelve al inicio."
+
 #: apps/catalog/templates/catalog/proof.html
 msgid ""
 "It shows everyone that the creation is yours, and your creation is reviewed first. If you prefer,"
@@ -2337,6 +2466,11 @@ msgstr "¡Ya está publicada! Comparte la página con quien pueda interesarle."
 #: apps/catalog/templates/catalog/mine.html
 msgid "It's live! Thank you for helping a good creation to be discovered."
 msgstr "¡Ya está publicada! Gracias por ayudar a que se descubra una buena creación."
+
+#: apps/catalog/templates/catalog/spot_edit.html
+#, python-format
+msgid "JPG, PNG or WebP up to 8 MB. It is cut to %(size)s; keep the important part in the middle."
+msgstr "JPG, PNG o WebP de hasta 8 MB. Se recorta a %(size)s; deja lo importante en el centro."
 
 #: apps/creators/templates/creators/edit.html
 msgid "JPG, PNG or WebP, up to 5 MB. We crop it to a square and erase the location recorded in the file."
@@ -2407,6 +2541,10 @@ msgstr "Últimas 24 horas"
 msgid "Last 30 days"
 msgstr "Últimos 30 días"
 
+#: apps/catalog/templates/catalog/mine.html
+msgid "Last 30 days:"
+msgstr "Últimos 30 días:"
+
 #: apps/identity/templates/backoffice/audit.html
 msgid "Last 7 days"
 msgstr "Últimos 7 días"
@@ -2446,6 +2584,14 @@ msgstr "Lanzamientos"
 #: apps/core/templatetags/ui.py
 msgid "Leads to"
 msgstr "Lleva a"
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid ""
+"Leads to the page of this creation. Leave the title empty to use its name, and the sentence empty"
+" to use its tagline."
+msgstr ""
+"Lleva a la página de esta creación. Deja el título vacío para usar su nombre, y la frase vacía "
+"para usar su presentación."
 
 #: apps/catalog/templates/catalog/_proof_way.html apps/creators/templates/creators/site.html
 msgid "Leave the code there. Your next creations on this site will already count as proven."
@@ -2488,7 +2634,7 @@ msgstr "Enlace"
 msgid "Link %(n)s"
 msgstr "Enlace %(n)s"
 
-#: apps/collections/templates/collections/page.html
+#: apps/core/templates/ui/components/share.html
 msgid "Link copied"
 msgstr "Enlace copiado"
 
@@ -2527,6 +2673,14 @@ msgid ""
 msgstr ""
 "Listas hechas por el equipo. Una colección aparece en la pestaña Colecciones cuando está "
 "publicada y tiene al menos una creación publicada."
+
+#: apps/catalog/spots.py
+msgid "Lists put together by the team and the community."
+msgstr "Listas armadas por el equipo y la comunidad."
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Look for something"
+msgstr "Buscar algo"
 
 #: apps/core/templates/ui/components/_feedback_fields.html apps/identity/backoffice_views.py
 msgid "Loved it"
@@ -2688,7 +2842,7 @@ msgstr "Del mismo creador"
 msgid "More in the category"
 msgstr "Más en la categoría"
 
-#: apps/catalog/templates/catalog/explore.html
+#: apps/catalog/explore_views.py apps/catalog/templates/catalog/explore.html
 msgid "Most recommended"
 msgstr "Más recomendadas"
 
@@ -2696,12 +2850,14 @@ msgstr "Más recomendadas"
 msgid "Most relevant"
 msgstr "Más relevantes"
 
-#: apps/catalog/templates/catalog/categories.html apps/collections/templates/collections/edit.html
+#: apps/catalog/templates/catalog/categories.html apps/catalog/templates/catalog/spots.html
+#: apps/collections/templates/collections/edit.html
 #, python-format
 msgid "Move %(name)s down"
 msgstr "Bajar %(name)s"
 
-#: apps/catalog/templates/catalog/categories.html apps/collections/templates/collections/edit.html
+#: apps/catalog/templates/catalog/categories.html apps/catalog/templates/catalog/spots.html
+#: apps/collections/templates/collections/edit.html
 #, python-format
 msgid "Move %(name)s up"
 msgstr "Subir %(name)s"
@@ -2720,7 +2876,7 @@ msgstr "Mis recomendaciones"
 msgid "Name"
 msgstr "Nombre"
 
-#: apps/collections/templates/collections/edit.html
+#: apps/catalog/templates/catalog/spots.html apps/collections/templates/collections/edit.html
 msgid "Name of the creation"
 msgstr "Nombre de la creación"
 
@@ -2769,6 +2925,10 @@ msgstr "Nueva clasificación"
 msgid "New collection"
 msgstr "Nueva colección"
 
+#: apps/catalog/spots.py
+msgid "New here?"
+msgstr "¿Nuevo por aquí?"
+
 #: apps/identity/templates/backoffice/invites.html apps/identity/templates/backoffice/overview.html
 msgid "New invite"
 msgstr "Nueva invitación"
@@ -2789,6 +2949,10 @@ msgstr "Novedades en VibeGalaxy"
 #: apps/creators/templates/creators/directory.html
 msgid "Next"
 msgstr "Siguiente"
+
+#: apps/catalog/templates/catalog/_top.html
+msgid "Next highlight"
+msgstr "Destacado siguiente"
 
 #: apps/catalog/models.py
 msgid "No"
@@ -2849,7 +3013,7 @@ msgstr "Aún no hay creadores aquí."
 msgid "No invites here."
 msgstr "No hay invitaciones aquí."
 
-#: apps/collections/templates/collections/edit.html
+#: apps/catalog/templates/catalog/spots.html apps/collections/templates/collections/edit.html
 msgid "No live creation with this name."
 msgstr "Ninguna creación publicada con ese nombre."
 
@@ -2888,6 +3052,10 @@ msgstr "Ninguna recomendación todavía"
 #: apps/identity/templates/backoffice/invite_requests.html
 msgid "No requests here."
 msgstr "No hay pedidos aquí."
+
+#: apps/catalog/templates/catalog/spots.html
+msgid "No slide yet: Explore shows the automatic highlight."
+msgstr "Aún no hay elementos: Explorar muestra el destacado automático."
 
 #: apps/identity/templates/backoffice/flags.html
 msgid "No switches yet."
@@ -3073,6 +3241,10 @@ msgstr ""
 msgid "On a store or platform? Code in the description"
 msgstr "¿En una tienda o plataforma? Código en la descripción"
 
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "On air"
+msgstr "Publicado"
+
 #: apps/identity/flags.py
 msgid "On during the closed beta. Off = anyone can create an account."
 msgstr "Encendido durante la beta cerrada. Apagado = cualquiera puede crear una cuenta."
@@ -3227,6 +3399,10 @@ msgstr "Otro"
 msgid "Other collections by the team"
 msgstr "Otras colecciones del equipo"
 
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Other languages (optional: without them, this text is shown)"
+msgstr "Otros idiomas (opcional: sin ellos, se muestra este texto)"
+
 #: apps/catalog/models.py
 msgid "Other link"
 msgstr "Otro enlace"
@@ -3266,6 +3442,14 @@ msgstr "Nuestro equipo está revisando un aviso sobre ella."
 #: apps/identity/roles.py apps/identity/templates/backoffice/overview.html
 msgid "Overview"
 msgstr "Resumen"
+
+#: apps/catalog/spot_views.py
+msgid "Own message"
+msgstr "Mensaje propio"
+
+#: apps/catalog/templates/catalog/spots.html
+msgid "Own message (image, title and link)"
+msgstr "Mensaje propio (imagen, título y enlace)"
 
 #: apps/creators/models.py
 msgid "Owner"
@@ -3339,6 +3523,14 @@ msgstr "Pega el enlace: destacará en tu página."
 #: apps/discovery/templatetags/space.py
 msgid "Paste the link; the draft fills itself in."
 msgstr "Pega el enlace; el borrador se completa solo."
+
+#: apps/catalog/spot_views.py
+msgid "Paste where the card leads: a page of the site or an https:// address."
+msgstr "Pega a dónde lleva la tarjeta: una página del sitio o una dirección https://."
+
+#: apps/catalog/templates/catalog/_top.html
+msgid "Pause"
+msgstr "Pausar"
 
 #: apps/catalog/models.py
 msgid "Pay what you want"
@@ -3416,6 +3608,10 @@ msgstr "Elige el proyecto de esta creación. Solo leemos su nombre y tu papel."
 msgid "Platform"
 msgstr "Plataforma"
 
+#: apps/catalog/templates/catalog/_top.html
+msgid "Play"
+msgstr "Reanudar"
+
 #: apps/identity/templates/identity/account.html
 msgid "Please read and accept the terms of use and the privacy policy of the beta."
 msgstr "Lee y acepta los términos de uso y la política de privacidad de la beta."
@@ -3444,6 +3640,10 @@ msgstr "Vista previa: solo tú y el equipo ven esta página."
 #: apps/catalog/templates/catalog/explore.html apps/creators/templates/creators/directory.html
 msgid "Previous"
 msgstr "Anterior"
+
+#: apps/catalog/templates/catalog/_top.html
+msgid "Previous highlight"
+msgstr "Destacado anterior"
 
 #: apps/catalog/services.py apps/catalog/templates/catalog/draft.html
 #: apps/catalog/templates/catalog/fix.html apps/core/templatetags/ui.py
@@ -3531,7 +3731,7 @@ msgstr "Publicar la recomendación"
 msgid "Publish the site, come back and click on Check now."
 msgstr "Publica el sitio, vuelve aquí y haz clic en Comprobar ahora."
 
-#: apps/catalog/templates/catalog/explore.html
+#: apps/catalog/spots.py apps/catalog/templates/catalog/explore.html
 msgid "Publish your creation"
 msgstr "Publicar tu creación"
 
@@ -3552,6 +3752,10 @@ msgstr "Publicadas"
 msgid "Published by a user; not managed by the creator."
 msgstr "Publicada por un usuario; no la administra quien lo creó."
 
+#: apps/core/templates/ui/components/modality.html
+msgid "Published by the VibeGalaxy team; not managed by the creator."
+msgstr "Publicada por el equipo de VibeGalaxy; no la administra quien la creó."
+
 #: apps/collections/views.py
 msgid "Published."
 msgstr "Publicada."
@@ -3559,6 +3763,10 @@ msgstr "Publicada."
 #: apps/core/templates/core/legal.html apps/core/templates/ui/base.html
 msgid "Publishing rules"
 msgstr "Reglas de publicación"
+
+#: apps/catalog/templates/catalog/spots.html
+msgid "Put in the highlight"
+msgstr "Poner en el destacado"
 
 #: apps/catalog/requests.py
 msgid "Put the page back"
@@ -3699,6 +3907,10 @@ msgstr "Quitar de Guardados"
 msgid "Remove from discoveries"
 msgstr "Quitar de los descubrimientos"
 
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Remove from the highlight"
+msgstr "Quitar del destacado"
+
 #: apps/creators/templates/creators/team.html
 msgid "Remove from the team"
 msgstr "Quitar del equipo"
@@ -3727,6 +3939,10 @@ msgstr "Quitar la imagen y usar la portada dibujada"
 msgid "Remove the photo and show my initials"
 msgstr "Quitar la foto y mostrar mis iniciales"
 
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Remove this image"
+msgstr "Quitar esta imagen"
+
 #: apps/catalog/models.py apps/collections/models.py apps/engagement/models.py
 msgid "Removed"
 msgstr "Eliminada"
@@ -3738,6 +3954,10 @@ msgstr "Quitada de Guardados."
 #: apps/catalog/backoffice.py
 msgid "Removed from the discoveries."
 msgstr "Quitado de los descubrimientos."
+
+#: apps/catalog/spot_views.py
+msgid "Removed from the highlight."
+msgstr "Quitado del destacado."
 
 #: apps/moderation/backoffice.py
 msgid "Removed from the list."
@@ -3755,7 +3975,7 @@ msgstr "Denuncia"
 msgid "Report a message as spam"
 msgstr "Marcar mensaje como spam"
 
-#: apps/core/templates/ui/base.html
+#: apps/core/templates/ui/base.html templates/404.html
 msgid "Report a problem"
 msgstr "Avisar de un problema"
 
@@ -3840,13 +4060,18 @@ msgstr "Funciones"
 msgid "Roles and access"
 msgstr "Funciones y acceso"
 
+#: apps/catalog/models.py apps/catalog/templates/catalog/featured.html
+#: apps/catalog/templates/catalog/spots.html
+msgid "Rotating highlight"
+msgstr "Destacado rotativo"
+
 #: apps/catalog/views.py
 msgid "Runs in the browser, on the computer or on the phone."
 msgstr "Funciona en el navegador, en el ordenador o en el móvil."
 
 #: apps/catalog/templates/catalog/_page.html apps/catalog/templates/catalog/categories.html
-#: apps/catalog/templates/catalog/mine.html apps/collections/templates/collections/edit.html
-#: apps/core/templates/ui/components/product_card.html
+#: apps/catalog/templates/catalog/mine.html apps/catalog/templates/catalog/spot_edit.html
+#: apps/collections/templates/collections/edit.html apps/core/templates/ui/components/product_card.html
 #: apps/core/templates/ui/components/recommendation.html apps/creators/templates/creators/edit.html
 #: apps/engagement/templates/engagement/save.html
 msgid "Save"
@@ -3902,6 +4127,10 @@ msgstr "Guardada"
 msgid "Saved."
 msgstr "Guardado."
 
+#: apps/catalog/spot_views.py
+msgid "Saved. It is already on Explore."
+msgstr "Guardado. Ya está en Explorar."
+
 #: apps/engagement/views.py
 msgid "Saved. It is in “Saved”, in your account."
 msgstr "Guardada. Está en “Guardados”, en tu cuenta."
@@ -3921,6 +4150,7 @@ msgstr "Estafa, virus o enlace peligroso"
 #: apps/catalog/templates/catalog/explore.html apps/core/templates/ui/base.html
 #: apps/creators/templates/creators/backoffice/profiles.html
 #: apps/discovery/templates/discovery/searches.html apps/identity/templates/backoffice/accounts.html
+#: templates/404.html
 msgid "Search"
 msgstr "Buscar"
 
@@ -3928,7 +4158,7 @@ msgstr "Buscar"
 msgid "Search accounts"
 msgstr "Buscar cuentas"
 
-#: apps/catalog/templates/catalog/explore.html apps/core/templates/ui/base.html
+#: apps/catalog/templates/catalog/explore.html apps/core/templates/ui/base.html templates/404.html
 msgid "Search apps, spreadsheets, games, books…"
 msgstr "Buscar apps, hojas de cálculo, juegos, libros…"
 
@@ -3968,6 +4198,10 @@ msgstr "Casos de seguridad y de derechos aún en la cola."
 msgid "See"
 msgstr "Ver"
 
+#: apps/catalog/templates/catalog/spot_edit.html apps/catalog/templates/catalog/spots.html
+msgid "See Explore"
+msgstr "Ver Explorar"
+
 #: apps/catalog/templates/catalog/explore.html apps/identity/templates/identity/account.html
 msgid "See all"
 msgstr "Ver todas"
@@ -3976,7 +4210,11 @@ msgstr "Ver todas"
 msgid "See also:"
 msgstr "Ver también:"
 
-#: apps/core/templates/ui/components/feature_card.html
+#: apps/catalog/spots.py
+msgid "See collections"
+msgstr "Ver colecciones"
+
+#: apps/catalog/templates/catalog/_top.html apps/core/templates/ui/components/feature_card.html
 msgid "See details"
 msgstr "Ver detalles"
 
@@ -3992,6 +4230,10 @@ msgstr "Ver cómo quedará"
 #: apps/creators/templates/creators/team.html apps/identity/templates/identity/account.html
 msgid "See it as others do"
 msgstr "Ver como lo ven los demás"
+
+#: apps/catalog/spots.py apps/catalog/templates/catalog/_top.html
+msgid "See more"
+msgstr "Ver más"
 
 #: apps/catalog/templates/catalog/_page.html
 msgid "See on GitHub"
@@ -4091,6 +4333,10 @@ msgstr "Enviado. %(name)s lo recibirá por correo."
 msgid "Sent. The conversation is in Profile → Conversations."
 msgstr "Enviado. La conversación está en Perfil → Conversaciones."
 
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Sentence from the team"
+msgstr "Frase del equipo"
+
 #: apps/catalog/templates/catalog/categories.html
 msgid "Separated by commas. They help the search understand phrases like “I want to organize my bills”."
 msgstr "Separadas por comas. Ayudan a la búsqueda a entender frases como “quiero organizar mis cuentas”."
@@ -4116,6 +4362,10 @@ msgctxt "creators filter"
 msgid "Several kinds"
 msgstr "Varios tipos"
 
+#: apps/core/templates/ui/components/share.html
+msgid "Share"
+msgstr "Compartir"
+
 #: apps/catalog/templates/notifications/email/catalog/published_message.txt
 msgid "Share this page with the people who might like it: it leads them to where your creation is."
 msgstr "Comparte esta página con quien pueda interesarle: lleva a la gente hasta donde está tu creación."
@@ -4132,6 +4382,14 @@ msgstr "Atajos"
 msgid "Show more"
 msgstr "Mostrar más"
 
+#: apps/catalog/templates/catalog/explore.html
+msgid "Show my creation"
+msgstr "Mostrar mi creación"
+
+#: apps/catalog/spots.py
+msgid "Show your creation"
+msgstr "Muestra tu creación"
+
 #: apps/catalog/templates/catalog/draft.html
 msgid "Shown on the page, so people know before opening the file."
 msgstr "Aparece en la página, para que la gente lo sepa antes de abrir el archivo."
@@ -4143,6 +4401,10 @@ msgid ""
 msgstr ""
 "Aparece en tu perfil y en el filtro «Independientes». La moderación puede revisarla y puedes "
 "impugnar una corrección."
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Shows from"
+msgstr "Aparece desde"
 
 #: apps/identity/templates/account/login.html
 msgid "Sign In"
@@ -4218,6 +4480,10 @@ msgstr "Saltar este paso"
 msgid "Skip to content"
 msgstr "Saltar al contenido"
 
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Small line above the title"
+msgstr "Línea pequeña sobre el título"
+
 #: apps/core/templatetags/ui.py apps/creators/models.py
 msgid "Solo creator"
 msgstr "Creador independiente"
@@ -4234,6 +4500,14 @@ msgstr "Alguien ya envió esta creación y está en revisión."
 msgid "Something is still missing. Check the list."
 msgstr "Todavía falta algo. Revisa la lista."
 
+#: templates/500.html
+msgid "Something went wrong"
+msgstr "Algo salió mal"
+
+#: templates/500.html
+msgid "Something went wrong on our side"
+msgstr "Algo salió mal de nuestro lado"
+
 #: apps/collections/views.py
 msgid "Something went wrong. Try again."
 msgstr "Algo salió mal. Inténtalo de nuevo."
@@ -4241,6 +4515,12 @@ msgstr "Algo salió mal. Inténtalo de nuevo."
 #: apps/catalog/templates/catalog/_page.html
 msgid "Something wrong with this page?"
 msgstr "¿Algo está mal en esta página?"
+
+#: apps/catalog/templates/catalog/_top.html apps/catalog/templates/catalog/spot_edit.html
+#: apps/catalog/templates/catalog/spots.html
+#, python-format
+msgid "Space %(n)s"
+msgstr "Espacio %(n)s"
 
 #: apps/moderation/models.py
 msgid "Spam"
@@ -4416,6 +4696,10 @@ msgstr "Equipo y funciones"
 msgid "Team created. Now invite who works with you."
 msgstr "Equipo creado. Ahora invita a quien trabaja contigo."
 
+#: apps/catalog/spots.py
+msgid "Team pick"
+msgstr "Elección del equipo"
+
 #: apps/identity/templates/identity/account.html
 msgid "Teams"
 msgstr "Equipos"
@@ -4512,6 +4796,10 @@ msgstr "La decisión fue revisada y es definitiva."
 msgid "The details are here:"
 msgstr "Los detalles están aquí:"
 
+#: apps/catalog/spot_views.py
+msgid "The end date comes before the start date."
+msgstr "La fecha de fin es anterior a la de inicio."
+
 #: apps/catalog/templates/catalog/draft.html
 msgid "The essentials"
 msgstr "Lo esencial"
@@ -4519,6 +4807,14 @@ msgstr "Lo esencial"
 #: apps/creators/templates/creators/profile.html
 msgid "The featured creation above is the only one so far."
 msgstr "La creación destacada de arriba es la única por ahora."
+
+#: apps/catalog/spot_views.py
+msgid "The highlight already has 5 slides. Remove one first."
+msgstr "El destacado ya tiene 5 elementos. Quita uno primero."
+
+#: apps/catalog/templates/catalog/spots.html
+msgid "The highlight already has 5 slides. Remove one to add another."
+msgstr "El destacado ya tiene 5 elementos. Quita uno para añadir otro."
 
 #: apps/collections/templates/collections/index.html
 msgid "The latest recommendations."
@@ -4655,6 +4951,15 @@ msgstr "El nombre público que aparece en la propia creación. Sin datos privado
 msgid "The request"
 msgstr "La solicitud"
 
+#: apps/catalog/templates/catalog/spots.html
+#, python-format
+msgid ""
+"The rotating highlight shows up to %(n)s slides, changing every 7 seconds. Without any slide on "
+"air, it shows the automatic highlight. Each change can be undone."
+msgstr ""
+"El destacado rotativo muestra hasta %(n)s elementos y cambia cada 7 segundos. Sin ninguno "
+"publicado, muestra el destacado automático. Cada cambio se puede deshacer."
+
 #: apps/creators/templates/notifications/email/creators/team_invite_message.txt
 #, python-format
 msgid ""
@@ -4702,6 +5007,14 @@ msgstr ""
 msgid "The terms of use and the privacy policy changed on %(day)s. See what changed and accept them."
 msgstr "Los términos de uso y la política de privacidad cambiaron el %(day)s. Mira qué cambió y acéptalos."
 
+#: apps/catalog/templates/catalog/spots.html
+msgid ""
+"The two small cards beside the highlight. Later they can become sponsored spaces, always marked "
+"as such."
+msgstr ""
+"Las dos tarjetas pequeñas junto al destacado. Más adelante pueden ser espacios patrocinados, "
+"siempre identificados como tales."
+
 #: apps/catalog/templates/catalog/featured.html
 msgid ""
 "The wide card at the top of Explore. Without a choice, it shows the latest creation of an "
@@ -4721,6 +5034,10 @@ msgstr "Puede haber como máximo dos superadministradores."
 #: apps/catalog/views.py apps/creators/views.py
 msgid "There is nothing to contest."
 msgstr "No hay nada que impugnar."
+
+#: apps/catalog/spot_views.py
+msgid "There is nothing to undo."
+msgstr "No hay nada que deshacer."
 
 #: apps/identity/backoffice_views.py
 msgid "There must always be at least one super admin."
@@ -4867,6 +5184,14 @@ msgstr ""
 msgid "This link leads to another site. Use the final address in your links and verify it."
 msgstr "Este enlace lleva a otro sitio. Usa la dirección final en tus enlaces y verifica esa."
 
+#: templates/404.html
+msgid "This page does not exist"
+msgstr "Esta página no existe"
+
+#: templates/404.html
+msgid "This page does not exist (or went off the air)"
+msgstr "Esta página no existe (o ya no está disponible)"
+
 #: apps/catalog/views.py
 msgid "This page is not live anymore."
 msgstr "Esta página ya no está publicada."
@@ -4933,7 +5258,8 @@ msgstr "Marca la casilla para confirmar."
 msgid "Time to decide (median, 30 days)"
 msgstr "Tiempo hasta decidir (mediana, 30 días)"
 
-#: apps/collections/templates/collections/edit.html apps/collections/templates/collections/manage.html
+#: apps/catalog/templates/catalog/spot_edit.html apps/collections/templates/collections/edit.html
+#: apps/collections/templates/collections/manage.html
 msgid "Title"
 msgstr "Título"
 
@@ -4973,6 +5299,11 @@ msgstr "Demasiadas solicitudes seguidas. Inténtalo de nuevo en una hora."
 msgid "Too many requests in a short time. Try again later."
 msgstr "Demasiados pedidos en poco tiempo. Inténtalo más tarde."
 
+#: apps/catalog/templates/catalog/featured.html apps/catalog/templates/catalog/spot_edit.html
+#: apps/catalog/templates/catalog/spots.html
+msgid "Top of Explore"
+msgstr "Inicio de Explorar"
+
 #: apps/catalog/templates/catalog/featured.html
 msgid ""
 "Top of the Creators tab, with four of their works. Without a choice, it shows the independent "
@@ -4985,9 +5316,13 @@ msgstr ""
 msgid "Trending in the community"
 msgstr "En tendencia en la comunidad"
 
-#: apps/catalog/templates/catalog/draft.html
+#: apps/catalog/templates/catalog/draft.html templates/500.html
 msgid "Try again"
 msgstr "Intentar de nuevo"
+
+#: templates/500.html
+msgid "Try again in a moment. If it keeps happening, tell us."
+msgstr "Inténtalo de nuevo en un momento. Si sigue pasando, avísanos."
 
 #: apps/catalog/templates/catalog/explore.html
 msgid "Try other words or fewer filters."
@@ -5021,14 +5356,43 @@ msgstr "Verificación en dos pasos"
 msgid "Type"
 msgstr "Tipo"
 
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Undo the last change"
+msgstr "Deshacer el último cambio"
+
+#: apps/catalog/spot_views.py
+msgid "Undone. It is back to how it was."
+msgstr "Deshecho. Volvió a como estaba."
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Until (included)"
+msgstr "Hasta (incluido)"
+
 #: apps/core/templates/ui/components/_feedback_fields.html
 #: apps/messaging/templates/messaging/_fields.html
 msgid "Up to 1,000 characters."
 msgstr "Hasta 1.000 caracteres."
 
+#: apps/catalog/templates/catalog/explore.html
+#, python-format
+msgid "Updated on %(day)s"
+msgstr "Actualizado el %(day)s"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Updated today"
+msgstr "Actualizado hoy"
+
+#: apps/catalog/templates/catalog/explore.html
+msgid "Updated yesterday"
+msgstr "Actualizado ayer"
+
 #: apps/creators/templates/creators/team_new.html apps/creators/views.py
 msgid "Use 3 to 30 characters: lowercase letters, numbers and _."
 msgstr "Usa de 3 a 30 caracteres: letras minúsculas, números y _."
+
+#: apps/catalog/spot_views.py
+msgid "Use a page of the site (starting with /) or an address starting with https://."
+msgstr "Usa una página del sitio (que empiece con /) o una dirección que empiece con https://."
 
 #: apps/catalog/templates/catalog/draft.html
 msgid "Use as my line"
@@ -5053,6 +5417,10 @@ msgstr ""
 #: apps/identity/templates/identity/settings.html
 msgid "Use one you don't use anywhere else."
 msgstr "Usa una que no uses en ningún otro lugar."
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Use only images you made, that you may use, or from free image banks."
+msgstr "Usa solo imágenes tuyas, que tengas permiso para usar o de bancos de imágenes libres."
 
 #: apps/identity/forms.py
 msgid "Use the e-mail address that received the invite."
@@ -5082,7 +5450,8 @@ msgstr "Usando el valor predeterminado."
 msgid "Valid for"
 msgstr "Validez"
 
-#: apps/catalog/templates/catalog/_page.html apps/core/templates/ui/components/feature_card.html
+#: apps/catalog/templates/catalog/_page.html apps/catalog/templates/catalog/_top.html
+#: apps/core/templates/ui/components/feature_card.html
 #: apps/core/templates/ui/components/playlist_row.html
 #: apps/core/templates/ui/components/product_card.html apps/creators/models.py
 msgid "Verified"
@@ -5136,6 +5505,10 @@ msgid ""
 msgstr ""
 "VibeGalaxy nunca pide este código por teléfono, chat u otro correo. Si no intentaste iniciar "
 "sesión, ignora este mensaje: tu cuenta sigue segura."
+
+#: apps/catalog/views.py
+msgid "VibeGalaxy team"
+msgstr "Equipo VibeGalaxy"
 
 #: apps/identity/templates/backoffice/feedback.html
 msgid "Visitor without e-mail"
@@ -5396,6 +5769,10 @@ msgstr "¿Adónde lleva el botón “Abrir”?"
 msgid "Where it is sold or supported"
 msgstr "Dónde se vende o recibe apoyo"
 
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "Where it leads"
+msgstr "A dónde lleva"
+
 #: apps/catalog/templates/catalog/draft.html
 msgid "Where people go when they click."
 msgstr "Adónde va la gente al hacer clic."
@@ -5530,6 +5907,10 @@ msgstr "Escribe un poco más (al menos %(n)s letras)."
 #: apps/catalog/views.py
 msgid "Write a little more."
 msgstr "Escribe un poco más."
+
+#: apps/catalog/spot_views.py
+msgid "Write a title in at least one language."
+msgstr "Escribe un título en al menos un idioma."
 
 #: apps/moderation/backoffice.py
 msgid "Write at least 3 letters."
@@ -5894,6 +6275,10 @@ msgstr "por %(by)s"
 msgid "can do everything"
 msgstr "puede todo"
 
+#: apps/catalog/templates/catalog/_top.html
+msgid "carousel"
+msgstr "carrusel"
+
 #: apps/catalog/templates/catalog/pick.html
 #, python-format
 msgid "changed on %(day)s"
@@ -6034,6 +6419,10 @@ msgstr "ninguna"
 msgid "not contested"
 msgstr "no impugnada"
 
+#: apps/catalog/templates/catalog/spots.html
+msgid "not on air"
+msgstr "no publicado"
+
 #: apps/collections/templates/collections/edit.html
 msgid "not on the site"
 msgstr "fuera del sitio"
@@ -6046,12 +6435,17 @@ msgstr "no es quien la creó"
 msgid "not verified"
 msgstr "no verificado"
 
+#: apps/catalog/templates/catalog/spots.html
+msgid "on air"
+msgstr "publicado"
+
 #: apps/core/templates/ui/components/timeline.html
 msgid "only you see this"
 msgstr "solo tú lo ves"
 
-#: apps/catalog/templates/catalog/_page.html apps/creators/templates/creators/profile.html
-#: apps/identity/forms.py apps/moderation/templates/moderation/queue.html
+#: apps/catalog/templates/catalog/_page.html apps/core/templates/ui/components/share.html
+#: apps/creators/templates/creators/profile.html apps/identity/forms.py
+#: apps/moderation/templates/moderation/queue.html
 msgid "opens in a new tab"
 msgstr "se abre en una pestaña nueva"
 
@@ -6062,6 +6456,10 @@ msgstr "se abre en una pestaña nueva"
 #: apps/identity/templates/identity/_request_invite_form.html
 msgid "optional"
 msgstr "opcional"
+
+#: apps/catalog/templates/catalog/spot_edit.html
+msgid "or"
+msgstr "o"
 
 #: apps/core/templates/ui/components/queue_item.html apps/moderation/templates/moderation/queue.html
 msgid "passed"
@@ -6107,6 +6505,10 @@ msgstr "aparece en el equipo, no edita"
 msgid "site verified on %(day)s"
 msgstr "sitio verificado el %(day)s"
 
+#: apps/catalog/templates/catalog/_top.html
+msgid "slide"
+msgstr "elemento"
+
 #: apps/identity/templates/backoffice/accounts.html
 msgid "super admin"
 msgstr "superadministrador"
@@ -6126,6 +6528,10 @@ msgstr "quien la creó"
 #: apps/catalog/views.py
 msgid "the creator, verified"
 msgstr "quien la creó, verificado"
+
+#: apps/catalog/templates/catalog/_top.html
+msgid "the highlight"
+msgstr "el destacado"
 
 #: apps/moderation/backoffice.py
 msgid "today"

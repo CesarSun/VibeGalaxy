@@ -50,6 +50,10 @@ def send_email(
     row = EmailOutbox.objects.create(
         template=template, to_address=to_address, language=language, context=context or {}, user_id=user_id
     )
+    if to_address.lower().endswith(".invalid"):  # reserved (RFC 2606): team and example accounts
+        row.status = EmailOutbox.Status.FAILED
+        row.save(update_fields=["status", "updated_at"])
+        return row
     from apps.notifications.tasks import deliver
 
     enqueue(deliver, outbox_id=row.pk)

@@ -25,6 +25,7 @@ from apps.catalog import services as catalog
 from apps.collections import services as collections
 from apps.discovery.models import ShelfResult
 from apps.engagement import services as engagement
+from apps.events import services as events
 
 RULE = "beta.1"
 SIZE = 8
@@ -102,7 +103,10 @@ def _changed(**_kwargs: object) -> None:
 def install() -> None:
     catalog.register_shelves(explore_shelves)
     collections.register_trending(engagement.trending)  # D-060: recommendations in the Collections tab
-    catalog.register_recommendations(engagement.recommended_products, engagement.most_recommended)  # D-090
+    catalog.register_recommendations(
+        engagement.recommended_products, engagement.most_recommended, engagement.recommendation_count
+    )  # D-090, D-095
+    catalog.register_numbers(events.totals)  # the creator's numbers in Your creations
     # Approvals, removals and the team's choices show without waiting for the cache.
     post_save.connect(
         _changed, sender=django_apps.get_model("catalog", "Product"), weak=False, dispatch_uid="discovery"

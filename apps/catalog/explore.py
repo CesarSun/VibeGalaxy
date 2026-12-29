@@ -6,12 +6,15 @@ from __future__ import annotations
 import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass, fields, replace
+from datetime import timedelta
 from typing import Any
 from urllib.parse import urlencode
 
 from django.contrib.postgres.search import TrigramWordSimilarity
 from django.db.models import Case, Exists, F, Func, OuterRef, Q, QuerySet, Value, When
+from django.db.models.functions import Coalesce
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.catalog import needs, services
 from apps.catalog.models import Need, Product, ProductNeed, ProductTranslation, Tri
@@ -20,7 +23,7 @@ from apps.creators import services as creators
 PER_PAGE = 24
 WORDS_MAX = 8
 QUERY_MAX = 100
-SORTS = ("relevance", "recent", "updated")
+SORTS = ("relevance", "recent", "recommended", "updated")
 DEVICE_PLATFORMS = ("windows", "macos", "linux", "android", "ios")  # "web" is the browser filter
 PRICES = {
     "free": (Product.Price.FREE, Product.Price.FREEMIUM, Product.Price.DONATION),
@@ -210,7 +213,11 @@ def results(query: Query, *, exclude: int | None = None) -> Results:
         "relevance": ("-rank", "-published_at", "-pk"),
         "updated": ("-updated_at", "-pk"),
         "recent": ("-published_at", "-pk"),
+        "recommended": ("-recs", "-published_at", "-pk"),
     }[query.sorting]
+    if query.sorting == "recommended":
+        count = services.recommendation_count()
+        products = products.annotate(recs=Coalesce(count, 0) if count is not None else Value(0))
     products = products.select_related("creator").prefetch_related("translations", "media").order_by(*order)
     total = products.count()
     start = (query.page - 1) * PER_PAGE
@@ -260,3 +267,14 @@ def need_options() -> list[tuple[str, str]]:
     live = ProductNeed.objects.filter(need=OuterRef("pk"), product__in=services.public())
     found = Need.objects.filter(Exists(live)).order_by("kind", "position")
     return [(need.key, needs.label(need)) for need in found]
+
+
+def pulse() -> dict[str, Any]:
+    """The line under the title (D-095): when something last went live, and how many this week."""
+    live = services.public().filter(published_at__isnull=False)
+    last = live.order_by("-published_at").values_list("published_at", flat=True).first()
+    if last is None:
+        return {}
+    today = timezone.localdate()
+    week = live.filter(published_at__gte=timezone.now() - timedelta(days=7)).count()
+    return {"days": (today - timezone.localtime(last).date()).days, "last": last, "week": week}

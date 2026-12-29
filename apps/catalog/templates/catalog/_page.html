@@ -1,6 +1,6 @@
 {% load i18n seo ui %}
 {% comment %}"App store" layout (D-049). Shared by the public page and the preview.{% endcomment %}
-{% modality official=official fix_url=fix_url|default:"" remove_url=remove_url|default:"" verified=verified %}
+{% modality official=official fix_url=fix_url|default:"" remove_url=remove_url|default:"" verified=verified team=team %}
 <section class="vg-hero mt-5">
   <div class="vg-cover{% if card.format == "book" %} vg-cover--book{% endif %}">{% cover card %}</div>
   <div class="vg-hero__body">
@@ -15,6 +15,7 @@
     <div class="flex flex-wrap gap-2">
       <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'engagement:save' card.slug %}" data-vg-toggle="save" data-vg-key="{{ card.slug }}" data-on="{% translate "Saved" context "save button, after a click" %}" data-off="{% translate "Save" %}">{% icon "heart" "sm" %}<span data-label>{% translate "Save" %}</span></a>
       <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'engagement:recommend' card.slug %}" data-vg-recommend="recommend">{% icon "thumbs-up" "sm" %}{% translate "I recommend it" %}</a>
+      {% share_button card.name %}
       {% if contact %}<a class="vg-btn vg-btn--secondary vg-btn--sm" href="{{ contact.url }}" data-vg-contact>{% icon "mail" "sm" %}{% translate "Talk to the maker" %}</a>{% endif %}
       <a class="vg-btn vg-btn--text vg-btn--sm" href="{% url 'collections:add_to' card.slug %}" data-vg-team hidden>{% icon "plus" "sm" %}{% translate "Add to a collection" %}</a>
     </div>

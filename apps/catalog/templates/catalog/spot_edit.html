@@ -1,0 +1,58 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui %}
+{% block title %}{% if place == "house" %}{% blocktranslate with n=house %}Space {{ n }}{% endblocktranslate %}{% else %}{% translate "Highlight slide" %}{% endif %} · VibeGalaxy{% endblock %}
+{% block page %}
+<div class="flex flex-col gap-6">
+  <div class="vg-editbar" role="region" aria-label="{% translate "Top of Explore" %}">
+    <b>{% if place == "house" %}{% blocktranslate with n=house %}House space {{ n }}{% endblocktranslate %}{% else %}{% translate "Highlight slide" %}{% endif %}</b>
+    <a class="vg-btn vg-btn--secondary vg-btn--sm" href="{% url 'catalog:explore' %}">{% translate "See Explore" %}</a>
+    <a class="vg-btn vg-btn--text vg-btn--sm" href="{% url 'catalog:spots' %}">{% translate "All of the top" %}</a>
+    {% if can_undo %}<form method="post" action="{% url 'catalog:spot_undo' spot.pk %}">{% csrf_token %}<button class="vg-btn vg-btn--secondary vg-btn--sm" type="submit">{% icon "undo-2" "sm" %}{% translate "Undo the last change" %}</button></form>{% endif %}
+  </div>
+
+  {% if errors.form %}<p class="vg-alert vg-alert--error m-0" role="alert">{% icon "triangle-alert" %}<span>{{ errors.form }}</span></p>{% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="vg-form flex flex-col gap-4" novalidate>{% csrf_token %}
+    {% if product %}
+    <input type="hidden" name="product" value="{{ product_id }}">
+    <div class="vg-spot-src"><span class="vg-spot-src__art vg-cover">{% cover product plain=True %}</span><span><b>{{ product.name }}</b><small class="vg-help">{% translate "Leads to the page of this creation. Leave the title empty to use its name, and the sentence empty to use its tagline." %}</small></span></div>
+    {% endif %}
+
+    {% for f in fields %}
+    {% if forloop.counter == 2 %}<details class="vg-more"><summary>{% translate "Other languages (optional: without them, this text is shown)" %}</summary><div class="flex flex-col gap-4 mt-3">{% endif %}
+    <fieldset>
+      <legend>{{ f.language }}</legend>
+      <div class="vg-field"><label for="label-{{ f.code }}">{% translate "Small line above the title" %} <span class="vg-help">{% translate "(e.g. Team pick)" %}</span></label><input class="vg-input" id="label-{{ f.code }}" name="label_{{ f.code }}" value="{{ f.label }}" maxlength="{{ label_max }}"></div>
+      <div class="vg-field"><label for="title-{{ f.code }}">{% translate "Title" %}</label><input class="vg-input" id="title-{{ f.code }}" name="title_{{ f.code }}" value="{{ f.title }}" maxlength="{{ title_max }}"{% if forloop.first and errors.title %} aria-invalid="true" aria-describedby="title-error"{% endif %}>{% if forloop.first and errors.title %}<p class="vg-error" id="title-error">{{ errors.title }}</p>{% endif %}</div>
+      <div class="vg-field"><label for="text-{{ f.code }}">{% translate "Sentence from the team" %}</label><textarea class="vg-input" id="text-{{ f.code }}" name="text_{{ f.code }}" rows="2" maxlength="{{ text_max }}">{{ f.text }}</textarea></div>
+    </fieldset>
+    {% if forloop.last and not forloop.first %}</div></details>{% endif %}
+    {% endfor %}
+
+    {% if not product %}
+    <div class="vg-field"><label for="f-url">{% translate "Where it leads" %}</label><input class="vg-input" id="f-url" name="url" value="{{ data.url }}" maxlength="500" placeholder="/pt-br/collections/… {% translate "or" %} https://…"{% if errors.url %} aria-invalid="true" aria-describedby="url-error"{% endif %}><p class="vg-help m-0">{% translate "A page of the site (copy the address from /) or an address starting with https://." %}</p>{% if errors.url %}<p class="vg-error" id="url-error">{{ errors.url }}</p>{% endif %}</div>
+    {% endif %}
+
+    <div class="vg-field"><label for="f-image">{% translate "Image" %} <span class="vg-help">{% if product %}{% translate "(optional: without it, the cover of the creation)" %}{% else %}{% translate "(optional)" %}{% endif %}</span></label>
+      {% if spot.image %}<img class="vg-spot-img" src="{{ spot.image.url }}" alt="" width="320"><label class="vg-check"><input type="checkbox" name="remove_image" value="yes"> {% translate "Remove this image" %}</label>{% endif %}
+      <input class="vg-input" id="f-image" name="image" type="file" accept="image/jpeg,image/png,image/webp"{% if errors.image %} aria-invalid="true" aria-describedby="image-error"{% endif %}>
+      <p class="vg-help m-0">{% blocktranslate with size=image_size %}JPG, PNG or WebP up to 8 MB. It is cut to {{ size }}; keep the important part in the middle.{% endblocktranslate %}</p>
+      <p class="vg-help m-0">{% translate "Use only images you made, that you may use, or from free image banks." %}</p>
+      {% if errors.image %}<p class="vg-error" id="image-error">{{ errors.image }}</p>{% endif %}
+    </div>
+
+    <div class="flex flex-wrap gap-4">
+      <div class="vg-field"><label for="f-start">{% translate "Shows from" %}</label><input class="vg-input" id="f-start" name="starts_on" type="date" value="{{ data.starts_on }}"></div>
+      <div class="vg-field"><label for="f-end">{% translate "Until (included)" %}</label><input class="vg-input" id="f-end" name="ends_on" type="date" value="{{ data.ends_on }}"{% if errors.ends_on %} aria-invalid="true" aria-describedby="end-error"{% endif %}>{% if errors.ends_on %}<p class="vg-error" id="end-error">{{ errors.ends_on }}</p>{% endif %}</div>
+    </div>
+    <p class="vg-help m-0">{% translate "Empty dates: it shows from now on, with no end." %}</p>
+    <label class="vg-check"><input type="checkbox" name="active" value="yes"{% if data.is_active %} checked{% endif %}> {% translate "On air" %}</label>
+
+    <div class="flex flex-wrap gap-3"><button class="vg-btn vg-btn--primary" type="submit">{% translate "Save" %}</button><a class="vg-btn vg-btn--secondary" href="{% url 'catalog:spots' %}">{% translate "Cancel" %}</a></div>
+  </form>
+
+  {% if spot and place == "slide" %}
+  <form method="post" action="{% url 'catalog:spot_delete' spot.pk %}">{% csrf_token %}<button class="vg-btn vg-btn--danger vg-btn--sm" type="submit">{% translate "Remove from the highlight" %}</button></form>
+  {% endif %}
+</div>
+{% endblock %}

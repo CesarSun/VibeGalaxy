@@ -16,8 +16,9 @@ from django.http import (
     HttpResponseRedirect,
     JsonResponse,
 )
-from django.shortcuts import get_object_or_404
-from django.utils.cache import add_never_cache_headers
+from django.shortcuts import get_object_or_404, redirect
+from django.templatetags.static import static
+from django.utils.cache import add_never_cache_headers, patch_cache_control
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
@@ -107,3 +108,11 @@ def state(request: HttpRequest) -> JsonResponse:
         found["recommendation"] = {"text": rec.text, "status": rec.status} if rec else None
         found["own"] = catalog.is_own(user, product)
     return JsonResponse(found)
+
+
+@require_GET
+def favicon(request: HttpRequest) -> HttpResponseBase:
+    """Browsers ask for /favicon.ico on their own (D-095); the pages point at the real files."""
+    response = redirect(static("core/favicon-48.png"))
+    patch_cache_control(response, public=True, max_age=86400)
+    return response

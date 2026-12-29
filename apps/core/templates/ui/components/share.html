@@ -1,0 +1,8 @@
+{% load i18n ui %}<details class="vg-share" data-vg-share data-url="{{ url }}" data-title="{{ title }}">
+  <summary class="vg-btn vg-btn--secondary{% if size == 'sm' %} vg-btn--sm{% endif %}">{% icon "share-2" "sm" %}{% translate "Share" %}</summary>
+  <div class="vg-share__menu">
+    <button class="vg-share__item" type="button" data-vg-share-copy data-copied="{% translate "Link copied" %}" hidden>{% icon "link" "sm" %}<span>{% translate "Copy the link" %}</span></button>
+    <a class="vg-share__item" href="https://wa.me/?text={{ message|urlencode:'' }}" target="_blank" rel="noopener">{% icon "message-circle" "sm" %}WhatsApp<span class="vg-sr"> ({% translate "opens in a new tab" %})</span></a>
+    <a class="vg-share__item" href="mailto:?subject={{ title|urlencode:'' }}&amp;body={{ url|urlencode:'' }}">{% icon "mail" "sm" %}{% translate "E-mail" %}</a>
+  </div>
+</details>

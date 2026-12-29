@@ -48,6 +48,11 @@ INTER_ZIP = (
 
 # Lucide icons used by the templates (ISC license). Add a name here, then run `icons`.
 ICONS = [
+    # top of Explore and sharing (D-095)
+    "undo-2",
+    "pause",
+    "play",
+    "share-2",
     # domain components (E-F3.4 part 2)
     "pencil",
     "thumbs-up",

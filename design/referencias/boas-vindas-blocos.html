@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boas-vindas na primeira visita (esboço em blocos)</title>
+<style>
+:root{--bg:#EDEDEF;--page:#FAFAFA;--b1:#E2E2E6;--b2:#D2D2D8;--b3:#BEBEC6;--tx:#3F3F46;--mu:#71717A;--ink:#18181B;--hi:#FFF4CC;--hib:#E9D27A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ctrl{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ddd;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.ctrl h1{font-size:14px;margin:0 8px 0 0;color:var(--ink)}
+.ctrl .g{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctrl .g>span{font-size:12px;color:var(--mu)}
+.ctrl button{border:1px solid #ccc;background:#fff;border-radius:7px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--tx)}
+.ctrl button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.info{max-width:1280px;margin:14px auto 0;padding:0 16px;color:var(--mu);font-size:13px}
+.info b{color:var(--ink)}
+.stage{padding:16px;display:flex;justify-content:center}
+.frame{position:relative;background:var(--page);width:1280px;max-width:100%;border-radius:12px;box-shadow:0 1px 3px rgb(0 0 0/.08),0 12px 40px -18px rgb(0 0 0/.25);overflow:hidden;min-height:640px}
+.frame.m{width:390px;min-height:780px}
+.top{display:flex;align-items:center;gap:14px;height:60px;padding:0 28px;border-bottom:1px solid #e6e6e9;background:#fff}
+.logo{width:110px;height:22px;border-radius:5px;background:var(--b3);flex:none}
+.tabs{display:flex;gap:4px;margin-left:18px}
+.tabs span{padding:8px 14px;border-radius:8px;color:var(--mu);font-weight:500}
+.tabs span.on{color:var(--ink);background:var(--b1)}
+.srch{flex:1;max-width:300px;margin-left:auto;height:36px;border-radius:10px;background:var(--b1);display:flex;align-items:center;padding:0 12px;color:var(--mu);font-size:13px}
+.btn{padding:8px 14px;border-radius:99px;border:1px solid var(--b3);background:#fff;color:var(--ink);font-weight:600;font-size:13px;white-space:nowrap}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.m .top{padding:0 16px;height:54px}.m .tabs,.m .srch{display:none}.m .top .btn{margin-left:auto}
+.pg{padding:24px 28px 40px;display:flex;flex-direction:column;gap:18px}
+.m .pg{padding:16px;gap:14px}
+.b{background:var(--b1);border-radius:10px;padding:12px 14px;min-width:0}
+.b strong{display:block;color:var(--ink);font-size:13px}.b em{font-style:normal;color:var(--mu);font-size:12px}
+.row{display:flex;gap:16px}.m .row{flex-direction:column}
+.side{width:230px;flex:none;display:flex;flex-direction:column;gap:10px}.m .side{display:none}
+.main{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.m .grid{grid-template-columns:repeat(2,1fr)}
+.cv{aspect-ratio:16/10;background:var(--b2);border-radius:9px}
+.hero{height:150px}
+.new{background:var(--hi);border:2px solid var(--hib);border-radius:12px;padding:16px 18px;position:relative}
+.new .x{position:absolute;top:10px;right:12px;color:var(--mu);font-size:16px}
+.new h2{margin:0 0 4px;font-size:18px;color:var(--ink)}
+.new p{margin:0 0 12px;color:var(--tx)}
+.new .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.new .acts a{color:var(--ink);font-size:13px;margin-left:6px}
+.strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.strip p{margin:0;flex:1;min-width:240px}.strip h2{font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.m .two{grid-template-columns:1fr}
+.two>div{background:#fff;border:1px solid var(--hib);border-radius:10px;padding:14px}
+.two h3{margin:0 0 4px;font-size:15px;color:var(--ink)}.two p{margin:0 0 10px;font-size:13px}
+.bottom{position:absolute;left:16px;right:16px;bottom:16px;z-index:3;box-shadow:0 10px 30px -12px rgb(0 0 0/.35)}
+.m .bottom{bottom:74px}
+.tabbar{display:none}.m .tabbar{display:flex;position:absolute;left:0;right:0;bottom:0;height:58px;background:#fff;border-top:1px solid #e6e6e9;justify-content:space-around;align-items:center;color:var(--mu);font-size:11px}
+.note{max-width:1280px;margin:0 auto 30px;padding:0 16px;color:var(--mu);font-size:13px}
+.note li{margin:3px 0}
+</style>
+</head>
+<body>
+<div class="ctrl">
+  <h1>Boas-vindas na primeira visita</h1>
+  <div class="g"><span>Disposição</span>
+    <button data-opt="a" aria-pressed="true">A · Faixa no topo (recomendada)</button>
+    <button data-opt="b" aria-pressed="false">B · Dois cartões</button>
+    <button data-opt="c" aria-pressed="false">C · Aviso flutuante embaixo</button>
+  </div>
+  <div class="g"><span>Tela</span>
+    <button data-vw="d" aria-pressed="true">Computador</button>
+    <button data-vw="m" aria-pressed="false">Celular</button>
+  </div>
+</div>
+<p class="info" id="info"></p>
+<div class="stage"><div class="frame" id="frame">
+  <div class="top"><div class="logo"></div><div class="tabs"><span class="on">Explorar</span><span>Coleções</span><span>Criadores</span><span>Perfil</span></div><div class="srch">Buscar apps, planilhas, jogos, livros…</div><span class="btn">Entrar</span></div>
+  <div class="pg">
+    <div id="slot-top"></div>
+    <div class="b"><strong>Explorar</strong><em>Apps, planilhas, jogos e livros feitos por criadores independentes. · Todas · App ou site · Planilha · Jogo · Livro</em></div>
+    <div class="row">
+      <div class="side"><div class="b" style="height:160px"><strong>Filtros</strong></div><div class="b" style="height:200px"><strong>Do que você precisa?</strong></div></div>
+      <div class="main">
+        <div class="b hero"><strong>Destaque</strong><em>Criação escolhida pela equipe</em></div>
+        <div class="b" style="background:none;padding:0"><strong>Descobertas da semana</strong></div>
+        <div class="grid"><div class="cv"></div><div class="cv"></div><div class="cv"></div><div class="cv"></div></div>
+      </div>
+    </div>
+  </div>
+  <div id="slot-bottom"></div>
+  <div class="tabbar"><span>Explorar</span><span>Coleções</span><span>Criadores</span><span>Buscar</span><span>Perfil</span></div>
+</div></div>
+<div class="note">
+  <b>Vale para as três disposições:</b>
+  <ul>
+    <li>Só aparece para quem não entrou numa conta. Some ao entrar, ou depois de fechada no ×, e não volta naquele navegador.</li>
+    <li>“Procurar algo” leva o cursor para a busca do topo. “Divulgar minha criação” leva ao pedido de convite; quando o cadastro abrir, levará direto ao cadastro.</li>
+    <li>“Como funciona” leva à página que já existe.</li>
+    <li>Os textos são sugestões: a revisão de Textos (especialista 3) ainda passa por eles.</li>
+  </ul>
+</div>
+<script>
+const T = {
+  a: {info: "<b>A · Faixa no topo:</b> uma linha que diz o que é o site e dois botões. Ocupa pouco espaço; o catálogo continua visível logo abaixo.",
+      top: `<div class="new strip"><span class="x">×</span><div style="flex:1;min-width:240px"><h2>Ache apps, planilhas, jogos e livros de criadores independentes</h2><p>Cada criação tem uma página aqui e um botão que leva direto a quem fez. Recomendações vêm de quem usou, não de anúncios.</p></div><div class="acts"><span class="btn p">Procurar algo</span><span class="btn">Divulgar minha criação</span><a>Como funciona</a></div></div>`},
+  b: {info: "<b>B · Dois cartões:</b> fala com cada público em separado, quem procura e quem cria. Mais claro, mas empurra o catálogo para baixo.",
+      top: `<div class="new"><span class="x">×</span><h2>Boas-vindas ao VibeGalaxy</h2><p>Apps, planilhas, jogos e livros de criadores independentes, com o link direto para quem fez.</p><div class="two"><div><h3>Procura uma solução?</h3><p>Busque pelo que você precisa ou explore as escolhas da equipe e da comunidade.</p><span class="btn p">Procurar algo</span></div><div><h3>Criou algo?</h3><p>Ganhe uma página gratuita e leve as pessoas até onde você vende ou recebe apoio.</p><span class="btn">Divulgar minha criação</span></div></div><div class="acts" style="margin-top:10px"><a style="margin:0">Como funciona</a></div></div>`},
+  c: {info: "<b>C · Aviso flutuante:</b> não mexe na página; aparece por cima, embaixo. Menos visível e pode cobrir conteúdo (como o botão Opinião).",
+      bottom: `<div class="new strip bottom"><span class="x">×</span><p><b>Novo por aqui?</b> Ache criações de criadores independentes, ou divulgue a sua.</p><div class="acts"><span class="btn p">Procurar algo</span><span class="btn">Divulgar minha criação</span></div></div>`}
+};
+const frame = document.getElementById("frame");
+function show(opt){
+  document.getElementById("slot-top").innerHTML = T[opt].top || "";
+  document.getElementById("slot-bottom").innerHTML = T[opt].bottom || "";
+  document.getElementById("info").innerHTML = T[opt].info;
+  document.querySelectorAll("[data-opt]").forEach(b => b.setAttribute("aria-pressed", b.dataset.opt === opt));
+}
+document.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => show(b.dataset.opt));
+document.querySelectorAll("[data-vw]").forEach(b => b.onclick = () => {
+  frame.classList.toggle("m", b.dataset.vw === "m");
+  document.querySelectorAll("[data-vw]").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+show("a");
+</script>
+</body>
+</html>

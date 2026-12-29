@@ -1,0 +1,1 @@
+{% load i18n %}{% with views=reach.0 clicks=reach.1 %}{% blocktranslate count counter=views trimmed %}{{ counter }} visit{% plural %}{{ counter }} visits{% endblocktranslate %} · {% blocktranslate count counter=clicks trimmed %}{{ counter }} click on Open{% plural %}{{ counter }} clicks on Open{% endblocktranslate %}{% endwith %}
